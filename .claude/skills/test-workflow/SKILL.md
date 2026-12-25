@@ -40,6 +40,7 @@ Use the lowest level that can prove the case. Read that type's file before writi
 | Component | one component's behaviour | `*.test.tsx` next to the code | references/component.md |
 | Integration | a screen with routing, data fetching and a mocked API | `*.integration.test.tsx` next to the page | references/integration.md |
 | E2E | a whole flow in a real browser | `e2e/*.spec.ts` | references/e2e.md |
+| Performance | bundle size and page speed do not get worse | `tests/performance/` | references/performance.md |
 
 ## Rules for every type
 - Characterise first: assert what the code does today. Report anything that looks wrong; do not "correct" the expectation.
