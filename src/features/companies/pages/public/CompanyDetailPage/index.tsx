@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '@/lib/sanitize-html'
 import { useParams, Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Briefcase, Calendar, Globe, Mail, MapPin, Star, Users } from 'lucide-react'
@@ -156,7 +157,7 @@ export default function CompanyDetailPage() {
                                 <CardContent
                                     className="p-5 leading-relaxed text-sm text-muted-foreground prose prose-sm max-w-none"
                                     dangerouslySetInnerHTML={{
-                                        __html: company.description || 'Chưa có mô tả.'
+                                        __html: sanitizeHtml(company.description || 'Chưa có mô tả.')
                                     }}
                                 />
                             </Card>
