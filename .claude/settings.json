@@ -1,0 +1,75 @@
+{
+  "agent": "coordinator",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1",
+    "CLAUDE_CODE_FORK_SUBAGENT": "0"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push -uf*)",
+      "Bash(git push * -uf*)",
+      "Bash(git push +*)",
+      "Bash(git push * +*)",
+      "Bash(git push --mirror*)",
+      "Bash(git push * --mirror*)",
+
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main)",
+      "Bash(git push *:main *)",
+      "Bash(git push *refs/heads/main*)",
+      "Bash(git push * master)",
+      "Bash(git push * master *)",
+      "Bash(git push *:master)",
+      "Bash(git push *:master *)",
+      "Bash(git push *refs/heads/master*)",
+      "Bash(git push * dev)",
+      "Bash(git push * dev *)",
+      "Bash(git push *:dev)",
+      "Bash(git push *:dev *)",
+      "Bash(git push *refs/heads/dev*)",
+      "Bash(git -C * push*)",
+      "Bash(git -c * push*)",
+
+      "Bash(git reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git -C * reset *--hard*)",
+
+      "Bash(gh pr merge*)",
+      "Bash(gh api *pulls/*/merge*)",
+
+      "Bash(npm publish*)",
+      "Bash(vercel*)",
+      "Bash(npx vercel*)",
+
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+
+      "Agent(general-purpose)",
+      "Agent(fork)",
+      "Bash(claude)",
+      "Bash(claude *)",
+      "PowerShell"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs"],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

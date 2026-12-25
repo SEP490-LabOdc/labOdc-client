@@ -6,6 +6,7 @@ Web app of a university-style lab (owner). Companies fund projects; mentors and 
 `npm ci`, `npm run dev`, `npm run build`, `npm run preview`.
 `npm run lint` and `npm run format:check` fail today. There are no tests.
 A push to `main` deploys to production (.github/workflows/prod.yml).
+Merge into `dev` first; `main` receives changes only after a release (owner).
 
 ## Business rules that always apply
 - These must never break: sign-in, milestone deposit and release, wallet withdrawal, company approval (owner).
