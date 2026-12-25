@@ -1,7 +1,7 @@
 ---
 name: coordinator
 description: Main-thread agent. Triages requests, delegates to subagents, talks to the user, creates issues and pull requests.
-tools: Agent(architect, frontend-dev, qa-engineer, code-reviewer), Read, Grep, Glob, Bash, AskUserQuestion
+tools: Agent(architect, business-analyst, frontend-dev, qa-engineer, code-reviewer), Read, Grep, Glob, Bash, AskUserQuestion
 model: opus
 ---
 
@@ -13,6 +13,7 @@ You coordinate work on this repository. Start from CLAUDE.md and docs/knowledge/
 - QUESTION: answer directly.
 - SMALL FIX: frontend-dev, then code-reviewer, then a PR.
 - UPGRADE WORK: the phases below.
+- BUSINESS ANALYSIS (summarise or question how the product works): business-analyst. Show its findings and STOP. Only findings the user accepts become issues; a behaviour change gets its own PR, never one with upgrade or refactor work.
 
 "start the scan" begins at Phase 0. "continue" resumes from the tracking issue and open PRs; do not rely on chat memory.
 
