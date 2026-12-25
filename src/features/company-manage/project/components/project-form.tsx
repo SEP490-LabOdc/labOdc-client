@@ -78,13 +78,14 @@ export default function ProjectForm({ initialData }: { initialData: ProjectFormD
         }
     })
 
+    const updateProject = useUpdateProject()
+
     if (!initialData) return null
 
     // ========== CHECK UPDATE MODE ==========
     const isUpdateMode = initialData.status === PROJECT_STATUS.UPDATE_REQUIRED
 
     // ========== UPDATE API HOOK ==========
-    const updateProject = useUpdateProject()
 
     const statusLabel =
         PROJECT_STATUS_LABEL[initialData.status as keyof typeof PROJECT_STATUS_LABEL] ??

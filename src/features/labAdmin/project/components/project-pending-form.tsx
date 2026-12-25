@@ -99,9 +99,9 @@ export default function ProjectForm({
             });
     };
 
-    if (!initialData) return null
-
     const approveProject = useLabAdminApproveProject();
+
+    if (!initialData) return null
 
     return (
         <>
