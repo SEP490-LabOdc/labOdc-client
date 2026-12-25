@@ -9,7 +9,8 @@ Pick the template, keep its headings in order, and write "none" under a heading 
 
 | Writing | Template | Where it goes |
 | --- | --- | --- |
-| Baseline of the project | references/baseline.md | chat |
+| Baseline of the project | references/baseline.md | `docs/status/baseline.md` |
+| Known issues in the code base | references/issues.md | `docs/status/issues.md` |
 | Scan findings, code review | references/findings.md | chat |
 | Business summary and enhancements | references/business-analysis.md | chat |
 | Solution options | references/solution.md | chat |
@@ -19,7 +20,7 @@ Pick the template, keep its headings in order, and write "none" under a heading 
 | Knowledge or project doc | references/knowledge-doc.md | the repository, by pull request |
 
 ## Rules for all of them
-- Reports stay in chat. Create a file only when the user asks for one.
+- The baseline and known issues are saved in `docs/status/`, by pull request. Every other report stays in chat unless the user asks for a file.
 - Chat reports are in Vietnamese; files, commits, issues and PRs follow the repository's language (English).
 - Conclusion first, then the detail.
 - Every claim about the code has file:line. Every command has its real output.
