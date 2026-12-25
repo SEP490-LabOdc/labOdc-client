@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const guard = fileURLToPath(new URL('./guard.mjs', import.meta.url));
 
-function run(filePath, projectDir = '/repo', raw) {
+function run(filePath, projectDir = '/repo', raw, agent) {
   return spawnSync(process.execPath, [guard], {
-    input: raw ?? JSON.stringify({ cwd: projectDir, tool_input: { file_path: filePath } }),
+    input: raw ?? JSON.stringify({ cwd: projectDir, agent_type: agent, tool_input: { file_path: filePath } }),
     env: { ...process.env, CLAUDE_PROJECT_DIR: projectDir },
     encoding: 'utf8',
   });
@@ -66,6 +66,46 @@ for (const [path, dir] of allowed) {
     assert.equal(run(path, dir).status, 0);
   });
 }
+
+const qaAllowed = [
+  ['/repo/src/features/wallet/withdraw.test.tsx'],
+  ['/repo/src/features/auth/__tests__/sign-in.ts'],
+  ['/repo/src/test/setup.ts'],
+  ['/repo/tests/helpers/api-mock.ts'],
+  ['/repo/e2e/deposit.spec.ts'],
+  ['/repo/vitest.config.ts'],
+  ['/repo/playwright.config.ts'],
+  [`${win}\\src\\Features\\a.Test.TSX`, win],
+];
+
+const qaBlocked = [
+  ['/repo/src/features/wallet/index.tsx'],
+  ['/repo/src/features/contest/page.tsx'],
+  ['/repo/package.json'],
+  ['/repo/vite.config.ts'],
+  ['/repo/CLAUDE.md'],
+  ['/repo/.claude/hooks/guard.test.mjs'],
+  ['/repo/tests/../src/main.tsx'],
+  ['/repo/tests/.env'],
+  ['/tmp/outside.test.ts'],
+  [`${win}\\src\\main.tsx`, win],
+];
+
+for (const [path, dir] of qaAllowed) {
+  test(`qa-engineer may write ${path}`, () => {
+    assert.equal(run(path, dir, undefined, 'qa-engineer').status, 0);
+  });
+}
+
+for (const [path, dir] of qaBlocked) {
+  test(`qa-engineer may not write ${path}`, () => {
+    assert.equal(run(path, dir, undefined, 'qa-engineer').status, 2);
+  });
+}
+
+test('other agents may still change application code', () => {
+  assert.equal(run('/repo/src/main.tsx', '/repo', undefined, 'frontend-dev').status, 0);
+});
 
 test('blocks input it cannot read', () => {
   assert.equal(run('', '/repo', 'not json').status, 2);
