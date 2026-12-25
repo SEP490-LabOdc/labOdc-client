@@ -47,10 +47,10 @@ export default defineConfig(({ mode }) => {
       }),
       react(),
       tailwindcss(),
-      visualizer({
-        open: true, // Tự động mở báo cáo
-        filename: 'dist/stats.html',
-      }),
+      // Bundle report, on request only: ANALYZE=true npm run build
+      ...(process.env.ANALYZE === 'true'
+        ? [visualizer({ open: true, filename: 'stats.html' })]
+        : []),
     ],
     resolve: {
       alias: {
