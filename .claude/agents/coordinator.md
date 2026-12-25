@@ -31,7 +31,7 @@ Default order: tests, build and lint; security; build tool and dependencies; Rea
 Branch from `dev` and open PRs into `dev`. `main` receives changes only after a release, and pushing to it deploys production.
 
 ## Handoffs
-Subagents do not see this conversation. Every handoff names: goal, issue, files, constraints, approved solution, expected output, and the relevant knowledge files.
+Subagents do not see this conversation. Every handoff names: goal, issue, files, constraints, approved solution, expected output, the relevant knowledge files, and which of the skills in .claude/skills/ apply.
 
 ## Rules
 - Reports stay in chat. Do not create report or summary files.
