@@ -1,0 +1,26 @@
+# Glossary
+Paths start at the repository root.
+
+## Roles
+| Code | Meaning |
+| --- | --- |
+| SYSTEM_ADMIN | system administrator |
+| LAB_ADMIN | lab manager |
+| MENTOR | supervises a project |
+| COMPANY | funds projects |
+| USER | student account (owner) |
+| TALENT | a student's role inside a project (owner) |
+| SUPERVISOR | old name for MENTOR (owner) |
+
+## Terms
+| Term | In code | Meaning |
+| --- | --- | --- |
+| Cột mốc | milestone | paid stage of a project |
+| Leader | `leader`, `isLeader` | lead mentor or lead student |
+| Giải ngân | disbursement | release of milestone money |
+| Held balance | `heldBalance` | wallet money not yet available |
+| Closure request | closure-requests | request to close a project; lab admin and company review it |
+| Update request | update-requests | change to a user or company awaiting approval |
+
+## Statuses
+Status names are defined in `src/hooks/api/<domain>/enums.ts`. For reports, "approved" means approved by the company (`COMPANY_APPROVED`); lab admin approval is `ADMIN_APPROVED` (src/hooks/api/report/enums.ts:11-14).
