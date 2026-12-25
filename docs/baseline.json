@@ -1,0 +1,2315 @@
+{
+  "commit": "8f627e97c87e24d34a36484fcf377bd98f483e24",
+  "measuredAt": "2026-12-25T01:53:11.362Z",
+  "node": "v22.24.0",
+  "npm": "10.9.9",
+  "build": {
+    "passes": true,
+    "seconds": [
+      25.8,
+      25.3,
+      26.4
+    ],
+    "medianSeconds": 25.8
+  },
+  "bundle": {
+    "jsFiles": 303,
+    "jsRawBytes": 2577269,
+    "jsGzipBytes": 826255,
+    "cssRawBytes": 167710,
+    "cssGzipBytes": 25084,
+    "statsHtmlInDist": true,
+    "chunks": [
+      {
+        "file": "index-0-0-1-CQV-9xYU.js",
+        "source": "index.html",
+        "entry": true,
+        "rawBytes": 823007,
+        "gzipBytes": 232729
+      },
+      {
+        "file": "BarChart-0-0-1-BcZF3xoY.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 304627,
+        "gzipBytes": 93663
+      },
+      {
+        "file": "index-0-0-1-DaMBBzKV.css",
+        "source": null,
+        "entry": false,
+        "rawBytes": 167710,
+        "gzipBytes": 25084
+      },
+      {
+        "file": "proxy-0-0-1-CqugkqTY.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 112038,
+        "gzipBytes": 36752
+      },
+      {
+        "file": "index-0-0-1-Bm-yUU1v.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 59658,
+        "gzipBytes": 14770
+      },
+      {
+        "file": "team-switcher-0-0-1-Bhv9wfJ_.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 57540,
+        "gzipBytes": 14652
+      },
+      {
+        "file": "index-0-0-1-BL2YRvS-.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 53849,
+        "gzipBytes": 14313
+      },
+      {
+        "file": "date-picker-0-0-1-B5RDCbJk.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 53249,
+        "gzipBytes": 16466
+      },
+      {
+        "file": "index-0-0-1-tphurHhW.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 42924,
+        "gzipBytes": 11691
+      },
+      {
+        "file": "index-0-0-1-CCzo2TEs.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 33502,
+        "gzipBytes": 9035
+      },
+      {
+        "file": "index-0-0-1-CoX7VVyR.js",
+        "source": "src/routes/_authenticated/admin/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 32461,
+        "gzipBytes": 9428
+      },
+      {
+        "file": "form-0-0-1-BHwIbwx5.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 28492,
+        "gzipBytes": 10556
+      },
+      {
+        "file": "index-0-0-1-tVl8D0BQ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 26953,
+        "gzipBytes": 10402
+      },
+      {
+        "file": "select-0-0-1-BqvFKBrP.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 22667,
+        "gzipBytes": 7924
+      },
+      {
+        "file": "index-0-0-1-Bxcu_7Tq.js",
+        "source": "src/routes/(public)/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 22589,
+        "gzipBytes": 6793
+      },
+      {
+        "file": "dropdown-menu-0-0-1-Coxc_GoZ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 21536,
+        "gzipBytes": 6574
+      },
+      {
+        "file": "register-company-form-0-0-1-Bfq7SsZs.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 21404,
+        "gzipBytes": 5321
+      },
+      {
+        "file": "index-0-0-1-BO9shyG1.js",
+        "source": "src/routes/_authenticated/lab-admin/companies/$companyId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 20832,
+        "gzipBytes": 5645
+      },
+      {
+        "file": "index-0-0-1-DpV_9AMl.js",
+        "source": "src/routes/_authenticated/lab-admin/companies/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 20662,
+        "gzipBytes": 6174
+      },
+      {
+        "file": "Combination-0-0-1-D4oTd5HH.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 20490,
+        "gzipBytes": 7400
+      },
+      {
+        "file": "index-0-0-1-HJ7kPshe.js",
+        "source": "src/routes/_authenticated/admin/withdrawal/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 19580,
+        "gzipBytes": 5955
+      },
+      {
+        "file": "TeamFundPage-0-0-1-DM5zMsjL.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 17179,
+        "gzipBytes": 5190
+      },
+      {
+        "file": "index-0-0-1-BEaeYsV-.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 16273,
+        "gzipBytes": 5636
+      },
+      {
+        "file": "index-0-0-1-CRqWJ-pC.js",
+        "source": "src/routes/_authenticated/admin/system-config/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 15743,
+        "gzipBytes": 5048
+      },
+      {
+        "file": "index-0-0-1-DOquw_uH.js",
+        "source": "src/routes/company/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 15698,
+        "gzipBytes": 3038
+      },
+      {
+        "file": "route-0-0-1-AuD6R07N.js",
+        "source": "src/routes/verify-otp/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 14987,
+        "gzipBytes": 5940
+      },
+      {
+        "file": "index-0-0-1-Dq4vPFKE.js",
+        "source": "src/routes/_authenticated/admin/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 14648,
+        "gzipBytes": 4826
+      },
+      {
+        "file": "command-0-0-1-xcMTXUWu.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 14646,
+        "gzipBytes": 5500
+      },
+      {
+        "file": "index-0-0-1-DNWfn5Gw.js",
+        "source": "src/routes/_authenticated/company-manage/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 14456,
+        "gzipBytes": 4774
+      },
+      {
+        "file": "index-0-0-1-DxWFbJO6.js",
+        "source": "src/routes/(public)/terms-and-privacy/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 14411,
+        "gzipBytes": 3879
+      },
+      {
+        "file": "index-0-0-1-BPL6hr75.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/$projectId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 13933,
+        "gzipBytes": 4820
+      },
+      {
+        "file": "index-0-0-1-2sStTM2p.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 13672,
+        "gzipBytes": 4477
+      },
+      {
+        "file": "index-0-0-1-CYL5hcr2.js",
+        "source": "src/routes/(auth)/sign-in/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 12781,
+        "gzipBytes": 5739
+      },
+      {
+        "file": "scroll-area-0-0-1-DA1mA0ig.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 12715,
+        "gzipBytes": 3993
+      },
+      {
+        "file": "react-icons.esm-0-0-1-95G8jTlB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 12620,
+        "gzipBytes": 3359
+      },
+      {
+        "file": "index-0-0-1-DTWAjP-5.js",
+        "source": "src/routes/(public)/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 12600,
+        "gzipBytes": 4221
+      },
+      {
+        "file": "index-0-0-1-DS3qoya7.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 12592,
+        "gzipBytes": 3851
+      },
+      {
+        "file": "format-0-0-1-b3kmNY9R.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 12198,
+        "gzipBytes": 3286
+      },
+      {
+        "file": "index-0-0-1-AK7WnWZ5.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 11542,
+        "gzipBytes": 3969
+      },
+      {
+        "file": "index-0-0-1-D2rPlhl5.js",
+        "source": "src/routes/_authenticated/lab-admin/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 10698,
+        "gzipBytes": 3464
+      },
+      {
+        "file": "notification-dropdown-0-0-1-DAW3zEJh.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 9781,
+        "gzipBytes": 3812
+      },
+      {
+        "file": "index-0-0-1-WZMkYsQd.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 9537,
+        "gzipBytes": 3397
+      },
+      {
+        "file": "index-0-0-1-Bk7UoJPZ.js",
+        "source": "src/routes/_authenticated/company-manage/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 9385,
+        "gzipBytes": 3298
+      },
+      {
+        "file": "users-table-0-0-1-C6Jluz4E.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 9373,
+        "gzipBytes": 3406
+      },
+      {
+        "file": "index-0-0-1-CZrP9VKm.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 8965,
+        "gzipBytes": 3028
+      },
+      {
+        "file": "tooltip-0-0-1-CgTmM_OQ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 8871,
+        "gzipBytes": 3230
+      },
+      {
+        "file": "index-0-0-1-DLhfRh1L.js",
+        "source": "src/routes/_authenticated/admin/projects/$projectId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 8863,
+        "gzipBytes": 3061
+      },
+      {
+        "file": "index-0-0-1-DTKBNp2m.js",
+        "source": "src/routes/_authenticated/admin/company-checklist-config/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 8821,
+        "gzipBytes": 3298
+      },
+      {
+        "file": "index-0-0-1-CFD6uIYh.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 8653,
+        "gzipBytes": 2986
+      },
+      {
+        "file": "index-0-0-1-4z2hOB5w.js",
+        "source": "src/routes/_authenticated/lab-admin/requests/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 8580,
+        "gzipBytes": 3140
+      },
+      {
+        "file": "toolbar-0-0-1-BTcjyosc.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 8506,
+        "gzipBytes": 3011
+      },
+      {
+        "file": "index-0-0-1-CLOYW_mk.js",
+        "source": "src/routes/_authenticated/company-manage/projects/create/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 8179,
+        "gzipBytes": 3026
+      },
+      {
+        "file": "index-0-0-1-CNtjGSHA.js",
+        "source": "src/routes/_authenticated/admin/users/create/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 7967,
+        "gzipBytes": 2440
+      },
+      {
+        "file": "index-0-0-1-CPZb-nxs.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 7948,
+        "gzipBytes": 3065
+      },
+      {
+        "file": "index-0-0-1-BKjZaqk4.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/$milestoneId/update/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 7860,
+        "gzipBytes": 2785
+      },
+      {
+        "file": "_companyId-0-0-1-BJmJfHu3.js",
+        "source": "src/routes/(public)/companies/$companyId.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 7698,
+        "gzipBytes": 2415
+      },
+      {
+        "file": "en-US-0-0-1-DAlKPw3M.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 7672,
+        "gzipBytes": 2739
+      },
+      {
+        "file": "settingProfile-0-0-1-D_uhZIrc.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 7475,
+        "gzipBytes": 3137
+      },
+      {
+        "file": "vi-0-0-1-cBEsD_IY.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 7463,
+        "gzipBytes": 2498
+      },
+      {
+        "file": "candidate-detail-modal-0-0-1-DWsux4Ez.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 7404,
+        "gzipBytes": 2513
+      },
+      {
+        "file": "index-0-0-1-DvKdFheL.js",
+        "source": "src/routes/(public)/companies/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 6916,
+        "gzipBytes": 2357
+      },
+      {
+        "file": "popover-0-0-1-BvGp8mXy.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 6910,
+        "gzipBytes": 2517
+      },
+      {
+        "file": "index-0-0-1-Cf_Odp54.js",
+        "source": "src/routes/_authenticated/mentor/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 6773,
+        "gzipBytes": 2632
+      },
+      {
+        "file": "index-0-0-1-D_w3abMm.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 6587,
+        "gzipBytes": 2513
+      },
+      {
+        "file": "index-0-0-1-YNnXCNgW.js",
+        "source": "src/routes/_authenticated/talent/projects/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 6562,
+        "gzipBytes": 2577
+      },
+      {
+        "file": "index-0-0-1-B9BfW-gD.js",
+        "source": "src/routes/_authenticated/lab-admin/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 6510,
+        "gzipBytes": 2352
+      },
+      {
+        "file": "index-0-0-1-CTcfWB2A.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 5153,
+        "gzipBytes": 2014
+      },
+      {
+        "file": "FileUpload-0-0-1-jVTDRMSz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4945,
+        "gzipBytes": 2216
+      },
+      {
+        "file": "alert-dialog-0-0-1-3SgZ-tfh.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4811,
+        "gzipBytes": 1759
+      },
+      {
+        "file": "data-0-0-1-D7wl_OJ9.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4702,
+        "gzipBytes": 1420
+      },
+      {
+        "file": "index-0-0-1-CYNKGkpj.js",
+        "source": "src/routes/company-register-success/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 4684,
+        "gzipBytes": 1752
+      },
+      {
+        "file": "logo-black-text-0-0-1-CjXRRWHQ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4660,
+        "gzipBytes": 1742
+      },
+      {
+        "file": "index-0-0-1-CHOm6LDC.js",
+        "source": "src/routes/_authenticated/talent/my-applications/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 4603,
+        "gzipBytes": 1830
+      },
+      {
+        "file": "index-0-0-1-D-vl09Fq.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4404,
+        "gzipBytes": 1947
+      },
+      {
+        "file": "checkbox-0-0-1-BVL2Clgv.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4257,
+        "gzipBytes": 1819
+      },
+      {
+        "file": "index-0-0-1-D5TF557L.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4251,
+        "gzipBytes": 1399
+      },
+      {
+        "file": "add-member-modal-0-0-1-B49ZYrBR.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4097,
+        "gzipBytes": 1705
+      },
+      {
+        "file": "ellipsis-0-0-1-MVfKbqb1.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 4014,
+        "gzipBytes": 889
+      },
+      {
+        "file": "route-0-0-1-CT8GSXZG.js",
+        "source": "src/routes/_authenticated/mentor/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3981,
+        "gzipBytes": 1699
+      },
+      {
+        "file": "route-0-0-1-CWDG4tUN.js",
+        "source": "src/routes/_authenticated/talent/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3908,
+        "gzipBytes": 1686
+      },
+      {
+        "file": "index-0-0-1-B4xZnWND.js",
+        "source": "src/routes/_authenticated/mentor/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3843,
+        "gzipBytes": 1572
+      },
+      {
+        "file": "index-0-0-1-CM8w9T-v.js",
+        "source": "src/routes/_authenticated/talent/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3843,
+        "gzipBytes": 1572
+      },
+      {
+        "file": "index-0-0-1-B-e3yPoK.js",
+        "source": "src/routes/_authenticated/admin/users/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3652,
+        "gzipBytes": 1561
+      },
+      {
+        "file": "index-0-0-1-tkXpipUN.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3578,
+        "gzipBytes": 1607
+      },
+      {
+        "file": "index-0-0-1-Boq0PJRB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3564,
+        "gzipBytes": 1391
+      },
+      {
+        "file": "avatar-0-0-1-4CVcXq1D.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3532,
+        "gzipBytes": 1606
+      },
+      {
+        "file": "index-0-0-1-DtNTbPPo.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3505,
+        "gzipBytes": 1453
+      },
+      {
+        "file": "index-0-0-1-bnahGhuj.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3493,
+        "gzipBytes": 1577
+      },
+      {
+        "file": "tabs-0-0-1-D_POK5yV.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3386,
+        "gzipBytes": 1442
+      },
+      {
+        "file": "user-profile-view-0-0-1-CciKHqas.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3341,
+        "gzipBytes": 1369
+      },
+      {
+        "file": "index-0-0-1-FL41c6y3.js",
+        "source": "src/routes/_authenticated/lab-admin/users/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3252,
+        "gzipBytes": 1412
+      },
+      {
+        "file": "progress-0-0-1-BTwJ7diL.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 3248,
+        "gzipBytes": 1537
+      },
+      {
+        "file": "index-0-0-1-BuCft2sC.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/$milestoneId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3226,
+        "gzipBytes": 1189
+      },
+      {
+        "file": "index-0-0-1-CORA-5QV.js",
+        "source": "src/routes/_authenticated/admin/projects/$projectId/$milestoneId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3226,
+        "gzipBytes": 1189
+      },
+      {
+        "file": "index-0-0-1-CcRkkhZw.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/$milestoneId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3226,
+        "gzipBytes": 1189
+      },
+      {
+        "file": "index-0-0-1-CuTJA798.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/$milestoneId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3226,
+        "gzipBytes": 1189
+      },
+      {
+        "file": "index-0-0-1-IWTag2xy.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3226,
+        "gzipBytes": 1189
+      },
+      {
+        "file": "index-0-0-1-BJufNz7_.js",
+        "source": "src/routes/_authenticated/lab-admin/requests/$requestId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 3098,
+        "gzipBytes": 1360
+      },
+      {
+        "file": "bulk-actions-0-0-1-VAWx5TDW.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2984,
+        "gzipBytes": 1331
+      },
+      {
+        "file": "route-0-0-1-f7Z2wgL0.js",
+        "source": "src/routes/company-register/update/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 2983,
+        "gzipBytes": 1455
+      },
+      {
+        "file": "zod-0-0-1-CQgOCJqY.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2849,
+        "gzipBytes": 1044
+      },
+      {
+        "file": "report-0-0-1-DgtdjEyv.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2749,
+        "gzipBytes": 1134
+      },
+      {
+        "file": "index-0-0-1-BSAbIgty.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 2683,
+        "gzipBytes": 1020
+      },
+      {
+        "file": "index-0-0-1-D2NUHhku.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 2683,
+        "gzipBytes": 1020
+      },
+      {
+        "file": "two-column-auth-layout-0-0-1-BqfsQF3L.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2665,
+        "gzipBytes": 1219
+      },
+      {
+        "file": "index-0-0-1-DG7q0QA_.js",
+        "source": "src/routes/company-register/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 2616,
+        "gzipBytes": 1301
+      },
+      {
+        "file": "route-0-0-1-l54tDAI5.js",
+        "source": "src/routes/(public)/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 2605,
+        "gzipBytes": 1162
+      },
+      {
+        "file": "index-0-0-1-DGJNA0OA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2575,
+        "gzipBytes": 1160
+      },
+      {
+        "file": "sheet-0-0-1-7kJLJOkA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2555,
+        "gzipBytes": 872
+      },
+      {
+        "file": "select-dropdown-0-0-1-rUnW4pvZ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2485,
+        "gzipBytes": 1110
+      },
+      {
+        "file": "collapsible-0-0-1-BsQp3MDB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2478,
+        "gzipBytes": 1038
+      },
+      {
+        "file": "members-avatar-list-0-0-1-C9z3N7A9.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2424,
+        "gzipBytes": 990
+      },
+      {
+        "file": "dialog-0-0-1-DdkSEd2e.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2342,
+        "gzipBytes": 870
+      },
+      {
+        "file": "users-dialogs-0-0-1-CCRgwDO3.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2238,
+        "gzipBytes": 1137
+      },
+      {
+        "file": "index-0-0-1-DGP8cspa.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 2077,
+        "gzipBytes": 929
+      },
+      {
+        "file": "index-0-0-1-BTdHKYsg.js",
+        "source": "src/routes/_authenticated/company-manage/wallet/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1934,
+        "gzipBytes": 756
+      },
+      {
+        "file": "index-0-0-1-DJjjmlwo.js",
+        "source": "src/routes/_authenticated/mentor/wallet/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1934,
+        "gzipBytes": 756
+      },
+      {
+        "file": "index-0-0-1-DatGt9rV.js",
+        "source": "src/routes/_authenticated/talent/wallet/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1934,
+        "gzipBytes": 756
+      },
+      {
+        "file": "route-0-0-1-AVBLEC8D.js",
+        "source": "src/routes/_authenticated/company-manage/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1896,
+        "gzipBytes": 758
+      },
+      {
+        "file": "route-0-0-1-CO0_e1z_.js",
+        "source": "src/routes/_authenticated/admin/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1896,
+        "gzipBytes": 758
+      },
+      {
+        "file": "route-0-0-1-DMzRpsSN.js",
+        "source": "src/routes/_authenticated/lab-admin/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1896,
+        "gzipBytes": 758
+      },
+      {
+        "file": "sidebar-nav-0-0-1-Bwx6-4qe.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1883,
+        "gzipBytes": 913
+      },
+      {
+        "file": "index-0-0-1-B8zCnwhO.js",
+        "source": "src/routes/_authenticated/admin/reports/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1849,
+        "gzipBytes": 718
+      },
+      {
+        "file": "index-0-0-1-B9-Ol2AL.js",
+        "source": "src/routes/_authenticated/lab-admin/reports/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1849,
+        "gzipBytes": 718
+      },
+      {
+        "file": "index-0-0-1-Bjdzp6tx.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/candidates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1829,
+        "gzipBytes": 708
+      },
+      {
+        "file": "index-0-0-1-Dg7SFxr_.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/candidates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1829,
+        "gzipBytes": 708
+      },
+      {
+        "file": "route-0-0-1-DpSBEmGn.js",
+        "source": "src/routes/_authenticated/company-manage/settings/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1800,
+        "gzipBytes": 837
+      },
+      {
+        "file": "route-0-0-1-CKJqa6zT.js",
+        "source": "src/routes/_authenticated/lab-admin/settings/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1785,
+        "gzipBytes": 833
+      },
+      {
+        "file": "route-0-0-1-B49rUvMB.js",
+        "source": "src/routes/_authenticated/mentor/settings/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1776,
+        "gzipBytes": 830
+      },
+      {
+        "file": "route-0-0-1-_Csph-R_.js",
+        "source": "src/routes/_authenticated/talent/settings/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1776,
+        "gzipBytes": 830
+      },
+      {
+        "file": "route-0-0-1-Db6wH5Gh.js",
+        "source": "src/routes/_authenticated/admin/settings/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1773,
+        "gzipBytes": 830
+      },
+      {
+        "file": "index-0-0-1-GYOPJuzZ.js",
+        "source": "src/routes/_authenticated/lab-admin/users/$userId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1767,
+        "gzipBytes": 960
+      },
+      {
+        "file": "index-0-0-1-DLEXL9af.js",
+        "source": "src/routes/_authenticated/admin/users/$userId/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1763,
+        "gzipBytes": 955
+      },
+      {
+        "file": "index-0-0-1-C5KwhWAZ.js",
+        "source": "src/routes/_authenticated/admin/skills/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1680,
+        "gzipBytes": 657
+      },
+      {
+        "file": "index-0-0-1-k5w93--v.js",
+        "source": "src/routes/_authenticated/lab-admin/skills/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1680,
+        "gzipBytes": 657
+      },
+      {
+        "file": "index-0-0-1-B3e_xWUa.js",
+        "source": "src/routes/_authenticated/talent/my-transactions/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1671,
+        "gzipBytes": 657
+      },
+      {
+        "file": "index-0-0-1-BiHNBAZ0.js",
+        "source": "src/routes/_authenticated/mentor/my-transactions/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1671,
+        "gzipBytes": 657
+      },
+      {
+        "file": "index-0-0-1-Dl1Cb7Il.js",
+        "source": "src/routes/_authenticated/company-manage/my-transactions/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1671,
+        "gzipBytes": 657
+      },
+      {
+        "file": "breadcrumb-nav-0-0-1-DZOuIdJr.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1589,
+        "gzipBytes": 742
+      },
+      {
+        "file": "authenticated-layout-0-0-1-qQyd0qSA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1541,
+        "gzipBytes": 808
+      },
+      {
+        "file": "password-input-0-0-1-CO8jt3NW.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1539,
+        "gzipBytes": 841
+      },
+      {
+        "file": "queries-0-0-1--OBha36w.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1487,
+        "gzipBytes": 468
+      },
+      {
+        "file": "AutoMoneyInput-0-0-1-B96JHQhm.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1475,
+        "gzipBytes": 841
+      },
+      {
+        "file": "index-0-0-1-BRmxvGID.js",
+        "source": "src/routes/_authenticated/mentor/team-fund-distribution/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1471,
+        "gzipBytes": 603
+      },
+      {
+        "file": "index-0-0-1-IWEYjEk4.js",
+        "source": "src/routes/_authenticated/talent/team-fund-distribution/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1471,
+        "gzipBytes": 603
+      },
+      {
+        "file": "mutations-0-0-1-DTLvfaUL.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1459,
+        "gzipBytes": 476
+      },
+      {
+        "file": "milestone-0-0-1-BzdkFlHV.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1437,
+        "gzipBytes": 718
+      },
+      {
+        "file": "index-0-0-1-B6GoYrjx.js",
+        "source": "src/routes/_authenticated/company-manage/settings/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1434,
+        "gzipBytes": 588
+      },
+      {
+        "file": "index-0-0-1-BClQj5fW.js",
+        "source": "src/routes/_authenticated/mentor/settings/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1434,
+        "gzipBytes": 588
+      },
+      {
+        "file": "index-0-0-1-BTvPUuXA.js",
+        "source": "src/routes/_authenticated/admin/settings/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1434,
+        "gzipBytes": 588
+      },
+      {
+        "file": "index-0-0-1-C-Nrs3up.js",
+        "source": "src/routes/_authenticated/talent/settings/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1434,
+        "gzipBytes": 588
+      },
+      {
+        "file": "index-0-0-1-DmRKWIB7.js",
+        "source": "src/routes/_authenticated/lab-admin/settings/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1434,
+        "gzipBytes": 588
+      },
+      {
+        "file": "ReferenceField-0-0-1-DyBWo0PE.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1237,
+        "gzipBytes": 720
+      },
+      {
+        "file": "table-0-0-1-BicwvDUA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1233,
+        "gzipBytes": 481
+      },
+      {
+        "file": "column-header-0-0-1-BCteZqbX.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1227,
+        "gzipBytes": 585
+      },
+      {
+        "file": "queries-0-0-1-CQ8mfi1e.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1217,
+        "gzipBytes": 540
+      },
+      {
+        "file": "badge-0-0-1-Dlmvdbxf.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1211,
+        "gzipBytes": 572
+      },
+      {
+        "file": "queries-0-0-1-COUKdmax.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1201,
+        "gzipBytes": 542
+      },
+      {
+        "file": "schema-0-0-1-CVNmvGwo.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1196,
+        "gzipBytes": 718
+      },
+      {
+        "file": "schema-0-0-1-bac6FFu0.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1196,
+        "gzipBytes": 718
+      },
+      {
+        "file": "StatusAlert-0-0-1-D5sPh8iF.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1167,
+        "gzipBytes": 589
+      },
+      {
+        "file": "schema-0-0-1-DXc8wAbB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1125,
+        "gzipBytes": 695
+      },
+      {
+        "file": "index-0-0-1-CWkf0L9N.js",
+        "source": "src/routes/_authenticated/admin/projects/$projectId/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1119,
+        "gzipBytes": 470
+      },
+      {
+        "file": "index-0-0-1-Ckc_n404.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1119,
+        "gzipBytes": 470
+      },
+      {
+        "file": "index-0-0-1-DTaWtp0g.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1119,
+        "gzipBytes": 470
+      },
+      {
+        "file": "index-0-0-1-Djz1ZGlX.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1119,
+        "gzipBytes": 470
+      },
+      {
+        "file": "index-0-0-1-YZml_527.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/$projectId/templates/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 1119,
+        "gzipBytes": 470
+      },
+      {
+        "file": "separator-0-0-1-Cy-OiD3P.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1099,
+        "gzipBytes": 589
+      },
+      {
+        "file": "card-0-0-1-seNc4JUX.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1082,
+        "gzipBytes": 436
+      },
+      {
+        "file": "alert-0-0-1-Bf9ZFawq.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1078,
+        "gzipBytes": 541
+      },
+      {
+        "file": "schema-0-0-1-BopSPVx2.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1068,
+        "gzipBytes": 624
+      },
+      {
+        "file": "schema-0-0-1-Dr8jUGnB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1064,
+        "gzipBytes": 618
+      },
+      {
+        "file": "long-text-0-0-1-Bb5MwnGc.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1026,
+        "gzipBytes": 471
+      },
+      {
+        "file": "radio-group-0-0-1-VWTEF3z8.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 1012,
+        "gzipBytes": 512
+      },
+      {
+        "file": "route-0-0-1-m4K7edux.js",
+        "source": "src/routes/company/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 983,
+        "gzipBytes": 516
+      },
+      {
+        "file": "label-0-0-1-DE2G0KI4.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 972,
+        "gzipBytes": 594
+      },
+      {
+        "file": "mutations-0-0-1-BhrrTYlz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 946,
+        "gzipBytes": 386
+      },
+      {
+        "file": "wrench-0-0-1-C8Zfv_hP.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 865,
+        "gzipBytes": 462
+      },
+      {
+        "file": "index-0-0-1-BBgdKt28.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/financials/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 862,
+        "gzipBytes": 379
+      },
+      {
+        "file": "index-0-0-1-BU3KI_8M.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/financials/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 862,
+        "gzipBytes": 379
+      },
+      {
+        "file": "index-0-0-1-DL38ty1s.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/financials/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 862,
+        "gzipBytes": 379
+      },
+      {
+        "file": "data-0-0-1-DNQtNLWK.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 857,
+        "gzipBytes": 489
+      },
+      {
+        "file": "schema-0-0-1-BRWxhKGP.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 856,
+        "gzipBytes": 485
+      },
+      {
+        "file": "coming-soon-0-0-1-C8gp9fi7.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 839,
+        "gzipBytes": 536
+      },
+      {
+        "file": "createReactComponent-0-0-1-Br87bOvg.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 808,
+        "gzipBytes": 461
+      },
+      {
+        "file": "input-0-0-1-DmHPqSMz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 807,
+        "gzipBytes": 443
+      },
+      {
+        "file": "mutations-0-0-1-BpWMKRCS.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 769,
+        "gzipBytes": 460
+      },
+      {
+        "file": "data-0-0-1-At_4iETt.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 749,
+        "gzipBytes": 300
+      },
+      {
+        "file": "data-0-0-1-BPsD0SP7.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 749,
+        "gzipBytes": 300
+      },
+      {
+        "file": "schema-0-0-1-DBgUy5xx.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 741,
+        "gzipBytes": 464
+      },
+      {
+        "file": "mutations-0-0-1--kThBdHN.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 733,
+        "gzipBytes": 306
+      },
+      {
+        "file": "appearance-0-0-1-BqiwI5dB.js",
+        "source": "src/routes/_authenticated/admin/settings/appearance.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 720,
+        "gzipBytes": 324
+      },
+      {
+        "file": "appearance-0-0-1-Cnv9ofuB.js",
+        "source": "src/routes/_authenticated/mentor/settings/appearance.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 720,
+        "gzipBytes": 324
+      },
+      {
+        "file": "appearance-0-0-1-DRKYncYa.js",
+        "source": "src/routes/_authenticated/company-manage/settings/appearance.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 720,
+        "gzipBytes": 324
+      },
+      {
+        "file": "appearance-0-0-1-XuIjKdNm.js",
+        "source": "src/routes/_authenticated/talent/settings/appearance.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 720,
+        "gzipBytes": 324
+      },
+      {
+        "file": "appearance-0-0-1-mMpFqmkE.js",
+        "source": "src/routes/_authenticated/lab-admin/settings/appearance.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 720,
+        "gzipBytes": 324
+      },
+      {
+        "file": "confirm-dialog-0-0-1-CrF6tLMG.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 680,
+        "gzipBytes": 403
+      },
+      {
+        "file": "circle-dot-dashed-0-0-1-BDqVEqny.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 649,
+        "gzipBytes": 328
+      },
+      {
+        "file": "textarea-0-0-1-BuNmHFC2.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 625,
+        "gzipBytes": 384
+      },
+      {
+        "file": "index-0-0-1-DJ3Y1BfU.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 622,
+        "gzipBytes": 312
+      },
+      {
+        "file": "index-0-0-1-DpWWoxpI.js",
+        "source": "src/routes/_authenticated/admin/projects/$projectId/$milestoneId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 622,
+        "gzipBytes": 312
+      },
+      {
+        "file": "index-0-0-1-NXSs7IrB.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/$milestoneId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 622,
+        "gzipBytes": 312
+      },
+      {
+        "file": "index-0-0-1-b8gFDgCg.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/$milestoneId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 622,
+        "gzipBytes": 312
+      },
+      {
+        "file": "index-0-0-1-m3eNAG7q.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/$milestoneId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 622,
+        "gzipBytes": 312
+      },
+      {
+        "file": "queries-0-0-1-ByPa8JYt.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 599,
+        "gzipBytes": 331
+      },
+      {
+        "file": "content-section-0-0-1-B7BKT4qB.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 583,
+        "gzipBytes": 321
+      },
+      {
+        "file": "index-0-0-1-B6VegZ5p.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 556,
+        "gzipBytes": 353
+      },
+      {
+        "file": "query-keys-0-0-1-BNvdLI79.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 529,
+        "gzipBytes": 242
+      },
+      {
+        "file": "ErrorView-0-0-1-D0zH-MiQ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 521,
+        "gzipBytes": 374
+      },
+      {
+        "file": "lock-keyhole-0-0-1-C3Def_uj.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 516,
+        "gzipBytes": 345
+      },
+      {
+        "file": "sparkles-0-0-1-BxMZnF5X.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 501,
+        "gzipBytes": 287
+      },
+      {
+        "file": "enums-0-0-1-ez-X1Krz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 499,
+        "gzipBytes": 237
+      },
+      {
+        "file": "settings-0-0-1-DGv0gTrU.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 494,
+        "gzipBytes": 262
+      },
+      {
+        "file": "queries-0-0-1-KGAhik0S.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 488,
+        "gzipBytes": 322
+      },
+      {
+        "file": "star-0-0-1-BTCfgAhf.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 479,
+        "gzipBytes": 296
+      },
+      {
+        "file": "queries-0-0-1-LrkZWJEa.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 467,
+        "gzipBytes": 280
+      },
+      {
+        "file": "usePopUp-0-0-1-DBfkd4Rw.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 466,
+        "gzipBytes": 288
+      },
+      {
+        "file": "building-2-0-0-1-CRq_BsW0.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 446,
+        "gzipBytes": 254
+      },
+      {
+        "file": "MoneyInput-0-0-1-CaPtSeDs.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 443,
+        "gzipBytes": 325
+      },
+      {
+        "file": "index-0-0-1-CNp2ML_n.js",
+        "source": "src/routes/_authenticated/admin/projects/$projectId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 433,
+        "gzipBytes": 241
+      },
+      {
+        "file": "index-0-0-1-CeMmvWjA.js",
+        "source": "src/routes/_authenticated/talent/projects/$projectId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 433,
+        "gzipBytes": 241
+      },
+      {
+        "file": "index-0-0-1-CnXN8YiA.js",
+        "source": "src/routes/_authenticated/lab-admin/projects/$projectId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 433,
+        "gzipBytes": 241
+      },
+      {
+        "file": "index-0-0-1-DdcrVkex.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 433,
+        "gzipBytes": 241
+      },
+      {
+        "file": "index-0-0-1-sAbUTcOt.js",
+        "source": "src/routes/_authenticated/mentor/projects/$projectId/members/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 433,
+        "gzipBytes": 241
+      },
+      {
+        "file": "index-0-0-1-iVshcsK3.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 408,
+        "gzipBytes": 309
+      },
+      {
+        "file": "account-0-0-1-Bc1N9aLE.js",
+        "source": "src/routes/_authenticated/admin/settings/account.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 389,
+        "gzipBytes": 233
+      },
+      {
+        "file": "account-0-0-1-Bu9uooeG.js",
+        "source": "src/routes/_authenticated/lab-admin/settings/account.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 389,
+        "gzipBytes": 233
+      },
+      {
+        "file": "account-0-0-1-CxKoJErw.js",
+        "source": "src/routes/_authenticated/mentor/settings/account.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 389,
+        "gzipBytes": 233
+      },
+      {
+        "file": "account-0-0-1-D8GnQRKm.js",
+        "source": "src/routes/_authenticated/company-manage/settings/account.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 389,
+        "gzipBytes": 233
+      },
+      {
+        "file": "account-0-0-1-rt0nGxBb.js",
+        "source": "src/routes/_authenticated/talent/settings/account.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 389,
+        "gzipBytes": 233
+      },
+      {
+        "file": "crown-0-0-1-BrscS7pr.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 369,
+        "gzipBytes": 262
+      },
+      {
+        "file": "folder-kanban-0-0-1-BOn1Eauf.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 356,
+        "gzipBytes": 251
+      },
+      {
+        "file": "UserContext-0-0-1-BYqB-2lA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 350,
+        "gzipBytes": 281
+      },
+      {
+        "file": "user-pen-0-0-1-CP7FM8Dc.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 348,
+        "gzipBytes": 267
+      },
+      {
+        "file": "enums-0-0-1-A7suYe7Y.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 343,
+        "gzipBytes": 186
+      },
+      {
+        "file": "file-text-0-0-1-B96_H_vJ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 340,
+        "gzipBytes": 225
+      },
+      {
+        "file": "graduation-cap-0-0-1-Bz5gswhb.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 339,
+        "gzipBytes": 253
+      },
+      {
+        "file": "trash-2-0-0-1-Zw8ChnK6.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 335,
+        "gzipBytes": 223
+      },
+      {
+        "file": "phone-0-0-1-C53KvrN_.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 329,
+        "gzipBytes": 236
+      },
+      {
+        "file": "shield-check-0-0-1-aoFQYVHj.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 327,
+        "gzipBytes": 254
+      },
+      {
+        "file": "usePermission-0-0-1-CRQwsbpQ.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 319,
+        "gzipBytes": 252
+      },
+      {
+        "file": "user-plus-0-0-1-DCuMkDo0.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 317,
+        "gzipBytes": 240
+      },
+      {
+        "file": "show-submitted-data-0-0-1-wbCXjwDu.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 316,
+        "gzipBytes": 253
+      },
+      {
+        "file": "endOfMonth-0-0-1-DxByLHaU.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 315,
+        "gzipBytes": 225
+      },
+      {
+        "file": "users-0-0-1-CeoLT7qD.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 313,
+        "gzipBytes": 232
+      },
+      {
+        "file": "wallet-0-0-1-C_ztDwBu.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 293,
+        "gzipBytes": 215
+      },
+      {
+        "file": "pencil-0-0-1-D2VEMEtD.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 283,
+        "gzipBytes": 231
+      },
+      {
+        "file": "triangle-alert-0-0-1-CWIHe9Ol.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 272,
+        "gzipBytes": 220
+      },
+      {
+        "file": "main-0-0-1-CB2qMMZ5.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 268,
+        "gzipBytes": 226
+      },
+      {
+        "file": "map-pin-0-0-1-SKxdZssu.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 266,
+        "gzipBytes": 228
+      },
+      {
+        "file": "calendar-0-0-1-CzSy2Nya.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 264,
+        "gzipBytes": 211
+      },
+      {
+        "file": "eye-0-0-1-BBYNsKhA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 263,
+        "gzipBytes": 205
+      },
+      {
+        "file": "funnel-0-0-1-D65z57Ed.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 263,
+        "gzipBytes": 221
+      },
+      {
+        "file": "users-round-0-0-1-BgehMzZq.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 260,
+        "gzipBytes": 223
+      },
+      {
+        "file": "circle-alert-0-0-1-DNp7EsT3.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 257,
+        "gzipBytes": 192
+      },
+      {
+        "file": "user-check-0-0-1-2nc4d94Q.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 250,
+        "gzipBytes": 215
+      },
+      {
+        "file": "globe-0-0-1-BmI3xleP.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 249,
+        "gzipBytes": 197
+      },
+      {
+        "file": "queries-0-0-1-DfXCJ60f.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 240,
+        "gzipBytes": 209
+      },
+      {
+        "file": "download-0-0-1-CkN0VhI7.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 239,
+        "gzipBytes": 197
+      },
+      {
+        "file": "index-0-0-1-BraabQWw.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 238,
+        "gzipBytes": 179
+      },
+      {
+        "file": "IconSearch-0-0-1-D1Je8lJ4.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 232,
+        "gzipBytes": 191
+      },
+      {
+        "file": "IconHistory-0-0-1-tjRH-6XG.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 227,
+        "gzipBytes": 202
+      },
+      {
+        "file": "briefcase-0-0-1-C0DDfLnc.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 227,
+        "gzipBytes": 204
+      },
+      {
+        "file": "enums-0-0-1-DGvS3TQU.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 227,
+        "gzipBytes": 160
+      },
+      {
+        "file": "dollar-sign-0-0-1-CDrpSDIn.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 226,
+        "gzipBytes": 197
+      },
+      {
+        "file": "mail-0-0-1-BW2Up8QA.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 220,
+        "gzipBytes": 207
+      },
+      {
+        "file": "circle-x-0-0-1-Ce7A_GE_.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 214,
+        "gzipBytes": 183
+      },
+      {
+        "file": "lock-0-0-1-C0Ueu3EG.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 213,
+        "gzipBytes": 201
+      },
+      {
+        "file": "info-0-0-1-BICxLOQY.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 211,
+        "gzipBytes": 185
+      },
+      {
+        "file": "rotate-ccw-0-0-1-B20ozGGT.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 207,
+        "gzipBytes": 188
+      },
+      {
+        "file": "user-0-0-1-BLunlXmn.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 203,
+        "gzipBytes": 187
+      },
+      {
+        "file": "skeleton-0-0-1-CVY-bQ12.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 202,
+        "gzipBytes": 178
+      },
+      {
+        "file": "circle-check-big-0-0-1-C_CKkj--.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 201,
+        "gzipBytes": 187
+      },
+      {
+        "file": "circle-check-0-0-1-Dgseg5Nj.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 185,
+        "gzipBytes": 174
+      },
+      {
+        "file": "trending-up-0-0-1-CwpLiN2Q.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 182,
+        "gzipBytes": 176
+      },
+      {
+        "file": "search-0-0-1-DRsbyisw.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 181,
+        "gzipBytes": 173
+      },
+      {
+        "file": "index-0-0-1-BlhdrOJz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 178,
+        "gzipBytes": 162
+      },
+      {
+        "file": "clock-0-0-1-CL8Menb2.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 176,
+        "gzipBytes": 173
+      },
+      {
+        "file": "arrow-down-left-0-0-1-Byo7A-Z7.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 175,
+        "gzipBytes": 165
+      },
+      {
+        "file": "arrow-left-0-0-1-BQYzQhur.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 172,
+        "gzipBytes": 168
+      },
+      {
+        "file": "arrow-right-0-0-1-hkOIZyzz.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 172,
+        "gzipBytes": 168
+      },
+      {
+        "file": "index-0-0-1-D75H8Y_0.js",
+        "source": "src/routes/_authenticated/company-manage/projects/$projectId/edit/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 171,
+        "gzipBytes": 166
+      },
+      {
+        "file": "401-0-0-1-CaL9saEx.js",
+        "source": "src/routes/(errors)/401.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "403-0-0-1-CaL9saEx.js",
+        "source": "src/routes/(errors)/403.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "404-0-0-1-CaL9saEx.js",
+        "source": "src/routes/(errors)/404.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "500-0-0-1-CaL9saEx.js",
+        "source": "src/routes/(errors)/500.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "503-0-0-1-CaL9saEx.js",
+        "source": "src/routes/(errors)/503.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "index-0-0-1-DlNhO6WX.js",
+        "source": "src/routes/(auth)/forgot-password/index.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 169,
+        "gzipBytes": 146
+      },
+      {
+        "file": "currency-0-0-1-BO_DB7iG.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 168,
+        "gzipBytes": 162
+      },
+      {
+        "file": "mutations-0-0-1-Cd9MiKXk.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 165,
+        "gzipBytes": 164
+      },
+      {
+        "file": "x-0-0-1-BrRPL62Q.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 161,
+        "gzipBytes": 158
+      },
+      {
+        "file": "plus-0-0-1-BWp93V06.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 160,
+        "gzipBytes": 157
+      },
+      {
+        "file": "use-dialog-state-0-0-1-CB_M2TEK.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 138,
+        "gzipBytes": 147
+      },
+      {
+        "file": "chevron-left-0-0-1-CrcWRlVx.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 137,
+        "gzipBytes": 149
+      },
+      {
+        "file": "chevron-right-0-0-1-BYkid7w3.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 137,
+        "gzipBytes": 147
+      },
+      {
+        "file": "circle-0-0-1--s3N0iLg.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 137,
+        "gzipBytes": 138
+      },
+      {
+        "file": "chevron-down-0-0-1-0NFnm7_Y.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 135,
+        "gzipBytes": 146
+      },
+      {
+        "file": "check-0-0-1-B1p8fDDo.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 131,
+        "gzipBytes": 146
+      },
+      {
+        "file": "index-0-0-1-BJPY3u1V.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 114,
+        "gzipBytes": 129
+      },
+      {
+        "file": "route-0-0-1-BaUs0qG0.js",
+        "source": "src/routes/_authenticated/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 101,
+        "gzipBytes": 114
+      },
+      {
+        "file": "route-0-0-1-CR5ZmGhl.js",
+        "source": "src/routes/_authenticated/mentor/projects/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 101,
+        "gzipBytes": 114
+      },
+      {
+        "file": "route-0-0-1-Cbu1b-55.js",
+        "source": "src/routes/(public)/companies/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 101,
+        "gzipBytes": 114
+      },
+      {
+        "file": "route-0-0-1-CweaAknE.js",
+        "source": "src/routes/(auth)/route.tsx?tsr-split=component",
+        "entry": false,
+        "rawBytes": 101,
+        "gzipBytes": 114
+      },
+      {
+        "file": "index-0-0-1-BdQq_4o_.js",
+        "source": null,
+        "entry": false,
+        "rawBytes": 64,
+        "gzipBytes": 79
+      }
+    ]
+  },
+  "typescriptErrors": 0,
+  "lint": {
+    "errors": 156,
+    "warnings": 4,
+    "byRule": {
+      "@typescript-eslint/no-explicit-any": {
+        "errors": 119,
+        "warnings": 0
+      },
+      "prefer-const": {
+        "errors": 2,
+        "warnings": 0
+      },
+      "no-empty-pattern": {
+        "errors": 1,
+        "warnings": 0
+      },
+      "@typescript-eslint/no-empty-object-type": {
+        "errors": 6,
+        "warnings": 0
+      },
+      "react-refresh/only-export-components": {
+        "errors": 10,
+        "warnings": 0
+      },
+      "react-hooks/exhaustive-deps": {
+        "errors": 0,
+        "warnings": 4
+      },
+      "@typescript-eslint/no-unused-vars": {
+        "errors": 12,
+        "warnings": 0
+      },
+      "react-hooks/rules-of-hooks": {
+        "errors": 5,
+        "warnings": 0
+      },
+      "@typescript-eslint/no-wrapper-object-types": {
+        "errors": 1,
+        "warnings": 0
+      }
+    }
+  },
+  "audit": {
+    "info": 0,
+    "low": 2,
+    "moderate": 5,
+    "high": 21,
+    "critical": 4,
+    "total": 32
+  },
+  "knip": {
+    "unusedFiles": [
+      "src/components/admin/ConfirmApprovedAlert.tsx",
+      "src/components/admin/InputFile.tsx",
+      "src/components/file/index.tsx",
+      "src/components/index.ts",
+      "src/components/index.tsx",
+      "src/components/layout/top-nav.tsx",
+      "src/components/learn-more.tsx",
+      "src/components/notifications/Notifications.tsx",
+      "src/components/v2/Card/Card.tsx",
+      "src/components/v2/Card/index.tsx",
+      "src/components/v2/IconButton/IconButton.tsx",
+      "src/components/v2/IconButton/index.tsx",
+      "src/components/v2/Modal/Modal.tsx",
+      "src/components/v2/Modal/index.tsx",
+      "src/components/v2/Skeleton/Skeleton.tsx",
+      "src/components/v2/Skeleton/index.tsx",
+      "src/components/v2/Table/Table.tsx",
+      "src/components/v2/Table/index.tsx",
+      "src/features/admin/company-checklist-config/components/checklist-table.tsx",
+      "src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx",
+      "src/features/admin/project/components/add-member-modal.tsx",
+      "src/features/admin/tasks/index.tsx",
+      "src/features/auth/auth-layout.tsx",
+      "src/features/companies/pages/public/CompanyListPage/components/filters-mobile.tsx",
+      "src/features/companies/pages/public/CompanySignInPage/components/login-company-form.tsx",
+      "src/features/companies/pages/public/CompanySignInPage/index.tsx",
+      "src/features/company-classic/components/companies-forms.tsx",
+      "src/features/labAdmin/data/schema.ts",
+      "src/features/my-transactions/components/index.ts",
+      "src/features/projects/components/index.tsx",
+      "src/features/projects/components/project-table.tsx",
+      "src/features/projects/components/projects-columns.tsx",
+      "src/features/projects/data/index.tsx",
+      "src/features/projects/data/project-data.ts",
+      "src/features/projects/data/project-mock-data.tsx",
+      "src/features/projects/milestone-detail/update/components/index.tsx",
+      "src/features/projects/project-candidates/components/index.tsx",
+      "src/features/users/components/user-import-button.tsx",
+      "src/features/users/components/users-import-dialog.tsx",
+      "src/hooks/api/companies/mutations.ts",
+      "src/hooks/api/projects/data.ts",
+      "src/hooks/api/withdrawal/index.ts",
+      "src/hooks/useAuth.ts",
+      "src/types/auth.ts",
+      "src/types/project.ts"
+    ],
+    "unusedDependencies": [
+      "@faker-js/faker",
+      "next-themes",
+      "xlsx"
+    ],
+    "unusedDevDependencies": [
+      "baseline-browser-mapping"
+    ]
+  },
+  "tests": {
+    "files": 0,
+    "count": 0
+  },
+  "logoPngBytes": 1475206,
+  "startupFonts": [
+    {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "family": "Manrope",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "family": "Poppins",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    {
+      "family": "Roboto",
+      "weights": [
+        300,
+        400,
+        500,
+        700
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  ]
+}

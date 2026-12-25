@@ -1,0 +1,6 @@
+# 08-framer-motion15
+packages: framer-motion@15
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)

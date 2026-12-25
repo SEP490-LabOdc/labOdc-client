@@ -1,0 +1,413 @@
+
+## raw HTML sinks
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:159:                                    dangerouslySetInnerHTML={{
+src/lib/sanitize-html.ts:3:/** Cleans user-supplied HTML before it is passed to dangerouslySetInnerHTML. */
+src/main.tsx:67:if (!rootElement.innerHTML) {
+
+## browser storage
+src/components/notification-dropdown.tsx:48:  const userId = localStorage.getItem('user_id') || '';
+src/config/request.ts:114:        const userId = localStorage.getItem("user_id") || "";
+src/context/UserContext/UserContext.tsx:8:  const userId = localStorage.getItem("user_id")
+src/features/company-classic/components/companies-approving-form.tsx:103:        const currentUserId = localStorage.getItem('user_id');
+src/features/projects/ProjectListPage/ProjectListPage.tsx:83:      sessionStorage.setItem("pendingApplication", project.projectId.toString())
+src/features/settings/components/account-form.tsx:19:        typeof window !== "undefined" ? localStorage.getItem("user_id") : null;
+src/features/settings/components/profile-form.tsx:45:    const userId = typeof window !== 'undefined' ? localStorage.getItem('user_id') : null
+src/hooks/api/users/queries.ts:67:    const userId = localStorage.getItem("user_id")
+src/hooks/utils/auth-utils.ts:7:    localStorage.setItem(ACCESS_TOKEN, accessToken)
+src/hooks/utils/auth-utils.ts:8:    localStorage.setItem(REFRESH_TOKEN, refreshToken)
+src/hooks/utils/auth-utils.ts:12:    const accessToken = localStorage.getItem(ACCESS_TOKEN)
+src/hooks/utils/auth-utils.ts:13:    const refreshToken = localStorage.getItem(REFRESH_TOKEN)
+src/hooks/utils/auth-utils.ts:18:    localStorage.removeItem(ACCESS_TOKEN)
+src/routes/__root.tsx:15:    const userId = localStorage.getItem("user_id");
+src/stores/auth-store.ts:24:  const accessToken = localStorage.getItem('access_token') || ''
+src/stores/auth-store.ts:25:  const refreshToken = localStorage.getItem('refresh_token') || ''
+src/stores/auth-store.ts:36:      localStorage.clear()
+src/stores/auth-store.ts:56:        localStorage.setItem('access_token', accessToken)
+src/stores/auth-store.ts:57:        localStorage.setItem('refresh_token', refreshToken)
+src/stores/auth-store.ts:58:        localStorage.setItem('user_id', user.userId)
+src/stores/auth-store.ts:66:        localStorage.setItem('access_token', accessToken)
+src/stores/auth-store.ts:67:        localStorage.setItem('user_id', user.userId)
+src/stores/auth-store.ts:73:        localStorage.clear()
+
+## console calls
+src/components/file/FileUpload.tsx:166:  console.log(fileName);
+src/context/socket-context.tsx:29:            client.deactivate().catch(console.error);
+src/context/socket-context.tsx:45:          console.error('Socket error:', frame.headers['message']);
+src/context/socket-context.tsx:46:          console.error('Details:', frame.body);
+src/context/socket-context.tsx:49:            client.deactivate().catch(console.error);
+src/context/socket-context.tsx:64:          clientRef.current.deactivate().catch(console.error);
+src/context/socket-context.tsx:71:        stompClient.deactivate().catch(console.error);
+src/features/admin/company-checklist-config/components/checklist-table.tsx:73:    console.log('Edit checklist:', checklist.id)
+src/features/admin/company-checklist-config/components/checklist-table.tsx:84:      console.error(e)
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx:158:      console.error(e)
+src/features/admin/withdrawal/components/withdrawal-approve-dialog.tsx:34:            console.error('Error approving withdrawal:', error)
+src/features/companies/pages/public/CompanyOtpPage/components/otp-company-form.tsx:38:            console.error(e);
+src/features/companies/pages/public/CompanyOtpPage/components/otp-company-form.tsx:52:            console.error(e);
+src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:39:      console.error(error);
+src/features/companies/pages/public/CompanySignInPage/components/login-company-form.tsx:34:        console.log("Company login:", data);
+src/features/companies/pages/public/CompanySignUpPage/index.tsx:36:            console.error(error);
+src/features/company-classic/components/companies-approving-form.tsx:137:            console.error('PATCH company failed:', error)
+src/features/company-manage/project/components/project-create-form.tsx:109:            console.error('❌ Create project failed:', error)
+src/features/labAdmin/reports/components/reject-report-modal.tsx:63:            console.error(error)
+src/features/labAdmin/reports/components/report-detail-modal.tsx:46:            console.error(error)
+src/features/labAdmin/requests/detail/index.tsx:40:    console.log(requestData);
+src/features/labAdmin/requests/index.tsx:35:    console.log(requests);
+src/features/projects/ProjectListPage/components/apply-project-modal.tsx:69:      console.error('Error submitting application:', error)
+src/features/projects/milestone-detail/components/create-document-modal.tsx:66:            console.error(error)
+src/features/projects/milestone-detail/components/extension-request/approve-reject-modal.tsx:56:                console.error(error)
+src/features/projects/milestone-detail/components/extension-request/approve-reject-modal.tsx:76:                console.error(error)
+src/features/projects/milestone-detail/components/extension-request/extension-request-modal.tsx:110:            console.error(error)
+src/features/projects/milestone-detail/components/milestone-page-header.tsx:38:      console.error(error)
+src/features/projects/milestone-detail/components/milestone-page-header.tsx:49:      console.error(error)
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:148:      console.error(error)
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:242:      console.error(error)
+src/features/projects/milestone-detail/components/reject-milestone-modal.tsx:77:      console.error(error)
+src/features/projects/milestone-detail/components/report/reject-report-modal.tsx:49:      console.error(error)
+src/features/projects/milestone-detail/components/report/report-detail-modal.tsx:52:      console.error(error)
+src/features/projects/milestone-detail/components/report/submit-report-modal.tsx:74:      console.error(error)
+src/features/projects/milestone-detail/update/components/update-milestone-form.tsx:143:            console.error(error)
+src/features/projects/milestone-members/index.tsx:54:                    console.error('Error updating milestone member leader:', error)
+src/features/projects/project-candidates/components/candidate-actions-cell.tsx:43:      console.error(error)
+src/features/projects/project-candidates/components/candidate-actions-cell.tsx:60:      console.error(error)
+src/features/projects/project-detail/components/activity-tab.tsx:47:      console.error(error)
+src/features/projects/project-detail/components/create-milestone-modal.tsx:116:    console.log(data);
+src/features/projects/project-detail/components/create-milestone-modal.tsx:130:      console.error(error)
+src/features/projects/project-detail/components/files-tab.tsx:84:      console.error(error)
+src/features/projects/project-detail/components/milestones-tab.tsx:72:      console.error(error)
+src/features/projects/project-detail/components/overview-tab.tsx:84:          console.error('Error updating hiring status:', error)
+src/features/projects/project-detail/components/request-close-project.tsx:70:      console.error(error)
+src/features/projects/project-detail/components/review-closure-request-modal.tsx:88:      console.error(error)
+src/features/projects/project-detail/components/upload-file-modal.tsx:53:      console.error(error)
+src/features/team-fund-distribution/components/milestone-detail-card.tsx:103:            console.error('Distribution error:', error)
+src/features/users/components/user-profile-view.tsx:40:            console.error(err);
+src/features/users/components/users-forms.tsx:94:            console.error('❌ Tạo thất bại:', error)
+src/features/wallet/components/bank-account-dialog.tsx:60:            console.error('Error saving bank account:', error)
+src/features/wallet/components/wallet-transaction-history.tsx:118:                            console.log(transaction)
+src/features/wallet/index.tsx:153:            console.error('Error creating withdrawal request:', error)
+src/features/wallet/index.tsx:189:            console.error('Error deleting bank account:', error)
+src/helpers/download.ts:37:        console.error('Error downloading file:', error);
+src/hooks/api/disbursement/mutations.ts:25:            console.error('Calculate disbursement failed:', error)
+src/hooks/api/disbursement/mutations.ts:44:            console.error('Execute disbursement failed:', error)
+src/hooks/api/disbursement/mutations.ts:63:            console.error('Disburse failed:', error)
+src/hooks/api/external/locations/queries.ts:34:        console.error(e)
+src/hooks/api/external/locations/queries.ts:48:        console.error(e)
+src/hooks/api/payment/mutations.ts:19:      console.error('Payment deposit failed:', error)
+src/hooks/api/payment/mutations.ts:42:      console.error('Pay milestone failed:', error)
+src/hooks/api/system-config/mutations.ts:26:            console.error('Create system config failed:', error)
+src/hooks/api/system-config/mutations.ts:52:            console.error('Update system config failed:', error)
+src/hooks/api/users/queries.ts:38:            console.error('❌ Update profile failed:', error)
+src/hooks/api/users/queries.ts:91:            console.error('❌ Update role failed:', error)
+src/hooks/api/users/queries.ts:126:            console.error("❌ Update user status failed:", error)
+src/hooks/api/users/queries.ts:139:            console.error("❌ Create user failed:", error)
+src/hooks/use-notifications.tsx:23:          console.error("Lỗi parse tin nhắn:", e);
+src/routes/(public)/companies/$companyId.tsx:20:            console.error('Failed to load company:', error)
+src/routes/_authenticated/mentor/projects/$projectId/index.tsx:20:      console.error('Failed to load project:', error)
+
+## any types
+src/components/admin/ImageUpload.tsx:74:        } catch (e: any) {
+src/components/data-table/view-options.tsx:52:                                        header: undefined as any, // or provide the actual header if available
+src/components/layout/types.ts:15:  items: (BaseNavItem & { url: any })[]
+src/features/admin/company-checklist-config/components/checklist-table.tsx:82:    } catch (e: any) {
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx:156:    } catch (e: any) {
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx:406:                  {form.formState.errors.groups.message as any}
+src/features/admin/company-checklist-config/index.tsx:28:  const sc = (globalThis as any).structuredClone
+src/features/admin/company-checklist-config/index.tsx:41:        isDeleted: !!(it as any).isDeleted, // ensure boolean
+src/features/admin/company-checklist-config/index.tsx:48:  const cryptoAny = (globalThis as any).crypto
+src/features/admin/company-checklist-config/index.tsx:63:  const saving = (updateMutation as any).isPending ?? false
+src/features/admin/company-checklist-config/index.tsx:199:        (err as any)?.response?.data?.message ||
+src/features/admin/company-checklist-config/index.tsx:200:        (err as any)?.message ||
+src/features/admin/company-checklist-config/index.tsx:240:          {(error as any)?.response?.data?.message ||
+src/features/admin/company-checklist-config/index.tsx:241:            (error as any)?.message ||
+src/features/admin/project/components/add-member-modal.tsx:52:  const cleanedMentors: SystemUser[] = mentors.map((m: any) => ({
+src/features/admin/project/components/project-pending-form.tsx:222:                                    {initialData.skills.map((skill: any) => {
+src/features/admin/system-config/components/config-registry.tsx:11:    React.ComponentType<{ config: SystemConfig<any> }>
+src/features/admin/system-config/components/config-registry.tsx:14:        config: SystemConfig<any>
+src/features/admin/system-config/components/create-config-dialog.tsx:106:                let parsedValue: any = value
+src/features/admin/system-config/components/create-config-dialog.tsx:154:        } catch (error: any) {
+src/features/admin/system-config/components/fee-distribution-config.tsx:56:        } catch (error: any) {
+src/features/admin/system-config/index.tsx:147:                                                    <Editor config={selectedConfig as SystemConfig<any>} />
+src/features/auth/sign-in/components/company-auth-form.tsx:58:            navigate({ to: navigateRoute as any })
+src/features/auth/sign-in/components/google-login-button.tsx:77:                        navigate({ to: navigateRoute as any })
+src/features/auth/sign-in/components/user-auth-form.tsx:57:          navigate({ to: navigateRoute as any })
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:173:                                    projects.map((project: any) => (
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:205:                                                            {project.skills.map((skill: any) => (
+src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:38:    } catch (error: any) {
+src/features/company-classic/company-detail/companies-projects.tsx:6:    projects?: any[]
+src/features/company-classic/components/companies-approving-form.tsx:136:        } catch (error: any) {
+src/features/company-classic/components/companies-page-header-props.tsx:7://export const CompanyPageHeader = ({ companyData }: any) => {
+src/features/company-manage/dashboard/components/company-info-card.tsx:24:    company: any
+src/features/company-manage/dashboard/components/company-projects-card.tsx:7:export default function CompanyProjectsCard({ projects }: { projects: any[] }) {
+src/features/company-manage/dashboard/components/company-projects-card.tsx:40:                                {project.skills?.slice(0, 4).map((s: any) => (
+src/features/company-manage/dashboard/components/update-company-modal.tsx:72:    company: any
+src/features/company-manage/project/components/project-create-form.tsx:245:                                    items={skills .filter((s: any) => !s.isDeleted).map((s: any
+src/features/company-manage/project/components/project-create-form.tsx:258:                                        {field.value.map((skillId: any) => {
+src/features/company-manage/project/components/project-create-form.tsx:259:                                            const skill = skills.find((s: any) => s.id === skil
+src/features/company-manage/project/components/project-form.tsx:95:    const handleSubmitUpdate = async (values: any) => {
+src/features/company-manage/project/components/project-form.tsx:102:            skillIds: values.skills.map((s: any) => s.id),
+src/features/labAdmin/companies/approve/index.tsx:60:export default function ApproveCompany({ company }: { company: any }) {
+src/features/labAdmin/companies/approve/index.tsx:99:            companyChecklistData.checklists.map((item: any) => [item.id, item.checked])
+src/features/labAdmin/companies/approve/index.tsx:104:            groups: finalChecklist?.groups?.map((group: any) => ({
+src/features/labAdmin/companies/approve/index.tsx:106:                items: group.items.map((item: any) => ({
+src/features/labAdmin/companies/edit/index.tsx:7:export default function EditCompany({ company }: { company: any }) {
+src/features/labAdmin/project/components/add-member-modal.tsx:52:  const cleanedMentors: SystemUser[] = mentors.map((m: any) => ({
+src/features/labAdmin/project/components/project-pending-form.tsx:264:                                    {initialData.skills.map((skill: any) => {
+src/features/mentor/dashboard/components/projects-card.tsx:7:export default function ProjectsCard({ projects }: { projects: any[] }) {
+src/features/mentor/dashboard/components/projects-card.tsx:40:                                {project.skills?.slice(0, 4).map((s: any) => (
+src/features/mentor/projects/components/projects-columns.tsx:66:        avatarUrl: (mentor as any).avatar && (mentor as any).avatar.trim() !== ''
+src/features/mentor/projects/components/projects-columns.tsx:67:          ? (mentor as any).avatar
+src/features/mentor/projects/components/projects-columns.tsx:90:      const talents = (project as any).talents || []
+src/features/mentor/projects/components/projects-columns.tsx:93:      const talentMembers: ProjectMember[] = talents.map((talent: any) => ({
+src/features/projects/components/projects-columns.tsx:55:          to={routePath as any}
+src/features/projects/components/projects-columns.tsx:56:          params={{ projectId } as any}
+src/features/projects/components/projects-columns.tsx:76:        avatarUrl: (mentor as any).avatar && (mentor as any).avatar.trim() !== ''
+src/features/projects/components/projects-columns.tsx:77:          ? (mentor as any).avatar
+src/features/projects/components/projects-columns.tsx:100:      const talents = (project as any).talents || []
+src/features/projects/components/projects-columns.tsx:103:      const talentMembers: ProjectMember[] = talents.map((talent: any) => ({
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:62:    return (milestone.talents || []).map((talent: any) => ({
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:73:    return (milestone.mentors || []).map((mentor: any) => ({
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:147:    } catch (error: any) {
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:189:    } catch (error: any) {
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:213:    return sourceList.filter((candidate: any) => {
+src/features/projects/project-detail/components/overview-tab.tsx:49:    return (projectData.talents || []).map((talent: any) => ({
+src/features/projects/project-financial/index.tsx:33:      type: tx.type as any, // Cast to match UI TransactionType
+src/features/projects/project-financial/index.tsx:35:      status: tx.status === 'SUCCESS' ? 'COMPLETED' : 'PENDING' as any,
+src/features/requests/data/schema.ts:66:    changeData: any | null;
+src/features/talent/dashboard/components/projects-card.tsx:7:export default function ProjectsCard({ projects }: { projects: any[] }) {
+src/features/talent/dashboard/components/projects-card.tsx:40:                                {project.skills?.slice(0, 4).map((s: any) => (
+src/features/talent/projects/components/projects-columns.tsx:63:        avatarUrl: (mentor as any).avatar && (mentor as any).avatar.trim() !== ''
+src/features/talent/projects/components/projects-columns.tsx:64:          ? (mentor as any).avatar
+src/features/talent/projects/components/projects-columns.tsx:89:      const talents = (project as any).talents || []
+src/features/talent/projects/components/projects-columns.tsx:92:      const talentMembers: ProjectMember[] = talents.map((talent: any) => ({
+src/features/team-fund-distribution/components/milestone-detail-card.tsx:102:        } catch (error: any) {
+src/features/team-fund-distribution/components/project-selector.tsx:11:    projects: any[]
+src/features/team-fund-distribution/components/project-selector.tsx:39:                            projects.map((project: any) => (
+src/features/users/components/user-profile-view.tsx:11:export default function UserProfileView({ user }: any) {
+src/features/users/components/user-profile-view.tsx:150:function InfoItem({ label, value }: any) {
+src/features/users/components/users-import-dialog.tsx:33:export function UsersImportDialog({ open, onOpenChange }: any) {
+src/features/users/components/users-import-dialog.tsx:56:    const filterRows = (text: string, source: any[]) => {
+src/features/users/components/users-import-dialog.tsx:74:            const json = XLSX.utils.sheet_to_json(sheet, { header: 1 }) as any[][];
+src/features/users/components/users-import-dialog.tsx:83:            const mappedRows = json.slice(1).map((row: any[], index: number) => {
+src/features/users/components/users-import-dialog.tsx:84:                const obj: any = {};
+src/features/users/components/users-import-dialog.tsx:218:const PreviewTable = memo(function PreviewTable({ rows }: { rows: any[] }) {
+src/features/wallet/components/deposit-dialog.tsx:65:        } catch (error: any) {
+src/helpers/getChangedFields.ts:6:        { old: any; new: any }
+src/helpers/milestone.ts:108:export function mapMilestoneMembers(members: any[]): ProjectMember[] {
+src/hooks/api/disbursement/types.ts:30:    [key: string]: any
+src/hooks/api/disbursement/types.ts:84:    [key: string]: any
+src/hooks/api/payment/types.ts:25:  [key: string]: any
+src/hooks/api/projects/queries.ts:40:      const requestBody: any = {
+src/hooks/api/projects/queries.ts:256:      const requestBody: any = { ...body };
+src/hooks/api/requests/mutation.ts:18:    onError: (error: any) => {
+src/hooks/api/requests/query-keys.ts:6:  list: (payload: any) =>
+src/hooks/api/skills/types.ts:5:    valueTo: any
+src/hooks/api/users/queries.ts:37:        onError: (error: any) => {
+src/hooks/api/users/queries.ts:90:        onError: (error: any) => {
+src/hooks/api/users/queries.ts:125:        onError: (error: any) => {
+src/hooks/api/users/queries.ts:134:        mutationFn: async (payload: any) => {
+src/hooks/api/users/queries.ts:138:        onError: (error: any) => {
+src/hooks/use-notifications.tsx:4:type NotificationCallback = (notification: any) => void;
+src/hooks/usePopUp.tsx:16:        data?: any;
+src/types/update.ts:9:        old: any
+src/types/update.ts:10:        new: any
+
+## suppressions
+src/context/direction-provider.tsx:54:// eslint-disable-next-line react-refresh/only-export-components
+src/context/font-provider.tsx:54:// eslint-disable-next-line react-refresh/only-export-components
+src/context/layout-provider.tsx:78:// eslint-disable-next-line react-refresh/only-export-components
+src/context/search-provider.tsx:37:// eslint-disable-next-line react-refresh/only-export-components
+src/context/theme-provider.tsx:103:// eslint-disable-next-line react-refresh/only-export-components
+src/features/admin/project/components/project-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/admin/project/components/projects-table.tsx:30:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/admin/withdrawal/components/withdrawal-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/admin/withdrawal/components/withdrawal-table.tsx:29:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/company-classic/components/companies-forms.tsx:125:    // eslint-disable-next-line react-hooks/exhaustive-deps
+src/features/company-classic/components/companies-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/company-classic/components/companies-table.tsx:31:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/company-manage/project/components/project-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/company-manage/project/components/projects-table.tsx:30:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/labAdmin/project/components/project-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/labAdmin/project/components/projects-table.tsx:30:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/labAdmin/reports/components/reports-table.tsx:30:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/labAdmin/skills/components/skills-table.tsx:29:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/my-transactions/components/my-transactions-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/my-transactions/components/my-transactions-table.tsx:59:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/requests/components/request-table.tsx:29:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/features/users/components/users-provider.tsx:27:// eslint-disable-next-line react-refresh/only-export-components
+src/features/users/components/users-table.tsx:30:    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+src/hooks/use-table-url-state.tsx:121:        // eslint-disable-next-line react-hooks/exhaustive-deps
+src/hooks/use-table-url-state.tsx:163:        // eslint-disable-next-line react-hooks/exhaustive-deps
+
+## window.location navigation (full reload)
+src/components/layout/nav-user.tsx:59:    window.location.href = path
+src/components/profile-dropdown.tsx:43:    window.location.href = path
+src/config/request.ts:158:        window.location.replace('/sign-in');
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:141:        window.location.href = result.paymentUrl
+src/features/wallet/components/deposit-dialog.tsx:61:                window.location.href = paymentUrl
+
+## external URLs hardcoded
+src/assets/custom/icon-dir.tsx:13:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-layout-compact.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-layout-default.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-layout-full.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-sidebar-floating.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-sidebar-inset.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-sidebar-sidebar.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-theme-dark.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-theme-light.tsx:7:      xmlns='http://www.w3.org/2000/svg'
+src/assets/custom/icon-theme-system.tsx:11:      xmlns='http://www.w3.org/2000/svg'
+src/components/admin/StatusAlert.tsx:46:                    xmlns="http://www.w3.org/2000/svg"
+src/components/layout/footer.tsx:21:    { name: "LinkedIn", href: "https://www.linkedin.com", icon: IconBrandLinkedin },
+src/components/layout/footer.tsx:22:    { name: "Twitter", href: "https://www.twitter.com", icon: IconBrandTwitter },
+src/components/layout/footer.tsx:23:    { name: "GitHub", href: "https://www.github.com", icon: IconBrandGithub },
+src/components/layout/footer.tsx:24:    { name: "Facebook", href: "https://www.facebook.com", icon: IconBrandFacebook },
+src/const.ts:3:export const COMPANY_LOGO_DEFAULT = 'https://cdn-new.topcv.vn/unsafe/140x/https://static.topcv.vn/company_logos/6859278bdb48d1750673291.png'
+src/const.ts:4:export const COMPANY_BANNER_DEFAULT = 'https://cdn-new.topcv.vn/unsafe/https://static.topcv.vn/v4/image/normal-company/cover/company_cover_1.jpg'
+src/features/admin/project/components/add-member-modal.tsx:56:    avatarUrl: `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(m.name)}`,
+src/features/company-classic/components/companies-action-dialog.tsx:271:                                                placeholder='https://example.com/logo.png'
+src/features/home/components/hero-section.tsx:62:                                                        <img src='https://tse3.mm.bing.net/th/id/OIP.TgBI7ji4aJUO7ttOfwKv
+src/features/home/components/hero-section.tsx:67:                                                        <img src='https://cdn.brandfetch.io/id-EgVmHPF/w/1876/h/1876/them
+src/features/home/components/hero-section.tsx:72:                                                        <img src='https://tse1.mm.bing.net/th/id/OIP.J1vbnsxIafx4xEbWahoo
+src/features/home/components/hero-section.tsx:77:                                                        <img src='https://tse4.mm.bing.net/th/id/OIP.efkVY5_7rv9Vf2uAyZWv
+src/features/home/index.tsx:25:                                image: "https://tse1.mm.bing.net/th/id/OIP.QxF8jo3HQJhIHh--HjeCHAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+src/features/home/index.tsx:30:                                image: "https://mshc.imgix.net/images/general/People/Marcus-Chen.jpg?auto=format",
+src/features/home/index.tsx:35:                                image: "https://tse1.mm.bing.net/th/id/OIP.jtKpEFLPC85l3Y1De-5gTwHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3",
+src/features/home/index.tsx:40:                                image: "https://tse1.mm.bing.net/th/id/OIP.zyaK-O1oXn5q_JPXdej7CAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
+src/features/labAdmin/data/project-mock-data.tsx:88:    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Cameron'
+src/features/labAdmin/data/project-mock-data.tsx:92:    { name: 'Ruth', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Ruth' },
+src/features/labAdmin/data/project-mock-data.tsx:93:    { name: 'Meredith', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Meredith' }
+src/features/labAdmin/data/project-mock-data.tsx:95:  projectManager: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' },
+src/features/labAdmin/data/project-mock-data.tsx:97:    { name: 'Lewis', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lewis' },
+src/features/labAdmin/data/project-mock-data.tsx:98:    { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' },
+src/features/labAdmin/data/project-mock-data.tsx:99:    { name: 'Pinero', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Pinero' },
+src/features/labAdmin/data/project-mock-data.tsx:100:    { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/labAdmin/data/project-mock-data.tsx:114:      { name: 'Alice', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Alice' },
+src/features/labAdmin/data/project-mock-data.tsx:115:      { name: 'Bob', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Bob' }
+src/features/labAdmin/data/project-mock-data.tsx:124:      { name: 'Charlie', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Charlie' }
+src/features/labAdmin/data/project-mock-data.tsx:133:      { name: 'David', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=David' },
+src/features/labAdmin/data/project-mock-data.tsx:134:      { name: 'Eve', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Eve' }
+src/features/labAdmin/data/project-mock-data.tsx:143:      { name: 'Frank', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Frank' }
+src/features/labAdmin/data/project-mock-data.tsx:154:    uploadedBy: { name: 'Cameron', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Cameron' },
+src/features/labAdmin/data/project-mock-data.tsx:162:    uploadedBy: { name: 'John Doe', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=JohnDoe' },
+src/features/labAdmin/data/project-mock-data.tsx:170:    uploadedBy: { name: 'Jane Smith', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=JaneSmith' },
+src/features/labAdmin/data/project-mock-data.tsx:177:  'https://images.unsplash.com/photo-1579154443190-ac2d3587b99c?q=80&w=2942&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:178:  'https://images.unsplash.com/photo-1603988582236-ff4a73722976?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:179:  'https://images.unsplash.com/photo-1533035353720-f1c6a2d97d51?q=80&w=2803&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:180:  'https://images.unsplash.com/photo-1664472879555-520e5c8e3181?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:181:  'https://images.unsplash.com/photo-1582719266785-05572620a233?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:182:  'https://images.unsplash.com/photo-1603988582236-ff4a73722976?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=
+src/features/labAdmin/data/project-mock-data.tsx:205:    user: { name: 'Andrew', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Andrew' },
+src/features/labAdmin/data/project-mock-data.tsx:211:    user: { name: 'Jermai', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Jermai' },
+src/features/labAdmin/data/project-mock-data.tsx:223:    user: { name: 'Jermai', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Jermai' },
+src/features/labAdmin/data/project-mock-data.tsx:229:    user: { name: 'Hendry', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Hendry' },
+src/features/labAdmin/data/project-mock-data.tsx:297:      { name: 'Alice', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Alice' },
+src/features/labAdmin/data/project-mock-data.tsx:298:      { name: 'Bob', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Bob' }
+src/features/labAdmin/data/project-mock-data.tsx:301:      { name: 'Ruth', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Ruth' }
+src/features/labAdmin/data/project-mock-data.tsx:314:      { name: 'Charlie', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Charlie' },
+src/features/labAdmin/data/project-mock-data.tsx:315:      { name: 'David', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=David' },
+src/features/labAdmin/data/project-mock-data.tsx:316:      { name: 'Eve', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Eve' }
+src/features/labAdmin/data/project-mock-data.tsx:319:      { name: 'Meredith', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Meredith' }
+src/features/labAdmin/data/project-mock-data.tsx:332:      { name: 'Frank', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Frank' },
+src/features/labAdmin/data/project-mock-data.tsx:333:      { name: 'Grace', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Grace' }
+src/features/labAdmin/data/project-mock-data.tsx:336:      { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/labAdmin/data/project-mock-data.tsx:359:      { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' }
+src/features/labAdmin/data/project-mock-data.tsx:368:      { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' },
+src/features/labAdmin/data/project-mock-data.tsx:369:      { name: 'Pinero', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Pinero' }
+src/features/labAdmin/data/project-mock-data.tsx:378:      { name: 'Lewis', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lewis' }
+src/features/labAdmin/data/project-mock-data.tsx:387:      { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/labAdmin/data/project-mock-data.tsx:396:      { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/labAdmin/data/project-mock-data.tsx:414:    generatedBy: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/labAdmin/data/project-mock-data.tsx:420:    generatedBy: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/labAdmin/data/project-mock-data.tsx:426:    generatedBy: { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' }
+src/features/labAdmin/data/project-mock-data.tsx:436:    uploadedBy: { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' },
+src/features/labAdmin/data/project-mock-data.tsx:444:    uploadedBy: { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' },
+src/features/labAdmin/data/project-mock-data.tsx:452:    uploadedBy: { name: 'Lewis', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lewis' },
+src/features/labAdmin/project/components/add-member-modal.tsx:56:    avatarUrl: `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(m.name)}`,
+src/features/projects/data/project-mock-data.tsx:50:    avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Cameron'
+src/features/projects/data/project-mock-data.tsx:54:    { name: 'Ruth', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Ruth' },
+src/features/projects/data/project-mock-data.tsx:55:    { name: 'Meredith', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Meredith' }
+src/features/projects/data/project-mock-data.tsx:57:  projectManager: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' },
+src/features/projects/data/project-mock-data.tsx:59:    { name: 'Lewis', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lewis' },
+src/features/projects/data/project-mock-data.tsx:60:    { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' },
+src/features/projects/data/project-mock-data.tsx:61:    { name: 'Pinero', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Pinero' },
+src/features/projects/data/project-mock-data.tsx:62:    { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/projects/data/project-mock-data.tsx:94:      { name: 'Alice', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Alice' },
+src/features/projects/data/project-mock-data.tsx:95:      { name: 'Bob', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Bob' }
+src/features/projects/data/project-mock-data.tsx:98:      { name: 'Ruth', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Ruth' }
+src/features/projects/data/project-mock-data.tsx:111:      { name: 'Charlie', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Charlie' },
+src/features/projects/data/project-mock-data.tsx:112:      { name: 'David', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=David' },
+src/features/projects/data/project-mock-data.tsx:113:      { name: 'Eve', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Eve' }
+src/features/projects/data/project-mock-data.tsx:116:      { name: 'Meredith', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Meredith' }
+src/features/projects/data/project-mock-data.tsx:129:      { name: 'Frank', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Frank' },
+src/features/projects/data/project-mock-data.tsx:130:      { name: 'Grace', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Grace' }
+src/features/projects/data/project-mock-data.tsx:133:      { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/projects/data/project-mock-data.tsx:156:      { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' }
+src/features/projects/data/project-mock-data.tsx:165:      { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' },
+src/features/projects/data/project-mock-data.tsx:166:      { name: 'Pinero', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Pinero' }
+src/features/projects/data/project-mock-data.tsx:175:      { name: 'Lewis', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Lewis' }
+src/features/projects/data/project-mock-data.tsx:184:      { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/projects/data/project-mock-data.tsx:193:      { name: 'Moseley', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Moseley' }
+src/features/projects/data/project-mock-data.tsx:211:    generatedBy: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/projects/data/project-mock-data.tsx:217:    generatedBy: { name: 'Dwight', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Dwight' }
+src/features/projects/data/project-mock-data.tsx:223:    generatedBy: { name: 'Leona', avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Leona' }
+src/hooks/api/banks/queries.ts:5:    const res = await fetch('https://api.vietqr.io/v2/banks')
+src/hooks/api/external/locations/queries.ts:31:        const { data } = await axios.get('https://provinces.open-api.vn/api/v2/p/')
+src/hooks/api/external/locations/queries.ts:45:        const { data } = await axios.get(`https://provinces.open-api.vn/api/v2/p/${provinceCode}?depth=2`)
+src/lib/utils.ts:159:  return `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(lastName)}`
+
+## target=_blank
+src/components/layout/footer.tsx:49:                                        target="_blank"
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:132:                                            <a href={company.website} target="_blank" rel="noreferrer"
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:244:                                    <a className="flex items-center gap-2 hover:underline" href={compa
+src/features/companies/pages/public/CompanySignUpPage/components/register-company-form.tsx:444:                    <a href="/terms-and-privacy" target="_blank" rel="noope
+src/features/companies/pages/public/CompanySignUpPage/components/register-company-form.tsx:446:                    <a href="/terms-and-privacy" target="_blank" rel="noope
+src/features/company-classic/components/companies-approving-form.tsx:241:                                                target="_blank"
+src/features/company-classic/components/companies-forms.tsx:287:                        target="_blank"
+src/features/projects/ProjectListPage/components/project-detail-view.tsx:92:                        target="_blank"
+
+## window.open
+src/components/admin/ImageUpload.tsx:167:                            onClick={() => window.open(imageToShow, "_blank")}
+src/components/admin/ReferenceField.tsx:63:        window.open(url, "_blank")
+src/components/file/FileUpload.tsx:138:      window.open(fileUrl, '_blank');
+src/features/projects/milestone-detail/components/milestone-documents-tab.tsx:55:    window.open(url, '_blank')
+src/features/projects/milestone-detail/update/components/milestone-feedback-card.tsx:67:                                                onClick={() => window.open(file.ur
+src/features/projects/project-candidates/components/candidate-actions-cell.tsx:83:            onClick={() => window.open(candidate.cvUrl, '_blank')}
+src/features/projects/project-candidates/components/candidate-detail-modal.tsx:152:                                onClick={() => window.open(candidate.cvUrl, '_blank')}
+src/features/projects/project-candidates/components/candidates-columns.tsx:47:        onClick={() => window.open(row.getValue('cvUrl'), '_blank')}
+src/features/projects/project-detail/components/files-tab.tsx:64:    window.open(url, '_blank')
+src/features/system-templates/index.tsx:168:            window.open(template.fileUrl, '_blank')
+src/features/talent/my-applications/index.tsx:160:                                                    onClick={() => window.open(application.cvUrl, '_blank')}
+
+## img tags
+src/components/admin/ImageUpload.tsx:152:                    <img
+src/components/layout/footer.tsx:35:                            <img src={logo} alt="LabODC Logo" className="w-28 h-28 shrink-0" />
+src/components/layout/landing-header.tsx:21:              <img src={logo} alt="logo" className='w-18 h-19' />
+src/components/layout/team-switcher.tsx:17:          <img src='/logo.png' alt='logo LabOdc' />
+src/components/members-avatar-list.tsx:70:                  <img src={getAvatarUrl(member.fullName || '')} alt={member.fullName || ''} />
+src/features/auth/sign-in/components/google-login-button.tsx:153:                                <img
+src/features/companies/layout/company-header.tsx:11:                            <img src={logo} alt="logo" className='w-18 h-19' />
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:58:                    <img
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:69:                        <img
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:264:                                <img src="/placeholder-map.png" alt="Bản đồ" className="w-full h-
+src/features/companies/pages/public/CompanyLandingPage/index.tsx:233:                                <img src="/api/placeholder/50/50" alt="Company Logo" className="w-12 
+src/features/companies/pages/public/CompanyLandingPage/index.tsx:249:                                <img src="/api/placeholder/50/50" alt="Company Logo" className="w-12 
+src/features/companies/pages/public/CompanyLandingPage/index.tsx:265:                                <img src="/api/placeholder/50/50" alt="Company Logo" className="w-12 
+src/features/companies/pages/public/CompanyLandingPage/index.tsx:288:                            <img src={fpt_banner} alt="FPTU Campus" className="rounded-2xl shadow-lg 
+src/features/companies/pages/public/CompanyListPage/components/card-company.tsx:12:                <img
+src/features/companies/pages/public/CompanyListPage/components/card-company.tsx:26:                        <img
+src/features/home/components/hero-section.tsx:62:                                                        <img src='https://tse3.mm.bing.net/th/id/OIP.TgBI7ji4aJUO7ttOfwKv
+src/features/home/components/hero-section.tsx:67:                                                        <img src='https://cdn.brandfetch.io/id-EgVmHPF/w/1876/h/1876/them
+src/features/home/components/hero-section.tsx:72:                                                        <img src='https://tse1.mm.bing.net/th/id/OIP.J1vbnsxIafx4xEbWahoo
+src/features/home/components/hero-section.tsx:77:                                                        <img src='https://tse4.mm.bing.net/th/id/OIP.efkVY5_7rv9Vf2uAyZWv
+src/features/home/index.tsx:46:                                        <img
+src/features/labAdmin/reports/components/reports-columns.tsx:72:                            <img src={getAvatarUrl(report.reporterName)} alt={report.reporterName} />
+src/features/projects/components/add-member-modal.tsx:123:                        <img src={getAvatarUrl(user.fullName)} alt={user.fullName} />
+src/features/projects/components/add-member-modal.tsx:159:                          <img src={getAvatarUrl(user.fullName)} alt={user.fullName} />
+src/features/projects/members/components/project-members-table.tsx:59:                                                    <img src={getAvatarUrl(member.fullName || '')} a
+src/features/projects/milestone-detail/components/milestone-financials-tab.tsx:224:                        <img src={getAvatarUrl(mentorLeader.fullName)} alt={mentorLeade
+src/features/projects/milestone-detail/components/milestone-financials-tab.tsx:275:                        <img src={getAvatarUrl(talentLeader.fullName)} alt={talentLeade
+src/features/projects/milestone-members/components/milestone-members-table.tsx:66:                                                    <img src={getAvatarUrl(member.fullNa
+
+## TODO/FIXME
+src/features/projects/project-financial/index.tsx:18:  const [size] = useState(20) // TODO: Add UI to change size
+src/features/projects/project-financial/index.tsx:19:  const [sortBy] = useState('createdAt') // TODO: Add UI to change sortBy
+src/features/projects/project-financial/index.tsx:20:  const [sortDir] = useState<'ASC' | 'DESC'>('DESC') // TODO: Add UI to change sortDir 

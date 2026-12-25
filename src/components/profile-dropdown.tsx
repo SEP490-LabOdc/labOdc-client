@@ -1,6 +1,7 @@
 import { useUser } from '@/context/UserContext'
 import { useAuthStore } from '@/stores/auth-store.ts'
 import { useNavigate } from '@tanstack/react-router'
+import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button.tsx'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
@@ -27,11 +28,14 @@ import { ROLE } from '@/const.ts'
 export function ProfileDropdown() {
   const logout = useAuthStore(state => state.logout)
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const { user } = useUser()
 
   const handleLogout = async () => {
     logout()
     await navigate({ to: '/sign-in' })
+    // After navigating, so no mounted component refetches what is being removed
+    queryClient.clear()
     toast.success('Đăng xuất thành công!')
   }
 

@@ -1,0 +1,7 @@
+# 02b-vite8-with-companions
+packages: vite@8 @vitejs/plugin-react@6 @tailwindcss/vite@4 tailwindcss@4 @tanstack/router-plugin@1 vite-tsconfig-paths@6
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+large chunk: dist/assets/index-0-0-1-WmMIlNYP.js                       671.48 kB │ gzip: 204.39 kB
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)

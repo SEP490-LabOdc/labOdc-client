@@ -1,0 +1,342 @@
+Unused files (45)
+src/components/admin/ConfirmApprovedAlert.tsx                                            
+src/components/admin/InputFile.tsx                                                       
+src/components/file/index.tsx                                                            
+src/components/index.ts                                                                  
+src/components/index.tsx                                                                 
+src/components/layout/top-nav.tsx                                                        
+src/components/learn-more.tsx                                                            
+src/components/notifications/Notifications.tsx                                           
+src/components/v2/Card/Card.tsx                                                          
+src/components/v2/Card/index.tsx                                                         
+src/components/v2/IconButton/IconButton.tsx                                              
+src/components/v2/IconButton/index.tsx                                                   
+src/components/v2/Modal/index.tsx                                                        
+src/components/v2/Modal/Modal.tsx                                                        
+src/components/v2/Skeleton/index.tsx                                                     
+src/components/v2/Skeleton/Skeleton.tsx                                                  
+src/components/v2/Table/index.tsx                                                        
+src/components/v2/Table/Table.tsx                                                        
+src/features/admin/company-checklist-config/components/checklist-table.tsx               
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx       
+src/features/admin/project/components/add-member-modal.tsx                               
+src/features/admin/tasks/index.tsx                                                       
+src/features/auth/auth-layout.tsx                                                        
+src/features/companies/pages/public/CompanyListPage/components/filters-mobile.tsx        
+src/features/companies/pages/public/CompanySignInPage/components/login-company-form.tsx  
+src/features/companies/pages/public/CompanySignInPage/index.tsx                          
+src/features/company-classic/components/companies-forms.tsx                              
+src/features/labAdmin/data/schema.ts                                                     
+src/features/my-transactions/components/index.ts                                         
+src/features/projects/components/index.tsx                                               
+src/features/projects/components/project-table.tsx                                       
+src/features/projects/components/projects-columns.tsx                                    
+src/features/projects/data/index.tsx                                                     
+src/features/projects/data/project-data.ts                                               
+src/features/projects/data/project-mock-data.tsx                                         
+src/features/projects/milestone-detail/update/components/index.tsx                       
+src/features/projects/project-candidates/components/index.tsx                            
+src/features/users/components/user-import-button.tsx                                     
+src/features/users/components/users-import-dialog.tsx                                    
+src/hooks/api/companies/mutations.ts                                                     
+src/hooks/api/projects/data.ts                                                           
+src/hooks/api/withdrawal/index.ts                                                        
+src/hooks/useAuth.ts                                                                     
+src/types/auth.ts                                                                        
+src/types/project.ts                                                                     
+Unused dependencies (3)
+@faker-js/faker  package.json:16:6
+next-themes      package.json:57:6
+xlsx             package.json:68:6
+Unused devDependencies (1)
+baseline-browser-mapping  package.json:83:6
+Unlisted dependencies (1)
+@radix-ui/react-direction  src/context/direction-provider.tsx:2:54
+Unlisted binaries (1)
+prettier  package.json
+Unused exports (180)
+DataTableFacetedFilter                       src/components/data-table/index.ts:3:10                                    
+DataTableViewOptions                         src/components/data-table/index.ts:4:10                                    
+useStatusRenderers                 function  src/components/status-renderer.tsx:63:17                                   
+AlertDialogPortal                            src/components/ui/alert-dialog.tsx:145:3                                   
+AlertDialogOverlay                           src/components/ui/alert-dialog.tsx:146:3                                   
+AlertDialogTrigger                           src/components/ui/alert-dialog.tsx:147:3                                   
+badgeVariants                                src/components/ui/badge.tsx:46:17                                          
+BreadcrumbLink                               src/components/ui/breadcrumb.tsx:105:3                                     
+BreadcrumbEllipsis                           src/components/ui/breadcrumb.tsx:108:3                                     
+CalendarDayButton                            src/components/ui/calendar.tsx:215:20                                      
+CardAction                                   src/components/ui/card.tsx:89:3                                            
+CommandShortcut                              src/components/ui/command.tsx:180:3                                        
+DialogOverlay                                src/components/ui/dialog.tsx:139:3                                         
+DialogPortal                                 src/components/ui/dialog.tsx:140:3                                         
+DialogTrigger                                src/components/ui/dialog.tsx:142:3                                         
+DropdownMenuPortal                           src/components/ui/dropdown-menu.tsx:241:3                                  
+DropdownMenuRadioGroup                       src/components/ui/dropdown-menu.tsx:248:3                                  
+DropdownMenuRadioItem                        src/components/ui/dropdown-menu.tsx:249:3                                  
+DropdownMenuSub                              src/components/ui/dropdown-menu.tsx:252:3                                  
+DropdownMenuSubTrigger                       src/components/ui/dropdown-menu.tsx:253:3                                  
+DropdownMenuSubContent                       src/components/ui/dropdown-menu.tsx:254:3                                  
+useFormField                                 src/components/ui/form.tsx:157:3                                           
+InputOTPSeparator                            src/components/ui/input-otp.tsx:77:49                                      
+PopoverAnchor                                src/components/ui/popover.tsx:48:51                                        
+ScrollBar                                    src/components/ui/scroll-area.tsx:58:22                                    
+SelectGroup                                  src/components/ui/select.tsx:187:3                                         
+SelectLabel                                  src/components/ui/select.tsx:189:3                                         
+SelectScrollDownButton                       src/components/ui/select.tsx:190:3                                         
+SelectScrollUpButton                         src/components/ui/select.tsx:191:3                                         
+SelectSeparator                              src/components/ui/select.tsx:192:3                                         
+SheetClose                                   src/components/ui/sheet.tsx:131:3                                          
+SidebarGroupAction                           src/components/ui/sidebar.tsx:704:3                                        
+SidebarGroupContent                          src/components/ui/sidebar.tsx:705:3                                        
+SidebarInput                                 src/components/ui/sidebar.tsx:708:3                                        
+SidebarInset                                 src/components/ui/sidebar.tsx:709:3                                        
+SidebarMenuAction                            src/components/ui/sidebar.tsx:711:3                                        
+SidebarMenuBadge                             src/components/ui/sidebar.tsx:712:3                                        
+SidebarMenuSkeleton                          src/components/ui/sidebar.tsx:715:3                                        
+SidebarSeparator                             src/components/ui/sidebar.tsx:721:3                                        
+TableFooter                                  src/components/ui/table.tsx:111:3                                          
+TableCaption                                 src/components/ui/table.tsx:115:3                                          
+projectStatusSchema                          src/features/admin/project/data/schema.ts:31:14                            
+skillSchema                                  src/features/admin/project/data/schema.ts:35:14                            
+projectSchema                                src/features/admin/project/data/schema.ts:42:14                            
+projectListSchema                            src/features/admin/project/data/schema.ts:63:14                            
+myCompanyProjectsSchema                      src/features/admin/project/data/schema.ts:67:14                            
+CONFIG_EDITORS                               src/features/admin/system-config/components/config-registry.tsx:9:14       
+FeeDistributionConfigEditor                  src/features/admin/system-config/components/index.ts:1:10                  
+CONFIG_EDITORS                               src/features/admin/system-config/components/index.ts:2:44                  
+SystemConfigsTable                           src/features/admin/system-config/components/index.ts:3:10                  
+systemConfigsColumns                         src/features/admin/system-config/components/index.ts:4:10                  
+WITHDRAWAL_STATUS_OPTIONS                    src/features/admin/withdrawal/data/schema.ts:13:14                         
+withdrawalRequestItemSchema                  src/features/admin/withdrawal/data/schema.ts:17:14                         
+STATUS_OPTIONS                               src/features/company-classic/data/data.ts:10:14                            
+companyStatusSchema                          src/features/company-classic/data/schema.ts:20:14                          
+companySchema                                src/features/company-classic/data/schema.ts:24:14                          
+companyListSchema                            src/features/company-classic/data/schema.ts:47:14                          
+updateCompanySchema                          …eatures/company-manage/dashboard/components/update-company-modal.tsx:32:14
+projectStatusSchema                          src/features/company-manage/project/data/schema.ts:33:14                   
+skillSchema                                  src/features/company-manage/project/data/schema.ts:37:14                   
+projectSchema                                src/features/company-manage/project/data/schema.ts:44:14                   
+projectListSchema                            src/features/company-manage/project/data/schema.ts:65:14                   
+myCompanyProjectsSchema                      src/features/company-manage/project/data/schema.ts:69:14                   
+projectData                                  src/features/labAdmin/data/index.tsx:2:10                                  
+milestones                                   src/features/labAdmin/data/index.tsx:2:23                                  
+milestoneTasks                               src/features/labAdmin/data/index.tsx:2:35                                  
+milestoneReports                             src/features/labAdmin/data/index.tsx:2:51                                  
+milestoneDocuments                           src/features/labAdmin/data/index.tsx:2:69                                  
+projectData                                  src/features/labAdmin/data/project-mock-data.tsx:75:14                     
+tasks                                        src/features/labAdmin/data/project-mock-data.tsx:108:14                    
+files                                        src/features/labAdmin/data/project-mock-data.tsx:149:14                    
+projectImages                                src/features/labAdmin/data/project-mock-data.tsx:176:14                    
+notes                                        src/features/labAdmin/data/project-mock-data.tsx:185:14                    
+activities                                   src/features/labAdmin/data/project-mock-data.tsx:202:14                    
+invoices                                     src/features/labAdmin/data/project-mock-data.tsx:235:14                    
+milestones                                   src/features/labAdmin/data/project-mock-data.tsx:286:14                    
+milestoneTasks                               src/features/labAdmin/data/project-mock-data.tsx:353:14                    
+milestoneReports                             src/features/labAdmin/data/project-mock-data.tsx:409:14                    
+milestoneDocuments                           src/features/labAdmin/data/project-mock-data.tsx:431:14                    
+useProjects                                  src/features/labAdmin/project/components/project-provider.tsx:28:14        
+projectStatusSchema                          src/features/labAdmin/project/data/schema.ts:33:14                         
+skillSchema                                  src/features/labAdmin/project/data/schema.ts:37:14                         
+projectSchema                                src/features/labAdmin/project/data/schema.ts:44:14                         
+projectListSchema                            src/features/labAdmin/project/data/schema.ts:65:14                         
+myCompanyProjectsSchema                      src/features/labAdmin/project/data/schema.ts:69:14                         
+skillSchema                                  src/features/labAdmin/skills/data/schema.ts:3:14                           
+projectStatusSchema                          src/features/projects/data/schema.ts:3:14                                  
+projectPrioritySchema                        src/features/projects/data/schema.ts:4:14                                  
+projectSchema                                src/features/projects/data/schema.ts:6:14                                  
+PROJECT_PRIORITY_OPTIONS                     src/features/projects/data/schema.ts:47:14                                 
+ExtensionRequestModal                        …tures/projects/milestone-detail/components/extension-request/index.ts:1:10
+ApproveRejectModal                           …tures/projects/milestone-detail/components/extension-request/index.ts:3:10
+ConfirmReleaseDialog                         src/features/projects/milestone-detail/components/index.tsx:7:10           
+CreateDocumentModal                          src/features/projects/milestone-detail/components/index.tsx:8:10           
+CandidateListPage                            src/features/projects/project-candidates/index.tsx:10:14                   
+CANDIDATE_STATUS_OPTIONS                     src/features/projects/project-candidates/schema.ts:20:14                   
+REQUEST_STATUS                               src/features/requests/data/schema.ts:3:14                                  
+requestStatusSchema                          src/features/requests/data/schema.ts:9:14                                  
+requestTypeSchema                            src/features/requests/data/schema.ts:27:14                                 
+requestSchema                                src/features/requests/data/schema.ts:39:14                                 
+requestListSchema                            src/features/requests/data/schema.ts:57:14                                 
+TEMPLATE_TYPES                               src/features/system-templates/index.tsx:32:14                              
+DistributionTable                            src/features/team-fund-distribution/components/index.ts:1:10               
+default                                      src/features/team-fund-distribution/index.tsx:8:10                         
+DistributionTable                            src/features/team-fund-distribution/index.tsx:11:10                        
+default                                      src/features/team-fund-distribution/TeamFundPage.tsx:134:8                 
+userStatusSchema                             src/features/users/data/schema.ts:10:14                                    
+userRoleSchema                               src/features/users/data/schema.ts:32:14                                    
+GENDER_LABEL                                 src/features/users/data/schema.ts:47:14                                    
+userSchema                                   src/features/users/data/schema.ts:55:14                                    
+userListSchema                               src/features/users/data/schema.ts:70:14                                    
+bankAccountSchema                            src/features/wallet/components/bank-account-form.tsx:24:14                 
+BankAccountForm                              src/features/wallet/components/index.ts:5:10                               
+bankAccountSchema                            src/features/wallet/components/index.ts:5:27                               
+default                                      src/features/wallet/index.tsx:379:8                                        
+calculateDays                                src/helpers/datetime.ts:66:14                                              
+downloadTxtFile                              src/helpers/download.ts:3:14                                               
+downloadFile                                 src/helpers/download.ts:8:14                                               
+MILESTONE_STATUS_LABEL                       src/helpers/milestone.ts:11:14                                             
+MILESTONE_STATUS_COLORS                      src/helpers/milestone.ts:26:14                                             
+getMilestoneStatusLabel                      src/helpers/milestone.ts:43:14                                             
+getMilestoneStatusColor                      src/helpers/milestone.ts:54:14                                             
+mapMilestoneMembers                function  src/helpers/milestone.ts:108:17                                            
+getPaidMilestones                            src/helpers/milestone.ts:118:14                                            
+REPORT_TYPE_COLORS                           src/helpers/report.ts:35:14                                                
+REPORT_STATUS_COLORS                         src/helpers/report.ts:43:14                                                
+getReportStatusLabel                         src/helpers/report.ts:67:14                                                
+REPORT_STATUS_OPTIONS                        src/helpers/report.ts:118:14                                               
+PROJECT_STATUS_LABEL                         src/helpers/status.ts:8:14                                                 
+MILESTONE_STATUS_LABEL                       src/helpers/status.ts:21:14                                                
+COMPANY_STATUS_LABEL                         src/helpers/status.ts:33:14                                                
+USER_STATUS_LABEL                            src/helpers/status.ts:40:14                                                
+REPORT_STATUS_LABEL                          src/helpers/status.ts:46:14                                                
+TRANSACTION_STATUS                           src/helpers/status.ts:55:14                                                
+TRANSACTION_STATUS_LABEL                     src/helpers/status.ts:62:14                                                
+CANDIDATE_STATUS                             src/helpers/status.ts:70:14                                                
+CANDIDATE_STATUS_LABEL                       src/helpers/status.ts:76:14                                                
+extractStreetAddress               function  src/helpers/stringUtils.ts:91:17                                           
+useRefreshToken                              src/hooks/api/auth/mutations.ts:22:14                                      
+getBanks                                     src/hooks/api/banks/queries.ts:4:14                                        
+companyKeys                                  src/hooks/api/companies/index.ts:1:10                                      
+checklistKeys                                src/hooks/api/company-checklist-config/index.ts:89:14                      
+useGetCompanyChecklists                      src/hooks/api/company-checklist-config/index.ts:99:14                      
+CHECKLIST_FIXED_ID                           src/hooks/api/company-checklist-config/index.ts:146:14                     
+useGetCompanyChecklistFixed                  src/hooks/api/company-checklist-config/index.ts:148:14                     
+useCreateCompanyChecklist                    src/hooks/api/company-checklist-config/index.ts:153:14                     
+useDeleteCompanyChecklist                    src/hooks/api/company-checklist-config/index.ts:188:14                     
+dashboardKey                                 src/hooks/api/dashboard/index.ts:1:10                                      
+walletKeys                                   src/hooks/api/dashboard/index.ts:1:24                                      
+disbursementKeys                             src/hooks/api/disbursement/index.ts:1:10                                   
+useGetDisbursementByMilestoneId    function  src/hooks/api/disbursement/queries.ts:33:17                                
+useGetMilestonesByProjectId        function  src/hooks/api/milestones/queries.ts:7:17                                   
+useGetMyMilestoneExtensionReques…  function  src/hooks/api/milestones/queries.ts:84:17                                  
+useCreateReport                    function  src/hooks/api/projects/mutation.ts:192:17                                  
+useUpdateTalentLeader              function  src/hooks/api/projects/mutation.ts:249:17                                  
+useUpdateMentorLeader              function  src/hooks/api/projects/mutation.ts:268:17                                  
+useGetProjectsParticipants         function  src/hooks/api/projects/queries.ts:112:17                                   
+useGetReportRecipients             function  src/hooks/api/projects/queries.ts:294:17                                   
+useGetProjectMentorAvailable       function  src/hooks/api/projects/queries.ts:327:17                                   
+onRequestError                               src/hooks/api/reactQuery.tsx:6:14                                          
+useApproveReport                   function  src/hooks/api/report/mutation.ts:6:17                                      
+useRejectReport                    function  src/hooks/api/report/mutation.ts:30:17                                     
+useGetReportById                   function  src/hooks/api/report/queries.ts:21:17                                      
+useSearchSkills                              src/hooks/api/skills/mutations.ts:77:14                                    
+useGetSkillById                              src/hooks/api/skills/queries.ts:21:14                                      
+systemConfigKeys                             src/hooks/api/system-config/index.ts:1:10                                  
+useGetTransactions                           src/hooks/api/transactions/queries.ts:10:14                                
+useGetTransactionById                        src/hooks/api/transactions/queries.ts:23:14                                
+useGetMeQuery                                src/hooks/api/users/index.ts:2:39                                          
+useUpdateUserRole                            src/hooks/api/users/index.ts:2:72                                          
+useCreateUser                                src/hooks/api/users/index.ts:2:112                                         
+useGetMeQuery                                src/hooks/api/users/queries.ts:66:14                                       
+useUpdateUserRole                            src/hooks/api/users/queries.ts:76:14                                       
+fetchMentorsByProjectId                      src/hooks/api/users/queries.ts:146:14                                      
+useGetWithdrawalRequestById                  src/hooks/api/withdrawal/queries.ts:16:14                                  
+setAuthTokens                                src/hooks/utils/auth-utils.ts:6:14                                         
+getAuthTokens                                src/hooks/utils/auth-utils.ts:11:14                                        
+clearAuthTokens                              src/hooks/utils/auth-utils.ts:17:14                                        
+getUserIdFromToken                           src/hooks/utils/auth-utils.ts:21:14                                        
+getTagColor                                  src/lib/utils.ts:114:14                                                    
+Unused exported types (93)
+MembersAvatarListProps           interface  src/components/members-avatar-list.tsx:9:18                                 
+Variant                          type       src/context/layout-provider.tsx:5:13                                        
+UserRole                         type       src/context/UserContext/UserContext.tsx:5:13                                
+ProjectFormData                  type       src/features/admin/project/components/project-pending-form.tsx:46:13        
+ProjectList                      type       src/features/admin/project/data/schema.ts:64:13                             
+MyCompanyProjects                type       src/features/admin/project/data/schema.ts:72:13                             
+CompanyLoginData                 type       src/features/auth/sign-in/components/company-auth-form.tsx:22:13            
+Company                          type       src/features/companies/types.ts:1:13                                        
+UpdateCompanyFormValues          type       …features/company-manage/dashboard/components/update-company-modal.tsx:67:13
+ProjectForm                      type       src/features/company-manage/project/components/project-create-form.tsx:63:13
+ProjectFormData                  type       src/features/company-manage/project/components/project-form.tsx:69:13       
+ProjectList                      type       src/features/company-manage/project/data/schema.ts:66:13                    
+MyCompanyProjects                type       src/features/company-manage/project/data/schema.ts:74:13                    
+File                             type       src/features/labAdmin/data/index.tsx:1:15                                   
+Activity                         type       src/features/labAdmin/data/index.tsx:1:21                                   
+Invoice                          type       src/features/labAdmin/data/index.tsx:1:31                                   
+Note                             type       src/features/labAdmin/data/index.tsx:1:40                                   
+ProjectData                      type       src/features/labAdmin/data/index.tsx:1:57                                   
+Report                           type       src/features/labAdmin/data/index.tsx:1:70                                   
+Task                             type       src/features/labAdmin/data/index.tsx:1:78                                   
+TeamMember                       type       src/features/labAdmin/data/index.tsx:1:84                                   
+TeamMember                       interface  src/features/labAdmin/data/project-mock-data.tsx:5:18                       
+ProjectData                      interface  src/features/labAdmin/data/project-mock-data.tsx:10:18                      
+Task                             interface  src/features/labAdmin/data/project-mock-data.tsx:32:18                      
+File                             interface  src/features/labAdmin/data/project-mock-data.tsx:40:18                      
+Note                             interface  src/features/labAdmin/data/project-mock-data.tsx:49:18                      
+Activity                         interface  src/features/labAdmin/data/project-mock-data.tsx:57:18                      
+Invoice                          interface  src/features/labAdmin/data/project-mock-data.tsx:65:18                      
+Report                           interface  src/features/labAdmin/data/project-mock-data.tsx:402:18                     
+ProjectFormData                  type       src/features/labAdmin/project/components/project-pending-form.tsx:51:13     
+ProjectList                      type       src/features/labAdmin/project/data/schema.ts:66:13                          
+MyCompanyProjects                type       src/features/labAdmin/project/data/schema.ts:74:13                          
+AiScanResult                     type       src/features/projects/project-candidates/schema.ts:1:13                     
+ProjectDocument                  interface  src/features/projects/project-detail/components/files-tab.tsx:21:18         
+TransactionType                  type       src/features/projects/project-financial/components/financials-tab.tsx:20:13 
+ProfileFormValues                type       src/features/settings/components/profile-form.tsx:38:13                     
+UserForm                         type       src/features/users/components/users-forms.tsx:43:13                         
+BankAccountFormData              type       src/features/wallet/components/index.ts:6:15                                
+Timezone                         enum       src/helpers/datetime.ts:1:13                                                
+SearchCompaniesPayload           interface  src/hooks/api/companies/types.ts:27:18                                      
+ApiResponse                      interface  src/hooks/api/company-checklist-config/index.ts:5:18                        
+PageData                         interface  src/hooks/api/company-checklist-config/index.ts:13:18                       
+CreateChecklistItemPayload       interface  src/hooks/api/company-checklist-config/index.ts:48:18                       
+CreateChecklistGroupPayload      interface  src/hooks/api/company-checklist-config/index.ts:55:18                       
+CreateChecklistPayload           interface  src/hooks/api/company-checklist-config/index.ts:61:18                       
+UpdateChecklistPayload           interface  src/hooks/api/company-checklist-config/index.ts:68:18                       
+ChecklistSearchPayload           interface  src/hooks/api/company-checklist-config/index.ts:73:18                       
+DisbursementCalculation          interface  src/hooks/api/disbursement/types.ts:18:18                                   
+DisbursementLeader               interface  src/hooks/api/disbursement/types.ts:46:18                                   
+PreviewDisbursementData          interface  src/hooks/api/disbursement/types.ts:59:18                                   
+ExecuteDisbursementResult        interface  src/hooks/api/disbursement/types.ts:80:18                                   
+MilestoneDetailResponse          type       src/hooks/api/milestones/types.ts:4:13                                      
+MilestoneUser                    interface  src/hooks/api/milestones/types.ts:28:18                                     
+MilestoneMembersData             interface  src/hooks/api/milestones/types.ts:50:18                                     
+MilestoneFund                    interface  src/hooks/api/milestones/types.ts:72:18                                     
+Skill                            interface  src/hooks/api/projects/types.ts:4:18                                        
+TeamMember                       interface  src/hooks/api/projects/types.ts:18:18                                       
+ProjectListItem                  interface  src/hooks/api/projects/types.ts:39:18                                       
+Note                             interface  src/hooks/api/projects/types.ts:65:18                                       
+Activity                         interface  src/hooks/api/projects/types.ts:73:18                                       
+Invoice                          interface  src/hooks/api/projects/types.ts:81:18                                       
+ReportRecipient                  interface  src/hooks/api/projects/types.ts:114:18                                      
+SkillFilter                      interface  src/hooks/api/skills/types.ts:1:18                                          
+SkillSort                        interface  src/hooks/api/skills/types.ts:8:18                                          
+SkillPagination                  interface  src/hooks/api/skills/types.ts:13:18                                         
+Skill                            interface  src/hooks/api/skills/types.ts:24:18                                         
+SystemConfig                     type       src/hooks/api/system-config/index.ts:5:5                                    
+SystemConfigsResponse            type       src/hooks/api/system-config/index.ts:6:5                                    
+SystemConfigsPageData            type       src/hooks/api/system-config/index.ts:7:5                                    
+FeeDistributionProperties        type       src/hooks/api/system-config/index.ts:8:5                                    
+CreateSystemConfigPayload        type       src/hooks/api/system-config/index.ts:9:5                                    
+UpdateSystemConfigPayload        type       src/hooks/api/system-config/index.ts:10:5                                   
+SystemConfigsPageData            interface  src/hooks/api/system-config/types.ts:35:18                                  
+TransactionType                  enum       src/hooks/api/transactions/enums.ts:7:13                                    
+GetTransactionsByProjectIdPara…  interface  src/hooks/api/transactions/queries.ts:36:18                                 
+GetMyTransactionsParams          interface  src/hooks/api/transactions/queries.ts:65:18                                 
+Pageable                         interface  src/hooks/api/transactions/types.ts:19:18                                   
+UpdatePasswordPayload            interface  src/hooks/api/users/queries.ts:164:18                                       
+WalletData                       interface  src/hooks/api/wallet/types.ts:3:18                                          
+BankInfo                         interface  src/hooks/api/wallet/types.ts:13:18                                         
+ApproveWithdrawalPayload         interface  src/hooks/api/withdrawal/mutations.ts:3:18                                  
+RejectWithdrawalPayload          interface  src/hooks/api/withdrawal/mutations.ts:8:18                                  
+WithdrawalRequest                interface  src/hooks/api/withdrawal/types.ts:1:18                                      
+WithdrawalRequestItem            interface  src/hooks/api/withdrawal/types.ts:22:18                                     
+UsePopUpState                    type       src/hooks/usePopUp.tsx:13:13                                                
+UsePopUpReturn                   interface  src/hooks/usePopUp.tsx:20:18                                                
+FileRoutesByFullPath             interface  src/routeTree.gen.ts:820:18                                                 
+FileRoutesByTo                   interface  src/routeTree.gen.ts:936:18                                                 
+FileRoutesById                   interface  src/routeTree.gen.ts:1039:18                                                
+FileRouteTypes                   interface  src/routeTree.gen.ts:1159:18                                                
+RootRouteChildren                interface  src/routeTree.gen.ts:1500:18                                                
+UpdateRequestType                type       src/types/update.ts:1:13                                                    
+ChangeData                       type       src/types/update.ts:6:13                                                    
+Unused exported enum members (3)
+AMBER                    COLOR_PALETTE  src/consts/color.ts:12:5  
+PermissionBoundaryError  ApiErrorTypes  src/hooks/api/types.ts:3:5
+CustomForbiddenError     ApiErrorTypes  src/hooks/api/types.ts:7:5
+Duplicate exports (4)
+CandidateListPage|default            src/features/projects/project-candidates/index.tsx  
+TeamFundPage|default                 src/features/team-fund-distribution/TeamFundPage.tsx
+MyWalletPage|default                 src/features/wallet/index.tsx                       
+getReportStatusBadge|getStatusBadge  src/helpers/report.ts                               
+Configuration hints (1)
+. (root)      Create knip.json configuration file, and add entry and/or refine project files (45 unused files)

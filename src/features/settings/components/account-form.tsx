@@ -33,13 +33,13 @@ export function AccountForm() {
         if (userId) refetch();
     }, [userId, refetch]);
 
-    if (isLoading) {
-        return <p className="text-center py-6">Đang tải dữ liệu người dùng...</p>;
-    }
-
     const form = useForm({
         defaultValues: {},
     });
+
+    if (isLoading) {
+        return <p className="text-center py-6">Đang tải dữ liệu người dùng...</p>;
+    }
 
 
     return (

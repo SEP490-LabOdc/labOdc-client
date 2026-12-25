@@ -1,0 +1,6 @@
+# 10-hookform-resolvers7
+packages: @hookform/resolvers@7
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)

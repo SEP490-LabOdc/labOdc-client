@@ -1,0 +1,8 @@
+# 02-vite8
+packages: vite@8 @vitejs/plugin-react@6
+install exit: 1
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error Could not resolve dependency:
+npm error Conflicting peer dependency: vite@8.4.6
+npm error   peer vite@"^8.0.0" from @vitejs/plugin-react@6.4.0

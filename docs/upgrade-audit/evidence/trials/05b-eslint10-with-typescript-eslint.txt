@@ -1,0 +1,19 @@
+# 05b-eslint10-with-typescript-eslint
+packages: eslint@10 @eslint/js@10 globals@17 eslint-plugin-react-hooks@7 eslint-plugin-react-refresh@0.5
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+large chunk: dist/assets/index-0-0-1-B7s4YuCj.js                       679.79 kB │ gzip: 213.05 kB
+eslint exit: 2  
+Oops! Something went wrong! :(
+ESLint: 10.17.0
+A config object has a "plugins" key defined as an array of strings. It looks something like this:
+    {
+        "plugins": ["react-hooks"]
+    }
+Flat config requires "plugins" to be an object, like this:
+    {
+        plugins: {
+            react-hooks: pluginObject
+        }
+    }

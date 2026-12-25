@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
+import { useQueryClient } from '@tanstack/react-query'
 import {
   ChevronsUpDown,
   Palette,
@@ -41,6 +42,7 @@ const getRoleBasePath = (role: string): string => {
 export function NavUser() {
   const logout = useAuthStore(state => state.logout)
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const { isMobile } = useSidebar()
 
   const { user } = useUser()
@@ -48,6 +50,8 @@ export function NavUser() {
   const handleLogout = async () => {
     logout()
     await navigate({ to: '/sign-in' })
+    // After navigating, so no mounted component refetches what is being removed
+    queryClient.clear()
     toast.success('Đăng xuất thành công!')
   }
 

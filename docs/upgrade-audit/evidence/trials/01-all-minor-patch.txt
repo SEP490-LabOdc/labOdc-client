@@ -1,0 +1,8 @@
+# 01-all-minor-patch
+packages: update
+install exit: 0
+tsc exit: 2, errors: 2
+src/features/admin/dashboard/index.tsx(190,45): error TS2322: Type '(value: number | undefined) => [string, string]' is not assignable to type 'Formatter<ValueType, NameType> & ((value: ValueType, nam
+src/features/admin/dashboard/index.tsx(217,45): error TS2322: Type '(value: number | undefined) => [string, string]' is not assignable to type 'Formatter<ValueType, NameType> & ((value: ValueType, nam
+vite build exit: 0
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)

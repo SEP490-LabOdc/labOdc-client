@@ -1,0 +1,5 @@
+noUncheckedIndexedAccess: 17 errors
+exactOptionalPropertyTypes: 46 errors
+noImplicitReturns: 6 errors
+noImplicitOverride: 0 errors
+noPropertyAccessFromIndexSignature: 55 errors

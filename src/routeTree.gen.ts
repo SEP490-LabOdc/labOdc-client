@@ -9,127 +9,134 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VerifyOtpRouteRouteImport } from './routes/verify-otp/route'
-import { Route as CompanyRouteRouteImport } from './routes/company/route'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as publicRouteRouteImport } from './routes/(public)/route'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
-import { Route as CompanyIndexRouteImport } from './routes/company/index'
-import { Route as CompanyRegisterIndexRouteImport } from './routes/company-register/index'
-import { Route as CompanyRegisterSuccessIndexRouteImport } from './routes/company-register-success/index'
-import { Route as publicIndexRouteImport } from './routes/(public)/index'
-import { Route as errors503RouteImport } from './routes/(errors)/503'
-import { Route as errors500RouteImport } from './routes/(errors)/500'
-import { Route as errors404RouteImport } from './routes/(errors)/404'
-import { Route as errors403RouteImport } from './routes/(errors)/403'
+import { Route as publicRouteRouteImport } from './routes/(public)/route'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as CompanyRouteRouteImport } from './routes/company/route'
+import { Route as VerifyOtpRouteRouteImport } from './routes/verify-otp/route'
 import { Route as errors401RouteImport } from './routes/(errors)/401'
-import { Route as CompanyRegisterUpdateRouteRouteImport } from './routes/company-register/update/route'
-import { Route as AuthenticatedTalentRouteRouteImport } from './routes/_authenticated/talent/route'
-import { Route as AuthenticatedMentorRouteRouteImport } from './routes/_authenticated/mentor/route'
-import { Route as AuthenticatedLabAdminRouteRouteImport } from './routes/_authenticated/lab-admin/route'
-import { Route as AuthenticatedCompanyManageRouteRouteImport } from './routes/_authenticated/company-manage/route'
-import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as errors403RouteImport } from './routes/(errors)/403'
+import { Route as errors404RouteImport } from './routes/(errors)/404'
+import { Route as errors500RouteImport } from './routes/(errors)/500'
+import { Route as errors503RouteImport } from './routes/(errors)/503'
+import { Route as publicIndexRouteImport } from './routes/(public)/index'
 import { Route as publicCompaniesRouteRouteImport } from './routes/(public)/companies/route'
-import { Route as AuthenticatedTalentIndexRouteImport } from './routes/_authenticated/talent/index'
-import { Route as AuthenticatedMentorIndexRouteImport } from './routes/_authenticated/mentor/index'
-import { Route as AuthenticatedLabAdminIndexRouteImport } from './routes/_authenticated/lab-admin/index'
-import { Route as AuthenticatedCompanyManageIndexRouteImport } from './routes/_authenticated/company-manage/index'
-import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as publicTermsAndPrivacyIndexRouteImport } from './routes/(public)/terms-and-privacy/index'
-import { Route as publicProjectsIndexRouteImport } from './routes/(public)/projects/index'
-import { Route as publicCompaniesIndexRouteImport } from './routes/(public)/companies/index'
-import { Route as authSignInIndexRouteImport } from './routes/(auth)/sign-in/index'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedCompanyManageRouteRouteImport } from './routes/_authenticated/company-manage/route'
+import { Route as AuthenticatedLabAdminRouteRouteImport } from './routes/_authenticated/lab-admin/route'
+import { Route as AuthenticatedMentorRouteRouteImport } from './routes/_authenticated/mentor/route'
+import { Route as AuthenticatedTalentRouteRouteImport } from './routes/_authenticated/talent/route'
+import { Route as CompanyRegisterSuccessIndexRouteImport } from './routes/company-register-success/index'
+import { Route as CompanyRegisterIndexRouteImport } from './routes/company-register/index'
+import { Route as CompanyRegisterUpdateRouteRouteImport } from './routes/company-register/update/route'
+import { Route as CompanyIndexRouteImport } from './routes/company/index'
 import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index'
+import { Route as authSignInIndexRouteImport } from './routes/(auth)/sign-in/index'
+import { Route as publicCompaniesIndexRouteImport } from './routes/(public)/companies/index'
 import { Route as publicCompaniesCompanyIdRouteImport } from './routes/(public)/companies/$companyId'
-import { Route as AuthenticatedTalentSettingsRouteRouteImport } from './routes/_authenticated/talent/settings/route'
-import { Route as AuthenticatedMentorSettingsRouteRouteImport } from './routes/_authenticated/mentor/settings/route'
-import { Route as AuthenticatedMentorProjectsRouteRouteImport } from './routes/_authenticated/mentor/projects/route'
-import { Route as AuthenticatedLabAdminSettingsRouteRouteImport } from './routes/_authenticated/lab-admin/settings/route'
-import { Route as AuthenticatedCompanyManageSettingsRouteRouteImport } from './routes/_authenticated/company-manage/settings/route'
+import { Route as publicProjectsIndexRouteImport } from './routes/(public)/projects/index'
+import { Route as publicTermsAndPrivacyIndexRouteImport } from './routes/(public)/terms-and-privacy/index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminSettingsRouteRouteImport } from './routes/_authenticated/admin/settings/route'
-import { Route as AuthenticatedTalentWalletIndexRouteImport } from './routes/_authenticated/talent/wallet/index'
-import { Route as AuthenticatedTalentTeamFundDistributionIndexRouteImport } from './routes/_authenticated/talent/team-fund-distribution/index'
-import { Route as AuthenticatedTalentSettingsIndexRouteImport } from './routes/_authenticated/talent/settings/index'
-import { Route as AuthenticatedTalentProjectsIndexRouteImport } from './routes/_authenticated/talent/projects/index'
-import { Route as AuthenticatedTalentMyTransactionsIndexRouteImport } from './routes/_authenticated/talent/my-transactions/index'
-import { Route as AuthenticatedTalentMyApplicationsIndexRouteImport } from './routes/_authenticated/talent/my-applications/index'
-import { Route as AuthenticatedMentorWalletIndexRouteImport } from './routes/_authenticated/mentor/wallet/index'
-import { Route as AuthenticatedMentorTeamFundDistributionIndexRouteImport } from './routes/_authenticated/mentor/team-fund-distribution/index'
-import { Route as AuthenticatedMentorSettingsIndexRouteImport } from './routes/_authenticated/mentor/settings/index'
-import { Route as AuthenticatedMentorProjectsIndexRouteImport } from './routes/_authenticated/mentor/projects/index'
-import { Route as AuthenticatedMentorMyTransactionsIndexRouteImport } from './routes/_authenticated/mentor/my-transactions/index'
-import { Route as AuthenticatedLabAdminUsersIndexRouteImport } from './routes/_authenticated/lab-admin/users/index'
-import { Route as AuthenticatedLabAdminTemplatesIndexRouteImport } from './routes/_authenticated/lab-admin/templates/index'
-import { Route as AuthenticatedLabAdminSkillsIndexRouteImport } from './routes/_authenticated/lab-admin/skills/index'
-import { Route as AuthenticatedLabAdminSettingsIndexRouteImport } from './routes/_authenticated/lab-admin/settings/index'
-import { Route as AuthenticatedLabAdminRequestsIndexRouteImport } from './routes/_authenticated/lab-admin/requests/index'
-import { Route as AuthenticatedLabAdminReportsIndexRouteImport } from './routes/_authenticated/lab-admin/reports/index'
-import { Route as AuthenticatedLabAdminProjectsIndexRouteImport } from './routes/_authenticated/lab-admin/projects/index'
-import { Route as AuthenticatedLabAdminCompaniesIndexRouteImport } from './routes/_authenticated/lab-admin/companies/index'
-import { Route as AuthenticatedCompanyManageWalletIndexRouteImport } from './routes/_authenticated/company-manage/wallet/index'
-import { Route as AuthenticatedCompanyManageSettingsIndexRouteImport } from './routes/_authenticated/company-manage/settings/index'
-import { Route as AuthenticatedCompanyManageProjectsIndexRouteImport } from './routes/_authenticated/company-manage/projects/index'
-import { Route as AuthenticatedCompanyManageMyTransactionsIndexRouteImport } from './routes/_authenticated/company-manage/my-transactions/index'
-import { Route as AuthenticatedAdminWithdrawalIndexRouteImport } from './routes/_authenticated/admin/withdrawal/index'
-import { Route as AuthenticatedAdminUsersIndexRouteImport } from './routes/_authenticated/admin/users/index'
-import { Route as AuthenticatedAdminSystemConfigIndexRouteImport } from './routes/_authenticated/admin/system-config/index'
-import { Route as AuthenticatedAdminSkillsIndexRouteImport } from './routes/_authenticated/admin/skills/index'
-import { Route as AuthenticatedAdminSettingsIndexRouteImport } from './routes/_authenticated/admin/settings/index'
-import { Route as AuthenticatedAdminReportsIndexRouteImport } from './routes/_authenticated/admin/reports/index'
-import { Route as AuthenticatedAdminProjectsIndexRouteImport } from './routes/_authenticated/admin/projects/index'
+import { Route as AuthenticatedCompanyManageIndexRouteImport } from './routes/_authenticated/company-manage/index'
+import { Route as AuthenticatedCompanyManageSettingsRouteRouteImport } from './routes/_authenticated/company-manage/settings/route'
+import { Route as AuthenticatedLabAdminIndexRouteImport } from './routes/_authenticated/lab-admin/index'
+import { Route as AuthenticatedLabAdminSettingsRouteRouteImport } from './routes/_authenticated/lab-admin/settings/route'
+import { Route as AuthenticatedMentorIndexRouteImport } from './routes/_authenticated/mentor/index'
+import { Route as AuthenticatedMentorProjectsRouteRouteImport } from './routes/_authenticated/mentor/projects/route'
+import { Route as AuthenticatedMentorSettingsRouteRouteImport } from './routes/_authenticated/mentor/settings/route'
+import { Route as AuthenticatedTalentIndexRouteImport } from './routes/_authenticated/talent/index'
+import { Route as AuthenticatedTalentSettingsRouteRouteImport } from './routes/_authenticated/talent/settings/route'
 import { Route as AuthenticatedAdminCompanyChecklistConfigIndexRouteImport } from './routes/_authenticated/admin/company-checklist-config/index'
-import { Route as AuthenticatedTalentSettingsAppearanceRouteImport } from './routes/_authenticated/talent/settings/appearance'
-import { Route as AuthenticatedTalentSettingsAccountRouteImport } from './routes/_authenticated/talent/settings/account'
-import { Route as AuthenticatedMentorSettingsAppearanceRouteImport } from './routes/_authenticated/mentor/settings/appearance'
-import { Route as AuthenticatedMentorSettingsAccountRouteImport } from './routes/_authenticated/mentor/settings/account'
-import { Route as AuthenticatedLabAdminSettingsAppearanceRouteImport } from './routes/_authenticated/lab-admin/settings/appearance'
-import { Route as AuthenticatedLabAdminSettingsAccountRouteImport } from './routes/_authenticated/lab-admin/settings/account'
-import { Route as AuthenticatedCompanyManageSettingsAppearanceRouteImport } from './routes/_authenticated/company-manage/settings/appearance'
-import { Route as AuthenticatedCompanyManageSettingsAccountRouteImport } from './routes/_authenticated/company-manage/settings/account'
-import { Route as AuthenticatedAdminSettingsAppearanceRouteImport } from './routes/_authenticated/admin/settings/appearance'
+import { Route as AuthenticatedAdminProjectsIndexRouteImport } from './routes/_authenticated/admin/projects/index'
+import { Route as AuthenticatedAdminReportsIndexRouteImport } from './routes/_authenticated/admin/reports/index'
+import { Route as AuthenticatedAdminSettingsIndexRouteImport } from './routes/_authenticated/admin/settings/index'
 import { Route as AuthenticatedAdminSettingsAccountRouteImport } from './routes/_authenticated/admin/settings/account'
-import { Route as AuthenticatedTalentProjectsProjectIdIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/index'
-import { Route as AuthenticatedMentorProjectsProjectIdIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/index'
-import { Route as AuthenticatedLabAdminUsersUserIdIndexRouteImport } from './routes/_authenticated/lab-admin/users/$userId/index'
-import { Route as AuthenticatedLabAdminRequestsRequestIdIndexRouteImport } from './routes/_authenticated/lab-admin/requests/$requestId/index'
-import { Route as AuthenticatedLabAdminProjectsProjectIdIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/index'
-import { Route as AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport } from './routes/_authenticated/lab-admin/companies/$companyId/index'
-import { Route as AuthenticatedCompanyManageProjectsCreateIndexRouteImport } from './routes/_authenticated/company-manage/projects/create/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/index'
-import { Route as AuthenticatedAdminUsersCreateIndexRouteImport } from './routes/_authenticated/admin/users/create/index'
-import { Route as AuthenticatedAdminUsersUserIdIndexRouteImport } from './routes/_authenticated/admin/users/$userId/index'
+import { Route as AuthenticatedAdminSettingsAppearanceRouteImport } from './routes/_authenticated/admin/settings/appearance'
+import { Route as AuthenticatedAdminSkillsIndexRouteImport } from './routes/_authenticated/admin/skills/index'
+import { Route as AuthenticatedAdminSystemConfigIndexRouteImport } from './routes/_authenticated/admin/system-config/index'
+import { Route as AuthenticatedAdminUsersIndexRouteImport } from './routes/_authenticated/admin/users/index'
+import { Route as AuthenticatedAdminWithdrawalIndexRouteImport } from './routes/_authenticated/admin/withdrawal/index'
+import { Route as AuthenticatedCompanyManageMyTransactionsIndexRouteImport } from './routes/_authenticated/company-manage/my-transactions/index'
+import { Route as AuthenticatedCompanyManageProjectsIndexRouteImport } from './routes/_authenticated/company-manage/projects/index'
+import { Route as AuthenticatedCompanyManageSettingsIndexRouteImport } from './routes/_authenticated/company-manage/settings/index'
+import { Route as AuthenticatedCompanyManageSettingsAccountRouteImport } from './routes/_authenticated/company-manage/settings/account'
+import { Route as AuthenticatedCompanyManageSettingsAppearanceRouteImport } from './routes/_authenticated/company-manage/settings/appearance'
+import { Route as AuthenticatedCompanyManageWalletIndexRouteImport } from './routes/_authenticated/company-manage/wallet/index'
+import { Route as AuthenticatedLabAdminCompaniesIndexRouteImport } from './routes/_authenticated/lab-admin/companies/index'
+import { Route as AuthenticatedLabAdminProjectsIndexRouteImport } from './routes/_authenticated/lab-admin/projects/index'
+import { Route as AuthenticatedLabAdminReportsIndexRouteImport } from './routes/_authenticated/lab-admin/reports/index'
+import { Route as AuthenticatedLabAdminRequestsIndexRouteImport } from './routes/_authenticated/lab-admin/requests/index'
+import { Route as AuthenticatedLabAdminSettingsIndexRouteImport } from './routes/_authenticated/lab-admin/settings/index'
+import { Route as AuthenticatedLabAdminSettingsAccountRouteImport } from './routes/_authenticated/lab-admin/settings/account'
+import { Route as AuthenticatedLabAdminSettingsAppearanceRouteImport } from './routes/_authenticated/lab-admin/settings/appearance'
+import { Route as AuthenticatedLabAdminSkillsIndexRouteImport } from './routes/_authenticated/lab-admin/skills/index'
+import { Route as AuthenticatedLabAdminTemplatesIndexRouteImport } from './routes/_authenticated/lab-admin/templates/index'
+import { Route as AuthenticatedLabAdminUsersIndexRouteImport } from './routes/_authenticated/lab-admin/users/index'
+import { Route as AuthenticatedMentorMyTransactionsIndexRouteImport } from './routes/_authenticated/mentor/my-transactions/index'
+import { Route as AuthenticatedMentorProjectsIndexRouteImport } from './routes/_authenticated/mentor/projects/index'
+import { Route as AuthenticatedMentorSettingsIndexRouteImport } from './routes/_authenticated/mentor/settings/index'
+import { Route as AuthenticatedMentorSettingsAccountRouteImport } from './routes/_authenticated/mentor/settings/account'
+import { Route as AuthenticatedMentorSettingsAppearanceRouteImport } from './routes/_authenticated/mentor/settings/appearance'
+import { Route as AuthenticatedMentorTeamFundDistributionIndexRouteImport } from './routes/_authenticated/mentor/team-fund-distribution/index'
+import { Route as AuthenticatedMentorWalletIndexRouteImport } from './routes/_authenticated/mentor/wallet/index'
+import { Route as AuthenticatedTalentMyApplicationsIndexRouteImport } from './routes/_authenticated/talent/my-applications/index'
+import { Route as AuthenticatedTalentMyTransactionsIndexRouteImport } from './routes/_authenticated/talent/my-transactions/index'
+import { Route as AuthenticatedTalentProjectsIndexRouteImport } from './routes/_authenticated/talent/projects/index'
+import { Route as AuthenticatedTalentSettingsIndexRouteImport } from './routes/_authenticated/talent/settings/index'
+import { Route as AuthenticatedTalentSettingsAccountRouteImport } from './routes/_authenticated/talent/settings/account'
+import { Route as AuthenticatedTalentSettingsAppearanceRouteImport } from './routes/_authenticated/talent/settings/appearance'
+import { Route as AuthenticatedTalentTeamFundDistributionIndexRouteImport } from './routes/_authenticated/talent/team-fund-distribution/index'
+import { Route as AuthenticatedTalentWalletIndexRouteImport } from './routes/_authenticated/talent/wallet/index'
 import { Route as AuthenticatedAdminProjectsProjectIdIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/index'
-import { Route as AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/templates/index'
-import { Route as AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/members/index'
-import { Route as AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/financials/index'
-import { Route as AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/candidates/index'
-import { Route as AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/$milestoneId/index'
-import { Route as AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/templates/index'
-import { Route as AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/members/index'
-import { Route as AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/financials/index'
-import { Route as AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/candidates/index'
-import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/index'
-import { Route as AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/templates/index'
-import { Route as AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/members/index'
-import { Route as AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/templates/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/members/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/financials/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/edit/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/$milestoneId/index'
-import { Route as AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/templates/index'
-import { Route as AuthenticatedAdminProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/members/index'
+import { Route as AuthenticatedAdminUsersUserIdIndexRouteImport } from './routes/_authenticated/admin/users/$userId/index'
+import { Route as AuthenticatedAdminUsersCreateIndexRouteImport } from './routes/_authenticated/admin/users/create/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/index'
+import { Route as AuthenticatedCompanyManageProjectsCreateIndexRouteImport } from './routes/_authenticated/company-manage/projects/create/index'
+import { Route as AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport } from './routes/_authenticated/lab-admin/companies/$companyId/index'
+import { Route as AuthenticatedLabAdminProjectsProjectIdIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/index'
+import { Route as AuthenticatedLabAdminRequestsRequestIdIndexRouteImport } from './routes/_authenticated/lab-admin/requests/$requestId/index'
+import { Route as AuthenticatedLabAdminUsersUserIdIndexRouteImport } from './routes/_authenticated/lab-admin/users/$userId/index'
+import { Route as AuthenticatedMentorProjectsProjectIdIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/index'
+import { Route as AuthenticatedTalentProjectsProjectIdIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/index'
 import { Route as AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/$milestoneId/index'
-import { Route as AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/$milestoneId/members/index'
-import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/update/index'
-import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/members/index'
-import { Route as AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/index'
-import { Route as AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/$milestoneId/members/index'
+import { Route as AuthenticatedAdminProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/members/index'
+import { Route as AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/templates/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/$milestoneId/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/edit/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/financials/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/members/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/templates/index'
+import { Route as AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/index'
+import { Route as AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/members/index'
+import { Route as AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/templates/index'
+import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/index'
+import { Route as AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/candidates/index'
+import { Route as AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/financials/index'
+import { Route as AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/members/index'
+import { Route as AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/templates/index'
+import { Route as AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/$milestoneId/index'
+import { Route as AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/candidates/index'
+import { Route as AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/financials/index'
+import { Route as AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/members/index'
+import { Route as AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/templates/index'
 import { Route as AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/admin/projects/$projectId/$milestoneId/members/index'
+import { Route as AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/company-manage/projects/$projectId/$milestoneId/members/index'
+import { Route as AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/index'
+import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/members/index'
+import { Route as AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport } from './routes/_authenticated/mentor/projects/$projectId/$milestoneId/update/index'
+import { Route as AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport } from './routes/_authenticated/talent/projects/$projectId/$milestoneId/members/index'
 
-const VerifyOtpRouteRoute = VerifyOtpRouteRouteImport.update({
-  id: '/verify-otp',
-  path: '/verify-otp',
+const authRouteRoute = authRouteRouteImport.update({
+  id: '/(auth)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const publicRouteRoute = publicRouteRouteImport.update({
+  id: '/(public)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyRouteRoute = CompanyRouteRouteImport.update({
@@ -137,57 +144,9 @@ const CompanyRouteRoute = CompanyRouteRouteImport.update({
   path: '/company',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicRouteRoute = publicRouteRouteImport.update({
-  id: '/(public)',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authRouteRoute = authRouteRouteImport.update({
-  id: '/(auth)',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanyIndexRoute = CompanyIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => CompanyRouteRoute,
-} as any)
-const CompanyRegisterIndexRoute = CompanyRegisterIndexRouteImport.update({
-  id: '/company-register/',
-  path: '/company-register/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanyRegisterSuccessIndexRoute =
-  CompanyRegisterSuccessIndexRouteImport.update({
-    id: '/company-register-success/',
-    path: '/company-register-success/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const publicIndexRoute = publicIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => publicRouteRoute,
-} as any)
-const errors503Route = errors503RouteImport.update({
-  id: '/(errors)/503',
-  path: '/503',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors500Route = errors500RouteImport.update({
-  id: '/(errors)/500',
-  path: '/500',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors404Route = errors404RouteImport.update({
-  id: '/(errors)/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors403Route = errors403RouteImport.update({
-  id: '/(errors)/403',
-  path: '/403',
+const VerifyOtpRouteRoute = VerifyOtpRouteRouteImport.update({
+  id: '/verify-otp',
+  path: '/verify-otp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const errors401Route = errors401RouteImport.update({
@@ -195,22 +154,45 @@ const errors401Route = errors401RouteImport.update({
   path: '/401',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompanyRegisterUpdateRouteRoute =
-  CompanyRegisterUpdateRouteRouteImport.update({
-    id: '/company-register/update',
-    path: '/company-register/update',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedTalentRouteRoute =
-  AuthenticatedTalentRouteRouteImport.update({
-    id: '/talent',
-    path: '/talent',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedMentorRouteRoute =
-  AuthenticatedMentorRouteRouteImport.update({
-    id: '/mentor',
-    path: '/mentor',
+const errors403Route = errors403RouteImport.update({
+  id: '/(errors)/403',
+  path: '/403',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors404Route = errors404RouteImport.update({
+  id: '/(errors)/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors500Route = errors500RouteImport.update({
+  id: '/(errors)/500',
+  path: '/500',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors503Route = errors503RouteImport.update({
+  id: '/(errors)/503',
+  path: '/503',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const publicIndexRoute = publicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => publicRouteRoute,
+} as any)
+const publicCompaniesRouteRoute = publicCompaniesRouteRouteImport.update({
+  id: '/companies',
+  path: '/companies',
+  getParentRoute: () => publicRouteRoute,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCompanyManageRouteRoute =
+  AuthenticatedCompanyManageRouteRouteImport.update({
+    id: '/company-manage',
+    path: '/company-manage',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedLabAdminRouteRoute =
@@ -219,76 +201,54 @@ const AuthenticatedLabAdminRouteRoute =
     path: '/lab-admin',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedCompanyManageRouteRoute =
-  AuthenticatedCompanyManageRouteRouteImport.update({
-    id: '/company-manage',
-    path: '/company-manage',
+const AuthenticatedMentorRouteRoute =
+  AuthenticatedMentorRouteRouteImport.update({
+    id: '/mentor',
+    path: '/mentor',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const AuthenticatedTalentRouteRoute =
+  AuthenticatedTalentRouteRouteImport.update({
+    id: '/talent',
+    path: '/talent',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const CompanyRegisterSuccessIndexRoute =
+  CompanyRegisterSuccessIndexRouteImport.update({
+    id: '/company-register-success/',
+    path: '/company-register-success/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CompanyRegisterIndexRoute = CompanyRegisterIndexRouteImport.update({
+  id: '/company-register/',
+  path: '/company-register/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const publicCompaniesRouteRoute = publicCompaniesRouteRouteImport.update({
-  id: '/companies',
-  path: '/companies',
-  getParentRoute: () => publicRouteRoute,
-} as any)
-const AuthenticatedTalentIndexRoute =
-  AuthenticatedTalentIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
+const CompanyRegisterUpdateRouteRoute =
+  CompanyRegisterUpdateRouteRouteImport.update({
+    id: '/company-register/update',
+    path: '/company-register/update',
+    getParentRoute: () => rootRouteImport,
   } as any)
-const AuthenticatedMentorIndexRoute =
-  AuthenticatedMentorIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedMentorRouteRoute,
-  } as any)
-const AuthenticatedLabAdminIndexRoute =
-  AuthenticatedLabAdminIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageIndexRoute =
-  AuthenticatedCompanyManageIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+const CompanyIndexRoute = CompanyIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
+  getParentRoute: () => CompanyRouteRoute,
 } as any)
-const publicTermsAndPrivacyIndexRoute =
-  publicTermsAndPrivacyIndexRouteImport.update({
-    id: '/terms-and-privacy/',
-    path: '/terms-and-privacy/',
-    getParentRoute: () => publicRouteRoute,
-  } as any)
-const publicProjectsIndexRoute = publicProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => publicRouteRoute,
-} as any)
-const publicCompaniesIndexRoute = publicCompaniesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => publicCompaniesRouteRoute,
+const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
+  id: '/forgot-password/',
+  path: '/forgot-password/',
+  getParentRoute: () => authRouteRoute,
 } as any)
 const authSignInIndexRoute = authSignInIndexRouteImport.update({
   id: '/sign-in/',
   path: '/sign-in/',
   getParentRoute: () => authRouteRoute,
 } as any)
-const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
-  id: '/forgot-password/',
-  path: '/forgot-password/',
-  getParentRoute: () => authRouteRoute,
+const publicCompaniesIndexRoute = publicCompaniesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => publicCompaniesRouteRoute,
 } as any)
 const publicCompaniesCompanyIdRoute =
   publicCompaniesCompanyIdRouteImport.update({
@@ -296,16 +256,56 @@ const publicCompaniesCompanyIdRoute =
     path: '/$companyId',
     getParentRoute: () => publicCompaniesRouteRoute,
   } as any)
-const AuthenticatedTalentSettingsRouteRoute =
-  AuthenticatedTalentSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
+const publicProjectsIndexRoute = publicProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => publicRouteRoute,
+} as any)
+const publicTermsAndPrivacyIndexRoute =
+  publicTermsAndPrivacyIndexRouteImport.update({
+    id: '/terms-and-privacy/',
+    path: '/terms-and-privacy/',
+    getParentRoute: () => publicRouteRoute,
   } as any)
-const AuthenticatedMentorSettingsRouteRoute =
-  AuthenticatedMentorSettingsRouteRouteImport.update({
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminSettingsRouteRoute =
+  AuthenticatedAdminSettingsRouteRouteImport.update({
     id: '/settings',
     path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageIndexRoute =
+  AuthenticatedCompanyManageIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageSettingsRouteRoute =
+  AuthenticatedCompanyManageSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedLabAdminIndexRoute =
+  AuthenticatedLabAdminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminSettingsRouteRoute =
+  AuthenticatedLabAdminSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedMentorIndexRoute =
+  AuthenticatedMentorIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthenticatedMentorRouteRoute,
   } as any)
 const AuthenticatedMentorProjectsRouteRoute =
@@ -314,196 +314,28 @@ const AuthenticatedMentorProjectsRouteRoute =
     path: '/projects',
     getParentRoute: () => AuthenticatedMentorRouteRoute,
   } as any)
-const AuthenticatedLabAdminSettingsRouteRoute =
-  AuthenticatedLabAdminSettingsRouteRouteImport.update({
+const AuthenticatedMentorSettingsRouteRoute =
+  AuthenticatedMentorSettingsRouteRouteImport.update({
     id: '/settings',
     path: '/settings',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+    getParentRoute: () => AuthenticatedMentorRouteRoute,
   } as any)
-const AuthenticatedCompanyManageSettingsRouteRoute =
-  AuthenticatedCompanyManageSettingsRouteRouteImport.update({
+const AuthenticatedTalentIndexRoute =
+  AuthenticatedTalentIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentSettingsRouteRoute =
+  AuthenticatedTalentSettingsRouteRouteImport.update({
     id: '/settings',
     path: '/settings',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedAdminSettingsRouteRoute =
-  AuthenticatedAdminSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedTalentWalletIndexRoute =
-  AuthenticatedTalentWalletIndexRouteImport.update({
-    id: '/wallet/',
-    path: '/wallet/',
     getParentRoute: () => AuthenticatedTalentRouteRoute,
   } as any)
-const AuthenticatedTalentTeamFundDistributionIndexRoute =
-  AuthenticatedTalentTeamFundDistributionIndexRouteImport.update({
-    id: '/team-fund-distribution/',
-    path: '/team-fund-distribution/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentSettingsIndexRoute =
-  AuthenticatedTalentSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
-  } as any)
-const AuthenticatedTalentProjectsIndexRoute =
-  AuthenticatedTalentProjectsIndexRouteImport.update({
-    id: '/projects/',
-    path: '/projects/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentMyTransactionsIndexRoute =
-  AuthenticatedTalentMyTransactionsIndexRouteImport.update({
-    id: '/my-transactions/',
-    path: '/my-transactions/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentMyApplicationsIndexRoute =
-  AuthenticatedTalentMyApplicationsIndexRouteImport.update({
-    id: '/my-applications/',
-    path: '/my-applications/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedMentorWalletIndexRoute =
-  AuthenticatedMentorWalletIndexRouteImport.update({
-    id: '/wallet/',
-    path: '/wallet/',
-    getParentRoute: () => AuthenticatedMentorRouteRoute,
-  } as any)
-const AuthenticatedMentorTeamFundDistributionIndexRoute =
-  AuthenticatedMentorTeamFundDistributionIndexRouteImport.update({
-    id: '/team-fund-distribution/',
-    path: '/team-fund-distribution/',
-    getParentRoute: () => AuthenticatedMentorRouteRoute,
-  } as any)
-const AuthenticatedMentorSettingsIndexRoute =
-  AuthenticatedMentorSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsIndexRoute =
-  AuthenticatedMentorProjectsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorMyTransactionsIndexRoute =
-  AuthenticatedMentorMyTransactionsIndexRouteImport.update({
-    id: '/my-transactions/',
-    path: '/my-transactions/',
-    getParentRoute: () => AuthenticatedMentorRouteRoute,
-  } as any)
-const AuthenticatedLabAdminUsersIndexRoute =
-  AuthenticatedLabAdminUsersIndexRouteImport.update({
-    id: '/users/',
-    path: '/users/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminTemplatesIndexRoute =
-  AuthenticatedLabAdminTemplatesIndexRouteImport.update({
-    id: '/templates/',
-    path: '/templates/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminSkillsIndexRoute =
-  AuthenticatedLabAdminSkillsIndexRouteImport.update({
-    id: '/skills/',
-    path: '/skills/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminSettingsIndexRoute =
-  AuthenticatedLabAdminSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
-  } as any)
-const AuthenticatedLabAdminRequestsIndexRoute =
-  AuthenticatedLabAdminRequestsIndexRouteImport.update({
-    id: '/requests/',
-    path: '/requests/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminReportsIndexRoute =
-  AuthenticatedLabAdminReportsIndexRouteImport.update({
-    id: '/reports/',
-    path: '/reports/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminProjectsIndexRoute =
-  AuthenticatedLabAdminProjectsIndexRouteImport.update({
-    id: '/projects/',
-    path: '/projects/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminCompaniesIndexRoute =
-  AuthenticatedLabAdminCompaniesIndexRouteImport.update({
-    id: '/companies/',
-    path: '/companies/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageWalletIndexRoute =
-  AuthenticatedCompanyManageWalletIndexRouteImport.update({
-    id: '/wallet/',
-    path: '/wallet/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageSettingsIndexRoute =
-  AuthenticatedCompanyManageSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsIndexRoute =
-  AuthenticatedCompanyManageProjectsIndexRouteImport.update({
-    id: '/projects/',
-    path: '/projects/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageMyTransactionsIndexRoute =
-  AuthenticatedCompanyManageMyTransactionsIndexRouteImport.update({
-    id: '/my-transactions/',
-    path: '/my-transactions/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedAdminWithdrawalIndexRoute =
-  AuthenticatedAdminWithdrawalIndexRouteImport.update({
-    id: '/withdrawal/',
-    path: '/withdrawal/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminUsersIndexRoute =
-  AuthenticatedAdminUsersIndexRouteImport.update({
-    id: '/users/',
-    path: '/users/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminSystemConfigIndexRoute =
-  AuthenticatedAdminSystemConfigIndexRouteImport.update({
-    id: '/system-config/',
-    path: '/system-config/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminSkillsIndexRoute =
-  AuthenticatedAdminSkillsIndexRouteImport.update({
-    id: '/skills/',
-    path: '/skills/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminSettingsIndexRoute =
-  AuthenticatedAdminSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedAdminSettingsRouteRoute,
-  } as any)
-const AuthenticatedAdminReportsIndexRoute =
-  AuthenticatedAdminReportsIndexRouteImport.update({
-    id: '/reports/',
-    path: '/reports/',
+const AuthenticatedAdminCompanyChecklistConfigIndexRoute =
+  AuthenticatedAdminCompanyChecklistConfigIndexRouteImport.update({
+    id: '/company-checklist-config/',
+    path: '/company-checklist-config/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminProjectsIndexRoute =
@@ -512,64 +344,16 @@ const AuthenticatedAdminProjectsIndexRoute =
     path: '/projects/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminCompanyChecklistConfigIndexRoute =
-  AuthenticatedAdminCompanyChecklistConfigIndexRouteImport.update({
-    id: '/company-checklist-config/',
-    path: '/company-checklist-config/',
+const AuthenticatedAdminReportsIndexRoute =
+  AuthenticatedAdminReportsIndexRouteImport.update({
+    id: '/reports/',
+    path: '/reports/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedTalentSettingsAppearanceRoute =
-  AuthenticatedTalentSettingsAppearanceRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
-    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
-  } as any)
-const AuthenticatedTalentSettingsAccountRoute =
-  AuthenticatedTalentSettingsAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
-  } as any)
-const AuthenticatedMentorSettingsAppearanceRoute =
-  AuthenticatedMentorSettingsAppearanceRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
-    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
-  } as any)
-const AuthenticatedMentorSettingsAccountRoute =
-  AuthenticatedMentorSettingsAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
-  } as any)
-const AuthenticatedLabAdminSettingsAppearanceRoute =
-  AuthenticatedLabAdminSettingsAppearanceRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
-    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
-  } as any)
-const AuthenticatedLabAdminSettingsAccountRoute =
-  AuthenticatedLabAdminSettingsAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageSettingsAppearanceRoute =
-  AuthenticatedCompanyManageSettingsAppearanceRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
-    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageSettingsAccountRoute =
-  AuthenticatedCompanyManageSettingsAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
-    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
-  } as any)
-const AuthenticatedAdminSettingsAppearanceRoute =
-  AuthenticatedAdminSettingsAppearanceRouteImport.update({
-    id: '/appearance',
-    path: '/appearance',
+const AuthenticatedAdminSettingsIndexRoute =
+  AuthenticatedAdminSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthenticatedAdminSettingsRouteRoute,
   } as any)
 const AuthenticatedAdminSettingsAccountRoute =
@@ -578,58 +362,226 @@ const AuthenticatedAdminSettingsAccountRoute =
     path: '/account',
     getParentRoute: () => AuthenticatedAdminSettingsRouteRoute,
   } as any)
-const AuthenticatedTalentProjectsProjectIdIndexRoute =
-  AuthenticatedTalentProjectsProjectIdIndexRouteImport.update({
-    id: '/projects/$projectId/',
-    path: '/projects/$projectId/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
+const AuthenticatedAdminSettingsAppearanceRoute =
+  AuthenticatedAdminSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedAdminSettingsRouteRoute,
   } as any)
-const AuthenticatedMentorProjectsProjectIdIndexRoute =
-  AuthenticatedMentorProjectsProjectIdIndexRouteImport.update({
-    id: '/$projectId/',
-    path: '/$projectId/',
+const AuthenticatedAdminSkillsIndexRoute =
+  AuthenticatedAdminSkillsIndexRouteImport.update({
+    id: '/skills/',
+    path: '/skills/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminSystemConfigIndexRoute =
+  AuthenticatedAdminSystemConfigIndexRouteImport.update({
+    id: '/system-config/',
+    path: '/system-config/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminUsersIndexRoute =
+  AuthenticatedAdminUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminWithdrawalIndexRoute =
+  AuthenticatedAdminWithdrawalIndexRouteImport.update({
+    id: '/withdrawal/',
+    path: '/withdrawal/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageMyTransactionsIndexRoute =
+  AuthenticatedCompanyManageMyTransactionsIndexRouteImport.update({
+    id: '/my-transactions/',
+    path: '/my-transactions/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageProjectsIndexRoute =
+  AuthenticatedCompanyManageProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageSettingsIndexRoute =
+  AuthenticatedCompanyManageSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageSettingsAccountRoute =
+  AuthenticatedCompanyManageSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageSettingsAppearanceRoute =
+  AuthenticatedCompanyManageSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedCompanyManageSettingsRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageWalletIndexRoute =
+  AuthenticatedCompanyManageWalletIndexRouteImport.update({
+    id: '/wallet/',
+    path: '/wallet/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedLabAdminCompaniesIndexRoute =
+  AuthenticatedLabAdminCompaniesIndexRouteImport.update({
+    id: '/companies/',
+    path: '/companies/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminProjectsIndexRoute =
+  AuthenticatedLabAdminProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminReportsIndexRoute =
+  AuthenticatedLabAdminReportsIndexRouteImport.update({
+    id: '/reports/',
+    path: '/reports/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminRequestsIndexRoute =
+  AuthenticatedLabAdminRequestsIndexRouteImport.update({
+    id: '/requests/',
+    path: '/requests/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminSettingsIndexRoute =
+  AuthenticatedLabAdminSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
+  } as any)
+const AuthenticatedLabAdminSettingsAccountRoute =
+  AuthenticatedLabAdminSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
+  } as any)
+const AuthenticatedLabAdminSettingsAppearanceRoute =
+  AuthenticatedLabAdminSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedLabAdminSettingsRouteRoute,
+  } as any)
+const AuthenticatedLabAdminSkillsIndexRoute =
+  AuthenticatedLabAdminSkillsIndexRouteImport.update({
+    id: '/skills/',
+    path: '/skills/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminTemplatesIndexRoute =
+  AuthenticatedLabAdminTemplatesIndexRouteImport.update({
+    id: '/templates/',
+    path: '/templates/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminUsersIndexRoute =
+  AuthenticatedLabAdminUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedMentorMyTransactionsIndexRoute =
+  AuthenticatedMentorMyTransactionsIndexRouteImport.update({
+    id: '/my-transactions/',
+    path: '/my-transactions/',
+    getParentRoute: () => AuthenticatedMentorRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsIndexRoute =
+  AuthenticatedMentorProjectsIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
   } as any)
-const AuthenticatedLabAdminUsersUserIdIndexRoute =
-  AuthenticatedLabAdminUsersUserIdIndexRouteImport.update({
-    id: '/users/$userId/',
-    path: '/users/$userId/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+const AuthenticatedMentorSettingsIndexRoute =
+  AuthenticatedMentorSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
   } as any)
-const AuthenticatedLabAdminRequestsRequestIdIndexRoute =
-  AuthenticatedLabAdminRequestsRequestIdIndexRouteImport.update({
-    id: '/requests/$requestId/',
-    path: '/requests/$requestId/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+const AuthenticatedMentorSettingsAccountRoute =
+  AuthenticatedMentorSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
   } as any)
-const AuthenticatedLabAdminProjectsProjectIdIndexRoute =
-  AuthenticatedLabAdminProjectsProjectIdIndexRouteImport.update({
+const AuthenticatedMentorSettingsAppearanceRoute =
+  AuthenticatedMentorSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedMentorSettingsRouteRoute,
+  } as any)
+const AuthenticatedMentorTeamFundDistributionIndexRoute =
+  AuthenticatedMentorTeamFundDistributionIndexRouteImport.update({
+    id: '/team-fund-distribution/',
+    path: '/team-fund-distribution/',
+    getParentRoute: () => AuthenticatedMentorRouteRoute,
+  } as any)
+const AuthenticatedMentorWalletIndexRoute =
+  AuthenticatedMentorWalletIndexRouteImport.update({
+    id: '/wallet/',
+    path: '/wallet/',
+    getParentRoute: () => AuthenticatedMentorRouteRoute,
+  } as any)
+const AuthenticatedTalentMyApplicationsIndexRoute =
+  AuthenticatedTalentMyApplicationsIndexRouteImport.update({
+    id: '/my-applications/',
+    path: '/my-applications/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentMyTransactionsIndexRoute =
+  AuthenticatedTalentMyTransactionsIndexRouteImport.update({
+    id: '/my-transactions/',
+    path: '/my-transactions/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsIndexRoute =
+  AuthenticatedTalentProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentSettingsIndexRoute =
+  AuthenticatedTalentSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
+  } as any)
+const AuthenticatedTalentSettingsAccountRoute =
+  AuthenticatedTalentSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
+  } as any)
+const AuthenticatedTalentSettingsAppearanceRoute =
+  AuthenticatedTalentSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedTalentSettingsRouteRoute,
+  } as any)
+const AuthenticatedTalentTeamFundDistributionIndexRoute =
+  AuthenticatedTalentTeamFundDistributionIndexRouteImport.update({
+    id: '/team-fund-distribution/',
+    path: '/team-fund-distribution/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentWalletIndexRoute =
+  AuthenticatedTalentWalletIndexRouteImport.update({
+    id: '/wallet/',
+    path: '/wallet/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedAdminProjectsProjectIdIndexRoute =
+  AuthenticatedAdminProjectsProjectIdIndexRouteImport.update({
     id: '/projects/$projectId/',
     path: '/projects/$projectId/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminCompaniesCompanyIdIndexRoute =
-  AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport.update({
-    id: '/companies/$companyId/',
-    path: '/companies/$companyId/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsCreateIndexRoute =
-  AuthenticatedCompanyManageProjectsCreateIndexRouteImport.update({
-    id: '/projects/create/',
-    path: '/projects/create/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsProjectIdIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport.update({
-    id: '/projects/$projectId/',
-    path: '/projects/$projectId/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedAdminUsersCreateIndexRoute =
-  AuthenticatedAdminUsersCreateIndexRouteImport.update({
-    id: '/users/create/',
-    path: '/users/create/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminUsersUserIdIndexRoute =
@@ -638,113 +590,77 @@ const AuthenticatedAdminUsersUserIdIndexRoute =
     path: '/users/$userId/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminProjectsProjectIdIndexRoute =
-  AuthenticatedAdminProjectsProjectIdIndexRouteImport.update({
-    id: '/projects/$projectId/',
-    path: '/projects/$projectId/',
+const AuthenticatedAdminUsersCreateIndexRoute =
+  AuthenticatedAdminUsersCreateIndexRouteImport.update({
+    id: '/users/create/',
+    path: '/users/create/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedTalentProjectsProjectIdTemplatesIndexRoute =
-  AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport.update({
-    id: '/projects/$projectId/templates/',
-    path: '/projects/$projectId/templates/',
+const AuthenticatedCompanyManageProjectsProjectIdIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport.update({
+    id: '/projects/$projectId/',
+    path: '/projects/$projectId/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageProjectsCreateIndexRoute =
+  AuthenticatedCompanyManageProjectsCreateIndexRouteImport.update({
+    id: '/projects/create/',
+    path: '/projects/create/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedLabAdminCompaniesCompanyIdIndexRoute =
+  AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport.update({
+    id: '/companies/$companyId/',
+    path: '/companies/$companyId/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminProjectsProjectIdIndexRoute =
+  AuthenticatedLabAdminProjectsProjectIdIndexRouteImport.update({
+    id: '/projects/$projectId/',
+    path: '/projects/$projectId/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminRequestsRequestIdIndexRoute =
+  AuthenticatedLabAdminRequestsRequestIdIndexRouteImport.update({
+    id: '/requests/$requestId/',
+    path: '/requests/$requestId/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminUsersUserIdIndexRoute =
+  AuthenticatedLabAdminUsersUserIdIndexRouteImport.update({
+    id: '/users/$userId/',
+    path: '/users/$userId/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdIndexRoute =
+  AuthenticatedMentorProjectsProjectIdIndexRouteImport.update({
+    id: '/$projectId/',
+    path: '/$projectId/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdIndexRoute =
+  AuthenticatedTalentProjectsProjectIdIndexRouteImport.update({
+    id: '/projects/$projectId/',
+    path: '/projects/$projectId/',
     getParentRoute: () => AuthenticatedTalentRouteRoute,
   } as any)
-const AuthenticatedTalentProjectsProjectIdMembersIndexRoute =
-  AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport.update({
-    id: '/projects/$projectId/members/',
-    path: '/projects/$projectId/members/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentProjectsProjectIdFinancialsIndexRoute =
-  AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport.update({
-    id: '/projects/$projectId/financials/',
-    path: '/projects/$projectId/financials/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentProjectsProjectIdCandidatesIndexRoute =
-  AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport.update({
-    id: '/projects/$projectId/candidates/',
-    path: '/projects/$projectId/candidates/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
-  } as any)
-const AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRoute =
-  AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport.update({
+const AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRoute =
+  AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRouteImport.update({
     id: '/projects/$projectId/$milestoneId/',
     path: '/projects/$projectId/$milestoneId/',
-    getParentRoute: () => AuthenticatedTalentRouteRoute,
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedMentorProjectsProjectIdTemplatesIndexRoute =
-  AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport.update({
-    id: '/$projectId/templates/',
-    path: '/$projectId/templates/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsProjectIdMembersIndexRoute =
-  AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport.update({
-    id: '/$projectId/members/',
-    path: '/$projectId/members/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsProjectIdFinancialsIndexRoute =
-  AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport.update({
-    id: '/$projectId/financials/',
-    path: '/$projectId/financials/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsProjectIdCandidatesIndexRoute =
-  AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport.update({
-    id: '/$projectId/candidates/',
-    path: '/$projectId/candidates/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRoute =
-  AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport.update({
-    id: '/$projectId/$milestoneId/',
-    path: '/$projectId/$milestoneId/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRoute =
-  AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport.update({
-    id: '/projects/$projectId/templates/',
-    path: '/projects/$projectId/templates/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedLabAdminProjectsProjectIdMembersIndexRoute =
-  AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport.update({
+const AuthenticatedAdminProjectsProjectIdMembersIndexRoute =
+  AuthenticatedAdminProjectsProjectIdMembersIndexRouteImport.update({
     id: '/projects/$projectId/members/',
     path: '/projects/$projectId/members/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRoute =
-  AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport.update({
-    id: '/projects/$projectId/$milestoneId/',
-    path: '/projects/$projectId/$milestoneId/',
-    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport.update({
+const AuthenticatedAdminProjectsProjectIdTemplatesIndexRoute =
+  AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport.update({
     id: '/projects/$projectId/templates/',
     path: '/projects/$projectId/templates/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsProjectIdMembersIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport.update({
-    id: '/projects/$projectId/members/',
-    path: '/projects/$projectId/members/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport.update({
-    id: '/projects/$projectId/financials/',
-    path: '/projects/$projectId/financials/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
-  } as any)
-const AuthenticatedCompanyManageProjectsProjectIdEditIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport.update({
-    id: '/projects/$projectId/edit/',
-    path: '/projects/$projectId/edit/',
-    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRoute =
   AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRouteImport.update(
@@ -754,44 +670,120 @@ const AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRoute =
       getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
     } as any,
   )
-const AuthenticatedAdminProjectsProjectIdTemplatesIndexRoute =
-  AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport.update({
-    id: '/projects/$projectId/templates/',
-    path: '/projects/$projectId/templates/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
+const AuthenticatedCompanyManageProjectsProjectIdEditIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport.update({
+    id: '/projects/$projectId/edit/',
+    path: '/projects/$projectId/edit/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
   } as any)
-const AuthenticatedAdminProjectsProjectIdMembersIndexRoute =
-  AuthenticatedAdminProjectsProjectIdMembersIndexRouteImport.update({
+const AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport.update({
+    id: '/projects/$projectId/financials/',
+    path: '/projects/$projectId/financials/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedCompanyManageProjectsProjectIdMembersIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport.update({
     id: '/projects/$projectId/members/',
     path: '/projects/$projectId/members/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
   } as any)
-const AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRoute =
-  AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRouteImport.update({
+const AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport.update({
+    id: '/projects/$projectId/templates/',
+    path: '/projects/$projectId/templates/',
+    getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+  } as any)
+const AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRoute =
+  AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport.update({
     id: '/projects/$projectId/$milestoneId/',
     path: '/projects/$projectId/$milestoneId/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminProjectsProjectIdMembersIndexRoute =
+  AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport.update({
+    id: '/projects/$projectId/members/',
+    path: '/projects/$projectId/members/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRoute =
+  AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport.update({
+    id: '/projects/$projectId/templates/',
+    path: '/projects/$projectId/templates/',
+    getParentRoute: () => AuthenticatedLabAdminRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRoute =
+  AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport.update({
+    id: '/$projectId/$milestoneId/',
+    path: '/$projectId/$milestoneId/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdCandidatesIndexRoute =
+  AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport.update({
+    id: '/$projectId/candidates/',
+    path: '/$projectId/candidates/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdFinancialsIndexRoute =
+  AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport.update({
+    id: '/$projectId/financials/',
+    path: '/$projectId/financials/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdMembersIndexRoute =
+  AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport.update({
+    id: '/$projectId/members/',
+    path: '/$projectId/members/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedMentorProjectsProjectIdTemplatesIndexRoute =
+  AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport.update({
+    id: '/$projectId/templates/',
+    path: '/$projectId/templates/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRoute =
+  AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport.update({
+    id: '/projects/$projectId/$milestoneId/',
+    path: '/projects/$projectId/$milestoneId/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdCandidatesIndexRoute =
+  AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport.update({
+    id: '/projects/$projectId/candidates/',
+    path: '/projects/$projectId/candidates/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdFinancialsIndexRoute =
+  AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport.update({
+    id: '/projects/$projectId/financials/',
+    path: '/projects/$projectId/financials/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdMembersIndexRoute =
+  AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport.update({
+    id: '/projects/$projectId/members/',
+    path: '/projects/$projectId/members/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdTemplatesIndexRoute =
+  AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport.update({
+    id: '/projects/$projectId/templates/',
+    path: '/projects/$projectId/templates/',
+    getParentRoute: () => AuthenticatedTalentRouteRoute,
+  } as any)
+const AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRoute =
+  AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport.update({
+    id: '/projects/$projectId/$milestoneId/members/',
+    path: '/projects/$projectId/$milestoneId/members/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRoute =
-  AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
+const AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRoute =
+  AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
     {
       id: '/projects/$projectId/$milestoneId/members/',
       path: '/projects/$projectId/$milestoneId/members/',
-      getParentRoute: () => AuthenticatedTalentRouteRoute,
-    } as any,
-  )
-const AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRoute =
-  AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport.update({
-    id: '/$projectId/$milestoneId/update/',
-    path: '/$projectId/$milestoneId/update/',
-    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
-  } as any)
-const AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRoute =
-  AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
-    {
-      id: '/$projectId/$milestoneId/members/',
-      path: '/$projectId/$milestoneId/members/',
-      getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+      getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
     } as any,
   )
 const AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRoute =
@@ -802,22 +794,31 @@ const AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRoute =
       getParentRoute: () => AuthenticatedLabAdminRouteRoute,
     } as any,
   )
-const AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRoute =
-  AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
+const AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRoute =
+  AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
+    {
+      id: '/$projectId/$milestoneId/members/',
+      path: '/$projectId/$milestoneId/members/',
+      getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+    } as any,
+  )
+const AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRoute =
+  AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport.update({
+    id: '/$projectId/$milestoneId/update/',
+    path: '/$projectId/$milestoneId/update/',
+    getParentRoute: () => AuthenticatedMentorProjectsRouteRoute,
+  } as any)
+const AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRoute =
+  AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport.update(
     {
       id: '/projects/$projectId/$milestoneId/members/',
       path: '/projects/$projectId/$milestoneId/members/',
-      getParentRoute: () => AuthenticatedCompanyManageRouteRoute,
+      getParentRoute: () => AuthenticatedTalentRouteRoute,
     } as any,
   )
-const AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRoute =
-  AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport.update({
-    id: '/projects/$projectId/$milestoneId/members/',
-    path: '/projects/$projectId/$milestoneId/members/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof publicIndexRoute
   '/company': typeof CompanyRouteRouteWithChildren
   '/verify-otp': typeof VerifyOtpRouteRoute
   '/companies': typeof publicCompaniesRouteRouteWithChildren
@@ -832,9 +833,8 @@ export interface FileRoutesByFullPath {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
-  '/': typeof publicIndexRoute
-  '/company-register-success': typeof CompanyRegisterSuccessIndexRoute
-  '/company-register': typeof CompanyRegisterIndexRoute
+  '/company-register-success/': typeof CompanyRegisterSuccessIndexRoute
+  '/company-register/': typeof CompanyRegisterIndexRoute
   '/company/': typeof CompanyIndexRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRouteRouteWithChildren
   '/company-manage/settings': typeof AuthenticatedCompanyManageSettingsRouteRouteWithChildren
@@ -843,11 +843,11 @@ export interface FileRoutesByFullPath {
   '/mentor/settings': typeof AuthenticatedMentorSettingsRouteRouteWithChildren
   '/talent/settings': typeof AuthenticatedTalentSettingsRouteRouteWithChildren
   '/companies/$companyId': typeof publicCompaniesCompanyIdRoute
-  '/forgot-password': typeof authForgotPasswordIndexRoute
-  '/sign-in': typeof authSignInIndexRoute
+  '/forgot-password/': typeof authForgotPasswordIndexRoute
+  '/sign-in/': typeof authSignInIndexRoute
   '/companies/': typeof publicCompaniesIndexRoute
-  '/projects': typeof publicProjectsIndexRoute
-  '/terms-and-privacy': typeof publicTermsAndPrivacyIndexRoute
+  '/projects/': typeof publicProjectsIndexRoute
+  '/terms-and-privacy/': typeof publicTermsAndPrivacyIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/company-manage/': typeof AuthenticatedCompanyManageIndexRoute
   '/lab-admin/': typeof AuthenticatedLabAdminIndexRoute
@@ -863,77 +863,78 @@ export interface FileRoutesByFullPath {
   '/mentor/settings/appearance': typeof AuthenticatedMentorSettingsAppearanceRoute
   '/talent/settings/account': typeof AuthenticatedTalentSettingsAccountRoute
   '/talent/settings/appearance': typeof AuthenticatedTalentSettingsAppearanceRoute
-  '/admin/company-checklist-config': typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
-  '/admin/projects': typeof AuthenticatedAdminProjectsIndexRoute
-  '/admin/reports': typeof AuthenticatedAdminReportsIndexRoute
+  '/admin/company-checklist-config/': typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
+  '/admin/projects/': typeof AuthenticatedAdminProjectsIndexRoute
+  '/admin/reports/': typeof AuthenticatedAdminReportsIndexRoute
   '/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
-  '/admin/skills': typeof AuthenticatedAdminSkillsIndexRoute
-  '/admin/system-config': typeof AuthenticatedAdminSystemConfigIndexRoute
-  '/admin/users': typeof AuthenticatedAdminUsersIndexRoute
-  '/admin/withdrawal': typeof AuthenticatedAdminWithdrawalIndexRoute
-  '/company-manage/my-transactions': typeof AuthenticatedCompanyManageMyTransactionsIndexRoute
-  '/company-manage/projects': typeof AuthenticatedCompanyManageProjectsIndexRoute
+  '/admin/skills/': typeof AuthenticatedAdminSkillsIndexRoute
+  '/admin/system-config/': typeof AuthenticatedAdminSystemConfigIndexRoute
+  '/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
+  '/admin/withdrawal/': typeof AuthenticatedAdminWithdrawalIndexRoute
+  '/company-manage/my-transactions/': typeof AuthenticatedCompanyManageMyTransactionsIndexRoute
+  '/company-manage/projects/': typeof AuthenticatedCompanyManageProjectsIndexRoute
   '/company-manage/settings/': typeof AuthenticatedCompanyManageSettingsIndexRoute
-  '/company-manage/wallet': typeof AuthenticatedCompanyManageWalletIndexRoute
-  '/lab-admin/companies': typeof AuthenticatedLabAdminCompaniesIndexRoute
-  '/lab-admin/projects': typeof AuthenticatedLabAdminProjectsIndexRoute
-  '/lab-admin/reports': typeof AuthenticatedLabAdminReportsIndexRoute
-  '/lab-admin/requests': typeof AuthenticatedLabAdminRequestsIndexRoute
+  '/company-manage/wallet/': typeof AuthenticatedCompanyManageWalletIndexRoute
+  '/lab-admin/companies/': typeof AuthenticatedLabAdminCompaniesIndexRoute
+  '/lab-admin/projects/': typeof AuthenticatedLabAdminProjectsIndexRoute
+  '/lab-admin/reports/': typeof AuthenticatedLabAdminReportsIndexRoute
+  '/lab-admin/requests/': typeof AuthenticatedLabAdminRequestsIndexRoute
   '/lab-admin/settings/': typeof AuthenticatedLabAdminSettingsIndexRoute
-  '/lab-admin/skills': typeof AuthenticatedLabAdminSkillsIndexRoute
-  '/lab-admin/templates': typeof AuthenticatedLabAdminTemplatesIndexRoute
-  '/lab-admin/users': typeof AuthenticatedLabAdminUsersIndexRoute
-  '/mentor/my-transactions': typeof AuthenticatedMentorMyTransactionsIndexRoute
+  '/lab-admin/skills/': typeof AuthenticatedLabAdminSkillsIndexRoute
+  '/lab-admin/templates/': typeof AuthenticatedLabAdminTemplatesIndexRoute
+  '/lab-admin/users/': typeof AuthenticatedLabAdminUsersIndexRoute
+  '/mentor/my-transactions/': typeof AuthenticatedMentorMyTransactionsIndexRoute
   '/mentor/projects/': typeof AuthenticatedMentorProjectsIndexRoute
   '/mentor/settings/': typeof AuthenticatedMentorSettingsIndexRoute
-  '/mentor/team-fund-distribution': typeof AuthenticatedMentorTeamFundDistributionIndexRoute
-  '/mentor/wallet': typeof AuthenticatedMentorWalletIndexRoute
-  '/talent/my-applications': typeof AuthenticatedTalentMyApplicationsIndexRoute
-  '/talent/my-transactions': typeof AuthenticatedTalentMyTransactionsIndexRoute
-  '/talent/projects': typeof AuthenticatedTalentProjectsIndexRoute
+  '/mentor/team-fund-distribution/': typeof AuthenticatedMentorTeamFundDistributionIndexRoute
+  '/mentor/wallet/': typeof AuthenticatedMentorWalletIndexRoute
+  '/talent/my-applications/': typeof AuthenticatedTalentMyApplicationsIndexRoute
+  '/talent/my-transactions/': typeof AuthenticatedTalentMyTransactionsIndexRoute
+  '/talent/projects/': typeof AuthenticatedTalentProjectsIndexRoute
   '/talent/settings/': typeof AuthenticatedTalentSettingsIndexRoute
-  '/talent/team-fund-distribution': typeof AuthenticatedTalentTeamFundDistributionIndexRoute
-  '/talent/wallet': typeof AuthenticatedTalentWalletIndexRoute
-  '/admin/projects/$projectId': typeof AuthenticatedAdminProjectsProjectIdIndexRoute
-  '/admin/users/$userId': typeof AuthenticatedAdminUsersUserIdIndexRoute
-  '/admin/users/create': typeof AuthenticatedAdminUsersCreateIndexRoute
-  '/company-manage/projects/$projectId': typeof AuthenticatedCompanyManageProjectsProjectIdIndexRoute
-  '/company-manage/projects/create': typeof AuthenticatedCompanyManageProjectsCreateIndexRoute
-  '/lab-admin/companies/$companyId': typeof AuthenticatedLabAdminCompaniesCompanyIdIndexRoute
-  '/lab-admin/projects/$projectId': typeof AuthenticatedLabAdminProjectsProjectIdIndexRoute
-  '/lab-admin/requests/$requestId': typeof AuthenticatedLabAdminRequestsRequestIdIndexRoute
-  '/lab-admin/users/$userId': typeof AuthenticatedLabAdminUsersUserIdIndexRoute
-  '/mentor/projects/$projectId': typeof AuthenticatedMentorProjectsProjectIdIndexRoute
-  '/talent/projects/$projectId': typeof AuthenticatedTalentProjectsProjectIdIndexRoute
-  '/admin/projects/$projectId/$milestoneId': typeof AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRoute
-  '/admin/projects/$projectId/members': typeof AuthenticatedAdminProjectsProjectIdMembersIndexRoute
-  '/admin/projects/$projectId/templates': typeof AuthenticatedAdminProjectsProjectIdTemplatesIndexRoute
-  '/company-manage/projects/$projectId/$milestoneId': typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRoute
-  '/company-manage/projects/$projectId/edit': typeof AuthenticatedCompanyManageProjectsProjectIdEditIndexRoute
-  '/company-manage/projects/$projectId/financials': typeof AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRoute
-  '/company-manage/projects/$projectId/members': typeof AuthenticatedCompanyManageProjectsProjectIdMembersIndexRoute
-  '/company-manage/projects/$projectId/templates': typeof AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRoute
-  '/lab-admin/projects/$projectId/$milestoneId': typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRoute
-  '/lab-admin/projects/$projectId/members': typeof AuthenticatedLabAdminProjectsProjectIdMembersIndexRoute
-  '/lab-admin/projects/$projectId/templates': typeof AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRoute
-  '/mentor/projects/$projectId/$milestoneId': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRoute
-  '/mentor/projects/$projectId/candidates': typeof AuthenticatedMentorProjectsProjectIdCandidatesIndexRoute
-  '/mentor/projects/$projectId/financials': typeof AuthenticatedMentorProjectsProjectIdFinancialsIndexRoute
-  '/mentor/projects/$projectId/members': typeof AuthenticatedMentorProjectsProjectIdMembersIndexRoute
-  '/mentor/projects/$projectId/templates': typeof AuthenticatedMentorProjectsProjectIdTemplatesIndexRoute
-  '/talent/projects/$projectId/$milestoneId': typeof AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRoute
-  '/talent/projects/$projectId/candidates': typeof AuthenticatedTalentProjectsProjectIdCandidatesIndexRoute
-  '/talent/projects/$projectId/financials': typeof AuthenticatedTalentProjectsProjectIdFinancialsIndexRoute
-  '/talent/projects/$projectId/members': typeof AuthenticatedTalentProjectsProjectIdMembersIndexRoute
-  '/talent/projects/$projectId/templates': typeof AuthenticatedTalentProjectsProjectIdTemplatesIndexRoute
-  '/admin/projects/$projectId/$milestoneId/members': typeof AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRoute
-  '/company-manage/projects/$projectId/$milestoneId/members': typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRoute
-  '/lab-admin/projects/$projectId/$milestoneId/members': typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRoute
-  '/mentor/projects/$projectId/$milestoneId/members': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRoute
-  '/mentor/projects/$projectId/$milestoneId/update': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRoute
-  '/talent/projects/$projectId/$milestoneId/members': typeof AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRoute
+  '/talent/team-fund-distribution/': typeof AuthenticatedTalentTeamFundDistributionIndexRoute
+  '/talent/wallet/': typeof AuthenticatedTalentWalletIndexRoute
+  '/admin/projects/$projectId/': typeof AuthenticatedAdminProjectsProjectIdIndexRoute
+  '/admin/users/$userId/': typeof AuthenticatedAdminUsersUserIdIndexRoute
+  '/admin/users/create/': typeof AuthenticatedAdminUsersCreateIndexRoute
+  '/company-manage/projects/$projectId/': typeof AuthenticatedCompanyManageProjectsProjectIdIndexRoute
+  '/company-manage/projects/create/': typeof AuthenticatedCompanyManageProjectsCreateIndexRoute
+  '/lab-admin/companies/$companyId/': typeof AuthenticatedLabAdminCompaniesCompanyIdIndexRoute
+  '/lab-admin/projects/$projectId/': typeof AuthenticatedLabAdminProjectsProjectIdIndexRoute
+  '/lab-admin/requests/$requestId/': typeof AuthenticatedLabAdminRequestsRequestIdIndexRoute
+  '/lab-admin/users/$userId/': typeof AuthenticatedLabAdminUsersUserIdIndexRoute
+  '/mentor/projects/$projectId/': typeof AuthenticatedMentorProjectsProjectIdIndexRoute
+  '/talent/projects/$projectId/': typeof AuthenticatedTalentProjectsProjectIdIndexRoute
+  '/admin/projects/$projectId/$milestoneId/': typeof AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRoute
+  '/admin/projects/$projectId/members/': typeof AuthenticatedAdminProjectsProjectIdMembersIndexRoute
+  '/admin/projects/$projectId/templates/': typeof AuthenticatedAdminProjectsProjectIdTemplatesIndexRoute
+  '/company-manage/projects/$projectId/$milestoneId/': typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRoute
+  '/company-manage/projects/$projectId/edit/': typeof AuthenticatedCompanyManageProjectsProjectIdEditIndexRoute
+  '/company-manage/projects/$projectId/financials/': typeof AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRoute
+  '/company-manage/projects/$projectId/members/': typeof AuthenticatedCompanyManageProjectsProjectIdMembersIndexRoute
+  '/company-manage/projects/$projectId/templates/': typeof AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRoute
+  '/lab-admin/projects/$projectId/$milestoneId/': typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRoute
+  '/lab-admin/projects/$projectId/members/': typeof AuthenticatedLabAdminProjectsProjectIdMembersIndexRoute
+  '/lab-admin/projects/$projectId/templates/': typeof AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRoute
+  '/mentor/projects/$projectId/$milestoneId/': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRoute
+  '/mentor/projects/$projectId/candidates/': typeof AuthenticatedMentorProjectsProjectIdCandidatesIndexRoute
+  '/mentor/projects/$projectId/financials/': typeof AuthenticatedMentorProjectsProjectIdFinancialsIndexRoute
+  '/mentor/projects/$projectId/members/': typeof AuthenticatedMentorProjectsProjectIdMembersIndexRoute
+  '/mentor/projects/$projectId/templates/': typeof AuthenticatedMentorProjectsProjectIdTemplatesIndexRoute
+  '/talent/projects/$projectId/$milestoneId/': typeof AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRoute
+  '/talent/projects/$projectId/candidates/': typeof AuthenticatedTalentProjectsProjectIdCandidatesIndexRoute
+  '/talent/projects/$projectId/financials/': typeof AuthenticatedTalentProjectsProjectIdFinancialsIndexRoute
+  '/talent/projects/$projectId/members/': typeof AuthenticatedTalentProjectsProjectIdMembersIndexRoute
+  '/talent/projects/$projectId/templates/': typeof AuthenticatedTalentProjectsProjectIdTemplatesIndexRoute
+  '/admin/projects/$projectId/$milestoneId/members/': typeof AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRoute
+  '/company-manage/projects/$projectId/$milestoneId/members/': typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRoute
+  '/lab-admin/projects/$projectId/$milestoneId/members/': typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRoute
+  '/mentor/projects/$projectId/$milestoneId/members/': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRoute
+  '/mentor/projects/$projectId/$milestoneId/update/': typeof AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRoute
+  '/talent/projects/$projectId/$milestoneId/members/': typeof AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof publicIndexRoute
   '/verify-otp': typeof VerifyOtpRouteRoute
   '/company-register/update': typeof CompanyRegisterUpdateRouteRoute
   '/401': typeof errors401Route
@@ -941,7 +942,6 @@ export interface FileRoutesByTo {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
-  '/': typeof publicIndexRoute
   '/company-register-success': typeof CompanyRegisterSuccessIndexRoute
   '/company-register': typeof CompanyRegisterIndexRoute
   '/company': typeof CompanyIndexRoute
@@ -1159,6 +1159,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/company'
     | '/verify-otp'
     | '/companies'
@@ -1173,9 +1174,8 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
-    | '/'
-    | '/company-register-success'
-    | '/company-register'
+    | '/company-register-success/'
+    | '/company-register/'
     | '/company/'
     | '/admin/settings'
     | '/company-manage/settings'
@@ -1184,11 +1184,11 @@ export interface FileRouteTypes {
     | '/mentor/settings'
     | '/talent/settings'
     | '/companies/$companyId'
-    | '/forgot-password'
-    | '/sign-in'
+    | '/forgot-password/'
+    | '/sign-in/'
     | '/companies/'
-    | '/projects'
-    | '/terms-and-privacy'
+    | '/projects/'
+    | '/terms-and-privacy/'
     | '/admin/'
     | '/company-manage/'
     | '/lab-admin/'
@@ -1204,77 +1204,78 @@ export interface FileRouteTypes {
     | '/mentor/settings/appearance'
     | '/talent/settings/account'
     | '/talent/settings/appearance'
-    | '/admin/company-checklist-config'
-    | '/admin/projects'
-    | '/admin/reports'
+    | '/admin/company-checklist-config/'
+    | '/admin/projects/'
+    | '/admin/reports/'
     | '/admin/settings/'
-    | '/admin/skills'
-    | '/admin/system-config'
-    | '/admin/users'
-    | '/admin/withdrawal'
-    | '/company-manage/my-transactions'
-    | '/company-manage/projects'
+    | '/admin/skills/'
+    | '/admin/system-config/'
+    | '/admin/users/'
+    | '/admin/withdrawal/'
+    | '/company-manage/my-transactions/'
+    | '/company-manage/projects/'
     | '/company-manage/settings/'
-    | '/company-manage/wallet'
-    | '/lab-admin/companies'
-    | '/lab-admin/projects'
-    | '/lab-admin/reports'
-    | '/lab-admin/requests'
+    | '/company-manage/wallet/'
+    | '/lab-admin/companies/'
+    | '/lab-admin/projects/'
+    | '/lab-admin/reports/'
+    | '/lab-admin/requests/'
     | '/lab-admin/settings/'
-    | '/lab-admin/skills'
-    | '/lab-admin/templates'
-    | '/lab-admin/users'
-    | '/mentor/my-transactions'
+    | '/lab-admin/skills/'
+    | '/lab-admin/templates/'
+    | '/lab-admin/users/'
+    | '/mentor/my-transactions/'
     | '/mentor/projects/'
     | '/mentor/settings/'
-    | '/mentor/team-fund-distribution'
-    | '/mentor/wallet'
-    | '/talent/my-applications'
-    | '/talent/my-transactions'
-    | '/talent/projects'
+    | '/mentor/team-fund-distribution/'
+    | '/mentor/wallet/'
+    | '/talent/my-applications/'
+    | '/talent/my-transactions/'
+    | '/talent/projects/'
     | '/talent/settings/'
-    | '/talent/team-fund-distribution'
-    | '/talent/wallet'
-    | '/admin/projects/$projectId'
-    | '/admin/users/$userId'
-    | '/admin/users/create'
-    | '/company-manage/projects/$projectId'
-    | '/company-manage/projects/create'
-    | '/lab-admin/companies/$companyId'
-    | '/lab-admin/projects/$projectId'
-    | '/lab-admin/requests/$requestId'
-    | '/lab-admin/users/$userId'
-    | '/mentor/projects/$projectId'
-    | '/talent/projects/$projectId'
-    | '/admin/projects/$projectId/$milestoneId'
-    | '/admin/projects/$projectId/members'
-    | '/admin/projects/$projectId/templates'
-    | '/company-manage/projects/$projectId/$milestoneId'
-    | '/company-manage/projects/$projectId/edit'
-    | '/company-manage/projects/$projectId/financials'
-    | '/company-manage/projects/$projectId/members'
-    | '/company-manage/projects/$projectId/templates'
-    | '/lab-admin/projects/$projectId/$milestoneId'
-    | '/lab-admin/projects/$projectId/members'
-    | '/lab-admin/projects/$projectId/templates'
-    | '/mentor/projects/$projectId/$milestoneId'
-    | '/mentor/projects/$projectId/candidates'
-    | '/mentor/projects/$projectId/financials'
-    | '/mentor/projects/$projectId/members'
-    | '/mentor/projects/$projectId/templates'
-    | '/talent/projects/$projectId/$milestoneId'
-    | '/talent/projects/$projectId/candidates'
-    | '/talent/projects/$projectId/financials'
-    | '/talent/projects/$projectId/members'
-    | '/talent/projects/$projectId/templates'
-    | '/admin/projects/$projectId/$milestoneId/members'
-    | '/company-manage/projects/$projectId/$milestoneId/members'
-    | '/lab-admin/projects/$projectId/$milestoneId/members'
-    | '/mentor/projects/$projectId/$milestoneId/members'
-    | '/mentor/projects/$projectId/$milestoneId/update'
-    | '/talent/projects/$projectId/$milestoneId/members'
+    | '/talent/team-fund-distribution/'
+    | '/talent/wallet/'
+    | '/admin/projects/$projectId/'
+    | '/admin/users/$userId/'
+    | '/admin/users/create/'
+    | '/company-manage/projects/$projectId/'
+    | '/company-manage/projects/create/'
+    | '/lab-admin/companies/$companyId/'
+    | '/lab-admin/projects/$projectId/'
+    | '/lab-admin/requests/$requestId/'
+    | '/lab-admin/users/$userId/'
+    | '/mentor/projects/$projectId/'
+    | '/talent/projects/$projectId/'
+    | '/admin/projects/$projectId/$milestoneId/'
+    | '/admin/projects/$projectId/members/'
+    | '/admin/projects/$projectId/templates/'
+    | '/company-manage/projects/$projectId/$milestoneId/'
+    | '/company-manage/projects/$projectId/edit/'
+    | '/company-manage/projects/$projectId/financials/'
+    | '/company-manage/projects/$projectId/members/'
+    | '/company-manage/projects/$projectId/templates/'
+    | '/lab-admin/projects/$projectId/$milestoneId/'
+    | '/lab-admin/projects/$projectId/members/'
+    | '/lab-admin/projects/$projectId/templates/'
+    | '/mentor/projects/$projectId/$milestoneId/'
+    | '/mentor/projects/$projectId/candidates/'
+    | '/mentor/projects/$projectId/financials/'
+    | '/mentor/projects/$projectId/members/'
+    | '/mentor/projects/$projectId/templates/'
+    | '/talent/projects/$projectId/$milestoneId/'
+    | '/talent/projects/$projectId/candidates/'
+    | '/talent/projects/$projectId/financials/'
+    | '/talent/projects/$projectId/members/'
+    | '/talent/projects/$projectId/templates/'
+    | '/admin/projects/$projectId/$milestoneId/members/'
+    | '/company-manage/projects/$projectId/$milestoneId/members/'
+    | '/lab-admin/projects/$projectId/$milestoneId/members/'
+    | '/mentor/projects/$projectId/$milestoneId/members/'
+    | '/mentor/projects/$projectId/$milestoneId/update/'
+    | '/talent/projects/$projectId/$milestoneId/members/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/verify-otp'
     | '/company-register/update'
     | '/401'
@@ -1282,7 +1283,6 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
-    | '/'
     | '/company-register-success'
     | '/company-register'
     | '/company'
@@ -1515,11 +1515,25 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/verify-otp': {
-      id: '/verify-otp'
-      path: '/verify-otp'
-      fullPath: '/verify-otp'
-      preLoaderRoute: typeof VerifyOtpRouteRouteImport
+    '/(auth)': {
+      id: '/(auth)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)': {
+      id: '/(public)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof publicRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company': {
@@ -1529,81 +1543,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)': {
-      id: '/(public)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof publicRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)': {
-      id: '/(auth)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/company/': {
-      id: '/company/'
-      path: '/'
-      fullPath: '/company/'
-      preLoaderRoute: typeof CompanyIndexRouteImport
-      parentRoute: typeof CompanyRouteRoute
-    }
-    '/company-register/': {
-      id: '/company-register/'
-      path: '/company-register'
-      fullPath: '/company-register'
-      preLoaderRoute: typeof CompanyRegisterIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/company-register-success/': {
-      id: '/company-register-success/'
-      path: '/company-register-success'
-      fullPath: '/company-register-success'
-      preLoaderRoute: typeof CompanyRegisterSuccessIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)/': {
-      id: '/(public)/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof publicIndexRouteImport
-      parentRoute: typeof publicRouteRoute
-    }
-    '/(errors)/503': {
-      id: '/(errors)/503'
-      path: '/503'
-      fullPath: '/503'
-      preLoaderRoute: typeof errors503RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/500': {
-      id: '/(errors)/500'
-      path: '/500'
-      fullPath: '/500'
-      preLoaderRoute: typeof errors500RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/404': {
-      id: '/(errors)/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof errors404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/403': {
-      id: '/(errors)/403'
-      path: '/403'
-      fullPath: '/403'
-      preLoaderRoute: typeof errors403RouteImport
+    '/verify-otp': {
+      id: '/verify-otp'
+      path: '/verify-otp'
+      fullPath: '/verify-otp'
+      preLoaderRoute: typeof VerifyOtpRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(errors)/401': {
@@ -1613,32 +1557,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof errors401RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/company-register/update': {
-      id: '/company-register/update'
-      path: '/company-register/update'
-      fullPath: '/company-register/update'
-      preLoaderRoute: typeof CompanyRegisterUpdateRouteRouteImport
+    '/(errors)/403': {
+      id: '/(errors)/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof errors403RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/talent': {
-      id: '/_authenticated/talent'
-      path: '/talent'
-      fullPath: '/talent'
-      preLoaderRoute: typeof AuthenticatedTalentRouteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/(errors)/404': {
+      id: '/(errors)/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof errors404RouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/mentor': {
-      id: '/_authenticated/mentor'
-      path: '/mentor'
-      fullPath: '/mentor'
-      preLoaderRoute: typeof AuthenticatedMentorRouteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/(errors)/500': {
+      id: '/(errors)/500'
+      path: '/500'
+      fullPath: '/500'
+      preLoaderRoute: typeof errors500RouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/lab-admin': {
-      id: '/_authenticated/lab-admin'
-      path: '/lab-admin'
-      fullPath: '/lab-admin'
-      preLoaderRoute: typeof AuthenticatedLabAdminRouteRouteImport
+    '/(errors)/503': {
+      id: '/(errors)/503'
+      path: '/503'
+      fullPath: '/503'
+      preLoaderRoute: typeof errors503RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/': {
+      id: '/(public)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof publicIndexRouteImport
+      parentRoute: typeof publicRouteRoute
+    }
+    '/(public)/companies': {
+      id: '/(public)/companies'
+      path: '/companies'
+      fullPath: '/companies'
+      preLoaderRoute: typeof publicCompaniesRouteRouteImport
+      parentRoute: typeof publicRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/company-manage': {
@@ -1648,68 +1613,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCompanyManageRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+    '/_authenticated/lab-admin': {
+      id: '/_authenticated/lab-admin'
+      path: '/lab-admin'
+      fullPath: '/lab-admin'
+      preLoaderRoute: typeof AuthenticatedLabAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/(public)/companies': {
-      id: '/(public)/companies'
-      path: '/companies'
-      fullPath: '/companies'
-      preLoaderRoute: typeof publicCompaniesRouteRouteImport
-      parentRoute: typeof publicRouteRoute
+    '/_authenticated/mentor': {
+      id: '/_authenticated/mentor'
+      path: '/mentor'
+      fullPath: '/mentor'
+      preLoaderRoute: typeof AuthenticatedMentorRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/talent/': {
-      id: '/_authenticated/talent/'
+    '/_authenticated/talent': {
+      id: '/_authenticated/talent'
+      path: '/talent'
+      fullPath: '/talent'
+      preLoaderRoute: typeof AuthenticatedTalentRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/company-register-success/': {
+      id: '/company-register-success/'
+      path: '/company-register-success'
+      fullPath: '/company-register-success/'
+      preLoaderRoute: typeof CompanyRegisterSuccessIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-register/': {
+      id: '/company-register/'
+      path: '/company-register'
+      fullPath: '/company-register/'
+      preLoaderRoute: typeof CompanyRegisterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-register/update': {
+      id: '/company-register/update'
+      path: '/company-register/update'
+      fullPath: '/company-register/update'
+      preLoaderRoute: typeof CompanyRegisterUpdateRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/': {
+      id: '/company/'
       path: '/'
-      fullPath: '/talent/'
-      preLoaderRoute: typeof AuthenticatedTalentIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+      fullPath: '/company/'
+      preLoaderRoute: typeof CompanyIndexRouteImport
+      parentRoute: typeof CompanyRouteRoute
     }
-    '/_authenticated/mentor/': {
-      id: '/_authenticated/mentor/'
-      path: '/'
-      fullPath: '/mentor/'
-      preLoaderRoute: typeof AuthenticatedMentorIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorRouteRoute
+    '/(auth)/forgot-password/': {
+      id: '/(auth)/forgot-password/'
+      path: '/forgot-password'
+      fullPath: '/forgot-password/'
+      preLoaderRoute: typeof authForgotPasswordIndexRouteImport
+      parentRoute: typeof authRouteRoute
     }
-    '/_authenticated/lab-admin/': {
-      id: '/_authenticated/lab-admin/'
-      path: '/'
-      fullPath: '/lab-admin/'
-      preLoaderRoute: typeof AuthenticatedLabAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/company-manage/': {
-      id: '/_authenticated/company-manage/'
-      path: '/'
-      fullPath: '/company-manage/'
-      preLoaderRoute: typeof AuthenticatedCompanyManageIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/admin/': {
-      id: '/_authenticated/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/(public)/terms-and-privacy/': {
-      id: '/(public)/terms-and-privacy/'
-      path: '/terms-and-privacy'
-      fullPath: '/terms-and-privacy'
-      preLoaderRoute: typeof publicTermsAndPrivacyIndexRouteImport
-      parentRoute: typeof publicRouteRoute
-    }
-    '/(public)/projects/': {
-      id: '/(public)/projects/'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof publicProjectsIndexRouteImport
-      parentRoute: typeof publicRouteRoute
+    '/(auth)/sign-in/': {
+      id: '/(auth)/sign-in/'
+      path: '/sign-in'
+      fullPath: '/sign-in/'
+      preLoaderRoute: typeof authSignInIndexRouteImport
+      parentRoute: typeof authRouteRoute
     }
     '/(public)/companies/': {
       id: '/(public)/companies/'
@@ -1718,20 +1683,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicCompaniesIndexRouteImport
       parentRoute: typeof publicCompaniesRouteRoute
     }
-    '/(auth)/sign-in/': {
-      id: '/(auth)/sign-in/'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof authSignInIndexRouteImport
-      parentRoute: typeof authRouteRoute
-    }
-    '/(auth)/forgot-password/': {
-      id: '/(auth)/forgot-password/'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof authForgotPasswordIndexRouteImport
-      parentRoute: typeof authRouteRoute
-    }
     '/(public)/companies/$companyId': {
       id: '/(public)/companies/$companyId'
       path: '/$companyId'
@@ -1739,18 +1690,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicCompaniesCompanyIdRouteImport
       parentRoute: typeof publicCompaniesRouteRoute
     }
-    '/_authenticated/talent/settings': {
-      id: '/_authenticated/talent/settings'
-      path: '/settings'
-      fullPath: '/talent/settings'
-      preLoaderRoute: typeof AuthenticatedTalentSettingsRouteRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+    '/(public)/projects/': {
+      id: '/(public)/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof publicProjectsIndexRouteImport
+      parentRoute: typeof publicRouteRoute
     }
-    '/_authenticated/mentor/settings': {
-      id: '/_authenticated/mentor/settings'
+    '/(public)/terms-and-privacy/': {
+      id: '/(public)/terms-and-privacy/'
+      path: '/terms-and-privacy'
+      fullPath: '/terms-and-privacy/'
+      preLoaderRoute: typeof publicTermsAndPrivacyIndexRouteImport
+      parentRoute: typeof publicRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
       path: '/settings'
-      fullPath: '/mentor/settings'
-      preLoaderRoute: typeof AuthenticatedMentorSettingsRouteRouteImport
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/company-manage/': {
+      id: '/_authenticated/company-manage/'
+      path: '/'
+      fullPath: '/company-manage/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/company-manage/settings': {
+      id: '/_authenticated/company-manage/settings'
+      path: '/settings'
+      fullPath: '/company-manage/settings'
+      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/lab-admin/': {
+      id: '/_authenticated/lab-admin/'
+      path: '/'
+      fullPath: '/lab-admin/'
+      preLoaderRoute: typeof AuthenticatedLabAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/settings': {
+      id: '/_authenticated/lab-admin/settings'
+      path: '/settings'
+      fullPath: '/lab-admin/settings'
+      preLoaderRoute: typeof AuthenticatedLabAdminSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/mentor/': {
+      id: '/_authenticated/mentor/'
+      path: '/'
+      fullPath: '/mentor/'
+      preLoaderRoute: typeof AuthenticatedMentorIndexRouteImport
       parentRoute: typeof AuthenticatedMentorRouteRoute
     }
     '/_authenticated/mentor/projects': {
@@ -1760,214 +1760,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMentorProjectsRouteRouteImport
       parentRoute: typeof AuthenticatedMentorRouteRoute
     }
-    '/_authenticated/lab-admin/settings': {
-      id: '/_authenticated/lab-admin/settings'
+    '/_authenticated/mentor/settings': {
+      id: '/_authenticated/mentor/settings'
       path: '/settings'
-      fullPath: '/lab-admin/settings'
-      preLoaderRoute: typeof AuthenticatedLabAdminSettingsRouteRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+      fullPath: '/mentor/settings'
+      preLoaderRoute: typeof AuthenticatedMentorSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedMentorRouteRoute
     }
-    '/_authenticated/company-manage/settings': {
-      id: '/_authenticated/company-manage/settings'
-      path: '/settings'
-      fullPath: '/company-manage/settings'
-      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsRouteRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    '/_authenticated/talent/': {
+      id: '/_authenticated/talent/'
+      path: '/'
+      fullPath: '/talent/'
+      preLoaderRoute: typeof AuthenticatedTalentIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
     }
-    '/_authenticated/admin/settings': {
-      id: '/_authenticated/admin/settings'
+    '/_authenticated/talent/settings': {
+      id: '/_authenticated/talent/settings'
       path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteRouteImport
+      fullPath: '/talent/settings'
+      preLoaderRoute: typeof AuthenticatedTalentSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/admin/company-checklist-config/': {
+      id: '/_authenticated/admin/company-checklist-config/'
+      path: '/company-checklist-config'
+      fullPath: '/admin/company-checklist-config/'
+      preLoaderRoute: typeof AuthenticatedAdminCompanyChecklistConfigIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/talent/wallet/': {
-      id: '/_authenticated/talent/wallet/'
-      path: '/wallet'
-      fullPath: '/talent/wallet'
-      preLoaderRoute: typeof AuthenticatedTalentWalletIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/talent/team-fund-distribution/': {
-      id: '/_authenticated/talent/team-fund-distribution/'
-      path: '/team-fund-distribution'
-      fullPath: '/talent/team-fund-distribution'
-      preLoaderRoute: typeof AuthenticatedTalentTeamFundDistributionIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/talent/settings/': {
-      id: '/_authenticated/talent/settings/'
-      path: '/'
-      fullPath: '/talent/settings/'
-      preLoaderRoute: typeof AuthenticatedTalentSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
-    }
-    '/_authenticated/talent/projects/': {
-      id: '/_authenticated/talent/projects/'
+    '/_authenticated/admin/projects/': {
+      id: '/_authenticated/admin/projects/'
       path: '/projects'
-      fullPath: '/talent/projects'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+      fullPath: '/admin/projects/'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/talent/my-transactions/': {
-      id: '/_authenticated/talent/my-transactions/'
-      path: '/my-transactions'
-      fullPath: '/talent/my-transactions'
-      preLoaderRoute: typeof AuthenticatedTalentMyTransactionsIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/talent/my-applications/': {
-      id: '/_authenticated/talent/my-applications/'
-      path: '/my-applications'
-      fullPath: '/talent/my-applications'
-      preLoaderRoute: typeof AuthenticatedTalentMyApplicationsIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/mentor/wallet/': {
-      id: '/_authenticated/mentor/wallet/'
-      path: '/wallet'
-      fullPath: '/mentor/wallet'
-      preLoaderRoute: typeof AuthenticatedMentorWalletIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorRouteRoute
-    }
-    '/_authenticated/mentor/team-fund-distribution/': {
-      id: '/_authenticated/mentor/team-fund-distribution/'
-      path: '/team-fund-distribution'
-      fullPath: '/mentor/team-fund-distribution'
-      preLoaderRoute: typeof AuthenticatedMentorTeamFundDistributionIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorRouteRoute
-    }
-    '/_authenticated/mentor/settings/': {
-      id: '/_authenticated/mentor/settings/'
-      path: '/'
-      fullPath: '/mentor/settings/'
-      preLoaderRoute: typeof AuthenticatedMentorSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
-    }
-    '/_authenticated/mentor/projects/': {
-      id: '/_authenticated/mentor/projects/'
-      path: '/'
-      fullPath: '/mentor/projects/'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/mentor/my-transactions/': {
-      id: '/_authenticated/mentor/my-transactions/'
-      path: '/my-transactions'
-      fullPath: '/mentor/my-transactions'
-      preLoaderRoute: typeof AuthenticatedMentorMyTransactionsIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorRouteRoute
-    }
-    '/_authenticated/lab-admin/users/': {
-      id: '/_authenticated/lab-admin/users/'
-      path: '/users'
-      fullPath: '/lab-admin/users'
-      preLoaderRoute: typeof AuthenticatedLabAdminUsersIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/templates/': {
-      id: '/_authenticated/lab-admin/templates/'
-      path: '/templates'
-      fullPath: '/lab-admin/templates'
-      preLoaderRoute: typeof AuthenticatedLabAdminTemplatesIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/skills/': {
-      id: '/_authenticated/lab-admin/skills/'
-      path: '/skills'
-      fullPath: '/lab-admin/skills'
-      preLoaderRoute: typeof AuthenticatedLabAdminSkillsIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/settings/': {
-      id: '/_authenticated/lab-admin/settings/'
-      path: '/'
-      fullPath: '/lab-admin/settings/'
-      preLoaderRoute: typeof AuthenticatedLabAdminSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
-    }
-    '/_authenticated/lab-admin/requests/': {
-      id: '/_authenticated/lab-admin/requests/'
-      path: '/requests'
-      fullPath: '/lab-admin/requests'
-      preLoaderRoute: typeof AuthenticatedLabAdminRequestsIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/reports/': {
-      id: '/_authenticated/lab-admin/reports/'
+    '/_authenticated/admin/reports/': {
+      id: '/_authenticated/admin/reports/'
       path: '/reports'
-      fullPath: '/lab-admin/reports'
-      preLoaderRoute: typeof AuthenticatedLabAdminReportsIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/projects/': {
-      id: '/_authenticated/lab-admin/projects/'
-      path: '/projects'
-      fullPath: '/lab-admin/projects'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/companies/': {
-      id: '/_authenticated/lab-admin/companies/'
-      path: '/companies'
-      fullPath: '/lab-admin/companies'
-      preLoaderRoute: typeof AuthenticatedLabAdminCompaniesIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/company-manage/wallet/': {
-      id: '/_authenticated/company-manage/wallet/'
-      path: '/wallet'
-      fullPath: '/company-manage/wallet'
-      preLoaderRoute: typeof AuthenticatedCompanyManageWalletIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/company-manage/settings/': {
-      id: '/_authenticated/company-manage/settings/'
-      path: '/'
-      fullPath: '/company-manage/settings/'
-      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageSettingsRouteRoute
-    }
-    '/_authenticated/company-manage/projects/': {
-      id: '/_authenticated/company-manage/projects/'
-      path: '/projects'
-      fullPath: '/company-manage/projects'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/company-manage/my-transactions/': {
-      id: '/_authenticated/company-manage/my-transactions/'
-      path: '/my-transactions'
-      fullPath: '/company-manage/my-transactions'
-      preLoaderRoute: typeof AuthenticatedCompanyManageMyTransactionsIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/admin/withdrawal/': {
-      id: '/_authenticated/admin/withdrawal/'
-      path: '/withdrawal'
-      fullPath: '/admin/withdrawal'
-      preLoaderRoute: typeof AuthenticatedAdminWithdrawalIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/users/': {
-      id: '/_authenticated/admin/users/'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AuthenticatedAdminUsersIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/system-config/': {
-      id: '/_authenticated/admin/system-config/'
-      path: '/system-config'
-      fullPath: '/admin/system-config'
-      preLoaderRoute: typeof AuthenticatedAdminSystemConfigIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/skills/': {
-      id: '/_authenticated/admin/skills/'
-      path: '/skills'
-      fullPath: '/admin/skills'
-      preLoaderRoute: typeof AuthenticatedAdminSkillsIndexRouteImport
+      fullPath: '/admin/reports/'
+      preLoaderRoute: typeof AuthenticatedAdminReportsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/settings/': {
@@ -1977,74 +1809,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
     }
-    '/_authenticated/admin/reports/': {
-      id: '/_authenticated/admin/reports/'
-      path: '/reports'
-      fullPath: '/admin/reports'
-      preLoaderRoute: typeof AuthenticatedAdminReportsIndexRouteImport
+    '/_authenticated/admin/settings/account': {
+      id: '/_authenticated/admin/settings/account'
+      path: '/account'
+      fullPath: '/admin/settings/account'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsAccountRouteImport
+      parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
+    }
+    '/_authenticated/admin/settings/appearance': {
+      id: '/_authenticated/admin/settings/appearance'
+      path: '/appearance'
+      fullPath: '/admin/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
+    }
+    '/_authenticated/admin/skills/': {
+      id: '/_authenticated/admin/skills/'
+      path: '/skills'
+      fullPath: '/admin/skills/'
+      preLoaderRoute: typeof AuthenticatedAdminSkillsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/admin/projects/': {
-      id: '/_authenticated/admin/projects/'
+    '/_authenticated/admin/system-config/': {
+      id: '/_authenticated/admin/system-config/'
+      path: '/system-config'
+      fullPath: '/admin/system-config/'
+      preLoaderRoute: typeof AuthenticatedAdminSystemConfigIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/users/': {
+      id: '/_authenticated/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AuthenticatedAdminUsersIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/withdrawal/': {
+      id: '/_authenticated/admin/withdrawal/'
+      path: '/withdrawal'
+      fullPath: '/admin/withdrawal/'
+      preLoaderRoute: typeof AuthenticatedAdminWithdrawalIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/company-manage/my-transactions/': {
+      id: '/_authenticated/company-manage/my-transactions/'
+      path: '/my-transactions'
+      fullPath: '/company-manage/my-transactions/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageMyTransactionsIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/company-manage/projects/': {
+      id: '/_authenticated/company-manage/projects/'
       path: '/projects'
-      fullPath: '/admin/projects'
-      preLoaderRoute: typeof AuthenticatedAdminProjectsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
+      fullPath: '/company-manage/projects/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/admin/company-checklist-config/': {
-      id: '/_authenticated/admin/company-checklist-config/'
-      path: '/company-checklist-config'
-      fullPath: '/admin/company-checklist-config'
-      preLoaderRoute: typeof AuthenticatedAdminCompanyChecklistConfigIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/talent/settings/appearance': {
-      id: '/_authenticated/talent/settings/appearance'
-      path: '/appearance'
-      fullPath: '/talent/settings/appearance'
-      preLoaderRoute: typeof AuthenticatedTalentSettingsAppearanceRouteImport
-      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
-    }
-    '/_authenticated/talent/settings/account': {
-      id: '/_authenticated/talent/settings/account'
-      path: '/account'
-      fullPath: '/talent/settings/account'
-      preLoaderRoute: typeof AuthenticatedTalentSettingsAccountRouteImport
-      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
-    }
-    '/_authenticated/mentor/settings/appearance': {
-      id: '/_authenticated/mentor/settings/appearance'
-      path: '/appearance'
-      fullPath: '/mentor/settings/appearance'
-      preLoaderRoute: typeof AuthenticatedMentorSettingsAppearanceRouteImport
-      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
-    }
-    '/_authenticated/mentor/settings/account': {
-      id: '/_authenticated/mentor/settings/account'
-      path: '/account'
-      fullPath: '/mentor/settings/account'
-      preLoaderRoute: typeof AuthenticatedMentorSettingsAccountRouteImport
-      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
-    }
-    '/_authenticated/lab-admin/settings/appearance': {
-      id: '/_authenticated/lab-admin/settings/appearance'
-      path: '/appearance'
-      fullPath: '/lab-admin/settings/appearance'
-      preLoaderRoute: typeof AuthenticatedLabAdminSettingsAppearanceRouteImport
-      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
-    }
-    '/_authenticated/lab-admin/settings/account': {
-      id: '/_authenticated/lab-admin/settings/account'
-      path: '/account'
-      fullPath: '/lab-admin/settings/account'
-      preLoaderRoute: typeof AuthenticatedLabAdminSettingsAccountRouteImport
-      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
-    }
-    '/_authenticated/company-manage/settings/appearance': {
-      id: '/_authenticated/company-manage/settings/appearance'
-      path: '/appearance'
-      fullPath: '/company-manage/settings/appearance'
-      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsAppearanceRouteImport
+    '/_authenticated/company-manage/settings/': {
+      id: '/_authenticated/company-manage/settings/'
+      path: '/'
+      fullPath: '/company-manage/settings/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedCompanyManageSettingsRouteRoute
     }
     '/_authenticated/company-manage/settings/account': {
@@ -2054,285 +1879,460 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCompanyManageSettingsAccountRouteImport
       parentRoute: typeof AuthenticatedCompanyManageSettingsRouteRoute
     }
-    '/_authenticated/admin/settings/appearance': {
-      id: '/_authenticated/admin/settings/appearance'
+    '/_authenticated/company-manage/settings/appearance': {
+      id: '/_authenticated/company-manage/settings/appearance'
       path: '/appearance'
-      fullPath: '/admin/settings/appearance'
-      preLoaderRoute: typeof AuthenticatedAdminSettingsAppearanceRouteImport
-      parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
+      fullPath: '/company-manage/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedCompanyManageSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageSettingsRouteRoute
     }
-    '/_authenticated/admin/settings/account': {
-      id: '/_authenticated/admin/settings/account'
+    '/_authenticated/company-manage/wallet/': {
+      id: '/_authenticated/company-manage/wallet/'
+      path: '/wallet'
+      fullPath: '/company-manage/wallet/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageWalletIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/lab-admin/companies/': {
+      id: '/_authenticated/lab-admin/companies/'
+      path: '/companies'
+      fullPath: '/lab-admin/companies/'
+      preLoaderRoute: typeof AuthenticatedLabAdminCompaniesIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/projects/': {
+      id: '/_authenticated/lab-admin/projects/'
+      path: '/projects'
+      fullPath: '/lab-admin/projects/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/reports/': {
+      id: '/_authenticated/lab-admin/reports/'
+      path: '/reports'
+      fullPath: '/lab-admin/reports/'
+      preLoaderRoute: typeof AuthenticatedLabAdminReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/requests/': {
+      id: '/_authenticated/lab-admin/requests/'
+      path: '/requests'
+      fullPath: '/lab-admin/requests/'
+      preLoaderRoute: typeof AuthenticatedLabAdminRequestsIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/settings/': {
+      id: '/_authenticated/lab-admin/settings/'
+      path: '/'
+      fullPath: '/lab-admin/settings/'
+      preLoaderRoute: typeof AuthenticatedLabAdminSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
+    }
+    '/_authenticated/lab-admin/settings/account': {
+      id: '/_authenticated/lab-admin/settings/account'
       path: '/account'
-      fullPath: '/admin/settings/account'
-      preLoaderRoute: typeof AuthenticatedAdminSettingsAccountRouteImport
-      parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
+      fullPath: '/lab-admin/settings/account'
+      preLoaderRoute: typeof AuthenticatedLabAdminSettingsAccountRouteImport
+      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
     }
-    '/_authenticated/talent/projects/$projectId/': {
-      id: '/_authenticated/talent/projects/$projectId/'
-      path: '/projects/$projectId'
-      fullPath: '/talent/projects/$projectId'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+    '/_authenticated/lab-admin/settings/appearance': {
+      id: '/_authenticated/lab-admin/settings/appearance'
+      path: '/appearance'
+      fullPath: '/lab-admin/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedLabAdminSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedLabAdminSettingsRouteRoute
     }
-    '/_authenticated/mentor/projects/$projectId/': {
-      id: '/_authenticated/mentor/projects/$projectId/'
-      path: '/$projectId'
-      fullPath: '/mentor/projects/$projectId'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdIndexRouteImport
+    '/_authenticated/lab-admin/skills/': {
+      id: '/_authenticated/lab-admin/skills/'
+      path: '/skills'
+      fullPath: '/lab-admin/skills/'
+      preLoaderRoute: typeof AuthenticatedLabAdminSkillsIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/templates/': {
+      id: '/_authenticated/lab-admin/templates/'
+      path: '/templates'
+      fullPath: '/lab-admin/templates/'
+      preLoaderRoute: typeof AuthenticatedLabAdminTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/users/': {
+      id: '/_authenticated/lab-admin/users/'
+      path: '/users'
+      fullPath: '/lab-admin/users/'
+      preLoaderRoute: typeof AuthenticatedLabAdminUsersIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/mentor/my-transactions/': {
+      id: '/_authenticated/mentor/my-transactions/'
+      path: '/my-transactions'
+      fullPath: '/mentor/my-transactions/'
+      preLoaderRoute: typeof AuthenticatedMentorMyTransactionsIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorRouteRoute
+    }
+    '/_authenticated/mentor/projects/': {
+      id: '/_authenticated/mentor/projects/'
+      path: '/'
+      fullPath: '/mentor/projects/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsIndexRouteImport
       parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
     }
-    '/_authenticated/lab-admin/users/$userId/': {
-      id: '/_authenticated/lab-admin/users/$userId/'
-      path: '/users/$userId'
-      fullPath: '/lab-admin/users/$userId'
-      preLoaderRoute: typeof AuthenticatedLabAdminUsersUserIdIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    '/_authenticated/mentor/settings/': {
+      id: '/_authenticated/mentor/settings/'
+      path: '/'
+      fullPath: '/mentor/settings/'
+      preLoaderRoute: typeof AuthenticatedMentorSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
     }
-    '/_authenticated/lab-admin/requests/$requestId/': {
-      id: '/_authenticated/lab-admin/requests/$requestId/'
-      path: '/requests/$requestId'
-      fullPath: '/lab-admin/requests/$requestId'
-      preLoaderRoute: typeof AuthenticatedLabAdminRequestsRequestIdIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    '/_authenticated/mentor/settings/account': {
+      id: '/_authenticated/mentor/settings/account'
+      path: '/account'
+      fullPath: '/mentor/settings/account'
+      preLoaderRoute: typeof AuthenticatedMentorSettingsAccountRouteImport
+      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
     }
-    '/_authenticated/lab-admin/projects/$projectId/': {
-      id: '/_authenticated/lab-admin/projects/$projectId/'
+    '/_authenticated/mentor/settings/appearance': {
+      id: '/_authenticated/mentor/settings/appearance'
+      path: '/appearance'
+      fullPath: '/mentor/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedMentorSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedMentorSettingsRouteRoute
+    }
+    '/_authenticated/mentor/team-fund-distribution/': {
+      id: '/_authenticated/mentor/team-fund-distribution/'
+      path: '/team-fund-distribution'
+      fullPath: '/mentor/team-fund-distribution/'
+      preLoaderRoute: typeof AuthenticatedMentorTeamFundDistributionIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorRouteRoute
+    }
+    '/_authenticated/mentor/wallet/': {
+      id: '/_authenticated/mentor/wallet/'
+      path: '/wallet'
+      fullPath: '/mentor/wallet/'
+      preLoaderRoute: typeof AuthenticatedMentorWalletIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorRouteRoute
+    }
+    '/_authenticated/talent/my-applications/': {
+      id: '/_authenticated/talent/my-applications/'
+      path: '/my-applications'
+      fullPath: '/talent/my-applications/'
+      preLoaderRoute: typeof AuthenticatedTalentMyApplicationsIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/my-transactions/': {
+      id: '/_authenticated/talent/my-transactions/'
+      path: '/my-transactions'
+      fullPath: '/talent/my-transactions/'
+      preLoaderRoute: typeof AuthenticatedTalentMyTransactionsIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/projects/': {
+      id: '/_authenticated/talent/projects/'
+      path: '/projects'
+      fullPath: '/talent/projects/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/settings/': {
+      id: '/_authenticated/talent/settings/'
+      path: '/'
+      fullPath: '/talent/settings/'
+      preLoaderRoute: typeof AuthenticatedTalentSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
+    }
+    '/_authenticated/talent/settings/account': {
+      id: '/_authenticated/talent/settings/account'
+      path: '/account'
+      fullPath: '/talent/settings/account'
+      preLoaderRoute: typeof AuthenticatedTalentSettingsAccountRouteImport
+      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
+    }
+    '/_authenticated/talent/settings/appearance': {
+      id: '/_authenticated/talent/settings/appearance'
+      path: '/appearance'
+      fullPath: '/talent/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedTalentSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedTalentSettingsRouteRoute
+    }
+    '/_authenticated/talent/team-fund-distribution/': {
+      id: '/_authenticated/talent/team-fund-distribution/'
+      path: '/team-fund-distribution'
+      fullPath: '/talent/team-fund-distribution/'
+      preLoaderRoute: typeof AuthenticatedTalentTeamFundDistributionIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/wallet/': {
+      id: '/_authenticated/talent/wallet/'
+      path: '/wallet'
+      fullPath: '/talent/wallet/'
+      preLoaderRoute: typeof AuthenticatedTalentWalletIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/admin/projects/$projectId/': {
+      id: '/_authenticated/admin/projects/$projectId/'
       path: '/projects/$projectId'
-      fullPath: '/lab-admin/projects/$projectId'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/lab-admin/companies/$companyId/': {
-      id: '/_authenticated/lab-admin/companies/$companyId/'
-      path: '/companies/$companyId'
-      fullPath: '/lab-admin/companies/$companyId'
-      preLoaderRoute: typeof AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport
-      parentRoute: typeof AuthenticatedLabAdminRouteRoute
-    }
-    '/_authenticated/company-manage/projects/create/': {
-      id: '/_authenticated/company-manage/projects/create/'
-      path: '/projects/create'
-      fullPath: '/company-manage/projects/create'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsCreateIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/company-manage/projects/$projectId/': {
-      id: '/_authenticated/company-manage/projects/$projectId/'
-      path: '/projects/$projectId'
-      fullPath: '/company-manage/projects/$projectId'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/admin/users/create/': {
-      id: '/_authenticated/admin/users/create/'
-      path: '/users/create'
-      fullPath: '/admin/users/create'
-      preLoaderRoute: typeof AuthenticatedAdminUsersCreateIndexRouteImport
+      fullPath: '/admin/projects/$projectId/'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/users/$userId/': {
       id: '/_authenticated/admin/users/$userId/'
       path: '/users/$userId'
-      fullPath: '/admin/users/$userId'
+      fullPath: '/admin/users/$userId/'
       preLoaderRoute: typeof AuthenticatedAdminUsersUserIdIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/admin/projects/$projectId/': {
-      id: '/_authenticated/admin/projects/$projectId/'
-      path: '/projects/$projectId'
-      fullPath: '/admin/projects/$projectId'
-      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdIndexRouteImport
+    '/_authenticated/admin/users/create/': {
+      id: '/_authenticated/admin/users/create/'
+      path: '/users/create'
+      fullPath: '/admin/users/create/'
+      preLoaderRoute: typeof AuthenticatedAdminUsersCreateIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/talent/projects/$projectId/templates/': {
-      id: '/_authenticated/talent/projects/$projectId/templates/'
-      path: '/projects/$projectId/templates'
-      fullPath: '/talent/projects/$projectId/templates'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+    '/_authenticated/company-manage/projects/$projectId/': {
+      id: '/_authenticated/company-manage/projects/$projectId/'
+      path: '/projects/$projectId'
+      fullPath: '/company-manage/projects/$projectId/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/talent/projects/$projectId/members/': {
-      id: '/_authenticated/talent/projects/$projectId/members/'
-      path: '/projects/$projectId/members'
-      fullPath: '/talent/projects/$projectId/members'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+    '/_authenticated/company-manage/projects/create/': {
+      id: '/_authenticated/company-manage/projects/create/'
+      path: '/projects/create'
+      fullPath: '/company-manage/projects/create/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsCreateIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/talent/projects/$projectId/financials/': {
-      id: '/_authenticated/talent/projects/$projectId/financials/'
-      path: '/projects/$projectId/financials'
-      fullPath: '/talent/projects/$projectId/financials'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/talent/projects/$projectId/candidates/': {
-      id: '/_authenticated/talent/projects/$projectId/candidates/'
-      path: '/projects/$projectId/candidates'
-      fullPath: '/talent/projects/$projectId/candidates'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/talent/projects/$projectId/$milestoneId/': {
-      id: '/_authenticated/talent/projects/$projectId/$milestoneId/'
-      path: '/projects/$projectId/$milestoneId'
-      fullPath: '/talent/projects/$projectId/$milestoneId'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
-    }
-    '/_authenticated/mentor/projects/$projectId/templates/': {
-      id: '/_authenticated/mentor/projects/$projectId/templates/'
-      path: '/$projectId/templates'
-      fullPath: '/mentor/projects/$projectId/templates'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/mentor/projects/$projectId/members/': {
-      id: '/_authenticated/mentor/projects/$projectId/members/'
-      path: '/$projectId/members'
-      fullPath: '/mentor/projects/$projectId/members'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/mentor/projects/$projectId/financials/': {
-      id: '/_authenticated/mentor/projects/$projectId/financials/'
-      path: '/$projectId/financials'
-      fullPath: '/mentor/projects/$projectId/financials'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/mentor/projects/$projectId/candidates/': {
-      id: '/_authenticated/mentor/projects/$projectId/candidates/'
-      path: '/$projectId/candidates'
-      fullPath: '/mentor/projects/$projectId/candidates'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/mentor/projects/$projectId/$milestoneId/': {
-      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/'
-      path: '/$projectId/$milestoneId'
-      fullPath: '/mentor/projects/$projectId/$milestoneId'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
-    }
-    '/_authenticated/lab-admin/projects/$projectId/templates/': {
-      id: '/_authenticated/lab-admin/projects/$projectId/templates/'
-      path: '/projects/$projectId/templates'
-      fullPath: '/lab-admin/projects/$projectId/templates'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport
+    '/_authenticated/lab-admin/companies/$companyId/': {
+      id: '/_authenticated/lab-admin/companies/$companyId/'
+      path: '/companies/$companyId'
+      fullPath: '/lab-admin/companies/$companyId/'
+      preLoaderRoute: typeof AuthenticatedLabAdminCompaniesCompanyIdIndexRouteImport
       parentRoute: typeof AuthenticatedLabAdminRouteRoute
     }
-    '/_authenticated/lab-admin/projects/$projectId/members/': {
-      id: '/_authenticated/lab-admin/projects/$projectId/members/'
-      path: '/projects/$projectId/members'
-      fullPath: '/lab-admin/projects/$projectId/members'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport
+    '/_authenticated/lab-admin/projects/$projectId/': {
+      id: '/_authenticated/lab-admin/projects/$projectId/'
+      path: '/projects/$projectId'
+      fullPath: '/lab-admin/projects/$projectId/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdIndexRouteImport
       parentRoute: typeof AuthenticatedLabAdminRouteRoute
     }
-    '/_authenticated/lab-admin/projects/$projectId/$milestoneId/': {
-      id: '/_authenticated/lab-admin/projects/$projectId/$milestoneId/'
-      path: '/projects/$projectId/$milestoneId'
-      fullPath: '/lab-admin/projects/$projectId/$milestoneId'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport
+    '/_authenticated/lab-admin/requests/$requestId/': {
+      id: '/_authenticated/lab-admin/requests/$requestId/'
+      path: '/requests/$requestId'
+      fullPath: '/lab-admin/requests/$requestId/'
+      preLoaderRoute: typeof AuthenticatedLabAdminRequestsRequestIdIndexRouteImport
       parentRoute: typeof AuthenticatedLabAdminRouteRoute
     }
-    '/_authenticated/company-manage/projects/$projectId/templates/': {
-      id: '/_authenticated/company-manage/projects/$projectId/templates/'
-      path: '/projects/$projectId/templates'
-      fullPath: '/company-manage/projects/$projectId/templates'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    '/_authenticated/lab-admin/users/$userId/': {
+      id: '/_authenticated/lab-admin/users/$userId/'
+      path: '/users/$userId'
+      fullPath: '/lab-admin/users/$userId/'
+      preLoaderRoute: typeof AuthenticatedLabAdminUsersUserIdIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
     }
-    '/_authenticated/company-manage/projects/$projectId/members/': {
-      id: '/_authenticated/company-manage/projects/$projectId/members/'
-      path: '/projects/$projectId/members'
-      fullPath: '/company-manage/projects/$projectId/members'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    '/_authenticated/mentor/projects/$projectId/': {
+      id: '/_authenticated/mentor/projects/$projectId/'
+      path: '/$projectId'
+      fullPath: '/mentor/projects/$projectId/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
     }
-    '/_authenticated/company-manage/projects/$projectId/financials/': {
-      id: '/_authenticated/company-manage/projects/$projectId/financials/'
-      path: '/projects/$projectId/financials'
-      fullPath: '/company-manage/projects/$projectId/financials'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    '/_authenticated/talent/projects/$projectId/': {
+      id: '/_authenticated/talent/projects/$projectId/'
+      path: '/projects/$projectId'
+      fullPath: '/talent/projects/$projectId/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
     }
-    '/_authenticated/company-manage/projects/$projectId/edit/': {
-      id: '/_authenticated/company-manage/projects/$projectId/edit/'
-      path: '/projects/$projectId/edit'
-      fullPath: '/company-manage/projects/$projectId/edit'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/company-manage/projects/$projectId/$milestoneId/': {
-      id: '/_authenticated/company-manage/projects/$projectId/$milestoneId/'
+    '/_authenticated/admin/projects/$projectId/$milestoneId/': {
+      id: '/_authenticated/admin/projects/$projectId/$milestoneId/'
       path: '/projects/$projectId/$milestoneId'
-      fullPath: '/company-manage/projects/$projectId/$milestoneId'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
-    }
-    '/_authenticated/admin/projects/$projectId/templates/': {
-      id: '/_authenticated/admin/projects/$projectId/templates/'
-      path: '/projects/$projectId/templates'
-      fullPath: '/admin/projects/$projectId/templates'
-      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport
+      fullPath: '/admin/projects/$projectId/$milestoneId/'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/projects/$projectId/members/': {
       id: '/_authenticated/admin/projects/$projectId/members/'
       path: '/projects/$projectId/members'
-      fullPath: '/admin/projects/$projectId/members'
+      fullPath: '/admin/projects/$projectId/members/'
       preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdMembersIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/admin/projects/$projectId/$milestoneId/': {
-      id: '/_authenticated/admin/projects/$projectId/$milestoneId/'
-      path: '/projects/$projectId/$milestoneId'
-      fullPath: '/admin/projects/$projectId/$milestoneId'
-      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdMilestoneIdIndexRouteImport
+    '/_authenticated/admin/projects/$projectId/templates/': {
+      id: '/_authenticated/admin/projects/$projectId/templates/'
+      path: '/projects/$projectId/templates'
+      fullPath: '/admin/projects/$projectId/templates/'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdTemplatesIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/talent/projects/$projectId/$milestoneId/members/': {
-      id: '/_authenticated/talent/projects/$projectId/$milestoneId/members/'
-      path: '/projects/$projectId/$milestoneId/members'
-      fullPath: '/talent/projects/$projectId/$milestoneId/members'
-      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedTalentRouteRoute
+    '/_authenticated/company-manage/projects/$projectId/$milestoneId/': {
+      id: '/_authenticated/company-manage/projects/$projectId/$milestoneId/'
+      path: '/projects/$projectId/$milestoneId'
+      fullPath: '/company-manage/projects/$projectId/$milestoneId/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/mentor/projects/$projectId/$milestoneId/update/': {
-      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/update/'
-      path: '/$projectId/$milestoneId/update'
-      fullPath: '/mentor/projects/$projectId/$milestoneId/update'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    '/_authenticated/company-manage/projects/$projectId/edit/': {
+      id: '/_authenticated/company-manage/projects/$projectId/edit/'
+      path: '/projects/$projectId/edit'
+      fullPath: '/company-manage/projects/$projectId/edit/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdEditIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/mentor/projects/$projectId/$milestoneId/members/': {
-      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/members/'
-      path: '/$projectId/$milestoneId/members'
-      fullPath: '/mentor/projects/$projectId/$milestoneId/members'
-      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    '/_authenticated/company-manage/projects/$projectId/financials/': {
+      id: '/_authenticated/company-manage/projects/$projectId/financials/'
+      path: '/projects/$projectId/financials'
+      fullPath: '/company-manage/projects/$projectId/financials/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdFinancialsIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
     }
-    '/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/': {
-      id: '/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/'
-      path: '/projects/$projectId/$milestoneId/members'
-      fullPath: '/lab-admin/projects/$projectId/$milestoneId/members'
-      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport
+    '/_authenticated/company-manage/projects/$projectId/members/': {
+      id: '/_authenticated/company-manage/projects/$projectId/members/'
+      path: '/projects/$projectId/members'
+      fullPath: '/company-manage/projects/$projectId/members/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/company-manage/projects/$projectId/templates/': {
+      id: '/_authenticated/company-manage/projects/$projectId/templates/'
+      path: '/projects/$projectId/templates'
+      fullPath: '/company-manage/projects/$projectId/templates/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/lab-admin/projects/$projectId/$milestoneId/': {
+      id: '/_authenticated/lab-admin/projects/$projectId/$milestoneId/'
+      path: '/projects/$projectId/$milestoneId'
+      fullPath: '/lab-admin/projects/$projectId/$milestoneId/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdIndexRouteImport
       parentRoute: typeof AuthenticatedLabAdminRouteRoute
     }
-    '/_authenticated/company-manage/projects/$projectId/$milestoneId/members/': {
-      id: '/_authenticated/company-manage/projects/$projectId/$milestoneId/members/'
-      path: '/projects/$projectId/$milestoneId/members'
-      fullPath: '/company-manage/projects/$projectId/$milestoneId/members'
-      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport
-      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    '/_authenticated/lab-admin/projects/$projectId/members/': {
+      id: '/_authenticated/lab-admin/projects/$projectId/members/'
+      path: '/projects/$projectId/members'
+      fullPath: '/lab-admin/projects/$projectId/members/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/lab-admin/projects/$projectId/templates/': {
+      id: '/_authenticated/lab-admin/projects/$projectId/templates/'
+      path: '/projects/$projectId/templates'
+      fullPath: '/lab-admin/projects/$projectId/templates/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/$milestoneId/': {
+      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/'
+      path: '/$projectId/$milestoneId'
+      fullPath: '/mentor/projects/$projectId/$milestoneId/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/candidates/': {
+      id: '/_authenticated/mentor/projects/$projectId/candidates/'
+      path: '/$projectId/candidates'
+      fullPath: '/mentor/projects/$projectId/candidates/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdCandidatesIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/financials/': {
+      id: '/_authenticated/mentor/projects/$projectId/financials/'
+      path: '/$projectId/financials'
+      fullPath: '/mentor/projects/$projectId/financials/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdFinancialsIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/members/': {
+      id: '/_authenticated/mentor/projects/$projectId/members/'
+      path: '/$projectId/members'
+      fullPath: '/mentor/projects/$projectId/members/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/templates/': {
+      id: '/_authenticated/mentor/projects/$projectId/templates/'
+      path: '/$projectId/templates'
+      fullPath: '/mentor/projects/$projectId/templates/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/$milestoneId/': {
+      id: '/_authenticated/talent/projects/$projectId/$milestoneId/'
+      path: '/projects/$projectId/$milestoneId'
+      fullPath: '/talent/projects/$projectId/$milestoneId/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMilestoneIdIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/candidates/': {
+      id: '/_authenticated/talent/projects/$projectId/candidates/'
+      path: '/projects/$projectId/candidates'
+      fullPath: '/talent/projects/$projectId/candidates/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdCandidatesIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/financials/': {
+      id: '/_authenticated/talent/projects/$projectId/financials/'
+      path: '/projects/$projectId/financials'
+      fullPath: '/talent/projects/$projectId/financials/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdFinancialsIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/members/': {
+      id: '/_authenticated/talent/projects/$projectId/members/'
+      path: '/projects/$projectId/members'
+      fullPath: '/talent/projects/$projectId/members/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/templates/': {
+      id: '/_authenticated/talent/projects/$projectId/templates/'
+      path: '/projects/$projectId/templates'
+      fullPath: '/talent/projects/$projectId/templates/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
     }
     '/_authenticated/admin/projects/$projectId/$milestoneId/members/': {
       id: '/_authenticated/admin/projects/$projectId/$milestoneId/members/'
       path: '/projects/$projectId/$milestoneId/members'
-      fullPath: '/admin/projects/$projectId/$milestoneId/members'
+      fullPath: '/admin/projects/$projectId/$milestoneId/members/'
       preLoaderRoute: typeof AuthenticatedAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/company-manage/projects/$projectId/$milestoneId/members/': {
+      id: '/_authenticated/company-manage/projects/$projectId/$milestoneId/members/'
+      path: '/projects/$projectId/$milestoneId/members'
+      fullPath: '/company-manage/projects/$projectId/$milestoneId/members/'
+      preLoaderRoute: typeof AuthenticatedCompanyManageProjectsProjectIdMilestoneIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedCompanyManageRouteRoute
+    }
+    '/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/': {
+      id: '/_authenticated/lab-admin/projects/$projectId/$milestoneId/members/'
+      path: '/projects/$projectId/$milestoneId/members'
+      fullPath: '/lab-admin/projects/$projectId/$milestoneId/members/'
+      preLoaderRoute: typeof AuthenticatedLabAdminProjectsProjectIdMilestoneIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedLabAdminRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/$milestoneId/members/': {
+      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/members/'
+      path: '/$projectId/$milestoneId/members'
+      fullPath: '/mentor/projects/$projectId/$milestoneId/members/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/mentor/projects/$projectId/$milestoneId/update/': {
+      id: '/_authenticated/mentor/projects/$projectId/$milestoneId/update/'
+      path: '/$projectId/$milestoneId/update'
+      fullPath: '/mentor/projects/$projectId/$milestoneId/update/'
+      preLoaderRoute: typeof AuthenticatedMentorProjectsProjectIdMilestoneIdUpdateIndexRouteImport
+      parentRoute: typeof AuthenticatedMentorProjectsRouteRoute
+    }
+    '/_authenticated/talent/projects/$projectId/$milestoneId/members/': {
+      id: '/_authenticated/talent/projects/$projectId/$milestoneId/members/'
+      path: '/projects/$projectId/$milestoneId/members'
+      fullPath: '/talent/projects/$projectId/$milestoneId/members/'
+      preLoaderRoute: typeof AuthenticatedTalentProjectsProjectIdMilestoneIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedTalentRouteRoute
     }
   }
 }

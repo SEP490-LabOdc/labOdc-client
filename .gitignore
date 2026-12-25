@@ -26,3 +26,4 @@ dist-ssr
 .tanstack
 .vercel
 .env.development
+stats.html

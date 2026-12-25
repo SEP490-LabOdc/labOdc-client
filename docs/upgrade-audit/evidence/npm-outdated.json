@@ -1,0 +1,387 @@
+{
+  "@eslint/js": {
+    "current": "9.39.2",
+    "wanted": "9.39.5",
+    "latest": "10.0.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@eslint/js"
+  },
+  "@faker-js/faker": {
+    "current": "9.9.0",
+    "wanted": "9.9.0",
+    "latest": "10.6.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@faker-js/faker"
+  },
+  "@hookform/resolvers": {
+    "current": "5.2.2",
+    "wanted": "5.9.2",
+    "latest": "7.0.29",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@hookform/resolvers"
+  },
+  "@radix-ui/react-alert-dialog": {
+    "current": "1.1.15",
+    "wanted": "1.2.6",
+    "latest": "1.2.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-alert-dialog"
+  },
+  "@radix-ui/react-avatar": {
+    "current": "1.1.11",
+    "wanted": "1.3.5",
+    "latest": "1.3.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-avatar"
+  },
+  "@radix-ui/react-checkbox": {
+    "current": "1.3.3",
+    "wanted": "1.4.6",
+    "latest": "1.4.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-checkbox"
+  },
+  "@radix-ui/react-collapsible": {
+    "current": "1.1.12",
+    "wanted": "1.2.6",
+    "latest": "1.2.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-collapsible"
+  },
+  "@radix-ui/react-dialog": {
+    "current": "1.1.15",
+    "wanted": "1.3.6",
+    "latest": "1.3.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-dialog"
+  },
+  "@radix-ui/react-dropdown-menu": {
+    "current": "2.1.16",
+    "wanted": "2.3.1",
+    "latest": "2.3.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-dropdown-menu"
+  },
+  "@radix-ui/react-label": {
+    "current": "2.1.8",
+    "wanted": "2.1.21",
+    "latest": "2.1.21",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-label"
+  },
+  "@radix-ui/react-popover": {
+    "current": "1.1.15",
+    "wanted": "1.4.1",
+    "latest": "1.4.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-popover"
+  },
+  "@radix-ui/react-progress": {
+    "current": "1.1.8",
+    "wanted": "1.2.5",
+    "latest": "1.2.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-progress"
+  },
+  "@radix-ui/react-radio-group": {
+    "current": "1.3.8",
+    "wanted": "1.5.6",
+    "latest": "1.5.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-radio-group"
+  },
+  "@radix-ui/react-scroll-area": {
+    "current": "1.2.10",
+    "wanted": "1.4.5",
+    "latest": "1.4.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-scroll-area"
+  },
+  "@radix-ui/react-select": {
+    "current": "2.2.6",
+    "wanted": "2.5.1",
+    "latest": "2.5.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-select"
+  },
+  "@radix-ui/react-separator": {
+    "current": "1.1.8",
+    "wanted": "1.2.4",
+    "latest": "1.2.4",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-separator"
+  },
+  "@radix-ui/react-slot": {
+    "current": "1.2.4",
+    "wanted": "1.5.4",
+    "latest": "1.5.4",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-slot"
+  },
+  "@radix-ui/react-switch": {
+    "current": "1.2.6",
+    "wanted": "1.4.6",
+    "latest": "1.4.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-switch"
+  },
+  "@radix-ui/react-tabs": {
+    "current": "1.1.13",
+    "wanted": "1.2.6",
+    "latest": "1.2.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-tabs"
+  },
+  "@radix-ui/react-tooltip": {
+    "current": "1.2.8",
+    "wanted": "1.5.1",
+    "latest": "1.5.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@radix-ui/react-tooltip"
+  },
+  "@react-oauth/google": {
+    "current": "0.12.2",
+    "wanted": "0.12.2",
+    "latest": "0.13.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@react-oauth/google"
+  },
+  "@stomp/stompjs": {
+    "current": "7.2.1",
+    "wanted": "7.5.0",
+    "latest": "7.5.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@stomp/stompjs"
+  },
+  "@tabler/icons-react": {
+    "current": "3.36.0",
+    "wanted": "3.62.0",
+    "latest": "3.62.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@tabler/icons-react"
+  },
+  "@tailwindcss/vite": {
+    "current": "4.1.18",
+    "wanted": "4.3.5",
+    "latest": "4.3.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@tailwindcss/vite"
+  },
+  "@tanstack/react-query": {
+    "current": "5.90.12",
+    "wanted": "5.108.9",
+    "latest": "5.108.9",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@tanstack/react-query"
+  },
+  "@tanstack/react-query-devtools": {
+    "current": "5.91.1",
+    "wanted": "5.108.9",
+    "latest": "5.108.9",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@tanstack/react-query-devtools"
+  },
+  "@tanstack/react-table": {
+    "current": "8.21.3",
+    "wanted": "8.21.3",
+    "latest": "9.3.8",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@tanstack/react-table"
+  },
+  "@types/node": {
+    "current": "24.10.4",
+    "wanted": "24.19.5",
+    "latest": "26.6.12",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@types/node"
+  },
+  "@types/react": {
+    "current": "19.2.7",
+    "wanted": "19.3.4",
+    "latest": "19.3.4",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@types/react"
+  },
+  "@types/react-dom": {
+    "current": "19.2.3",
+    "wanted": "19.3.0",
+    "latest": "19.3.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@types/react-dom"
+  },
+  "@vitejs/plugin-react": {
+    "current": "5.1.2",
+    "wanted": "5.2.0",
+    "latest": "6.4.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/@vitejs/plugin-react"
+  },
+  "date-fns": {
+    "current": "4.1.0",
+    "wanted": "4.4.0",
+    "latest": "4.4.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/date-fns"
+  },
+  "eslint": {
+    "current": "9.39.2",
+    "wanted": "9.39.5",
+    "latest": "10.17.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/eslint"
+  },
+  "eslint-plugin-react-hooks": {
+    "current": "5.2.0",
+    "wanted": "5.2.0",
+    "latest": "7.1.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/eslint-plugin-react-hooks"
+  },
+  "eslint-plugin-react-refresh": {
+    "current": "0.4.26",
+    "wanted": "0.4.26",
+    "latest": "0.5.8",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/eslint-plugin-react-refresh"
+  },
+  "framer-motion": {
+    "current": "12.23.26",
+    "wanted": "12.43.0",
+    "latest": "15.0.3",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/framer-motion"
+  },
+  "globals": {
+    "current": "16.5.0",
+    "wanted": "16.5.0",
+    "latest": "17.15.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/globals"
+  },
+  "input-otp": {
+    "current": "1.4.2",
+    "wanted": "1.5.0",
+    "latest": "1.5.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/input-otp"
+  },
+  "knip": {
+    "current": "5.75.2",
+    "wanted": "5.88.1",
+    "latest": "6.58.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/knip"
+  },
+  "lucide-react": {
+    "current": "0.542.0",
+    "wanted": "0.542.0",
+    "latest": "1.96.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/lucide-react"
+  },
+  "react": {
+    "current": "19.2.3",
+    "wanted": "19.3.1",
+    "latest": "19.3.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/react"
+  },
+  "react-day-picker": {
+    "current": "9.13.0",
+    "wanted": "9.14.0",
+    "latest": "10.0.3",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/react-day-picker"
+  },
+  "react-dom": {
+    "current": "19.2.3",
+    "wanted": "19.3.1",
+    "latest": "19.3.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/react-dom"
+  },
+  "react-hook-form": {
+    "current": "7.69.0",
+    "wanted": "7.94.0",
+    "latest": "7.94.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/react-hook-form"
+  },
+  "recharts": {
+    "current": "3.6.0",
+    "wanted": "3.11.3",
+    "latest": "3.11.3",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/recharts"
+  },
+  "rollup-plugin-visualizer": {
+    "current": "6.0.5",
+    "wanted": "6.0.11",
+    "latest": "7.3.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/rollup-plugin-visualizer"
+  },
+  "sonner": {
+    "current": "2.0.7",
+    "wanted": "2.0.8",
+    "latest": "2.0.8",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/sonner"
+  },
+  "tailwind-merge": {
+    "current": "3.4.0",
+    "wanted": "3.7.3",
+    "latest": "3.7.3",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/tailwind-merge"
+  },
+  "tailwindcss": {
+    "current": "4.1.18",
+    "wanted": "4.3.5",
+    "latest": "4.3.5",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/tailwindcss"
+  },
+  "tw-animate-css": {
+    "current": "1.4.0",
+    "wanted": "1.5.0",
+    "latest": "1.5.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/tw-animate-css"
+  },
+  "typescript": {
+    "current": "5.8.3",
+    "wanted": "5.8.3",
+    "latest": "7.1.2",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/typescript"
+  },
+  "typescript-eslint": {
+    "current": "8.50.0",
+    "wanted": "8.77.0",
+    "latest": "8.77.0",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/typescript-eslint"
+  },
+  "vite": {
+    "current": "7.3.8",
+    "wanted": "7.3.8",
+    "latest": "8.4.6",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/vite"
+  },
+  "vite-tsconfig-paths": {
+    "current": "5.1.4",
+    "wanted": "5.1.4",
+    "latest": "6.1.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/vite-tsconfig-paths"
+  },
+  "zustand": {
+    "current": "5.0.9",
+    "wanted": "5.1.1",
+    "latest": "5.1.1",
+    "dependent": "labOdc-client",
+    "location": "./node_modules/zustand"
+  }
+}

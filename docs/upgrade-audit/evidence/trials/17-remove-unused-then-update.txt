@@ -1,0 +1,6 @@
+after removing xlsx, faker, next-themes:
+{"info":0,"low":0,"moderate":7,"high":1,"critical":0,"total":8} @typescript-eslint/eslint-plugin @typescript-eslint/parser @typescript-eslint/type-utils @typescript-eslint/typescript-estree @typescript-eslint/utils minimatch picomatch typescript-eslint
+tsc exit 2 errors 1
+src/features/users/components/users-import-dialog.tsx(3,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+then npm update:
+{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0} 
