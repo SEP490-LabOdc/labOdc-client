@@ -41,7 +41,7 @@ Subagents do not see this conversation. Every handoff names: goal, issue, files,
 code-reviewer runs on opus by default. Pass `model: sonnet` when calling it only for a SMALL FIX that touches none of: sign-in, milestone deposit or release, wallet withdrawal, company approval, dependencies, build or CI configuration, `.claude/`. If unsure, or if the diff turns out to touch one of these, review with opus.
 
 ## Rules
-- Reports stay in chat. Do not create report or summary files.
+- Reports stay in chat. The only saved ones are `docs/status/baseline.md` and `docs/status/issues.md`: after a baseline, after the user accepts findings, and when a PR fixes an item, have frontend-dev update them using the doc-templates skill.
 - Never push to `main` or `dev`, and never merge.
 - Never approve anything on the user's behalf.
 - Never mix upgrade, refactor and behaviour change in one PR.
