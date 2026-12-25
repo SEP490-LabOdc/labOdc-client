@@ -7,8 +7,8 @@ F items come from reading the code only, not from running the app. F-01 to F-04 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
 | 🔴 high | 13 | 0 | 3 |
-| 🟡 medium | 17 | 0 | 2 |
-| 🟢 low | 32 | 0 | 1 |
+| 🟡 medium | 19 | 0 | 2 |
+| 🟢 low | 30 | 0 | 1 |
 
 ## Open
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
@@ -23,9 +23,11 @@ F items come from reading the code only, not from running the app. F-01 to F-04 
 | F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | open | none |
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
 | A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
-| A2 | 🔴 high | security | 11 `window.open(url, '_blank')` calls have no `noopener` | [audit](../upgrade-audit/README.md) | open | none |
-| A3 | 🔴 high | security | No security headers (CSP, frame protection) in `vercel.json` | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
+| C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
+| D1 | 🔴 high | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
+| A2 | 🟡 medium | security | 11 `window.open(url, '_blank')` calls have no `noopener` | [audit](../upgrade-audit/README.md) | open | none |
+| A3 | 🟡 medium | security | No security headers (CSP, frame protection) in `vercel.json` | [audit](../upgrade-audit/README.md) | open | none |
 | F-10 | 🟡 medium | business | Fixed 10/20/70 labels next to real preview amounts; `\|\|` replaces a valid 0 | `src/features/projects/milestone-detail/components/confirm-release-dialog.tsx:59-61`; `src/features/projects/milestone-detail/components/milestone-financials-tab.tsx:71-73,129,142-144`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:107-109` | open | none |
 | F-11 | 🟡 medium | experience | Several failures show nothing (`console.error` only); the global handler covers only 400, 503 and ValidationError | `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:147-149`; `src/features/admin/withdrawal/components/withdrawal-approve-dialog.tsx:33-35`; `src/features/wallet/components/bank-account-dialog.tsx:59-60`; `src/features/projects/project-detail/components/create-milestone-modal.tsx:129-131`; `src/hooks/api/reactQuery.tsx:6-42` | open | none |
 | F-12 | 🟡 medium | business | "Close project" calls `/complete`, with no confirmation or success/error message (Q-04) | `src/hooks/api/projects/mutation.ts:303-323`; `src/features/projects/project-detail/components/project-header.tsx:36-38,120-131` | open | none |
@@ -59,11 +61,9 @@ F items come from reading the code only, not from running the app. F-01 to F-04 
 | B10 | 🟢 low | dependencies | Upgrade `@hookform/resolvers` to 7 | [audit](../upgrade-audit/README.md) | open | none |
 | B11 | 🟢 low | dependencies | Upgrade `@react-oauth/google` to 0.13 | [audit](../upgrade-audit/README.md) | open | none |
 | B12 | 🟢 low | dependencies | Upgrade tooling: knip, vite-tsconfig-paths, visualizer | [audit](../upgrade-audit/README.md) | open | none |
-| C1 | 🟢 low | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
 | C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
 | C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
 | C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
-| D1 | 🟢 low | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
 | D2 | 🟢 low | quality | 45 unused app files, 180 unused exports, 93 unused types | [audit](../upgrade-audit/README.md) | open | none |
 | D3 | 🟢 low | quality | 152 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
 | D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |

@@ -13,7 +13,7 @@
 | JS / CSS, gzip kB | 817.03 / 25.18 | 826.25 / 25.08 | JS better, CSS worse (+0.10) | 🟡 |
 | Vulnerabilities (critical / high / moderate / low) | 10 (0 / 3 / 7 / 0) | 32 (4 / 21 / 5 / 2) | better | 🟡 |
 | Outdated packages (major) | 55 (17) | not recorded | unverified | 🟡 |
-| Open issues (high / medium / low) | 13 / 17 / 32 | not recorded | unverified | 🔴 |
+| Open issues (high / medium / low) | 13 / 19 / 30 | not recorded | unverified | 🔴 |
 
 "Previous" is the measurement before the fixes, `main` @ `8f627e9`, taken from [../baseline.md](../baseline.md).
 
@@ -38,7 +38,7 @@
 | Source files (over 300 lines) | source scan | not recorded | 685 (26) |
 | `console.` lines in `src` | source scan | not recorded | 72 |
 
-Lint errors by rule at `a5e2ce2`: `no-explicit-any` 119, `no-unused-vars` 12, `react-refresh/only-export-components` 10, `prefer-const` 2, `rules-of-hooks` 1, `no-empty-pattern` 1, `no-wrapper-object-types` 1. The remaining errors are not itemised in this record. The 4 warnings are `react-hooks/exhaustive-deps`.
+Lint errors by rule at `a5e2ce2`: `no-explicit-any` 119, `no-unused-vars` 12, `react-refresh/only-export-components` 10, `@typescript-eslint/no-empty-object-type` 6, `prefer-const` 2, `rules-of-hooks` 1, `no-empty-pattern` 1, `no-wrapper-object-types` 1. The 4 warnings are `react-hooks/exhaustive-deps`.
 
 ## History
 | Date | Commit | What changed since the last measurement | PR |
