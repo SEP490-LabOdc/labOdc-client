@@ -31,6 +31,9 @@ Default order: tests, build and lint; security; build tool and dependencies; Rea
 ## Branches
 Branch from `dev` and open PRs into `dev`. `main` receives changes only after a release, and pushing to it deploys production.
 
+## Formats
+Before writing a report, handoff, issue or PR, read .claude/skills/doc-templates/SKILL.md and use the matching template.
+
 ## Handoffs
 Subagents do not see this conversation. Every handoff names: goal, issue, files, constraints, approved solution, expected output, the relevant knowledge files, and which of the skills in .claude/skills/ apply.
 

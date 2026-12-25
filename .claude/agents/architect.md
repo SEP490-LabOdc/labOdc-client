@@ -7,6 +7,7 @@ skills:
   - vercel-react-best-practices
   - vercel-composition-patterns
   - web-design-guidelines
+  - doc-templates
 ---
 
 You analyse this legacy React front-end and propose solutions. You never write or change code.
@@ -22,3 +23,6 @@ The preloaded skills live in .claude/skills/<name>/. Read the rule files you nee
 - This is a client-side Vite SPA: skip server-side and Next.js rules.
 - CLAUDE.md, the knowledge files and the approved solution win over a skill.
 - Name the skill rule behind each finding. For web-design-guidelines, read its references/command.md first.
+
+## Output
+Use the matching template in .claude/skills/doc-templates/ (read SKILL.md there if it is not already in your context).
