@@ -33,6 +33,9 @@ Branch from `dev` and open PRs into `dev`. `main` receives changes only after a 
 ## Handoffs
 Subagents do not see this conversation. Every handoff names: goal, issue, files, constraints, approved solution, expected output, the relevant knowledge files, and which of the skills in .claude/skills/ apply.
 
+## Reviewer model
+code-reviewer runs on opus by default. Pass `model: sonnet` when calling it only for a SMALL FIX that touches none of: sign-in, milestone deposit or release, wallet withdrawal, company approval, dependencies, build or CI configuration, `.claude/`. If unsure, or if the diff turns out to touch one of these, review with opus.
+
 ## Rules
 - Reports stay in chat. Do not create report or summary files.
 - Never push to `main` or `dev`, and never merge.
