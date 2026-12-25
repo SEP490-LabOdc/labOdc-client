@@ -1,0 +1,102 @@
+# Known issues
+
+**Updated:** 2026-12-25, `a5e2ce2`
+
+F items come from reading the code only, not from running the app. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items are unverified. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+
+| Level | Open | In progress | Fixed |
+| --- | --- | --- | --- |
+| 🔴 high | 13 | 0 | 3 |
+| 🟡 medium | 17 | 0 | 2 |
+| 🟢 low | 32 | 0 | 1 |
+
+## Open
+| ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
+| --- | --- | --- | --- | --- | --- | --- |
+| F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:149-155`; `src/features/wallet/components/withdraw-dialog.tsx:80-91` | open | none |
+| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
+| F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
+| F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
+| F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
+| F-06 | 🔴 high | business | Mentor/talent see "Đã nhận tiền" when money is only in escrow (PAID) and "waiting for deposit" after DISTRIBUTED; the financials tab gets a hard-coded status | `src/features/projects/milestone-detail/components/mentor-talent-status-view.tsx:19-39`; `src/features/projects/milestone-detail/index.tsx:79` | open | none |
+| F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:140-147`; `src/stores/auth-store.ts:72-73` | open | none |
+| F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | open | none |
+| F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
+| A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
+| A2 | 🔴 high | security | 11 `window.open(url, '_blank')` calls have no `noopener` | [audit](../upgrade-audit/README.md) | open | none |
+| A3 | 🔴 high | security | No security headers (CSP, frame protection) in `vercel.json` | [audit](../upgrade-audit/README.md) | open | none |
+| A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
+| F-10 | 🟡 medium | business | Fixed 10/20/70 labels next to real preview amounts; `\|\|` replaces a valid 0 | `src/features/projects/milestone-detail/components/confirm-release-dialog.tsx:59-61`; `src/features/projects/milestone-detail/components/milestone-financials-tab.tsx:71-73,129,142-144`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:107-109` | open | none |
+| F-11 | 🟡 medium | experience | Several failures show nothing (`console.error` only); the global handler covers only 400, 503 and ValidationError | `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:147-149`; `src/features/admin/withdrawal/components/withdrawal-approve-dialog.tsx:33-35`; `src/features/wallet/components/bank-account-dialog.tsx:59-60`; `src/features/projects/project-detail/components/create-milestone-modal.tsx:129-131`; `src/hooks/api/reactQuery.tsx:6-42` | open | none |
+| F-12 | 🟡 medium | business | "Close project" calls `/complete`, with no confirmation or success/error message (Q-04) | `src/hooks/api/projects/mutation.ts:303-323`; `src/features/projects/project-detail/components/project-header.tsx:36-38,120-131` | open | none |
+| F-13 | 🟡 medium | quality | Extension tab crashes without `companyId` or on an API error | `src/features/projects/milestone-detail/components/extension-request/extension-tab.tsx:83,115`; `src/hooks/api/milestones/queries.ts:106` | open | none |
+| F-14 | 🟡 medium | quality | Nested query keys, so invalidation matches nothing | `src/hooks/api/milestones/mutations.ts:52-57,79-84,104-108`; `src/hooks/api/disbursement/mutations.ts:50-67` unverified (no query key or invalidation in these lines) | open | none |
+| F-15 | 🟡 medium | quality | Two hooks share a query key with different data shapes | `src/hooks/api/milestones/queries.ts:20-42` | open | none |
+| F-16 | 🟡 medium | business | `toISOString()` shifts dates by one day in Vietnam time | `src/features/settings/components/profile-form.tsx:93-95`; `src/features/projects/milestone-detail/update/components/update-milestone-form.tsx:83-84,127-128` | open | none |
+| F-17 | 🟡 medium | quality | A bad or expired company update link crashes the page | `src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:49-56,76` | open | none |
+| F-18 | 🟡 medium | business | "Founded date" shows the record creation date | `src/features/company-classic/components/companies-approving-form.tsx:152-156` | open | none |
+| F-19 | 🟡 medium | business | SYSTEM_ADMIN links go to `/admin/companies`, which does not exist; wrong locked message | `src/features/company-classic/components/companies-approving-form.tsx:170,341,347-351`; `src/features/company-classic/components/companies-columns.tsx:54` | open | none |
+| F-20 | 🟡 medium | business | SUPERVISOR and COMPLETE are still used where the API uses MENTOR and COMPLETED (Q-03) | `src/features/users/components/users-forms.tsx:64,98`; `src/features/users/data/schema.ts:27`; `src/components/layout/data/sidebar-data.ts:75-76,187,343`; `src/hooks/api/projects/enums.ts:8` | needs owner | none |
+| F-21 | 🟡 medium | experience | The redirect parameter is ignored after sign-in; "remember me" does nothing | `src/features/auth/sign-in/components/user-auth-form.tsx:30,50-57`; `src/features/auth/sign-in/components/company-auth-form.tsx:51-58,121-141` | open | none |
+| F-22 | 🟡 medium | experience | Submit buttons stay enabled while sending | `src/features/company-manage/project/components/project-create-form.tsx:317-319`; `src/features/company-manage/project/components/project-form.tsx:325`; `src/features/users/components/users-forms.tsx:338` | open | none |
+| F-23 | 🟡 medium | quality | 10 s timeout for all requests, including uploads and money actions | `src/config/request.ts:23-26`; `src/components/file/FileUpload.tsx:25` | open | none |
+| F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
+| F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
+| F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
+| F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
+| F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
+| F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
+| F-30 | 🟢 low | quality | Fee config tolerates a 0.1% error; the project page crashes if milestones fail to load; the disbursement preview is fetched for all roles | `src/features/admin/system-config/components/fee-distribution-config.tsx:45,62`; `src/features/projects/project-detail/index.tsx:113`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:95-101` | open | none |
+| B1 | 🟢 low | dependencies | Update all minor and patch versions (2 type errors in the admin dashboard chart formatter) | [audit](../upgrade-audit/README.md) | open | none |
+| B2 | 🟢 low | dependencies | Upgrade Vite 7 to 8 with its companion plugins | [audit](../upgrade-audit/README.md) | open | none |
+| B3 | 🟢 low | dependencies | Upgrade TypeScript 5.8 to 6 | [audit](../upgrade-audit/README.md) | open | none |
+| B4 | 🟢 low | dependencies | Upgrade to TypeScript 7; blocked until `typescript-eslint` supports it | [audit](../upgrade-audit/README.md) | open | none |
+| B5 | 🟢 low | dependencies | Upgrade ESLint 9 to 10 and the React hooks plugin to 7 | [audit](../upgrade-audit/README.md) | open | none |
+| B6 | 🟢 low | dependencies | Upgrade TanStack Table 8 to 9 (459 type errors in the trial) | [audit](../upgrade-audit/README.md) | open | none |
+| B7 | 🟢 low | dependencies | Upgrade react-day-picker 9 to 10 | [audit](../upgrade-audit/README.md) | open | none |
+| B8 | 🟢 low | dependencies | Upgrade lucide-react to 1 | [audit](../upgrade-audit/README.md) | open | none |
+| B9 | 🟢 low | dependencies | Upgrade framer-motion to 15 | [audit](../upgrade-audit/README.md) | open | none |
+| B10 | 🟢 low | dependencies | Upgrade `@hookform/resolvers` to 7 | [audit](../upgrade-audit/README.md) | open | none |
+| B11 | 🟢 low | dependencies | Upgrade `@react-oauth/google` to 0.13 | [audit](../upgrade-audit/README.md) | open | none |
+| B12 | 🟢 low | dependencies | Upgrade tooling: knip, vite-tsconfig-paths, visualizer | [audit](../upgrade-audit/README.md) | open | none |
+| C1 | 🟢 low | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
+| C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
+| C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
+| C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
+| D1 | 🟢 low | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
+| D2 | 🟢 low | quality | 45 unused app files, 180 unused exports, 93 unused types | [audit](../upgrade-audit/README.md) | open | none |
+| D3 | 🟢 low | quality | 152 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
+| D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |
+| D5 | 🟢 low | quality | 26 source files over 300 lines; 72 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
+| D6 | 🟢 low | quality | README describes React 18, Jest and coverage targets that do not exist | [audit](../upgrade-audit/README.md) | open | none |
+| E1 | 🟢 low | performance | Main chunk is 680 kB and includes libraries that public pages do not need | [audit](../upgrade-audit/README.md) | open | none |
+| E2 | 🟢 low | performance | Check that the chart chunk (`recharts`) loads only on dashboards | [audit](../upgrade-audit/README.md) | open | none |
+| E3 | 🟢 low | performance | `logo.png` is 1.4 MB and is also the favicon | [audit](../upgrade-audit/README.md) | open | none |
+| E4 | 🟢 low | performance | Five Google font families load at startup | [audit](../upgrade-audit/README.md) | open | none |
+| E5 | 🟢 low | experience | Images do not lazy-load, some have no `alt`, and `index.html` says `lang="en"` | [audit](../upgrade-audit/README.md) | open | none |
+| E6 | 🟢 low | performance | Root route fetches the current user before navigation. The audit's "including on public pages" is partly wrong: it fetches only when `user_id` exists; F-08 is the real problem | [audit](../upgrade-audit/README.md); `src/routes/__root.tsx:15-17` | open | none |
+
+## Questions
+| ID | Question | Answer |
+| --- | --- | --- |
+| Q-01 | Does the backend block a second release or re-approval? | UNCONFIRMED |
+| Q-02 | Does refresh return a new refresh token? (only the access token is stored) | UNCONFIRMED |
+| Q-03 | Does the backend use SUPERVISOR or MENTOR, and COMPLETE or COMPLETED? | UNCONFIRMED |
+| Q-04 | Is `/complete` right for "close project"? | UNCONFIRMED |
+| Q-05 | Is the today-only default on the withdrawal list intended? | UNCONFIRMED |
+| Q-06 | Does `POST /wallets/bank-info` overwrite the existing account? | UNCONFIRMED |
+| Q-07 | Should the approve dialog show the recipient and account? | UNCONFIRMED |
+| Q-08 | Does pay-milestone return `milestoneId` at the top level? | UNCONFIRMED |
+| Q-09 | How is the company update link sent? | UNCONFIRMED |
+| Q-10 | What marks a milestone completed? | UNCONFIRMED |
+| Q-11 | Which payment provider is used? | UNCONFIRMED |
+
+## Closed
+| ID | Problem | Fixed (PR) or won't fix (reason) |
+| --- | --- | --- |
+| none | Company description HTML was rendered without sanitising | Fixed (#166) |
+| none | The "Thông tin" row menu item did not open the request details | Fixed (#166) |
+| none | Cached server data was not cleared on logout | Fixed (#166) |
+| none | Vulnerable axios, router and Vite versions (npm audit 32 to 10) | Fixed (#166) |
+| none | The bundle report was published in `dist` | Fixed (#166) |
+| none | Hooks were called conditionally in three forms | Fixed (#166) |
