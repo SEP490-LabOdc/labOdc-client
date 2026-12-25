@@ -1,20 +1,10 @@
 # GitHub formats
-Follow a template in .github/ if the repository adds one.
+## Issues
+Read the matching file in .github/ISSUE_TEMPLATE/ and keep its headings: bug.md, task.md, enhancement.md, tracking.md.
 
-## Issue
-Title: `<type>: <result>` (type: fix, feat, chore, refactor, test, docs)
-
-- **Problem:** with file:line
-- **Scope:** in / out
-- **Done when:** checkable points
-- **Level:** high / medium / low
-- **Depends on:**
-
-## Tracking issue
-- Goal
-- Order of work: a checklist of issue links
-- Decisions taken
-- Open questions
+- Title: `<type>: <result>` (type: fix, feat, chore, refactor, test, docs).
+- Creating through the API does not apply a template: copy its body and set its labels yourself.
+- Check for duplicates first. One issue is one pull request.
 
 ## Pull request
 Into `dev`. One kind of change only.
