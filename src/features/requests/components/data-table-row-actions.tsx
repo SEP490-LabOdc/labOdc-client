@@ -10,7 +10,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useNavigate } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { usePermission } from '@/hooks/usePermission'
 import { getRoleBasePath } from '@/lib/utils'
 import type { Request } from '../data/schema'
 
@@ -20,6 +20,7 @@ type DataTableRowActionsProps = {
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
     const navigate = useNavigate()
+    const { user } = usePermission()
     return (
         <>
             <DropdownMenu modal={false}>
@@ -35,7 +36,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
                 <DropdownMenuContent align='end' className='w-[160px]'>
                     <DropdownMenuItem
                         onClick={() => {
-                            const { user } = useUser();
+                            if (!user) return
                             navigate({
                                 to: getRoleBasePath(user.role) + '/requests/' + row.original.id,
                             })
