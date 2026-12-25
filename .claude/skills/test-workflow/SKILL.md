@@ -31,11 +31,20 @@ List the cases for one flow as: given, action, expected result, source (file:lin
 | Wallet withdrawal | minimum and maximum; the exact request; only the allowed role approves or rejects |
 | Company approval | checklist gating; which role may act; the request for each result |
 
-## 5. Write
+## 5. Pick the test type
+Use the lowest level that can prove the case. Read that type's file before writing.
+
+| Type | Proves | Where | Read |
+| --- | --- | --- | --- |
+| Unit | one function or hook, no screen | `*.test.ts` next to the code | references/unit.md |
+| Component | one component's behaviour | `*.test.tsx` next to the code | references/component.md |
+| Integration | a screen with routing, data fetching and a mocked API | `*.integration.test.tsx` next to the page | references/integration.md |
+| E2E | a whole flow in a real browser | `e2e/*.spec.ts` | references/e2e.md |
+
+## Rules for every type
 - Characterise first: assert what the code does today. Report anything that looks wrong; do not "correct" the expectation.
 - Assert what the user sees and what is sent to the API, not internal state or class names.
-- Put a test next to its code as `*.test.ts(x)`; shared helpers in `src/test/`; browser tests in `e2e/`.
-- Find elements by role and accessible name. UI text is Vietnamese: copy it exactly from the source.
+- Shared helpers go in `src/test/`.
 - Fake data only. Point `VITE_API_URL` at a mock address and fail on any unmocked request.
 - Fix the timezone and the clock in tests that involve dates.
 - No fixed sleeps; wait for the visible result. Each test sets up and cleans its own state.
