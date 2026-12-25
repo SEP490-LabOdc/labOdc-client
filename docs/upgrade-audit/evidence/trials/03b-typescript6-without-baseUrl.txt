@@ -1,0 +1,7 @@
+# 03b-typescript6-without-baseUrl
+packages: typescript@6
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+large chunk: dist/assets/index-0-0-1-B7s4YuCj.js                       679.79 kB │ gzip: 213.05 kB
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)

@@ -1,0 +1,44 @@
+Rendered size before minification, in kB. Five largest chunks, top contributors each.
+
+## assets/index-0-0-1-B7s4YuCj.js  1669
+   514.3  react-dom
+   196.4  zod
+   179.5  axios
+   125.2  @tanstack/router-core
+   117.3  app source
+    94.1  tailwind-merge
+    84.6  sockjs-client
+    73.0  @tanstack/query-core
+    68.7  @stomp/stompjs
+    64.3  sonner
+    37.0  @tanstack/react-router
+    20.3  react
+
+## assets/queries-0-0-1-qarI-yyQ.js  780
+   486.9  recharts
+    53.2  @reduxjs/toolkit
+    28.7  d3-scale
+    27.5  es-toolkit
+    26.7  decimal.js-light
+    24.4  d3-shape
+    19.8  immer
+    19.1  d3-time-format
+    11.6  d3-format
+    11.3  d3-color
+    10.6  d3-time
+    10.1  eventemitter3
+
+## assets/proxy-0-0-1-_WEzGD2w.js  312
+   196.5  framer-motion
+   108.2  motion-dom
+     7.3  motion-utils
+
+## assets/date-picker-0-0-1-D2DIqMMo.js  197
+   149.5  react-day-picker
+    25.5  date-fns
+    13.9  @date-fns/tz
+     8.6  app source
+
+## assets/index-0-0-1-DSaYZHTD.js  123
+   121.3  @tanstack/table-core
+     2.2  @tanstack/react-table

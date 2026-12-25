@@ -1,0 +1,6 @@
+
+> labodc-client@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[error] Cannot find package '@trivago/prettier-plugin-sort-imports' imported from ./noop.js

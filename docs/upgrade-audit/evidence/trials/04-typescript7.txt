@@ -1,0 +1,21 @@
+# 04-typescript7
+packages: typescript@7
+install exit: 0
+npm warn ERESOLVE overriding peer dependency
+npm warn   peer typescript@">=4.8.4 <6.0.0" from @typescript-eslint/eslint-plugin@8.50.0
+npm warn Could not resolve dependency:
+npm warn peer typescript@">=5.0.4 <7" from knip@5.75.2
+npm warn ERESOLVE overriding peer dependency
+npm warn   peer typescript@">=4.8.4 <6.0.0" from @typescript-eslint/eslint-plugin@8.50.0
+npm warn Could not resolve dependency:
+npm warn peer typescript@">=4.8.4 <6.0.0" from typescript-eslint@8.50.0
+tsc exit: 2, errors: 1
+tsconfig.app.json(22,5): error TS5102: Option 'baseUrl' has been removed. Please remove it from your configuration.
+vite build exit: 0
+eslint exit: 2  
+Oops! Something went wrong! :(
+
+ESLint: 9.39.2
+
+TypeError: Cannot read properties of undefined (reading 'Cjs')
+    at Object.<anonymous> (node_modules/typescript-eslint/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:59:18)

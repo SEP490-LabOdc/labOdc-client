@@ -1,0 +1,9 @@
+# 05-eslint10
+packages: eslint@10 @eslint/js@10 globals@17 eslint-plugin-react-hooks@7 eslint-plugin-react-refresh@0.5
+install exit: 1
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error     peer eslint@"^6.0.0 || ^7.0.0 || >=8.0.0" from @eslint-community/eslint-utils@4.9.0
+npm error     peer eslint@"^8.57.0 || ^9.0.0" from @typescript-eslint/eslint-plugin@8.50.0
+npm error Could not resolve dependency:
+npm error Conflicting peer dependency: eslint@10.17.0

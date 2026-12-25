@@ -1,0 +1,156 @@
+src/components/admin/ImageUpload.tsx:74:21 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/components/command-menu.tsx:56:3 error prefer-const - 'sidebar' is never reassigned. Use 'const' instead.
+src/components/data-table/view-options.tsx:52:62 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/components/layout/app-sidebar.tsx:34:3 error prefer-const - 'sidebar' is never reassigned. Use 'const' instead.
+src/components/layout/team-switcher.tsx:6:30 error no-empty-pattern - Unexpected empty object pattern.
+src/components/layout/team-switcher.tsx:7:4 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/components/layout/types.ts:15:32 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/components/status-renderer.tsx:63:17 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/ui/badge.tsx:46:17 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/ui/button.tsx:72:18 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/ui/form.tsx:157:3 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/ui/sidebar.tsx:723:3 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/context/socket-context.tsx:75:6 warn react-hooks/exhaustive-deps - React Hook useEffect has a missing dependency: 'stompClient'. Either include it or remove the dependency array.
+src/features/admin/company-checklist-config/components/checklist-table.tsx:82:17 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx:156:17 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/components/create-checklist-dialog.tsx:406:60 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:28:29 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:41:29 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:48:36 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:63:37 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:199:17 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:200:17 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:240:22 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/company-checklist-config/index.tsx:241:23 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/project/components/add-member-modal.tsx:52:56 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/project/components/project-pending-form.tsx:222:69 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/config-registry.tsx:11:48 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/config-registry.tsx:14:30 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/create-config-dialog.tsx:90:45 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/create-config-dialog.tsx:106:34 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/create-config-dialog.tsx:154:25 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/components/fee-distribution-config.tsx:56:25 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/system-config/index.tsx:147:100 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/admin/withdrawal/components/withdrawal-reject-dialog.tsx:43:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/auth/sign-in/components/company-auth-form.tsx:28:46 error @typescript-eslint/no-unused-vars - 'redirectTo' is defined but never used.
+src/features/auth/sign-in/components/company-auth-form.tsx:58:45 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/auth/sign-in/components/google-login-button.tsx:77:57 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/auth/sign-in/components/user-auth-form.tsx:57:43 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:173:60 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/companies/pages/public/CompanyDetailPage/index.tsx:205:89 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:38:21 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-classic/company-detail/companies-projects.tsx:6:16 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-classic/components/companies-approving-form.tsx:83:8 warn react-hooks/exhaustive-deps - React Hook useEffect has a missing dependency: 'buildInitialVerification'. Either include it or remove the dependency array.
+src/features/company-classic/components/companies-approving-form.tsx:136:25 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/dashboard/components/company-info-card.tsx:24:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/dashboard/components/company-projects-card.tsx:7:71 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/dashboard/components/company-projects-card.tsx:40:70 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/dashboard/components/update-company-modal.tsx:32:14 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/company-manage/dashboard/components/update-company-modal.tsx:72:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-create-form.tsx:245:63 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-create-form.tsx:245:93 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-create-form.tsx:258:68 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-create-form.tsx:259:75 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-form.tsx:95:47 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/company-manage/project/components/project-form.tsx:102:45 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/companies/approve/index.tsx:60:64 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/companies/approve/index.tsx:99:56 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/companies/approve/index.tsx:104:57 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/companies/approve/index.tsx:106:47 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/companies/edit/index.tsx:7:61 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/project/components/add-member-modal.tsx:52:56 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/project/components/project-pending-form.tsx:264:69 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/labAdmin/skills/components/skills-confirm-dialog.tsx:31:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/labAdmin/skills/components/skills-create-dialog.tsx:29:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/labAdmin/skills/components/skills-edit-dialog.tsx:34:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/labAdmin/templates/components/create-template-modal.tsx:78:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/labAdmin/templates/index.tsx:45:14 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/labAdmin/templates/index.tsx:77:14 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/labAdmin/templates/index.tsx:91:92 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/features/labAdmin/templates/index.tsx:134:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/features/mentor/dashboard/components/projects-card.tsx:7:64 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/dashboard/components/projects-card.tsx:40:70 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/projects/components/projects-columns.tsx:66:31 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/projects/components/projects-columns.tsx:66:57 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/projects/components/projects-columns.tsx:67:24 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/projects/components/projects-columns.tsx:90:35 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/mentor/projects/components/projects-columns.tsx:93:67 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/ProjectListPage/ProjectListPage.tsx:75:6 warn react-hooks/exhaustive-deps - React Hook React.useEffect has a missing dependency: 'selectedProject'. Either include it or remove the dependency array.
+src/features/projects/components/projects-columns.tsx:55:28 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:56:36 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:76:31 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:76:57 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:77:24 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:100:35 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/components/projects-columns.tsx:103:67 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:62:51 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:73:51 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:147:21 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:189:21 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/milestone-detail/components/milestone-sidebar.tsx:213:42 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/project-detail/components/overview-tab.tsx:49:53 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/project-financial/index.tsx:33:24 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/projects/project-financial/index.tsx:35:68 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/requests/data/schema.ts:66:17 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/settings/components/account-form.tsx:186:46 error @typescript-eslint/no-unused-vars - 'err' is defined but never used.
+src/features/system-templates/index.tsx:87:92 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/features/talent/dashboard/components/projects-card.tsx:7:64 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/dashboard/components/projects-card.tsx:40:70 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/projects/components/projects-columns.tsx:63:31 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/projects/components/projects-columns.tsx:63:57 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/projects/components/projects-columns.tsx:64:24 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/projects/components/projects-columns.tsx:89:35 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/talent/projects/components/projects-columns.tsx:92:67 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/team-fund-distribution/components/milestone-detail-card.tsx:81:23 error @typescript-eslint/no-unused-vars - '_' is defined but never used.
+src/features/team-fund-distribution/components/milestone-detail-card.tsx:102:25 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/team-fund-distribution/components/project-selector.tsx:11:15 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/team-fund-distribution/components/project-selector.tsx:39:52 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/team-fund-distribution/index.tsx:8:10 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/users/components/user-profile-view.tsx:11:51 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/user-profile-view.tsx:150:37 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:33:59 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:34:44 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:35:38 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:56:47 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:74:76 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:83:56 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:84:28 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/users/components/users-import-dialog.tsx:112:64 error @typescript-eslint/no-unused-vars - '_' is defined but never used.
+src/features/users/components/users-import-dialog.tsx:128:64 error @typescript-eslint/no-unused-vars - '_' is defined but never used.
+src/features/users/components/users-import-dialog.tsx:218:67 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/wallet/components/bank-account-form.tsx:24:14 error react-refresh/only-export-components - Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/features/wallet/components/deposit-dialog.tsx:65:25 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/features/wallet/components/withdraw-dialog.tsx:58:8 warn react-hooks/exhaustive-deps - React Hook useEffect has a missing dependency: 'selectedAccountNumber'. Either include it or remove the dependency array.
+src/features/wallet/components/withdraw-dialog.tsx:89:18 error @typescript-eslint/no-unused-vars - 'error' is defined but never used.
+src/helpers/getChangedFields.ts:2:30 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/helpers/getChangedFields.ts:6:16 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/helpers/getChangedFields.ts:6:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/helpers/milestone.ts:108:46 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/companies/types.ts:33:22 error @typescript-eslint/no-wrapper-object-types - Prefer using the primitive `object` as a type name, rather than the upper-cased `Object`.
+src/hooks/api/company-checklist-config/index.ts:78:30 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/disbursement/mutations.ts:51:24 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/hooks/api/disbursement/mutations.ts:53:64 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/hooks/api/disbursement/types.ts:30:20 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/disbursement/types.ts:84:20 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/payment/types.ts:25:18 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/projects/queries.ts:40:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/projects/queries.ts:256:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/requests/mutation.ts:18:22 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/requests/query-keys.ts:6:19 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/skills/types.ts:5:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-config/mutations.ts:10:58 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-config/mutations.ts:35:58 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-config/types.ts:15:50 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-config/types.ts:49:63 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-config/types.ts:57:63 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/system-templates/query-keys.ts:5:15 error @typescript-eslint/no-empty-object-type - The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+src/hooks/api/users/queries.ts:37:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/users/queries.ts:90:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/users/queries.ts:125:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/users/queries.ts:134:37 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/api/users/queries.ts:138:26 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/use-notifications.tsx:4:44 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/hooks/usePopUp.tsx:16:16 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/routes/(public)/companies/$companyId.tsx:13:17 error react-hooks/rules-of-hooks - React Hook "useGetPublicCompanyDetailsQueryOptions" is called in function "loader" that is neither a React function component nor a custom R
+src/types/update.ts:9:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.
+src/types/update.ts:10:14 error @typescript-eslint/no-explicit-any - Unexpected any. Specify a different type.

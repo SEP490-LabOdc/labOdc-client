@@ -1,0 +1,19 @@
+# 05c-eslint10-with-config-fix
+packages: eslint@10 @eslint/js@10 globals@17 eslint-plugin-react-hooks@7 eslint-plugin-react-refresh@0.5
+install exit: 0
+tsc exit: 0, errors: 0
+vite build exit: 0
+large chunk: dist/assets/index-0-0-1-B7s4YuCj.js                       679.79 kB │ gzip: 213.05 kB
+eslint exit: 1  ✖ 213 problems (189 errors, 24 warnings)
+src/components/admin/ImageUpload.tsx
+  74:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+src/components/admin/InputFile.tsx
+  20:36  error  Error: Cannot call impure function during render
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+src/components/admin/InputFile.tsx:20:36
+  18 | }: InputFileProps) {
+  19 |     const [fileName, setFileName] = useState("");
+> 20 |     const [key, setKey] = useState(Date.now());
+     |                                    ^^^^^^^^^^ Cannot call impure function
+  21 |
+  22 |     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

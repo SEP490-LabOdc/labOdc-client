@@ -1,0 +1,25 @@
+# 07-tanstack-table9
+packages: @tanstack/react-table@9
+install exit: 0
+tsc exit: 2, errors: 459
+src/components/data-table/bulk-actions.tsx(15,12): error TS2314: Generic type 'Table' requires 2 type argument(s).
+src/components/data-table/column-header.tsx(20,24): error TS2344: Type 'TData' does not satisfy the constraint 'TableFeatures'.
+src/components/data-table/column-header.tsx(29,17): error TS2339: Property 'getCanSort' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_Colu
+src/components/data-table/column-header.tsx(43,33): error TS2339: Property 'getIsSorted' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_Col
+src/components/data-table/column-header.tsx(45,36): error TS2339: Property 'getIsSorted' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_Col
+src/components/data-table/column-header.tsx(53,61): error TS2339: Property 'toggleSorting' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_C
+src/components/data-table/column-header.tsx(57,61): error TS2339: Property 'toggleSorting' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_C
+src/components/data-table/column-header.tsx(61,29): error TS2339: Property 'getCanHide' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column_Colu
+src/components/data-table/column-header.tsx(64,69): error TS2339: Property 'toggleVisibility' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Colum
+src/components/data-table/faceted-filter.tsx(24,21): error TS2344: Type 'TData' does not satisfy the constraint 'TableFeatures'.
+src/components/data-table/faceted-filter.tsx(38,28): error TS2339: Property 'getFacetedUniqueValues' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> 
+src/components/data-table/faceted-filter.tsx(39,44): error TS2339: Property 'getFilterValue' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Column
+src/components/data-table/faceted-filter.tsx(100,53): error TS2339: Property 'setFilterValue' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Colum
+src/components/data-table/faceted-filter.tsx(133,65): error TS2339: Property 'setFilterValue' does not exist on type 'Column_Core<TData, TValue, unknown> | (Column_Core<TData, TValue, unknown> & Colum
+src/components/data-table/pagination.tsx(19,12): error TS2314: Generic type 'Table' requires 2 type argument(s).
+vite build exit: 1
+error during build:
+    at getRollupError (file://node_modules/rollup/dist/es/shared/parseAst.js:356:41)
+    at error (file://node_modules/rollup/dist/es/shared/parseAst.js:352:42)
+    at Module.error (file://node_modules/rollup/dist/es/shared/node-entry.js:18877:16)
+eslint exit: 1  ✖ 156 problems (152 errors, 4 warnings)
