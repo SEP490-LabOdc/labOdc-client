@@ -57,7 +57,7 @@ These names are provisional.
 
 `projects` (role subfolders, milestones), `companies`, `company-registration`, `users`, `requests`, `skills`, `reports`, `system-templates`, `withdrawals`, `wallet`, `dashboard`, `settings`, `auth`, `home`, `privacy`, `my-transactions`, `team-fund-distribution`, `system-config`, `company-checklist-config`.
 
-Not mapped yet: `src/features/errors`, `admin/tasks`, `talent/my-applications` and the payment, disbursement, notifications, banks, file API domains.
+Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment, disbursement, notifications, banks, file API domains.
 
 ### Examples
 | Today | Target |
@@ -80,7 +80,6 @@ A test moves and is renamed with its source.
 - Route files keep TanStack Router naming.
 - Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
 - The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
-- `src/components` has both `index.ts` and `index.tsx`. Split them in a refactor PR before moving.
 
 ### Business terms
 Some concepts have several names, and which one to use is not decided yet. See [glossary.md](glossary.md) and do not choose one here. If the glossary does not list the term, ask the owner.
