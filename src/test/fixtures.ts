@@ -73,8 +73,11 @@ const base64Url = (value: object) =>
     btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 
 /** Unsigned token with the claims the auth store reads. */
-export const fakeAccessToken = [
-    base64Url({ alg: 'none' }),
-    base64Url({ userId: fakeUser.id, role: fakeUser.role, sub: 'test', iat: 0, exp: 4102444800 }),
-    'test-signature',
-].join('.')
+export const fakeTokenFor = (role: string) =>
+    [
+        base64Url({ alg: 'none' }),
+        base64Url({ userId: fakeUser.id, role, sub: 'test', iat: 0, exp: 4102444800 }),
+        'test-signature',
+    ].join('.')
+
+export const fakeAccessToken = fakeTokenFor(fakeUser.role)

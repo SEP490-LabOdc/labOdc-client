@@ -34,6 +34,10 @@ let isRefreshing = false;
 let failedQueue: QueueItem[] = [];
 let isHandlingAuthFailure = false; // Flag to prevent multiple auth failure handlers
 
+// Only these refresh replies mean the server rejected the token.
+const REJECTED_REFRESH_STATUSES = new Set([400, 401, 403]);
+const CONNECTION_ERROR_TOAST_ID = 'refresh-connection-failed';
+
 const processQueue = (error: Error | null, token: string | null = null): void => {
   failedQueue.forEach(({ resolve, reject }) => {
     if (error) {
@@ -123,9 +127,16 @@ apiRequest.interceptors.response.use(
         return apiRequest(originalRequest);
 
       } catch (refreshError) {
-        processQueue(new Error('Token refresh failed'), null);
+        const status = axios.isAxiosError(refreshError) ? refreshError.response?.status : undefined;
 
-        handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        if (status !== undefined && REJECTED_REFRESH_STATUSES.has(status)) {
+          processQueue(new Error('Token refresh failed'), null);
+          handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        } else {
+          // Temporary failure: keep the session so that a later request can refresh again.
+          processQueue(refreshError instanceof Error ? refreshError : new Error('Token refresh failed'));
+          showConnectionError();
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -136,6 +147,18 @@ apiRequest.interceptors.response.use(
   }
 );
 
+
+const showConnectionError = (): void => {
+  // The id keeps repeated failures to one toast.
+  toast.error('Không thể kết nối đến máy chủ. Vui lòng thử lại.', { id: CONNECTION_ERROR_TOAST_ID });
+};
+
+/** The toaster drops a toast raised before it mounts, as during the first load. */
+export const replayConnectionError = (): void => {
+  if (toast.getHistory().some(({ id }) => id === CONNECTION_ERROR_TOAST_ID)) {
+    showConnectionError();
+  }
+};
 
 const handleAuthenticationFailure = (message: string): void => {
   // Prevent multiple calls to this function

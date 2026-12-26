@@ -115,6 +115,18 @@ export function ProfileForm() {
         return <p className="text-center py-6">Đang tải dữ liệu người dùng...</p>
     }
 
+    // Without the stored profile, a save would replace it with empty values.
+    if (!userData?.data) {
+        return (
+            <div role="alert" className="flex flex-col items-center gap-3 py-6">
+                <p>Không thể tải hồ sơ của bạn.</p>
+                <Button type="button" variant="outline" onClick={() => refetch()}>
+                    Thử lại
+                </Button>
+            </div>
+        )
+    }
+
     return (
         <div className="max-w-3xl mx-auto space-y-8">
             <Form {...form}>
