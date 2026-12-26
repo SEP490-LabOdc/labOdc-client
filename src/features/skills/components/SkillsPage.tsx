@@ -1,13 +1,13 @@
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { SkillsTable } from './components/skills-table'
-import { SkillsPrimaryButtons } from './components/skills-primary-buttons'
-import { useGetSkills } from '@/hooks/api/skills/queries'
+import { SkillsTable } from './SkillsTable'
+import { SkillsPrimaryButtons } from './SkillsPrimaryButtons'
+import { useGetSkills } from '../api/queries'
 import { usePopUp } from '@/hooks/usePopUp'
-import type { Skill } from './data/schema'
-import { SkillsCreateDialog } from './components/skills-create-dialog'
-import { SkillsEditDialog } from './components/skills-edit-dialog'
-import { SkillsConfirmDialog } from './components/skills-confirm-dialog'
+import type { Skill } from '../types'
+import { SkillsCreateDialog } from './SkillsCreateDialog'
+import { SkillsEditDialog } from './SkillsEditDialog'
+import { SkillsConfirmDialog } from './SkillsConfirmDialog'
 
 const route = getRouteApi('/_authenticated/lab-admin/skills/')
 

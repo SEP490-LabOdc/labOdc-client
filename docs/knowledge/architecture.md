@@ -28,7 +28,7 @@ Four import cycles:
 Features import each other's internals. The most frequent pair is `labAdmin` -> `company-classic` (for example src/features/labAdmin/companies/edit/index.tsx:1).
 
 ## Target (owner)
-Not built yet. Existing files move one feature at a time.
+Existing files move one feature at a time. So far only `skills` has moved (`src/features/skills`); use it as the example.
 
 ```
 src/
@@ -64,8 +64,6 @@ Not mapped yet: `src/features/errors`, `admin/tasks`, `talent/my-applications` a
 | `src/hooks/api/companies/queries.ts` | `src/features/companies/api/queries.ts` |
 | `src/features/companies/pages/public/CompanySignUpPage/index.tsx` | `src/features/company-registration/components/CompanySignUpPage.tsx` |
 | `src/features/companies/pages/public/CompanySignUpPage/components/company-register.schema.ts` | `src/features/company-registration/utils/companyRegisterSchema.ts` |
-| `src/features/labAdmin/skills/components/skills-table.tsx` | `src/features/skills/components/SkillsTable.tsx` |
-| `src/hooks/api/skills/mutations.ts` | `src/features/skills/api/mutations.ts` |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 | `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
