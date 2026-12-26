@@ -6,7 +6,7 @@ Rules for new and existing code: `.claude/rules/structure.md`.
 
 ### Entry
 `index.html` -> `src/main.tsx` -> `src/routeTree.gen.ts` (generated, src/main.tsx:15) -> `src/routes`.
-The route file path is the URL (TanStack Router, vite.config.ts:44): renaming or moving a route file changes the URL.
+The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(group)` and `_pathless` segments are left out. Renaming or moving a route file can change the URL.
 
 ### Folders
 | Path | Holds |
@@ -46,9 +46,14 @@ src/
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.
+- Moving `app` and `shared` files (for example `src/config/request.ts`, the auth store) gets its own migration PR.
 
 ### Features (by business)
+These names are provisional.
+
 `projects` (role subfolders, milestones), `companies`, `company-registration`, `users`, `requests`, `skills`, `reports`, `system-templates`, `withdrawals`, `wallet`, `dashboard`, `settings`, `auth`, `home`, `privacy`, `my-transactions`, `team-fund-distribution`, `system-config`, `company-checklist-config`.
+
+Not mapped yet: `src/features/errors`, `admin/tasks`, `talent/my-applications` and the payment, disbursement, notifications, banks, file API domains.
 
 ### Examples
 | Today | Target |
@@ -72,8 +77,8 @@ A test moves and is renamed with its source.
 - `components/ui` keeps shadcn naming.
 - Route files keep TanStack Router naming.
 - Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
-- Payment and milestone APIs need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
+- The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
 - `src/lib/utils.ts` mixes `cn` with project status maps (src/lib/utils.ts:4), and `src/components` has both `index.ts` and `index.tsx`. Split them in a refactor PR before moving.
 
 ### Business terms
-Some concepts have several names, and which one to use is not decided yet. See [glossary.md](glossary.md) and do not choose one here.
+Some concepts have several names, and which one to use is not decided yet. See [glossary.md](glossary.md) and do not choose one here. If the glossary does not list the term, ask the owner.
