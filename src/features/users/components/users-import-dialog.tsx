@@ -1,11 +1,11 @@
-import { Dialog, DialogHeader, DialogTitle, DialogContent, DialogFooter } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Dialog, DialogHeader, DialogTitle, DialogContent, DialogFooter } from "@/shared/components/ui/dialog";
+import { Button } from "@/shared/components/ui/button";
 import * as XLSX from "xlsx";
 import { memo, useState } from "react";
 import { toast } from "sonner";
 import { LongText } from "@/components/long-text";
 import { InputFile } from "@/components/admin/InputFile";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/shared/components/ui/input";
 
 // ================= Utility =================
 function excelDateToJSDate(serial: number) {

@@ -3,7 +3,7 @@ import { Main } from '@/components/layout/main'
 import { useGetUserById } from '@/hooks/api/users'
 import { ErrorView } from '@/components/admin/ErrorView'
 import { getRoleBasePath } from '@/helpers/role'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
 import UserProfileView from '@/features/users/components/user-profile-view'
 

@@ -6,10 +6,10 @@ import {
     DialogTitle,
     DialogFooter,
     DialogDescription,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Textarea } from '@/shared/components/ui/textarea'
+import { Label } from '@/shared/components/ui/label'
 import { useUpdateExtensionRequest } from '@/hooks/api/milestones/mutations'
 import { MilestoneExtensionRequestStatus } from '@/hooks/api/milestones/enums'
 import { toast } from 'sonner'

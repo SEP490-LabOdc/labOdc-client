@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react"
 import { Briefcase, Filter, Search, Loader2 } from 'lucide-react'
-import { Button } from "@/components/ui/button"
+import { Button } from "@/shared/components/ui/button"
 import { FiltersBar, type Filters } from "./components/filters-bar"
 import { PaginationBar } from "./components/pagination-bar"
 import { CardCompany } from "./components/card-company"
 import { useGetPublicCompanies } from "@/hooks/api/companies/queries"
 import type { Company } from "@/hooks/api/companies/types"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet.tsx'
-import { Input } from '@/components/ui/input.tsx'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/components/ui/sheet.tsx'
+import { Input } from '@/shared/components/ui/input.tsx'
 
 export default function CompanyListPage() {
     const [filters, setFilters] = useState<Filters>({

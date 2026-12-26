@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import {
     Form,
     FormControl,
@@ -12,9 +12,9 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
+} from '@/shared/components/ui/form'
 
-import { Input } from '@/components/ui/input'
+import { Input } from '@/shared/components/ui/input'
 import { SelectDropdown } from '@/components/select-dropdown'
 import { useGetUserById, useUpdateProfile } from '@/hooks/api/users'
 import { toast } from 'sonner'

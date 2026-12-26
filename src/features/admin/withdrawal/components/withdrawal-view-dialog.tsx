@@ -6,14 +6,14 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Label } from '@/shared/components/ui/label'
 import { formatVND } from '@/helpers/currency'
 import { formatDate } from '@/helpers/datetime'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { STATUS_COLORS } from '@/helpers/status'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { WITHDRAWAL_STATUS_LABEL } from '../data/schema'
 
 export function WithdrawalViewDialog() {

@@ -8,13 +8,13 @@ import {
     FormLabel,
     FormControl,
     FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+} from "@/shared/components/ui/form"
+import { Input } from "@/shared/components/ui/input"
+import { Badge } from "@/shared/components/ui/badge"
 import { PROJECT_STATUS, PROJECT_STATUS_LABEL } from "../data/schema"
-import { Textarea } from "@/components/ui/textarea"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { Button } from "@/components/ui/button"
+import { Textarea } from "@/shared/components/ui/textarea"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/components/ui/tooltip"
+import { Button } from "@/shared/components/ui/button"
 import { toast } from "sonner"
 import { useUpdateProject } from "@/hooks/api/projects"
 import { MoneyInput } from "@/components/admin/MoneyInput"

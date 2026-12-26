@@ -8,7 +8,7 @@ import {
   IconSun,
 } from '@tabler/icons-react'
 import { useSearch } from '@/context/search-provider'
-import { useTheme } from '@/context/theme-provider'
+import { useTheme } from '@/shared/context/ThemeProvider'
 import {
   CommandDialog,
   CommandEmpty,
@@ -17,9 +17,9 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/components/ui/command'
+} from '@/shared/components/ui/command'
 import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './layout/data/sidebar-data'
-import { ScrollArea } from './ui/scroll-area'
+import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import { useUser } from '@/context/UserContext'
 import type { SidebarData } from './layout/types'
 

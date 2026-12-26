@@ -6,9 +6,9 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Label } from '@/shared/components/ui/label'
 import { useApproveWithdrawal } from '@/hooks/api/withdrawal/mutations'
 import { toast } from 'sonner'
 import { formatVND } from '@/helpers/currency'

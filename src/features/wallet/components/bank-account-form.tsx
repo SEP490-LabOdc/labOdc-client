@@ -2,7 +2,7 @@ import React from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
-import { Input } from '@/components/ui/input'
+import { Input } from '@/shared/components/ui/input'
 import {
     Form,
     FormControl,
@@ -10,14 +10,14 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
+} from '@/shared/components/ui/form'
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select'
+} from '@/shared/components/ui/select'
 import { Info } from 'lucide-react'
 import type { Bank, BankListResponse } from '@/hooks/api/banks/types'
 

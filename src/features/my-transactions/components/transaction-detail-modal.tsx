@@ -5,12 +5,12 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Label } from '@/shared/components/ui/label'
 import { formatVND } from '@/helpers/currency'
 import { formatDateTime } from '@/helpers/datetime'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import {
     ArrowDownLeft,
     ArrowUpRight,
@@ -18,7 +18,7 @@ import {
     CheckCircle,
     XCircle,
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { type Transaction } from './my-transactions-table'
 import { useMyTransactions } from './my-transactions-provider'
 

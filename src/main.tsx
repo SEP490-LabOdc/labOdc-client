@@ -8,7 +8,7 @@ import NProgress from "nprogress";
 //Provider
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
-import { ThemeProvider } from './context/theme-provider'
+import { ThemeProvider } from './shared/context/ThemeProvider'
 import { SocketProvider } from './context/socket-context'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 // Generated Routes
@@ -23,7 +23,7 @@ import "nprogress/nprogress.css";
 import { GeneralError } from './features/errors/general-error.tsx';
 import { useAuthStore } from '@/stores/auth-store.ts'
 import { queryClient } from '@/hooks/api/reactQuery.tsx'
-import { Spinner } from './components/ui/spinner.tsx';
+import { Spinner } from './shared/components/ui/spinner.tsx';
 
 
 // Create a new router instance

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/shared/components/ui/card'
+import { Badge } from '@/shared/components/ui/badge'
 import { Users, DollarSign } from 'lucide-react'
 import { formatVND } from '@/helpers/currency'
 import type { Milestone, MilestoneMember } from '@/hooks/api/milestones'
@@ -10,7 +10,7 @@ import { useGetMilestonesMembersByRole } from '@/hooks/api/milestones/queries'
 import { useGetMilestoneWallet } from '@/hooks/api/wallet'
 import { useDisburse } from '@/hooks/api/disbursement/mutations'
 import { toast } from 'sonner'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 
 interface MilestoneDetailCardProps {
     milestone: Milestone

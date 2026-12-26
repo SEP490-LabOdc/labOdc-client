@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { type Row } from '@tanstack/react-table'
 import { Eye } from 'lucide-react'
 import { usePopUp } from '@/hooks/usePopUp'

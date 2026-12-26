@@ -3,7 +3,7 @@ import type { JSX } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import {
     Form,
     FormControl,
@@ -11,16 +11,16 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
+} from '@/shared/components/ui/form'
+import { Input } from '@/shared/components/ui/input'
+import { Textarea } from '@/shared/components/ui/textarea'
 import { toast } from 'sonner'
 import { useNavigate } from '@tanstack/react-router'
 import { useGetSkills } from '@/features/skills'
 import { MultiSelectDropdown } from '@/components/multi-select-dropdown'
 import { useCreateProject } from '@/hooks/api/projects/queries'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { Badge } from '@/components/ui/badge'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
+import { Badge } from '@/shared/components/ui/badge'
 import { MoneyInput } from '@/components/admin/MoneyInput'
 import { DatePicker } from '@/components/date-picker'
 

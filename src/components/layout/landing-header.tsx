@@ -1,11 +1,11 @@
 // src/components/layout/landing-header.tsx
 import { Link, useLocation } from '@tanstack/react-router'
 import { landingHeaderData } from './data/landing-header-data'
-import { checkIsActive } from '@/lib/utils'
+import { checkIsActive } from '@/shared/lib/utils'
 import { ProfileDropdown } from '../profile-dropdown'
 import { NotificationDropdown } from '../notification-dropdown'
 import logo from '@/assets/logo-black-text.png'
-import { Button } from '@/components/ui/button.tsx'
+import { Button } from '@/shared/components/ui/button.tsx'
 import { useAuthStore } from '@/stores/auth-store.ts'
 
 export default function LandingHeader() {

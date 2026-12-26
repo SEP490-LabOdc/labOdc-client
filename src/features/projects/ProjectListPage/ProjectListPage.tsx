@@ -1,8 +1,8 @@
 import React, { useState } from "react"
 import { Search, Filter } from 'lucide-react'
-import { Button } from "@/components/ui/button.tsx"
-import { Input } from "@/components/ui/input.tsx"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx"
+import { Button } from "@/shared/components/ui/button.tsx"
+import { Input } from "@/shared/components/ui/input.tsx"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select.tsx"
 import {
   Pagination,
   PaginationContent,
@@ -11,7 +11,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination"
+} from "@/shared/components/ui/pagination"
 import { type Project } from '@/hooks/api/projects/types.ts'
 import { ApplyProjectModal, ProjectCard, ProjectDetailView } from './components'
 import { useGetProjectHiring } from '@/hooks/api/projects'

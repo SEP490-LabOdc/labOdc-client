@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from '@/shared/components/ui/card'
 import { ClipboardList, ShieldCheck, GraduationCap, Wallet, UserCheck, Users2 } from 'lucide-react'
 
 export function FeatureSection() {

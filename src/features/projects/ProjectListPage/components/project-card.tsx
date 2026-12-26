@@ -1,8 +1,8 @@
 import { Clock, Users } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card.tsx"
-import { Badge } from "@/components/ui/badge.tsx"
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card.tsx"
+import { Badge } from "@/shared/components/ui/badge.tsx"
 import { type Project } from '@/hooks/api/projects/types.ts'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 
 interface ProjectCardProps {
   project: Project

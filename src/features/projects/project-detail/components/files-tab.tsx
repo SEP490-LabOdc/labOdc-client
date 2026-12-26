@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { Card, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/shared/components/ui/card'
+import { Button } from '@/shared/components/ui/button'
 import { MoreHorizontal, Plus, FileText, Download, Loader2 } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from '@/shared/components/ui/dropdown-menu'
 import { UploadFileModal } from './upload-file-modal'
 import { useGetProjectDocuments } from '@/hooks/api/projects/queries'
 import { formatDateOnly } from '@/helpers/datetime'

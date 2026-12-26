@@ -3,14 +3,14 @@ import { useAuthStore } from '@/stores/auth-store.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { Button } from '@/components/ui/button.tsx'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar.tsx'
+import { Button } from '@/shared/components/ui/button.tsx'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
   DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu.tsx'
+} from '@/shared/components/ui/dropdown-menu.tsx'
 import { getAvatarFallback } from '@/helpers/stringUtils.ts'
 import {
   LogOut,

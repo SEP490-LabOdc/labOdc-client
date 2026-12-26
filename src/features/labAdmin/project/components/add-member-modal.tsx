@@ -7,15 +7,15 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Checkbox } from '@/components/ui/checkbox'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Badge } from '@/components/ui/badge'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Input } from '@/shared/components/ui/input'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
+import { Checkbox } from '@/shared/components/ui/checkbox'
+import { ScrollArea } from '@/shared/components/ui/scroll-area'
+import { Badge } from '@/shared/components/ui/badge'
 import { Search, X, Users } from 'lucide-react'
-import { Label } from '@/components/ui/label.tsx'
+import { Label } from '@/shared/components/ui/label.tsx'
 import { useGetMentorByProjectId } from '@/hooks/api/users'
 import { toast } from 'sonner'
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useParams, useSearch } from '@tanstack/react-router'
 import { useGetMilestoneById } from '@/hooks/api/milestones/queries'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 import { usePermission } from '@/hooks/usePermission'
 import {
   MilestonePageHeader,
@@ -12,7 +12,7 @@ import {
   MilestoneFinancialsTab
 } from './components'
 import { MilestoneStatus } from '@/hooks/api/milestones'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { ExtensionTab } from './components/extension-request'
 import { UserRole } from '@/hooks/api/users'
 

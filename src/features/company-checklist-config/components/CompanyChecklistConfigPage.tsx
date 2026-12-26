@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible'
+} from '@/shared/components/ui/collapsible'
 import {
   Calendar,
   Building2,

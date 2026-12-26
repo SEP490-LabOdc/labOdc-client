@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { Link } from '@tanstack/react-router'
 import { Building2, FolderKanban } from 'lucide-react'
 import { useGetCompanyDashboardOverview, useGetProjectDashboardOverview } from '@/hooks/api/dashboard'

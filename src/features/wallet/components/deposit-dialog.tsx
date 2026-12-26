@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import { Button } from '@/shared/components/ui/button'
+import { Label } from '@/shared/components/ui/label'
 import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
 import {
     Dialog,
@@ -9,7 +9,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import { Plus, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { usePaymentDeposit } from '@/hooks/api/payment'

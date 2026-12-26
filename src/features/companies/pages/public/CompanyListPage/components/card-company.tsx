@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/shared/components/ui/card';
 import { Globe, Mail, MapPin } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import type { Company } from '@/hooks/api/companies/types';

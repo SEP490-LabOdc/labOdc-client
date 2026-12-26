@@ -11,7 +11,7 @@ import {
     getSortedRowModel,
     useReactTable,
 } from '@tanstack/react-table'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { type NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
 import {
     Table,
@@ -20,7 +20,7 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table'
+} from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { PROJECT_STATUS_OPTIONS, type Project } from '../data/schema' // ✅ đổi sang project
 import { projectsColumns as columns } from './projects-columns' // ✅ cần bạn tạo file này tương tự companies-columns

@@ -1,5 +1,5 @@
 import { CompanySidebar } from '@/features/company-classic/company-detail/companies-sidebar'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 import { CompanyOverviewTab } from '@/features/company-classic/company-detail/companies-overview-tab'
 import { CompanyProjects } from '@/features/company-classic/company-detail/companies-projects'
 import { CompanyPageHeader } from '@/features/company-classic/components/companies-page-header-props'

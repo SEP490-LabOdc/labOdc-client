@@ -8,12 +8,12 @@ import { useGetWithdrawalRequests } from '@/hooks/api/withdrawal/queries'
 import { ErrorView } from '@/components/admin/ErrorView'
 import { WITHDRAWAL_STATUS_LABEL } from './data/schema'
 import { DatePicker } from '@/components/date-picker'
-import { Label } from '@/components/ui/label'
+import { Label } from '@/shared/components/ui/label'
 import { WithdrawalStatus } from '@/hooks/api/withdrawal/enums'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/components/ui/select'
 import type { WithdrawalFilter } from '@/hooks/api/withdrawal/types'
 import { formatDateToString } from '@/helpers/datetime'
-import { Separator } from '@/components/ui/separator'
+import { Separator } from '@/shared/components/ui/separator'
 
 const route = getRouteApi('/_authenticated/admin/withdrawal/')
 

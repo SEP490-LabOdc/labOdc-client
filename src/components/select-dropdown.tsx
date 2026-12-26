@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { IconLoader, IconSearch } from '@tabler/icons-react'
-import { cn } from '@/lib/utils'
-import { FormControl } from '@/components/ui/form'
+import { cn } from '@/shared/lib/utils'
+import { FormControl } from '@/shared/components/ui/form'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@/components/ui/select'
-import { Input } from '@/components/ui/input'
+} from '@/shared/components/ui/select'
+import { Input } from '@/shared/components/ui/input'
 
 interface SelectDropdownProps {
   onValueChange?: (value: string) => void

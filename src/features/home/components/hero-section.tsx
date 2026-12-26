@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ArrowRight, ChevronDown, Code, Lightbulb, Monitor, Users, ShieldCheck } from 'lucide-react'
 
 export function HeroSection() {

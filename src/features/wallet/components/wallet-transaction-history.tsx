@@ -1,7 +1,7 @@
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
+import { Badge } from '@/shared/components/ui/badge'
+import { Button } from '@/shared/components/ui/button'
 import {
     ArrowDownLeft,
     ArrowUpRight,
@@ -11,7 +11,7 @@ import {
     History,
     Eye
 } from 'lucide-react'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { TransactionDirection, TransactionStatus } from '@/hooks/api/transactions'
 import { formatVND } from '@/helpers/currency'
 import type { Transaction } from '@/hooks/api/transactions'

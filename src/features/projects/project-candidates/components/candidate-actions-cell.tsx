@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/button.tsx'
+import { Button } from '@/shared/components/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu.tsx'
+} from '@/shared/components/ui/dropdown-menu.tsx'
 import { MoreHorizontal, Check, X, Eye, FileText } from 'lucide-react'
 import { type Candidate } from '../schema'
 import { RejectCandidateModal } from './reject-candidate-modal'

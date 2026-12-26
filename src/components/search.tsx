@@ -1,7 +1,7 @@
 import { IconSearch } from '@tabler/icons-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { useSearch } from '@/context/search-provider'
-import { Button } from './ui/button'
+import { Button } from '@/shared/components/ui/button'
 
 interface Props {
   className?: string

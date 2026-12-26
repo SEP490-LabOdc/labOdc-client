@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis } from 'recharts'
 import { useGetCompanyLast6MonthStatistic, useGetProjectLast6MonthStatistic } from '@/hooks/api/dashboard'
 

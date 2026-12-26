@@ -5,7 +5,7 @@ import { MyTransactionsProvider } from './components/my-transactions-provider'
 import { TransactionDetailModal } from './components/transaction-detail-modal'
 import { useGetMyTransactions } from '@/hooks/api/transactions'
 import { ErrorView } from '@/components/admin/ErrorView'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { Sort } from '@/hooks/api/types'
 import type { NavigateFn } from '@/hooks/use-table-url-state'
 

@@ -1,6 +1,6 @@
 import { Building2, User, Briefcase } from 'lucide-react'
 import { useSearch } from '@tanstack/react-router'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 import { UserAuthForm } from './components/user-auth-form'
 import { CompanyAuthForm } from './components/company-auth-form'
 import { GoogleLoginButton } from './components/google-login-button'

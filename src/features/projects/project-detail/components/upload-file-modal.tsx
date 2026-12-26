@@ -7,9 +7,9 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+} from '@/shared/components/ui/dialog'
+import { Button } from '@/shared/components/ui/button'
+import { Label } from '@/shared/components/ui/label'
 import { FileUpload } from '@/components/file/FileUpload'
 import { useAddProjectDocuments } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'

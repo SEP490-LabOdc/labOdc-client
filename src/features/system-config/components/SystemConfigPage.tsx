@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { Main } from '@/components/layout/main'
 import { useGetSystemConfigs } from '../api/queries'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Separator } from '@/components/ui/separator'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
+import { Separator } from '@/shared/components/ui/separator'
 import { Settings, AlertCircle, X, Plus } from 'lucide-react'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { getConfigEditor, hasConfigEditor } from './configRegistry'
 import { CreateConfigDialog } from './CreateConfigDialog'
 import { SystemConfigsTable } from './SystemConfigsTable'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import type { SystemConfig } from '../api/types'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 
 export default function SystemConfigPage() {
     const { data, isLoading, isError, error, refetch } = useGetSystemConfigs(1, 10)

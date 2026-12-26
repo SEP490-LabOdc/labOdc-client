@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import {
     Dialog,
     DialogContent,
@@ -7,7 +7,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import { FileText, Download, Loader2, CheckCircle, XCircle } from 'lucide-react'
 import { usePublishReportToCompany } from '../api/mutation'
 import type { Report } from '../api/types'

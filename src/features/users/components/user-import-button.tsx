@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { UsersImportDialog } from "./users-import-dialog";
 
 export function UsersImportButton() {

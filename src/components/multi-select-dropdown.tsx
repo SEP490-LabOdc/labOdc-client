@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Badge } from '@/components/ui/badge'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
-import { Button } from '@/components/ui/button'
+import { Badge } from '@/shared/components/ui/badge'
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/components/ui/popover'
+import { Command, CommandGroup, CommandItem, CommandList } from '@/shared/components/ui/command'
+import { Button } from '@/shared/components/ui/button'
 import { Check, ChevronDown } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip"
 
 type MultiSelectDropdownProps = {
     items: { label: string; value: string }[]

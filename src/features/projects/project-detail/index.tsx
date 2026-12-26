@@ -1,12 +1,12 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useGetProjectById, useGetProjectMilestones } from '@/hooks/api/projects/queries'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 import {
   ProjectPageHeader, ProjectSidebar, ProjectActivityTab, ProjectFilesTab, ProjectOverviewTab,
   MilestonesTab,
 } from './components'
 import { ArrowRight, Wallet, FileText } from 'lucide-react'
-import { Button } from '@/components/ui/button.tsx'
+import { Button } from '@/shared/components/ui/button.tsx'
 import { getRoleBasePath } from '@/helpers/role.ts'
 import { useUser } from '@/context/UserContext'
 import { UserRole } from '@/hooks/api/users'

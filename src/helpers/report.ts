@@ -1,5 +1,5 @@
 import React from 'react'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { ReportStatus, ReportType } from '@/features/reports'
 
 // ===== REPORT TYPE LABELS =====

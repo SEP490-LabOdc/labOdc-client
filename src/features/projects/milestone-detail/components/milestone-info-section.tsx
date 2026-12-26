@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/shared/components/ui/badge"
 import { calculateDaysRemaining, getMilestoneStatusBadge } from "@/helpers/milestone"
 import type { Milestone } from "@/hooks/api/milestones"
 import { CalendarDays, DollarSign } from "lucide-react"

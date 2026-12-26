@@ -1,7 +1,7 @@
 import React from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { CheckCircle, ArrowRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 
 interface DistributionFooterProps {
     canSubmit: boolean

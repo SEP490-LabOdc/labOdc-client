@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import {
   SidebarMenuButton,
-} from '@/components/ui/sidebar'
+} from '@/shared/components/ui/sidebar'
 
 export function TeamSwitcher({
 }: {
