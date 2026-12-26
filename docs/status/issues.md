@@ -87,10 +87,10 @@ F items come from reading the code only, not from running the app, except F-40 t
 | C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
 | C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
 | C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
-| D2 | 🟢 low | quality | 3 unused app files (`InputFile` and the user import pair, #181), 173 unused exports, 80 unused types | [audit](../upgrade-audit/README.md) | open | none |
-| D3 | 🟢 low | quality | 152 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
+| D2 | 🟢 low | quality | 3 unused app files (the user import pair, #181, and `InputFile`, kept because `users-import-dialog.tsx` imports it; it becomes unused once #181 lands), 173 unused exports, 80 unused types | [audit](../upgrade-audit/README.md) | open | none |
+| D3 | 🟢 low | quality | 141 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
 | D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |
-| D5 | 🟢 low | quality | 26 source files over 300 lines; 72 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
+| D5 | 🟢 low | quality | 24 source files over 300 lines; 68 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
 | D6 | 🟢 low | quality | README describes React 18, Jest and coverage targets that do not exist | [audit](../upgrade-audit/README.md) | open | none |
 | E1 | 🟢 low | performance | Main chunk is 680 kB and includes libraries that public pages do not need | [audit](../upgrade-audit/README.md) | open | none |
 | E2 | 🟢 low | performance | Check that the chart chunk (`recharts`) loads only on dashboards | [audit](../upgrade-audit/README.md) | open | none |
