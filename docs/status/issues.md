@@ -1,12 +1,12 @@
 # Known issues
 
-**Updated:** 2026-12-26, `15f35f4`
+**Updated:** 2026-12-26, `3abd69c`
 
 F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-51, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 16 | 0 | 3 |
+| 🔴 high | 14 | 2 | 3 |
 | 🟡 medium | 34 | 0 | 2 |
 | 🟢 low | 33 | 0 | 1 |
 
@@ -19,8 +19,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
 | F-06 | 🔴 high | business | Mentor/talent see "Đã nhận tiền" when money is only in escrow (PAID) and "waiting for deposit" after DISTRIBUTED; the financials tab gets a hard-coded status | `src/features/projects/milestone-detail/components/mentor-talent-status-view.tsx:19-39`; `src/features/projects/milestone-detail/index.tsx:79` | open | none |
-| F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:140-147`; `src/stores/auth-store.ts:72-73` | open | none |
-| F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | open | none |
+| F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:140-147`; `src/stores/auth-store.ts:72-73` | in progress | #179 |
+| F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | in progress | #179 |
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
 | F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/reports/components/ReportsPage.tsx:14-17` | open | #211 |
 | F-45 | 🔴 high | business | Saving the fee distribution sends only the three rates as the whole `properties` object, so any other property is left out of the request (Q-13) | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:18-22,51-54`; `src/features/system-config/api/mutations.ts:40-43` | needs owner | #227 |

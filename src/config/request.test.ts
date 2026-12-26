@@ -5,12 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeAccessToken, fakeUser } from '@/test/fixtures'
 import { API, server } from '@/test/server'
 
-// Characterisation: what the request client does today, before the fix for #179.
-// "APPROVED CHANGE (#179)" marks an expectation the fix is meant to replace.
+// Characterisation of the request client. #179 changed what a temporary refresh
+// failure does.
 
 const DATA_URL = `${API}/api/v1/things`
 const REFRESH_URL = `${API}/api/v1/auth/refresh`
 const EXPIRED = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+const UNREACHABLE = 'Không thể kết nối đến máy chủ. Vui lòng thử lại.'
 // Same claims, another signature: the auth store decodes the new token.
 const NEW_TOKEN = `${fakeAccessToken}-2`
 const OLD = `Bearer ${fakeAccessToken}`
@@ -83,6 +84,13 @@ const expectSignedIn = () => {
     expect(store.getState().accessToken).toBe(fakeAccessToken)
     expect(store.getState().refreshToken).toBe('fake-refresh-token')
     expect(localStorage.getItem('refresh_token')).toBe('fake-refresh-token')
+}
+
+async function expectSessionKept() {
+    expectSignedIn()
+    expect(toast.error).toHaveBeenCalledExactlyOnceWith(UNREACHABLE, { id: 'refresh-connection-failed' })
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(location.replace).not.toHaveBeenCalled()
 }
 
 async function expectSignedOut() {
@@ -183,11 +191,10 @@ describe('request client: the server rejects the refresh', () => {
 })
 
 describe('request client: the refresh fails for a temporary reason', () => {
-    // APPROVED CHANGE (#179): for timeout, network error and 5xx, keep the session,
-    // show a message and let the user retry, instead of signing out.
+    // Changed by #179: the session is kept and the user can retry.
     // The mock does not run the XHR timeout, so this adapter raises the error
     // axios raises for it, after the timeout the client is configured with.
-    it('currently: signs out when the refresh times out after 5 seconds', async () => {
+    it('keeps the session when the refresh times out after 5 seconds', async () => {
         const realAdapter = axios.defaults.adapter
         const send = axios.getAdapter(realAdapter)
         axios.defaults.adapter = (config) => {
@@ -213,47 +220,50 @@ describe('request client: the refresh fails for a temporary reason', () => {
             await vi.advanceTimersByTimeAsync(1000)
 
             expect(await result).toMatchObject({ code: 'ECONNABORTED', message: 'timeout of 5000ms exceeded' })
-            await expectSignedOut()
+            await expectSessionKept()
         } finally {
             axios.defaults.adapter = realAdapter
         }
     })
 
-    it('currently: signs out on a network error', async () => {
+    it('keeps the session on a network error', async () => {
         mockData()
         mockRefresh(() => HttpResponse.error())
 
         expect(await outcome(get(1))).toMatchObject({ code: 'ERR_NETWORK' })
 
-        await expectSignedOut()
+        await expectSessionKept()
     })
 
-    it.each([500, 502, 503])('currently: signs out on %i', async (code) => {
+    it.each([408, 429, 500, 502, 503])('keeps the session on %i', async (code) => {
         mockData()
         mockRefresh(() => status(code))
 
         expect(await outcome(get(1))).toMatchObject({ response: { status: code } })
 
-        await expectSignedOut()
+        await expectSessionKept()
     })
 
-    // Not covered by the approved list: open question whether these should sign out.
-    it('currently: signs out on 429', async () => {
-        mockData()
-        mockRefresh(() => status(429))
-
-        expect(await outcome(get(1))).toMatchObject({ response: { status: 429 } })
-
-        await expectSignedOut()
-    })
-
-    it('currently: signs out when a 200 reply holds no access token', async () => {
+    it('keeps the session when a 200 reply holds no access token', async () => {
         mockData()
         mockRefresh(() => refreshed({ data: {} }))
 
         expect(await outcome(get(1))).toBeInstanceOf(Error)
 
-        await expectSignedOut()
+        await expectSessionKept()
+    })
+
+    it('refreshes again on a later request', async () => {
+        mockData()
+        mockRefresh(() => status(500))
+        await outcome(get(1))
+        mockRefresh()
+
+        const response = await get(2)
+
+        expect(response.data).toEqual({ id: '2' })
+        expect(refreshes).toHaveLength(2)
+        expect(store.getState().accessToken).toBe(NEW_TOKEN)
     })
 })
 
@@ -313,14 +323,17 @@ describe('request client: several requests during one refresh', () => {
         await expectSignedOut()
     })
 
-    // APPROVED CHANGE (#179): a 500 keeps the session and lets the user retry.
-    it('currently: rejects every request and signs out once on a 500', async () => {
+    // Changed by #179: a 500 keeps the session and lets the user retry.
+    it('rejects every request with the refresh error and keeps the session on a 500', async () => {
         mockData()
 
         const results = await sendThreeThenRefresh(() => status(500))
 
-        expectQueueRejected(results, 500)
-        await expectSignedOut()
+        expect(results[0]).toMatchObject({ response: { status: 500 } })
+        expect(results[1]).toBe(results[0])
+        expect(results[2]).toBe(results[0])
+        expect(sent).toHaveLength(3)
+        await expectSessionKept()
     })
 
     // Looks wrong: a queued request is not marked as retried, so its own 401
