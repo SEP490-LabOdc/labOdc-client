@@ -60,8 +60,8 @@ export function renderPage(Page: RouteComponent, path: string) {
  * route ids are the real ones. The socket and Google providers are not mounted.
  * The caller mocks what the root route and the layout request.
  */
-export function renderApp(path: string, { signedIn = true } = {}) {
-    if (signedIn) useAuthStore.getState().setTokens(fakeAccessToken, 'fake-refresh-token')
+export function renderApp(path: string, { signedIn = true, token = fakeAccessToken } = {}) {
+    if (signedIn) useAuthStore.getState().setTokens(token, 'fake-refresh-token')
     else useAuthStore.getState().logout()
 
     const queryClient = createTestQueryClient()
