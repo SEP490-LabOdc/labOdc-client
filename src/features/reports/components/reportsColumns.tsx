@@ -3,12 +3,12 @@ import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
-import { DataTableRowActions } from './data-table-row-actions'
+import { DataTableRowActions } from './DataTableRowActions'
 import { formatDateTime } from '@/helpers/datetime'
 import { getReportTypeLabel, getReportStatusBadge } from '@/helpers/report'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { getAvatarUrl } from '@/lib/utils'
-import type { Report } from '@/hooks/api/report'
+import type { Report } from '../api/types'
 
 export const reportsColumns: ColumnDef<Report>[] = [
     {

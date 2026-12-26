@@ -9,7 +9,8 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog'
 import { FileText, Download, Loader2, CheckCircle, XCircle } from 'lucide-react'
-import { usePublishReportToCompany, type Report } from '@/hooks/api/report'
+import { usePublishReportToCompany } from '../api/mutation'
+import type { Report } from '../api/types'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
 import { downloadFileFromUrl } from '@/helpers/download'

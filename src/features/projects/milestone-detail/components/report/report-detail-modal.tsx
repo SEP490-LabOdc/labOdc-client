@@ -12,7 +12,7 @@ import { FileText, CheckCircle, XCircle, AlertTriangle, DollarSign, Download, Lo
 import { useReviewReport } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
-import { ReportStatus, type Report } from '@/hooks/api/report'
+import { ReportStatus, type Report } from '@/features/reports'
 import { formatDateOnly } from '@/helpers/datetime'
 
 interface ReportDetailModalProps {

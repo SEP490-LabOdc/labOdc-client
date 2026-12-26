@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import apiRequest from '@/config/request'
-import { reportKeys } from './query-keys'
+import { reportKeys } from './queryKeys'
 import type { CreateReportForLabAdminPayload } from './types'
 
 export function useApproveReport() {

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import apiRequest from '@/config/request'
-import { reportKeys } from './query-keys';
+import { reportKeys } from './queryKeys';
 
 export function useGetReportsForLabAdmin(filters?: { page?: number; pageSize?: number }) {
     return useQuery({

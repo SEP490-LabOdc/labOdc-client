@@ -1,9 +1,9 @@
 import { ErrorView } from '@/components/admin/ErrorView'
-import { useGetReportsForLabAdmin } from '@/hooks/api/report/queries'
+import { useGetReportsForLabAdmin } from '../api/queries'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { ReportsTable } from './components/reports-table'
-import type { Report } from '@/hooks/api/report'
+import { ReportsTable } from './ReportsTable'
+import type { Report } from '../api/types'
 
 const route = getRouteApi('/_authenticated/lab-admin/reports/')
 

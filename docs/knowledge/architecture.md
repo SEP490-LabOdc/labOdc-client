@@ -28,7 +28,7 @@ Four import cycles:
 Features import each other's internals. The most frequent pair is `labAdmin` -> `company-classic` (for example src/features/labAdmin/companies/edit/index.tsx:1).
 
 ## Target (owner)
-Existing files move one feature at a time. So far only `skills` has moved (`src/features/skills`); use it as the example.
+Existing files move one feature at a time. So far `skills` and `reports` have moved (`src/features/skills`, `src/features/reports`); use them as the examples.
 
 ```
 src/
@@ -43,6 +43,7 @@ src/
 
 - Imports go one way: `app` -> `features` -> `shared`.
 - A feature uses another feature only through its `index.ts`.
+- Temporary exception: `src/helpers/report.ts` and `src/helpers/status.ts` import from `@/features/reports`, against the import direction, until the helpers move.
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.

@@ -14,7 +14,7 @@ import { ReportDetailModal, SubmitReportModal, ReportTemplateModal, ReportNotice
 import { usePermission } from '@/hooks/usePermission'
 import { useGetProjectMilestoneReports } from '@/hooks/api/projects'
 import { ROLE } from '@/const.ts'
-import { ReportType, type Report } from '@/hooks/api/report'
+import { ReportType, type Report } from '@/features/reports'
 import {
   getReportTypeLabel,
   getReportTypeBadge,
