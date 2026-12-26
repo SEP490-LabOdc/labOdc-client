@@ -20,6 +20,14 @@ window.matchMedia ??= (query: string) =>
 // The router restores scroll; jsdom does not implement it.
 window.scrollTo = () => {}
 
+// Radix and cmdk measure and scroll their items; jsdom implements neither.
+window.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+}
+Element.prototype.scrollIntoView ??= () => {}
+
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 
 afterEach(() => {

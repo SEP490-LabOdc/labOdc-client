@@ -11,9 +11,21 @@ import {
 import { act, render } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { Toaster } from '@/components/ui/sonner'
+import { DirectionProvider } from '@/context/direction-provider'
+import { FontProvider } from '@/context/font-provider'
+import { ThemeProvider } from '@/context/theme-provider'
 import { onRequestError } from '@/hooks/api/reactQuery'
+import { routeTree } from '@/routeTree.gen'
+import { GeneralError } from '@/features/errors/general-error'
 import { useAuthStore } from '@/stores/auth-store'
 import { fakeAccessToken } from './fixtures'
+
+const createTestQueryClient = () =>
+    new QueryClient({
+        // Same global mutation error handler as the app.
+        mutationCache: new MutationCache({ onError: onRequestError }),
+        defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
+    })
 
 /**
  * Mounts one page, signed in as the fake user, with a real router, query client,
@@ -22,11 +34,7 @@ import { fakeAccessToken } from './fixtures'
 export function renderPage(Page: RouteComponent, path: string) {
     useAuthStore.getState().setTokens(fakeAccessToken, 'fake-refresh-token')
 
-    const queryClient = new QueryClient({
-        // Same global mutation error handler as the app.
-        mutationCache: new MutationCache({ onError: onRequestError }),
-        defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
-    })
+    const queryClient = createTestQueryClient()
 
     const rootRoute = createRootRoute()
     const pageRoute = createRoute({ getParentRoute: () => rootRoute, path, component: Page })
@@ -45,6 +53,39 @@ export function renderPage(Page: RouteComponent, path: string) {
     )
 
     return { user: userEvent.setup() }
+}
+
+/**
+ * Opens a path in the app's own route tree, so the guards, the layout and the
+ * route ids are the real ones. The socket and Google providers are not mounted.
+ * The caller mocks what the root route and the layout request.
+ */
+export function renderApp(path: string) {
+    useAuthStore.getState().setTokens(fakeAccessToken, 'fake-refresh-token')
+
+    const queryClient = createTestQueryClient()
+    const router = createRouter({
+        routeTree,
+        context: { queryClient, authStore: useAuthStore },
+        defaultErrorComponent: GeneralError,
+        history: createMemoryHistory({ initialEntries: [path] }),
+    })
+
+    render(
+        <QueryClientProvider client={queryClient}>
+            <ThemeProvider>
+                <FontProvider>
+                    <DirectionProvider>
+                        <Suspense fallback={null}>
+                            <RouterProvider router={router} />
+                        </Suspense>
+                    </DirectionProvider>
+                </FontProvider>
+            </ThemeProvider>
+        </QueryClientProvider>,
+    )
+
+    return { user: userEvent.setup(), router }
 }
 
 const nextFrame = () =>
