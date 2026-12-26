@@ -18,5 +18,6 @@ Merge into `dev` first; `main` receives changes only after a release (owner).
 ## Knowledge
 - docs/knowledge/business-flows.md: read before changing any company, project, milestone, payment or wallet behaviour.
 - docs/knowledge/glossary.md: read for roles, domain terms and status names.
+- docs/knowledge/architecture.md: read before creating, moving or renaming files.
 
 When a change makes a knowledge file wrong, update that file in the same PR. Do not add new knowledge files without asking the owner.
