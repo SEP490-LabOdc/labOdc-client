@@ -1,6 +1,6 @@
 import React from 'react'
-import type { SystemConfig } from '@/hooks/api/system-config/types'
-import { FeeDistributionConfigEditor } from './fee-distribution-config'
+import type { SystemConfig } from '../api/types'
+import { FeeDistributionConfigEditor } from './FeeDistributionConfigEditor'
 
 /**
  * Registry để map config name với component editor tương ứng

@@ -15,8 +15,8 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table'
-import { systemConfigsColumns } from './system-configs-columns'
-import type { SystemConfig } from '@/hooks/api/system-config/types'
+import { systemConfigsColumns } from './systemConfigsColumns'
+import type { SystemConfig } from '../api/types'
 import { cn } from '@/lib/utils'
 
 type SystemConfigsTableProps = {

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import {
   Dialog,
   DialogContent,
@@ -31,36 +30,14 @@ import {
 } from '@/components/ui/select'
 import { toast } from 'sonner'
 import { Plus, X, CheckSquare, FolderPlus } from 'lucide-react'
-import { useCreateCompanyChecklist } from '@/hooks/api/company-checklist-config'
+import { useCreateCompanyChecklist } from '../api/mutations'
+import { checklistSchema, type ChecklistForm } from '../utils/checklistSchema'
 
 const ENTITY_OPTIONS = [
   { value: 'COMPANY_REGISTRATION', label: 'Đăng ký công ty' },
   { value: 'PROJECT_SUBMISSION', label: 'Nộp dự án' },
   { value: 'TALENT_APPLICATION', label: 'Ứng tuyển tài năng' },
 ] as const
-
-const checklistSchema = z.object({
-  name: z.string().min(3, 'Tên check-list phải có ít nhất 3 ký tự').max(100),
-  description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự').max(500),
-  entityType: z.string().min(1, 'Loại entity là bắt buộc'),
-  groups: z
-    .array(
-      z.object({
-        title: z.string().min(1, 'Tên nhóm không được để trống'),
-        items: z
-          .array(
-            z.object({
-              content: z.string().min(1, 'Nội dung mục không được để trống'),
-              required: z.boolean(), // ✅ KHÔNG default(false)
-            })
-          )
-          .min(1, 'Mỗi nhóm phải có ít nhất 1 mục'),
-      })
-    )
-    .min(1, 'Phải có ít nhất 1 nhóm'),
-})
-
-type ChecklistForm = z.infer<typeof checklistSchema>
 
 interface CreateChecklistDialogProps {
   isOpen: boolean

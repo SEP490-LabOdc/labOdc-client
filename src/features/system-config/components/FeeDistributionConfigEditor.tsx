@@ -5,8 +5,8 @@ import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Save, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
-import type { FeeDistributionConfig, FeeDistributionProperties } from '@/hooks/api/system-config/types'
-import { useUpdateSystemConfig } from '@/hooks/api/system-config'
+import type { FeeDistributionConfig, FeeDistributionProperties } from '../api/types'
+import { useUpdateSystemConfig } from '../api/mutations'
 
 interface FeeDistributionConfigEditorProps {
     config: FeeDistributionConfig

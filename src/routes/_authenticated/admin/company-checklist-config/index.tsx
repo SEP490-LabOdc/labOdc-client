@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import CompanyChecklistConfigPage from '@/features/admin/company-checklist-config'
+import CompanyChecklistConfigPage from '@/features/company-checklist-config/components/CompanyChecklistConfigPage'
 
 export const Route = createFileRoute(
   '/_authenticated/admin/company-checklist-config/',

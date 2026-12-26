@@ -2,7 +2,7 @@ import apiRequest from '@/config/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { UpdateSystemConfigPayload, CreateSystemConfigPayload, SystemConfigsResponse, SystemConfig } from './types.ts'
 import type { ApiResponse } from '@/hooks/api/types'
-import { systemConfigKeys } from './query-keys.ts'
+import { systemConfigKeys } from './queryKeys.ts'
 
 /**
  * Hook để tạo system config mới (generic)
