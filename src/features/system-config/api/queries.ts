@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import apiRequest from '@/config/request.ts'
-import { systemConfigKeys } from './query-keys.ts'
+import { systemConfigKeys } from './queryKeys.ts'
 import type { SystemConfigsResponse } from './types.ts'
 
 /**

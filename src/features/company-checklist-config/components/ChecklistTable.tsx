@@ -39,8 +39,8 @@ import { format } from 'date-fns'
 import { vi } from 'date-fns/locale'
 import { toast } from 'sonner'
 
-import type { Checklist } from '@/hooks/api/company-checklist-config'
-import { useDeleteCompanyChecklist } from '@/hooks/api/company-checklist-config'
+import type { Checklist } from '../api/types'
+import { useDeleteCompanyChecklist } from '../api/mutations'
 
 interface ChecklistTableProps {
   checklists: Checklist[]

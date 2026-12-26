@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Plus, Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { useCreateSystemConfig } from '@/hooks/api/system-config'
+import { useCreateSystemConfig } from '../api/mutations'
 import { cn } from '@/lib/utils'
 
 interface CreateConfigDialogProps {

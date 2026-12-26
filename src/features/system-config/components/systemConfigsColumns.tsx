@@ -1,8 +1,8 @@
 import { type ColumnDef } from '@tanstack/react-table'
 import { Badge } from '@/components/ui/badge'
 import { Edit2, Settings } from 'lucide-react'
-import type { SystemConfig } from '@/hooks/api/system-config/types'
-import { hasConfigEditor } from './config-registry'
+import type { SystemConfig } from '../api/types'
+import { hasConfigEditor } from './configRegistry'
 import { format } from 'date-fns'
 import { vi } from 'date-fns/locale'
 

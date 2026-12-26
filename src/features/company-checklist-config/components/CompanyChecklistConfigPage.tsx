@@ -17,8 +17,9 @@ import { format } from 'date-fns'
 import { vi } from 'date-fns/locale'
 import { toast } from 'sonner'
 
-import { useGetCompanyChecklist, useUpdateCompanyChecklist } from '@/hooks/api/company-checklist-config'
-import type { Checklist, ChecklistGroup, ChecklistItem } from '@/hooks/api/company-checklist-config'
+import { useGetCompanyChecklist } from '../api/queries'
+import { useUpdateCompanyChecklist } from '../api/mutations'
+import type { Checklist, ChecklistGroup, ChecklistItem } from '../api/types'
 
 const CHECKLIST_ID = '20ec46f7-c336-416c-a0ac-7820040531df'
 
