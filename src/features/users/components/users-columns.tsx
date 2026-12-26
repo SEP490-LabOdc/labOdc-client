@@ -1,5 +1,6 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { cn, getRoleBasePath } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'

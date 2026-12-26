@@ -5,7 +5,7 @@ import { useGetRequestDetail } from "@/hooks/api/requests"
 import { REQUEST_TYPE } from "@/features/requests/data/schema"
 import { UpdateCompanyRequestDetail } from "@/features/requests/components/update-company-detail"
 import { Button } from "@/components/ui/button"
-import { getRoleBasePath } from "@/lib/utils"
+import { getRoleBasePath } from "@/helpers/role"
 import { useUser } from "@/context/UserContext"
 
 

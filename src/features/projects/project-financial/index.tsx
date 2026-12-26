@@ -6,7 +6,7 @@ import { ProjectFinancialsTab } from './components/index.tsx'
 import type { FinancialSummary, Transaction } from './components/financials-tab.tsx'
 import { useGetTransactionsByProjectId } from '@/hooks/api/transactions/queries'
 import type { Transaction as ApiTransaction } from '@/hooks/api/transactions/types'
-import { getRoleBasePath } from '@/lib/utils.ts'
+import { getRoleBasePath } from '@/helpers/role.ts'
 
 
 const ProjectFinancialPage: React.FC = () => {

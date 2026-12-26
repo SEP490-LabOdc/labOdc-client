@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { formatVND } from '@/helpers/currency'
 import { usePreviewDisbursement } from '@/hooks/api/disbursement'
-import { getAvatarUrl } from '@/lib/utils'
+import { getAvatarUrl } from '@/helpers/avatar'
 import { MilestoneStatus } from '@/hooks/api/milestones'
 
 interface MilestoneFinancialsTabProps {

@@ -11,7 +11,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useSignIn } from '@/hooks/api/auth'
 import { extractRoleFromAuthResponse } from '@/hooks/utils/auth-utils'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 
 const schema = z.object({
   email: z.string().email("Địa chỉ email không hợp lệ"),

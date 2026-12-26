@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { getAvatarUrl } from '@/lib/utils'
+import { getAvatarUrl } from '@/helpers/avatar'
 import type { ProjectMember } from '@/hooks/api/projects'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Users } from 'lucide-react'

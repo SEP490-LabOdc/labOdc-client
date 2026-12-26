@@ -4,7 +4,7 @@ import { Clock, Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button.tsx";
 import { useGetProjectApplicationStatus } from '@/hooks/api/projects/queries.ts';
 import { format } from 'date-fns';
-import { getCandidateStatusLabel, getCandidateStatusColor } from '@/lib/utils';
+import { getCandidateStatusLabel, getCandidateStatusColor } from '@/helpers/candidateStatus';
 import { usePermission } from '@/hooks/usePermission.ts';
 import { ROLE } from '@/const.ts';
 

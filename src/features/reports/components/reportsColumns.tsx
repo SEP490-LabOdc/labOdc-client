@@ -7,7 +7,7 @@ import { DataTableRowActions } from './DataTableRowActions'
 import { formatDateTime } from '@/helpers/datetime'
 import { getReportTypeLabel, getReportStatusBadge } from '@/helpers/report'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { getAvatarUrl } from '@/lib/utils'
+import { getAvatarUrl } from '@/helpers/avatar'
 import type { Report } from '../api/types'
 
 export const reportsColumns: ColumnDef<Report>[] = [

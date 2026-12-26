@@ -16,7 +16,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Badge } from '@/components/ui/badge'
 import { Search, X, Users } from 'lucide-react'
 import { Label } from '@/components/ui/label'
-import { getAvatarUrl } from '@/lib/utils.ts'
+import { getAvatarUrl } from '@/helpers/avatar.ts'
 import { UserRole } from '@/hooks/api/users/enums'
 
 interface SystemUser {
