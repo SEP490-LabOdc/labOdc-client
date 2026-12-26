@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { FileText, Download, CheckCircle2, Calendar } from 'lucide-react'
-import { useSystemTemplates } from '@/hooks/api/system-templates/queries'
+import { useSystemTemplates } from '@/features/system-templates'
 import { formatDateLong } from '@/helpers/datetime'
 
 interface ReportTemplateModalProps {

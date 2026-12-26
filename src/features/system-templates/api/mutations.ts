@@ -1,6 +1,6 @@
 import apiRequest from "@/config/request"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { systemTemplateKeys } from "./query-keys"
+import { systemTemplateKeys } from "./queryKeys"
 
 export function useCreateSystemTemplate() {
     const queryClient = useQueryClient()

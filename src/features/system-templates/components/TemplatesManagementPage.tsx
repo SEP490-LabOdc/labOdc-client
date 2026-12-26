@@ -27,11 +27,12 @@ import {
     Sparkles,
     Loader2,
 } from 'lucide-react'
-import { useGetAllSystemTemplates, useDeleteSystemTemplate } from '@/hooks/api/system-templates'
+import { useGetAllSystemTemplates } from '../api/queries'
+import { useDeleteSystemTemplate } from '../api/mutations'
 import { toast } from 'sonner'
 import { usePermission } from '@/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
-import { CreateTemplateModal } from './components'
+import { CreateTemplateModal } from './CreateTemplateModal'
 import { formatDateLong } from '@/helpers/datetime'
 
 export const TEMPLATE_TYPES = {
