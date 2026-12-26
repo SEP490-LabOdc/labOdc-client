@@ -1,13 +1,13 @@
 # Known issues
 
-**Updated:** 2026-12-26, `28b214a`
+**Updated:** 2026-12-26, `47a359c`
 
-F items come from reading the code only, not from running the app, except F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+F items come from reading the code only, not from running the app, except F-40 to F-44 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-44, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
 | 🔴 high | 14 | 0 | 3 |
-| 🟡 medium | 24 | 0 | 2 |
+| 🟡 medium | 29 | 0 | 2 |
 | 🟢 low | 33 | 0 | 1 |
 
 ## Open
@@ -51,6 +51,11 @@ F items come from reading the code only, not from running the app, except F-31, 
 | F-35 | 🟡 medium | experience | A 500 when sending a report to the company shows nothing | `src/features/reports/components/ReportDetailModal.tsx:39-48`; `src/hooks/api/reactQuery.tsx:12-40` | open | #213 |
 | F-36 | 🟡 medium | business | Send and reject are offered whatever the report status; send has no confirmation. Backend guard unknown | `src/features/reports/components/ReportDetailModal.tsx:34-49,115-137` | needs owner | #214 |
 | F-38 | 🟡 medium | business | The inactive checkbox on the skill create form is not sent. Whether the API accepts it on create is unverified | `src/features/skills/components/SkillsCreateDialog.tsx:23-26`; `src/features/skills/components/SkillsForm.tsx:88-105` | open | #216 |
+| F-40 | 🟡 medium | business | A lab admin passes the route guard and has the menu link, but template management admits only SYSTEM_ADMIN and sends them away; the create dialog says only lab admins may create (Q-12) | `src/features/system-templates/components/TemplatesManagementPage.tsx:84,119-124,152-154`; `src/routes/_authenticated/lab-admin/route.tsx:12`; `src/components/layout/data/sidebar-data.ts:236-240`; `src/features/system-templates/components/CreateTemplateModal.tsx:103` | needs owner | #221 |
+| F-41 | 🟡 medium | quality | The template list keeps old data after create and delete: the invalidated query key does not match the key in use | `src/features/system-templates/api/mutations.ts:22-26,39-43`; `src/features/system-templates/api/queryKeys.ts:10-11` | open | #222 |
+| F-42 | 🟡 medium | experience | A failed load on template management (400 or 500) shows the empty state | `src/features/system-templates/components/TemplatesManagementPage.tsx:113-115,251-267` | open | #223 |
+| F-43 | 🟡 medium | quality | Searching project templates shows the error page when a template with a null `description` does not match by name. Whether the API returns null is UNCONFIRMED | `src/features/system-templates/components/TemplatesPage.tsx:156-160` | open | #224 |
+| F-44 | 🟡 medium | experience | After clearing the filters on project templates, the category select still shows the old choice and choosing it again does nothing; the selects on template management keep it too. Seen in jsdom only | `src/features/system-templates/components/TemplatesPage.tsx:235,298-301`; `src/features/system-templates/components/TemplatesManagementPage.tsx:184-185,205-206,230-233` | open | #225 |
 | F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
@@ -99,6 +104,7 @@ F items come from reading the code only, not from running the app, except F-31, 
 | Q-09 | How is the company update link sent? | UNCONFIRMED |
 | Q-10 | What marks a milestone completed? | UNCONFIRMED |
 | Q-11 | Which payment provider is used? | UNCONFIRMED |
+| Q-12 | Which roles manage system templates? | UNCONFIRMED |
 
 ## Closed
 | ID | Problem | Fixed (PR) or won't fix (reason) |

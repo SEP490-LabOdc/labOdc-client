@@ -20,10 +20,10 @@ import {
 } from '@/components/ui/select'
 import { Loader2 } from 'lucide-react'
 import { FileUpload } from '@/components/file/FileUpload'
-import { useCreateSystemTemplate } from '@/hooks/api/system-templates'
+import { useCreateSystemTemplate } from '../api/mutations'
 import { toast } from 'sonner'
-import { TEMPLATE_TYPES, TEMPLATE_TYPE_LABELS } from '../index'
-import { TEMPLATE_CATEGORIES, TEMPLATE_CATEGORY_LABELS } from '../index'
+import { TEMPLATE_TYPES, TEMPLATE_TYPE_LABELS } from './TemplatesManagementPage'
+import { TEMPLATE_CATEGORIES, TEMPLATE_CATEGORY_LABELS } from './TemplatesManagementPage'
 
 interface CreateTemplateModalProps {
     isOpen: boolean

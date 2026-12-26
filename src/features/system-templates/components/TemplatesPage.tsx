@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { getRoleBasePath } from '@/lib/utils'
 import { formatDateLong } from '@/helpers/datetime'
 import { useUser } from '@/context/UserContext'
-import { useSystemTemplates, useGetAllSystemTemplates } from '@/hooks/api/system-templates'
+import { useSystemTemplates, useGetAllSystemTemplates } from '../api/queries'
 import {
     Select,
     SelectContent,

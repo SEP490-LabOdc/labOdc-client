@@ -27,6 +27,8 @@ window.ResizeObserver ??= class {
     disconnect() {}
 }
 Element.prototype.scrollIntoView ??= () => {}
+// The Radix select asks for pointer capture when it opens; jsdom does not implement it.
+Element.prototype.hasPointerCapture ??= () => false
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 
