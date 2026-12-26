@@ -6,19 +6,19 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog.tsx"
-import { Button } from "@/components/ui/button.tsx"
-import { Label } from "@/components/ui/label.tsx"
-import { Badge } from "@/components/ui/badge.tsx"
-import { Alert, AlertDescription } from "@/components/ui/alert.tsx"
+} from "@/shared/components/ui/dialog.tsx"
+import { Button } from "@/shared/components/ui/button.tsx"
+import { Label } from "@/shared/components/ui/label.tsx"
+import { Badge } from "@/shared/components/ui/badge.tsx"
+import { Alert, AlertDescription } from "@/shared/components/ui/alert.tsx"
 import { FileUpload } from "@/components/file/FileUpload.tsx"
 import { toast } from "sonner"
 import type { Project } from '@/hooks/api/projects'
 import { useCreateProjectApplication } from '@/hooks/api/projects/mutation.ts'
 import { useAuthStore } from '@/stores/auth-store.ts'
-import { cn } from '@/lib/utils.ts'
+import { cn } from '@/shared/lib/utils.ts'
 import { useGetMySubmittedCv } from '@/hooks/api/users/queries.ts'
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group.tsx"
+import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group.tsx"
 
 interface ApplyProjectModalProps {
   project: Project | null

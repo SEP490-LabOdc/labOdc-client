@@ -1,5 +1,5 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { formatVND } from '@/helpers/currency'
 import { formatDateTime } from '@/helpers/datetime'
@@ -12,7 +12,7 @@ import {
     CheckCircle,
     XCircle,
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { DataTableRowActions } from './data-table-row-actions'
 
 const getTypeConfig = (type: Transaction['type']) => {

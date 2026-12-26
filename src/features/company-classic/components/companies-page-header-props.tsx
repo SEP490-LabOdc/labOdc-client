@@ -1,5 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
 import { getRoleBasePath } from '@/helpers/role'
 import { useUser } from '@/context/UserContext'

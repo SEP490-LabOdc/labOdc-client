@@ -1,4 +1,4 @@
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/shared/components/ui/sonner";
 import { replayConnectionError } from '@/config/request'
 import { useEffect } from 'react'
 import type { QueryClient } from "@tanstack/react-query";

@@ -1,11 +1,11 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Checkbox } from '@/shared/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
 import { type Skill } from '../utils/skillSchema'
 import { DataTableRowActions } from './DataTableRowActions'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
+import { cn } from '@/shared/lib/utils'
+import { Badge } from '@/shared/components/ui/badge'
 
 export const createSkillsColumns = (
     onOpenEdit: (skill: Skill) => void,

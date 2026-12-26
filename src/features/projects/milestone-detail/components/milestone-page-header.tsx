@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Edit } from 'lucide-react'
 import type { MilestoneDetail } from '@/hooks/api/milestones/types'
 import { useApproveMilestone, useStartMilestone } from '@/hooks/api/projects/mutation'

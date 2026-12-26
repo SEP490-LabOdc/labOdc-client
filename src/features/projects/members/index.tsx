@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useGetProjectMembers } from '@/hooks/api/projects/queries'
 import { type ProjectMember } from '@/hooks/api/projects'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Users, Loader2 } from 'lucide-react'
 import { ProjectMembersTable } from './components'
 import { getRoleBasePath } from '@/helpers/role'

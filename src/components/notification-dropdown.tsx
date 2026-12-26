@@ -7,16 +7,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuItem,
-} from '@/components/ui/dropdown-menu'
+} from '@/shared/components/ui/dropdown-menu'
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/components/ui/tabs"
+} from "@/shared/components/ui/tabs"
 import { BellIcon } from 'lucide-react'
-import { Button } from './ui/button'
-import { cn } from '@/lib/utils'
+import { Button } from '@/shared/components/ui/button'
+import { cn } from '@/shared/lib/utils'
 import { formatDistanceToNow } from 'date-fns'
 import { useQueryClient } from '@tanstack/react-query'
 import { notificationsKeys, useGetUserNotifications, useGetUserNotificationsUnread } from '@/hooks/api/notifications'

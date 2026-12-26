@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
 import { IconCheck, IconMoon, IconSun } from '@tabler/icons-react'
-import { cn } from '@/lib/utils'
-import { useTheme } from '@/context/theme-provider'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/shared/lib/utils'
+import { useTheme } from '@/shared/context/ThemeProvider'
+import { Button } from '@/shared/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from '@/shared/components/ui/dropdown-menu'
 
 export function ThemeSwitch() {
   const { theme, setTheme } = useTheme()

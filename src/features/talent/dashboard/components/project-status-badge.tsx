@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { callTypes } from '@/features/labAdmin/project/data/data'
 import { PROJECT_STATUS_LABEL, type ProjectStatus } from '@/features/labAdmin/project/data/schema'
 

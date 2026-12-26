@@ -1,14 +1,14 @@
 import React from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { CreditCard, Trash2, Plus, PencilIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import {
     AlertDialog,
     AlertDialogAction,
@@ -18,8 +18,8 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
-import { ScrollArea } from '@/components/ui/scroll-area'
+} from '@/shared/components/ui/alert-dialog'
+import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import type { BankListResponse } from '@/hooks/api/banks/types'
 
 interface BankAccount {

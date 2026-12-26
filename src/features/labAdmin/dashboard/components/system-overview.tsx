@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { Wallet, Building2, FolderKanban, Briefcase, UserCheck, GraduationCap } from 'lucide-react'
 
 import { useGetCompanyDashboardOverview, useGetProjectDashboardOverview, useGetUserDashboardOverview, useGetMyWallet } from '@/hooks/api/dashboard'

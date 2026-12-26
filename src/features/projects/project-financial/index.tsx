@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Download, Filter, Calendar } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ProjectFinancialsTab } from './components/index.tsx'
 import type { FinancialSummary, Transaction } from './components/financials-tab.tsx'
 import { useGetTransactionsByProjectId } from '@/hooks/api/transactions/queries'

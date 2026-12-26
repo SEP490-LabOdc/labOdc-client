@@ -11,11 +11,11 @@ import { IconSidebarSidebar } from '@/assets/custom/icon-sidebar-sidebar'
 import { IconThemeDark } from '@/assets/custom/icon-theme-dark'
 import { IconThemeLight } from '@/assets/custom/icon-theme-light'
 import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { useDirection } from '@/context/direction-provider'
 import { type Collapsible, useLayout } from '@/context/layout-provider'
-import { useTheme } from '@/context/theme-provider'
-import { Button } from '@/components/ui/button'
+import { useTheme } from '@/shared/context/ThemeProvider'
+import { Button } from '@/shared/components/ui/button'
 import {
     Sheet,
     SheetContent,
@@ -24,8 +24,8 @@ import {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-} from '@/components/ui/sheet'
-import { useSidebar } from './ui/sidebar'
+} from '@/shared/components/ui/sheet'
+import { useSidebar } from '@/shared/components/ui/sidebar'
 
 export function ConfigDrawer() {
     const { setOpen } = useSidebar()

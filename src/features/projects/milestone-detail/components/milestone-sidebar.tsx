@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import {
   Users,
   Unlock,
@@ -27,7 +27,7 @@ import { ReleasedStatus } from './released-status'
 import { MentorTalentStatusView } from './mentor-talent-status-view'
 import { MilestoneStatus } from '@/hooks/api/milestones/enums'
 import { formatVND } from '@/helpers/currency'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { AddMemberModal } from '@/features/projects/components/add-member-modal'
 import { 
   useAddTalentToMilestone, 

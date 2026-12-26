@@ -1,5 +1,5 @@
 import React from 'react'
-import { Badge } from '@/components/ui/badge' // Cần thiết cho 'activities'
+import { Badge } from '@/shared/components/ui/badge' // Cần thiết cho 'activities'
 
 // --- Định nghĩa Types ---
 export interface TeamMember {

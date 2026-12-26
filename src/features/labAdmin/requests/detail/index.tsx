@@ -4,7 +4,7 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router"
 import { useGetRequestDetail } from "@/hooks/api/requests"
 import { REQUEST_TYPE } from "@/features/requests/data/schema"
 import { UpdateCompanyRequestDetail } from "@/features/requests/components/update-company-detail"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/shared/components/ui/button"
 import { getRoleBasePath } from "@/helpers/role"
 import { useUser } from "@/context/UserContext"
 

@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
+import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { formatVND } from '@/helpers/currency'
 import ProjectStatusBadge from './project-status-badge'

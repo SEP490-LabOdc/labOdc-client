@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { CheckCircle, Info } from 'lucide-react'
 
 interface DepositedActionProps {

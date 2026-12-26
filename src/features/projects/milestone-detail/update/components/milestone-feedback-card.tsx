@@ -1,8 +1,8 @@
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
+import { Button } from '@/shared/components/ui/button'
 import { AlertTriangle, FileText, Download } from 'lucide-react'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { formatDate } from '@/helpers/datetime'
 import type { MilestoneFeedback } from '@/hooks/api/milestones/types'
 

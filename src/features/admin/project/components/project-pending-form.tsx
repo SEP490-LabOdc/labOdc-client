@@ -8,13 +8,13 @@ import {
     FormLabel,
     FormControl,
     FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { Textarea } from '@/components/ui/textarea'
-import { Button } from '@/components/ui/button'
+} from '@/shared/components/ui/form'
+import { Input } from '@/shared/components/ui/input'
+import { Badge } from '@/shared/components/ui/badge'
+import { Textarea } from '@/shared/components/ui/textarea'
+import { Button } from '@/shared/components/ui/button'
 import { useNavigate } from '@tanstack/react-router'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
 import { ReferenceField } from '@/components/admin/ReferenceField'
 import { getRoleBasePath } from '@/helpers/role'

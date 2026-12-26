@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import type { ProjectDetail } from '@/hooks/api/projects/types'
 import { getAvatarFallback } from '@/helpers/stringUtils.ts'
 import { CURRENCY_SUFFIX } from '@/const'

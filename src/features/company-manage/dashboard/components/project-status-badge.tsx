@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { PROJECT_STATUS_LABEL, type ProjectStatus } from '../../project/data/schema'
 import { callTypes } from '../../project/data/data'
 

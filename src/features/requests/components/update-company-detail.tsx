@@ -1,7 +1,7 @@
 import { ErrorView } from "@/components/admin/ErrorView";
 import { useGetCompanyById } from "@/hooks/api/companies";
 import type { UpdateDetailRequest } from "../data/schema";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 interface UpdateCompanyRequestDetailProps {
     requestData: UpdateDetailRequest;

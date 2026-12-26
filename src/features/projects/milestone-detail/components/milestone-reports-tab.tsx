@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
+import { Button } from '@/shared/components/ui/button'
+import { Avatar, AvatarImage, AvatarFallback } from '@/shared/components/ui/avatar'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from '@/shared/components/ui/select'
 import { History, Eye, Plus, Filter, FileText } from 'lucide-react'
 import { ReportDetailModal, SubmitReportModal, ReportTemplateModal, ReportNotice, RejectReportModal } from './report'
 import { usePermission } from '@/hooks/usePermission'
@@ -20,7 +20,7 @@ import {
   getReportTypeBadge,
   getStatusBadge,
 } from '@/helpers/report'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { getAvatarFallback } from '@/helpers/stringUtils'
 import { formatDateOnly } from '@/helpers/datetime'
 import { usePopUp } from '@/hooks/usePopUp'

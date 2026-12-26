@@ -15,8 +15,8 @@ import {
     CardHeader,
     CardTitle,
     CardDescription,
-} from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+} from '@/shared/components/ui/card'
+import { Button } from '@/shared/components/ui/button'
 
 import OverviewItem from './overview-item'
 

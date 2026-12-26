@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
     Form,
     FormControl,
@@ -7,8 +7,8 @@ import {
     FormField,
     FormItem,
     FormLabel,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from "@/shared/components/ui/form";
+import { Input } from "@/shared/components/ui/input";
 import { useGetUserById, useUpdatePassword } from "@/hooks/api/users";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";

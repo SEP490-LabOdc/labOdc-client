@@ -5,7 +5,7 @@ import {
     CardHeader,
     CardTitle,
     CardDescription,
-} from '@/components/ui/card'
+} from '@/shared/components/ui/card'
 import {
     Building2,
     FolderKanban,

@@ -6,14 +6,14 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+} from '@/shared/components/ui/table'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
+import { Badge } from '@/shared/components/ui/badge'
+import { Button } from '@/shared/components/ui/button'
 import { Crown, Loader2 } from 'lucide-react'
 import { getAvatarUrl } from '@/helpers/avatar'
 import type { MilestoneMember } from '@/hooks/api/milestones'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Users } from 'lucide-react'
 import { formatDateOnly } from '@/helpers/datetime'
 

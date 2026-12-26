@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from '@/shared/components/ui/card'
 import { HeroSection } from './components/hero-section'
 import { FeatureSection } from './components/feature-section'
 

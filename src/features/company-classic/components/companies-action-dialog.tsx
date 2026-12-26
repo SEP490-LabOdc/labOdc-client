@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { showSubmittedData } from '@/lib/show-submitted-data'
-import { Button } from '@/components/ui/button'
+import { showSubmittedData } from '@/shared/lib/showSubmittedData'
+import { Button } from '@/shared/components/ui/button'
 import {
     Dialog,
     DialogContent,
@@ -10,7 +10,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import {
     Form,
     FormControl,
@@ -18,9 +18,9 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea' // Thêm Textarea cho Description
+} from '@/shared/components/ui/form'
+import { Input } from '@/shared/components/ui/input'
+import { Textarea } from '@/shared/components/ui/textarea' // Thêm Textarea cho Description
 import { type Company } from '../data/schema' // Đảm bảo đường dẫn này đúng
 
 const formSchema = z.object({

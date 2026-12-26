@@ -1,5 +1,5 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/components/ui/badge'
 import { Edit2, Settings } from 'lucide-react'
 import type { SystemConfig } from '../api/types'
 import { hasConfigEditor } from './configRegistry'

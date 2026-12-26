@@ -14,10 +14,10 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table'
+} from '@/shared/components/ui/table'
 import { systemConfigsColumns } from './systemConfigsColumns'
 import type { SystemConfig } from '../api/types'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 
 type SystemConfigsTableProps = {
     data: SystemConfig[]

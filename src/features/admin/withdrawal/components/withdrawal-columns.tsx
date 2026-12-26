@@ -1,13 +1,13 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
+import { cn } from '@/shared/lib/utils'
+import { Badge } from '@/shared/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { formatVND } from '@/helpers/currency'
 import { formatDate, formatDateOnly } from '@/helpers/datetime'
 import { type WithdrawalRequestItem, WITHDRAWAL_STATUS_LABEL } from '../data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 import { STATUS_COLORS } from '@/helpers/status'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 
 export const withdrawalColumns: ColumnDef<WithdrawalRequestItem>[] = [
     {

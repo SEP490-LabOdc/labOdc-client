@@ -13,7 +13,8 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(g
 | --- | --- |
 | `src/routes` | route files |
 | `src/features` | screens, split both by role (`admin`, `labAdmin`, `company-classic`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
-| `src/components`, `hooks`, `helpers`, `lib`, `context`, `stores`, `config`, `types`, `consts`, `const.ts` | shared-ish code |
+| `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `hooks/useMobile.ts`, `context/ThemeProvider.tsx` |
+| `src/components`, `hooks`, `helpers`, `context`, `stores`, `config`, `types`, `consts`, `const.ts` | shared-ish code |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
 The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:57, vitest.config.ts:12.
@@ -46,6 +47,7 @@ src/
 - `index.ts` exports only what other features need, not everything in the feature.
 - Route files import the page file directly (`@/features/skills/components/SkillsPage`), not `index.ts`.
 - Zod schemas, with the types inferred from them, go in `utils/` (`utils/skillSchema.ts`).
+- Temporary exception: `src/shared/lib/utils.ts` imports the type `NavItem` from `@/components/layout/types`, which is outside `shared`.
 - Temporary exception: `src/helpers/report.ts` and `src/helpers/status.ts` import from `@/features/reports`, against the import direction, until the helpers move.
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
@@ -76,7 +78,7 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 A test moves and is renamed with its source.
 
 ### Cases that do not fit
-- `components/ui` keeps shadcn naming.
+- `shared/components/ui` keeps shadcn naming. `components.json` points `shadcn add` at `src/shared`; it names new files in kebab-case, so a generated hook such as `use-mobile` duplicates `shared/hooks/useMobile.ts` and has to be merged by hand.
 - Route files keep TanStack Router naming.
 - Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
 - The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.

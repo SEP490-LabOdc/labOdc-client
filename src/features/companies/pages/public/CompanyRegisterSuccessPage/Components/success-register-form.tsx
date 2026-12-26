@@ -1,6 +1,6 @@
 import { CheckCircle, ArrowLeft, Mail, Clock } from 'lucide-react';
 import { motion } from "framer-motion";
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/components/ui/button';
 import { useNavigate } from '@tanstack/react-router';
 
 export function SuccessRegisterForm() {

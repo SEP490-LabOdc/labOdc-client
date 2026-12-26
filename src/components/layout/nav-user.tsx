@@ -6,7 +6,7 @@ import {
   UserCog2,
   Wrench,
 } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,17 +15,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from '@/shared/components/ui/dropdown-menu'
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from '@/components/ui/sidebar'
+} from '@/shared/components/ui/sidebar'
 import { toast } from 'sonner'
 import { useUser } from '@/context/UserContext'
 import { useAuthStore } from '@/stores/auth-store'
-import { Button } from '../ui/button'
+import { Button } from '@/shared/components/ui/button'
 
 // Define helper function inside component
 const getRoleBasePath = (role: string): string => {

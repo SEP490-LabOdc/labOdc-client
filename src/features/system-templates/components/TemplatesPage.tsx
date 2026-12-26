@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/shared/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
+import { Badge } from '@/shared/components/ui/badge'
+import { Skeleton } from '@/shared/components/ui/skeleton'
+import { Alert, AlertDescription } from '@/shared/components/ui/alert'
 import {
     FileText,
     Download,
@@ -15,8 +15,8 @@ import {
     Sparkles,
     CheckCircle2,
 } from 'lucide-react'
-import { Input } from '@/components/ui/input'
-import { cn } from '@/lib/utils'
+import { Input } from '@/shared/components/ui/input'
+import { cn } from '@/shared/lib/utils'
 import { getRoleBasePath } from '@/helpers/role'
 import { formatDateLong } from '@/helpers/datetime'
 import { useUser } from '@/context/UserContext'
@@ -27,7 +27,7 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select'
+} from '@/shared/components/ui/select'
 
 export const TEMPLATE_TYPES = {
     REPORT_WEEKLY: 'REPORT_WEEKLY',

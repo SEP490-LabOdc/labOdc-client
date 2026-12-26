@@ -1,7 +1,7 @@
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card.tsx'
-import { Badge } from '@/components/ui/badge.tsx'
-import { Button } from '@/components/ui/button.tsx'
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card.tsx'
+import { Badge } from '@/shared/components/ui/badge.tsx'
+import { Button } from '@/shared/components/ui/button.tsx'
 import {
   Plus,
   ArrowUpRight,
@@ -14,7 +14,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu.tsx'
+} from '@/shared/components/ui/dropdown-menu.tsx'
 
 // --- Types & Interfaces ---
 export type TransactionType = 'DEPOSIT' | 'MILESTONE_RELEASE' | 'REFUND' | 'INTERNAL_DISTRIBUTION';

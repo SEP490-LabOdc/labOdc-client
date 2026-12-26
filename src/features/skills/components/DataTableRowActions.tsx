@@ -1,6 +1,6 @@
 import { type Row } from '@tanstack/react-table'
 import { Pencil, Trash2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { type Skill } from '../utils/skillSchema'
 
 type DataTableRowActionsProps = {

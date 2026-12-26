@@ -7,7 +7,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogFooter,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import {
     Form,
     FormControl,
@@ -15,9 +15,9 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
+} from '@/shared/components/ui/form'
+import { Button } from '@/shared/components/ui/button'
+import { Textarea } from '@/shared/components/ui/textarea'
 import { DatePicker } from '@/components/date-picker'
 import { useCreateExtensionRequest } from '@/hooks/api/milestones/mutations'
 import { Loader2 } from 'lucide-react'

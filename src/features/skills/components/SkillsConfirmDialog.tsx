@@ -7,7 +7,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+} from '@/shared/components/ui/alert-dialog'
 import { useDeleteSkill } from '../api/mutations'
 import { toast } from 'sonner'
 import type { Skill } from '../utils/skillSchema'

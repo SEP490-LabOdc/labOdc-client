@@ -3,10 +3,10 @@ import { useForm } from 'react-hook-form'
 import { ChevronDownIcon } from '@radix-ui/react-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { fonts } from '@/config/fonts'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { useFont } from '@/context/font-provider'
-import { useTheme } from '@/context/theme-provider'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { useTheme } from '@/shared/context/ThemeProvider'
+import { Button, buttonVariants } from '@/shared/components/ui/button'
 import {
     Form,
     FormControl,
@@ -15,8 +15,8 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from '@/components/ui/form'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+} from '@/shared/components/ui/form'
+import { RadioGroup, RadioGroupItem } from '@/shared/components/ui/radio-group'
 import { toast } from 'sonner'
 
 const appearanceFormSchema = z.object({

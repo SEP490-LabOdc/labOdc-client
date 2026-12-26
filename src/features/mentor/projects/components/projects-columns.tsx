@@ -1,6 +1,6 @@
 import { type ColumnDef } from '@tanstack/react-table'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/shared/components/ui/checkbox'
+import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import type { Project } from '@/features/projects/data/schema.ts'
 import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'

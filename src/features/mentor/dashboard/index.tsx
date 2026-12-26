@@ -5,8 +5,8 @@ import {
     CardHeader,
     CardTitle,
     CardDescription,
-} from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+} from '@/shared/components/ui/card'
+import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { useUser } from '@/context/UserContext'
 import { useGetUserNotifications } from '@/hooks/api/notifications'

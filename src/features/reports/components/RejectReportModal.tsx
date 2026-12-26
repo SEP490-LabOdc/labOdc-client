@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import {
     Dialog,
     DialogContent,
@@ -7,14 +7,14 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog'
+} from '@/shared/components/ui/dialog'
 import { XCircle, Loader2 } from 'lucide-react'
 import { ReportStatus } from '../api/enums'
 import { useReviewReportForLabAdmin } from '../api/mutation'
 import type { Report } from '../api/types'
 import { toast } from 'sonner'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
+import { Textarea } from '@/shared/components/ui/textarea'
+import { Label } from '@/shared/components/ui/label'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { usePopUp } from '@/hooks/usePopUp'
 

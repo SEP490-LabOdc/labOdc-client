@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { X, Loader2, Eye, RotateCcw, ImageIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/shared/components/ui/button";
+import { cn } from "@/shared/lib/utils";
 import { useUploadFile } from "@/hooks/api/file";
 
 interface ImageUploadProps {

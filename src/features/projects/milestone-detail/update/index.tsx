@@ -1,9 +1,9 @@
 import React from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { useGetMilestoneById, useGetMilestonesFeedbacks } from '@/hooks/api/milestones/queries'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
-import { Spinner } from '@/components/ui/spinner'
+import { Spinner } from '@/shared/components/ui/spinner'
 import { MilestoneFeedbackCard } from './components/milestone-feedback-card'
 import { UpdateMilestoneForm } from './components/update-milestone-form'
 

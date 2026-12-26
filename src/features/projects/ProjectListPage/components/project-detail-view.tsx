@@ -1,7 +1,7 @@
-import { Badge } from "@/components/ui/badge.tsx";
+import { Badge } from "@/shared/components/ui/badge.tsx";
 import { type Project } from '@/hooks/api/projects/types.ts';
 import { Clock, Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
-import { Button } from "@/components/ui/button.tsx";
+import { Button } from "@/shared/components/ui/button.tsx";
 import { useGetProjectApplicationStatus } from '@/hooks/api/projects/queries.ts';
 import { format } from 'date-fns';
 import { getCandidateStatusLabel, getCandidateStatusColor } from '@/helpers/candidateStatus';

@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useGetMilestonesMembers, useGetMilestonesById, useUpdateMilestoneMemberLeader } from '@/hooks/api/milestones'
 import type { MilestoneMember } from '@/hooks/api/milestones'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Users, Loader2 } from 'lucide-react'
 import { MilestoneMembersTable } from './components'
 import { getRoleBasePath } from '@/helpers/role'

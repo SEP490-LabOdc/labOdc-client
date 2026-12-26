@@ -12,8 +12,8 @@ import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { useTableUrlState, type NavigateFn } from '@/hooks/use-table-url-state'
 import { type Candidate } from '../schema'
 import { candidatesColumns as columns } from './candidates-columns'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { cn } from '@/lib/utils'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table'
+import { cn } from '@/shared/lib/utils'
 
 const CANDIDATE_STATUS_OPTIONS = [
   { label: 'Đang chờ', value: 'PENDING' },

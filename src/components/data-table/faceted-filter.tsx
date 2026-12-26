@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { CheckIcon, PlusCircledIcon } from '@radix-ui/react-icons'
 import { type Column } from '@tanstack/react-table'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/shared/lib/utils'
+import { Badge } from '@/shared/components/ui/badge'
+import { Button } from '@/shared/components/ui/button'
 import {
     Command,
     CommandEmpty,
@@ -12,13 +12,13 @@ import {
     CommandItem,
     CommandList,
     CommandSeparator,
-} from '@/components/ui/command'
+} from '@/shared/components/ui/command'
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from '@/components/ui/popover'
-import { Separator } from '@/components/ui/separator'
+} from '@/shared/components/ui/popover'
+import { Separator } from '@/shared/components/ui/separator'
 
 type DataTableFacetedFilterProps<TData, TValue> = {
     column?: Column<TData, TValue>
