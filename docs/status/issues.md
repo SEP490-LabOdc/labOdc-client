@@ -87,7 +87,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
 | C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
 | C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
-| D2 | 🟢 low | quality | 45 unused app files, 180 unused exports, 93 unused types | [audit](../upgrade-audit/README.md) | open | none |
+| D2 | 🟢 low | quality | 3 unused app files (`InputFile` and the user import pair, #181), 173 unused exports, 80 unused types | [audit](../upgrade-audit/README.md) | open | none |
 | D3 | 🟢 low | quality | 152 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
 | D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |
 | D5 | 🟢 low | quality | 26 source files over 300 lines; 72 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
