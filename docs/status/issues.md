@@ -1,14 +1,14 @@
 # Known issues
 
-**Updated:** 2026-12-25, `a5e2ce2`
+**Updated:** 2026-12-26, `ba2fec5`
 
-F items come from reading the code only, not from running the app. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items are unverified. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+F items come from reading the code only, not from running the app, except F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31, are unverified. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
 | 🔴 high | 13 | 0 | 3 |
-| 🟡 medium | 19 | 0 | 2 |
-| 🟢 low | 30 | 0 | 1 |
+| 🟡 medium | 20 | 0 | 2 |
+| 🟢 low | 31 | 0 | 1 |
 
 ## Open
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
@@ -45,10 +45,12 @@ F items come from reading the code only, not from running the app. F-01 to F-04 
 | F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
 | F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
 | F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
+| F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:118,289` | open | #187 |
 | F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
 | F-30 | 🟢 low | quality | Fee config tolerates a 0.1% error; the project page crashes if milestones fail to load; the disbursement preview is fetched for all roles | `src/features/admin/system-config/components/fee-distribution-config.tsx:45,62`; `src/features/projects/project-detail/index.tsx:113`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:95-101` | open | none |
+| F-32 | 🟢 low | experience | Quick percentage buttons can fill an amount below the minimum withdrawal | `src/features/wallet/components/withdraw-dialog.tsx:51,101-104,295` | open | #188 |
 | B1 | 🟢 low | dependencies | Update all minor and patch versions (2 type errors in the admin dashboard chart formatter) | [audit](../upgrade-audit/README.md) | open | none |
 | B2 | 🟢 low | dependencies | Upgrade Vite 7 to 8 with its companion plugins | [audit](../upgrade-audit/README.md) | open | none |
 | B3 | 🟢 low | dependencies | Upgrade TypeScript 5.8 to 6 | [audit](../upgrade-audit/README.md) | open | none |

@@ -13,7 +13,7 @@
 | JS / CSS, gzip kB | 817.03 / 25.18 | 826.25 / 25.08 | JS better, CSS worse (+0.10) | 🟡 |
 | Vulnerabilities (critical / high / moderate / low) | 10 (0 / 3 / 7 / 0) | 32 (4 / 21 / 5 / 2) | better | 🟡 |
 | Outdated packages (major) | 55 (17) | not recorded | unverified | 🟡 |
-| Open issues (high / medium / low) | 13 / 19 / 30 | not recorded | unverified | 🔴 |
+| Open issues (high / medium / low) | 13 / 20 / 31 | not recorded | unverified | 🔴 |
 
 "Previous" is the measurement before the fixes, `main` @ `8f627e9`, taken from [../baseline.md](../baseline.md).
 
