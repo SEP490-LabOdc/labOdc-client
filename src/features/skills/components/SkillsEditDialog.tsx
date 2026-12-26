@@ -8,7 +8,7 @@ import {
 import { SkillsForm } from './SkillsForm'
 import { useUpdateSkill } from '../api/mutations'
 import { toast } from 'sonner'
-import { type SkillForm, type Skill } from '../types'
+import { type SkillForm, type Skill } from '../utils/skillSchema'
 
 interface SkillsEditDialogProps {
     isOpen: boolean
