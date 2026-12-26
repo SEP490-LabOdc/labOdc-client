@@ -45,10 +45,11 @@ const fakeChecklist = () => ({
 })
 
 type Checklist = ReturnType<typeof fakeChecklist>
+type UpdateBody = Omit<Checklist, 'id' | 'createdAt'>
 
 let stored = fakeChecklist()
 let reads = 0
-let sent: { method: string; path: string; body: any; authorization: string | null }[] = []
+let sent: { method: string; path: string; body: UpdateBody; authorization: string | null }[] = []
 
 type Reply = () => Response | null | Promise<Response | null>
 
@@ -66,7 +67,7 @@ function mockChecklist(writeReply: Reply = ok) {
             return HttpResponse.json(apiResponse(stored))
         }),
         http.put(ENDPOINT, async ({ request }) => {
-            const body = (await request.json()) as Partial<Checklist>
+            const body = (await request.json()) as UpdateBody
             sent.push({
                 method: request.method,
                 path: new URL(request.url).pathname,
@@ -165,13 +166,14 @@ describe('checklist config: view', () => {
 
         await toggleGroup(user, 0)
 
-        const contents = () => screen.getAllByText(/^Mục (một|hai|đã bỏ)$/).map((e) => e.textContent)
-        expect(contents()).toEqual(['Mục một', 'Mục hai'])
+        const shownItems = () =>
+            screen.getAllByText(/^Mục (một|hai|đã bỏ)$/).map((e) => e.textContent)
+        expect(shownItems()).toEqual(['Mục một', 'Mục hai'])
         expect(screen.getAllByText('Bắt buộc')).toHaveLength(1)
 
         await user.click(button(/Ẩn đã xóa/))
 
-        expect(contents()).toEqual(['Mục một', 'Mục hai', 'Mục đã bỏ'])
+        expect(shownItems()).toEqual(['Mục một', 'Mục hai', 'Mục đã bỏ'])
         expect(screen.getByText('Mục đã bỏ')).toHaveClass('line-through')
         expect(groupHeaders()[0]).toHaveTextContent('3/3 mục')
     })
@@ -330,7 +332,7 @@ describe('checklist config: edit', () => {
         })
     })
 
-    it('currently: sends blank titles and contents, and an emptied order as 0', async () => {
+    it('currently: sends blank titles and item texts, and an emptied order as 0', async () => {
         const user = await editFirstGroup()
 
         retype('Nhóm một', '')
