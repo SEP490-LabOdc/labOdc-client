@@ -6,11 +6,6 @@ import { renderApp } from './render-app'
 import { API, server } from './server'
 
 // What the screens do when GET /users/{own id} fails (#179).
-// "APPROVED CHANGE (#179)" marks behaviour that is going to change:
-// - a plain test there records what the code does today;
-// - an it.fails test states the approved behaviour. It starts to fail once the
-//   code does it: then turn it into it() and delete the test of today's behaviour.
-// The retry button's name, "Thử lại", is assumed; no design names it yet.
 
 const USER_URL = `${API}/api/v1/users/${fakeUser.id}`
 const PROFILE_URL = `${USER_URL}/profile`
@@ -104,37 +99,7 @@ describe('profile form: the user fetch fails', () => {
         isUserDown = true
     })
 
-    // APPROVED CHANGE (#179): today the form opens blank, shows no error, and a
-    // save replaces the stored birth date, address and avatar with empty values.
-    it('today opens blank and saves over the stored profile', async () => {
-        const { user } = await openProfile()
-
-        expect(field('Họ và tên')).toHaveValue('')
-        expect(field('Số điện thoại')).toHaveValue('')
-        expect(screen.queryByRole('button', { name: /thử lại/i })).not.toBeInTheDocument()
-
-        await user.type(field('Họ và tên'), 'Tên Mới')
-        await user.type(field('Số điện thoại'), '0000000009')
-        await user.click(saveButton()!)
-
-        await waitFor(
-            () =>
-                expect(profileWrites).toEqual([
-                    {
-                        fullName: 'Tên Mới',
-                        phone: '0000000009',
-                        gender: 'OTHER',
-                        birthDate: null,
-                        address: '',
-                        avatarUrl: '',
-                    },
-                ]),
-            wait,
-        )
-    })
-
-    // APPROVED CHANGE (#179)
-    it.fails('shows an error with a retry and cannot save', async () => {
+    it('shows an error with a retry and cannot save', async () => {
         await openProfile()
 
         expect(await screen.findByRole('button', { name: /thử lại/i }, { timeout: 1000 })).toBeEnabled()
@@ -143,8 +108,7 @@ describe('profile form: the user fetch fails', () => {
         expect(profileWrites).toEqual([])
     })
 
-    // APPROVED CHANGE (#179)
-    it.fails('loads the form on retry, and can then save', async () => {
+    it('loads the form on retry, and can then save', async () => {
         const { user } = await openProfile()
         const retry = await screen.findByRole('button', { name: /thử lại/i }, { timeout: 1000 })
 
@@ -171,19 +135,7 @@ describe('user detail page: own account, the user fetch fails', () => {
     const open = (role: string, path: string) => renderApp(path, { token: fakeTokenFor(role) })
 
     describe.each(PAGES)('%s', (_name, role, path) => {
-        // APPROVED CHANGE (#179): today the page reads the name of a user that
-        // has only an id and a role, and the whole screen is replaced.
-        it('today crashes', async () => {
-            open(role, path)
-
-            await waitFor(() => expect(crashPage()).toBeInTheDocument(), wait)
-            expect(vi.mocked(console.error).mock.calls.flat().map(String).join('\n')).toContain(
-                "TypeError: Cannot read properties of undefined (reading '0')",
-            )
-        })
-
-        // APPROVED CHANGE (#179)
-        it.fails('shows its own error instead', async () => {
+        it('shows its own error instead', async () => {
             open(role, path)
 
             await waitFor(() => expect(Boolean(crashPage()) || userReads >= 2).toBe(true), wait)
@@ -193,9 +145,9 @@ describe('user detail page: own account, the user fetch fails', () => {
             ).toBeInTheDocument()
         })
 
-        // APPROVED CHANGE (#179): the first read (root route) fails and the next
+        // The first read (root route) fails and the next
         // ones are still in flight.
-        it.fails('waits without crashing while the user is loading', async () => {
+        it('waits without crashing while the user is loading', async () => {
             let release = () => {}
             const held = new Promise<void>((resolve) => {
                 release = resolve

@@ -39,17 +39,9 @@ export const Route = createRootRouteWithContext<{
           }
         });
       } catch (error) {
-        // Keep the user from the token so the page still opens. There is none
-        // after a rejected refresh: the request client is then signing out.
-        const { user } = context.authStore.getState();
-        if (!user) throw error;
-
-        // useUser reads this query and would throw the failure again. The next
-        // navigation fetches the user again and replaces this.
-        context.queryClient.setQueryData(
-          userKeys.getUserById(userId),
-          (cached: unknown) => cached ?? { data: { id: user.userId, role: user.role } },
-        );
+        // The page still opens: useUser falls back to the token. There is no
+        // token user after a rejected refresh: the request client is signing out.
+        if (!context.authStore.getState().user) throw error;
       }
     }
   },

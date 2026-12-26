@@ -1,18 +1,23 @@
 import { userKeys } from "@/hooks/api/users"
 import { fetchUserById } from "@/hooks/api/users/queries"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useAuthStore } from "@/stores/auth-store"
+import { useQuery } from "@tanstack/react-query"
 
 export type UserRole = 'SYSTEM_ADMIN' | 'LAB_ADMIN' | 'MENTOR' | 'COMPANY' | 'USER';
 
 export const useUser = () => {
   const userId = localStorage.getItem("user_id")
 
-  const { data: queryResult } = useSuspenseQuery({
+  const { data: queryResult } = useQuery({
     queryKey: userKeys.getUserById(userId || "default-id"),
     queryFn: () => fetchUserById(userId!),
     staleTime: Infinity,
+    enabled: !!userId,
   })
 
-  return { user: queryResult.data };
-}
+  // Until the profile is fetched: only the id and role from the token. This must
+  // not go into the query cache, where a form would take it for the profile.
+  const tokenUser = useAuthStore.getState().user
 
+  return { user: queryResult?.data ?? { id: tokenUser?.userId, role: tokenUser?.role } };
+}
