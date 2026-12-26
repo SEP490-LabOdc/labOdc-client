@@ -4,7 +4,8 @@ Web app of a university-style lab (owner). Companies fund projects; mentors and 
 
 ## Commands
 `npm ci`, `npm run dev`, `npm run build`, `npm run preview`.
-`npm run lint` and `npm run format:check` fail today. There are no tests.
+`npm run lint` and `npm run format:check` fail today.
+`npm test` (Vitest) and `npm run typecheck:test` need Node 22.13 or newer; tests so far cover only the money input and wallet withdrawal.
 A push to `main` deploys to production (.github/workflows/prod.yml).
 Merge into `dev` first; `main` receives changes only after a release (owner).
 
