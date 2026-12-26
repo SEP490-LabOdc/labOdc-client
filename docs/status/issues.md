@@ -1,14 +1,14 @@
 # Known issues
 
-**Updated:** 2026-12-26, `ba2fec5`
+**Updated:** 2026-12-26, `28b214a`
 
-F items come from reading the code only, not from running the app, except F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31, are unverified. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+F items come from reading the code only, not from running the app, except F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code on `dev` (the reports screen has not yet moved to `src/features/reports`, #210). A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 13 | 0 | 3 |
-| 🟡 medium | 20 | 0 | 2 |
-| 🟢 low | 31 | 0 | 1 |
+| 🔴 high | 14 | 0 | 3 |
+| 🟡 medium | 24 | 0 | 2 |
+| 🟢 low | 33 | 0 | 1 |
 
 ## Open
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
@@ -22,6 +22,7 @@ F items come from reading the code only, not from running the app, except F-31, 
 | F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:140-147`; `src/stores/auth-store.ts:72-73` | open | none |
 | F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | open | none |
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
+| F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/labAdmin/reports/index.tsx:14-17` | open | #211 |
 | A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
 | C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
@@ -46,11 +47,17 @@ F items come from reading the code only, not from running the app, except F-31, 
 | F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
 | F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
 | F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:118,289` | open | #187 |
+| F-34 | 🟡 medium | experience | Report search box and filters do not work | `src/features/labAdmin/reports/components/reports-table.tsx:59-63,96-117` | open | #212 |
+| F-35 | 🟡 medium | experience | A 500 when sending a report to the company shows nothing | `src/features/labAdmin/reports/components/report-detail-modal.tsx:38-47`; `src/hooks/api/reactQuery.tsx:12-40` | open | #213 |
+| F-36 | 🟡 medium | business | Send and reject are offered whatever the report status; send has no confirmation. Backend guard unknown | `src/features/labAdmin/reports/components/report-detail-modal.tsx:33-48,114-136` | needs owner | #214 |
+| F-38 | 🟡 medium | business | The inactive checkbox on the skill create form is not sent. Whether the API accepts it on create is unverified | `src/features/skills/components/SkillsCreateDialog.tsx:23-26`; `src/features/skills/components/SkillsForm.tsx:88-105` | open | #216 |
 | F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
 | F-30 | 🟢 low | quality | Fee config tolerates a 0.1% error; the project page crashes if milestones fail to load; the disbursement preview is fetched for all roles | `src/features/admin/system-config/components/fee-distribution-config.tsx:45,62`; `src/features/projects/project-detail/index.tsx:113`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:95-101` | open | none |
 | F-32 | 🟢 low | experience | Quick percentage buttons can fill an amount below the minimum withdrawal | `src/features/wallet/components/withdraw-dialog.tsx:51,101-104,295` | open | #188 |
+| F-37 | 🟢 low | quality | `/admin/reports` and `/admin/skills` show the error page | `src/routes/_authenticated/admin/reports/index.tsx:4-5`; `src/features/labAdmin/reports/index.tsx:8`; `src/routes/_authenticated/admin/skills/index.tsx:4-5`; `src/features/skills/components/SkillsPage.tsx:12` | open | #215 |
+| F-39 | 🟢 low | experience | Error message and dialog defects on the skills and reports screens | `src/features/skills/components/SkillsConfirmDialog.tsx:25-34,61-67`; `src/features/labAdmin/reports/components/data-table-row-actions.tsx:36-38`; `src/features/labAdmin/reports/components/reject-report-modal.tsx:38-40,121` | open | #217 |
 | B1 | 🟢 low | dependencies | Update all minor and patch versions (2 type errors in the admin dashboard chart formatter) | [audit](../upgrade-audit/README.md) | open | none |
 | B2 | 🟢 low | dependencies | Upgrade Vite 7 to 8 with its companion plugins | [audit](../upgrade-audit/README.md) | open | none |
 | B3 | 🟢 low | dependencies | Upgrade TypeScript 5.8 to 6 | [audit](../upgrade-audit/README.md) | open | none |
