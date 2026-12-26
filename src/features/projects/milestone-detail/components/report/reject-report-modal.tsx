@@ -12,7 +12,7 @@ import {
 import { AlertTriangle, Loader2 } from 'lucide-react'
 import { useReviewReport } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'
-import { ReportStatus } from '@/hooks/api/report/enums'
+import { ReportStatus } from '@/features/reports'
 
 interface RejectReportModalProps {
   isOpen: boolean

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Badge } from '@/components/ui/badge'
-import { ReportStatus, ReportType } from '@/hooks/api/report'
+import { ReportStatus, ReportType } from '@/features/reports'
 
 // ===== REPORT TYPE LABELS =====
 export const REPORT_TYPE_LABEL: Record<ReportType, string> = {

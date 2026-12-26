@@ -1,0 +1,667 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import type { UserEvent } from '@testing-library/user-event'
+import FileSaver from 'file-saver'
+import { http, HttpResponse } from 'msw'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Report } from '../api/types'
+import { apiResponse, fakeAccessToken, fakeUser } from '@/test/fixtures'
+import { renderApp } from '@/test/render-app'
+import { API, server } from '@/test/server'
+
+// Characterisation: what the screen does today, before it moves (#194).
+
+vi.mock('file-saver', () => ({ default: { saveAs: vi.fn() } }))
+
+const LIST_URL = `${API}/api/v1/reports/for-lab-admin`
+const FILE_URL = `${API}/files/bao-cao-thu.pdf`
+
+const report = (n: number, overrides: Partial<Report> = {}): Report => ({
+    id: `report-${n}`,
+    projectId: `project-${n}`,
+    projectName: `Dự án thử ${n}`,
+    reporterId: `reporter-${n}`,
+    reporterName: `Người Nộp ${n}`,
+    reporterEmail: `nguoinop${n}@example.test`,
+    reporterAvatar: '',
+    reportType: 'WEEKLY_REPORT',
+    status: 'PENDING_ADMIN_CHECK',
+    content: `Nội dung báo cáo ${n}`,
+    attachmentsUrl: [],
+    reportingDate: '2026-03-05',
+    createdAt: '2026-03-05T08:09:00',
+    feedback: '',
+    milestoneId: `milestone-${n}`,
+    milestoneTitle: `Cột mốc ${n}`,
+    companyId: `company-${n}`,
+    companyName: `Công ty Thử ${n}`,
+    companyLogo: '',
+    companyEmail: `congty${n}@example.test`,
+    userCompanyId: `user-company-${n}`,
+    userCompanyEmail: `daidien${n}@example.test`,
+    userCompanyAvatar: '',
+    ...overrides,
+})
+
+const secondReport = () =>
+    report(2, {
+        reporterEmail: '',
+        reportType: 'MILESTONE_REPORT',
+        status: 'ADMIN_REJECTED',
+        companyName: '',
+        userCompanyId: '',
+    })
+
+let stored: Report[] = []
+let listReads: string[] = []
+let sent: { method: string; path: string; body: string; authorization: string | null }[] = []
+
+type Reply = () => Response | Promise<Response>
+
+const ok: Reply = () => HttpResponse.json(apiResponse(null))
+const serverError = (status: number) => () =>
+    HttpResponse.json({ message: 'Lỗi máy chủ thử' }, { status })
+
+/** A successful write changes what the next list request returns. */
+function mockReports(writeReply: Reply = ok) {
+    const write = async (request: Request, id: string, status: string) => {
+        sent.push({
+            method: request.method,
+            path: new URL(request.url).pathname,
+            body: await request.text(),
+            authorization: request.headers.get('Authorization'),
+        })
+        const response = await writeReply()
+        if (response.ok) stored = stored.map((r) => (r.id === id ? { ...r, status } : r))
+        return response
+    }
+    server.use(
+        http.get(LIST_URL, ({ request }) => {
+            listReads.push(new URL(request.url).search)
+            return HttpResponse.json(apiResponse({ data: stored }))
+        }),
+        http.put(`${API}/api/v1/reports/:id/lab-admin-review`, ({ request, params }) =>
+            write(request, String(params.id), 'ADMIN_REJECTED'),
+        ),
+        http.put(`${API}/api/v1/reports/:id/publish-to-company/:userId`, ({ request, params }) =>
+            write(request, String(params.id), 'PENDING_COMPANY_REVIEW'),
+        ),
+    )
+}
+
+/** The root route reads the role from this request; the layout reads notifications. */
+function mockSession(role: string) {
+    server.use(
+        http.get(`${API}/api/v1/users/${fakeUser.id}`, () =>
+            HttpResponse.json(apiResponse({ ...fakeUser, role })),
+        ),
+        http.get(`${API}/api/v1/notifications/users/${fakeUser.id}`, () =>
+            HttpResponse.json(apiResponse([])),
+        ),
+        http.get(`${API}/api/v1/notifications/users/${fakeUser.id}/unread`, () =>
+            HttpResponse.json(apiResponse([])),
+        ),
+    )
+}
+
+/** Holds a reply back until release() is called. */
+function hold() {
+    let release = () => {}
+    const held = new Promise<void>((resolve) => (release = resolve))
+    return { held, release: () => release() }
+}
+
+beforeEach(() => {
+    stored = [report(1), secondReport()]
+    listReads = []
+    sent = []
+    mockSession('LAB_ADMIN')
+})
+
+afterEach(() => {
+    vi.restoreAllMocks()
+    vi.mocked(FileSaver.saveAs).mockClear()
+})
+
+async function openReports(path = '/lab-admin/reports') {
+    const app = renderApp(path)
+    await screen.findByRole('table', {}, { timeout: 5000 })
+    return app
+}
+
+const bodyRows = () => within(screen.getByRole('table')).getAllByRole('row').slice(1)
+
+/** Text of the cells between the checkbox and the actions. */
+const rows = () =>
+    bodyRows().map((row) =>
+        within(row)
+            .getAllByRole('cell')
+            .slice(1, -1)
+            .map((cell) => cell.textContent),
+    )
+
+const statusOf = (n: number) => rows()[n - 1].at(-1)
+
+const detail = () => screen.queryByRole('dialog', { name: 'Chi tiết Báo cáo' })
+const rejectDialog = () => screen.queryByRole('dialog', { name: 'Từ chối Báo cáo' })
+const confirmDialog = () => screen.queryByRole('alertdialog', { name: 'Xác nhận từ chối báo cáo' })
+const feedbackInput = () => screen.getByRole('textbox', { name: /Lý do từ chối/ })
+const publishButton = () => screen.getByRole('button', { name: 'Gửi báo cáo đến công ty' })
+const rejectButton = () => screen.getByRole('button', { name: 'Từ chối báo cáo' })
+
+/** The eye button is the only button in a row and has no accessible name. */
+const openDetail = (user: UserEvent, n: number) =>
+    user.click(within(bodyRows()[n - 1]).getByRole('button'))
+
+async function openReject(user: UserEvent, n: number) {
+    await openDetail(user, n)
+    await user.click(screen.getByRole('button', { name: 'Từ chối' }))
+}
+
+async function submitRejection(user: UserEvent, feedback: string) {
+    await user.type(feedbackInput(), feedback)
+    await user.click(rejectButton())
+    await user.click(screen.getByRole('button', { name: 'Xác nhận từ chối' }))
+}
+
+const rejection = (n: number, feedback: string) => ({
+    method: 'PUT',
+    path: `/api/v1/reports/report-${n}/lab-admin-review`,
+    body: JSON.stringify({ milestoneId: `milestone-${n}`, feedback, status: 'ADMIN_REJECTED' }),
+    authorization: `Bearer ${fakeAccessToken}`,
+})
+
+const publication = (n: number, token = fakeAccessToken) => ({
+    method: 'PUT',
+    path: `/api/v1/reports/report-${n}/publish-to-company/user-company-${n}`,
+    body: '',
+    authorization: `Bearer ${token}`,
+})
+
+const silenceConsole = () => vi.spyOn(console, 'error').mockImplementation(() => {})
+
+describe('reports screen: list', () => {
+    it('asks for page 1 of 10 and shows the reports in API order', async () => {
+        mockReports()
+        await openReports()
+
+        expect(screen.getByRole('heading', { name: 'Quản lý báo cáo' })).toBeInTheDocument()
+        expect(rows()).toEqual([
+            [
+                'Dự án thử 1',
+                'Cột mốc 1',
+                'Người Nộp 1nguoinop1@example.test',
+                'Công ty Thử 1',
+                'Báo cáo Tuần',
+                'Chờ Lab Admin kiểm tra',
+            ],
+            [
+                'Dự án thử 2',
+                'Cột mốc 2',
+                'Người Nộp 2',
+                '-',
+                'Báo cáo Milestone',
+                'Lab Admin Từ chối',
+            ],
+        ])
+        expect(listReads).toEqual(['?page=1&size=10'])
+    })
+
+    it('also accepts a plain array as the response data', async () => {
+        server.use(http.get(LIST_URL, () => HttpResponse.json(apiResponse([report(1)]))))
+        await openReports()
+
+        expect(rows()).toHaveLength(1)
+        expect(rows()[0][0]).toBe('Dự án thử 1')
+    })
+
+    it('shows a loading line until the list arrives', async () => {
+        const { held, release } = hold()
+        server.use(
+            http.get(LIST_URL, async () => {
+                await held
+                return HttpResponse.json(apiResponse({ data: stored }))
+            }),
+        )
+        renderApp('/lab-admin/reports')
+
+        expect(
+            await screen.findByText('Đang tải dữ liệu...', {}, { timeout: 5000 }),
+        ).toBeInTheDocument()
+        expect(screen.queryByRole('table')).not.toBeInTheDocument()
+
+        release()
+        expect(await screen.findByRole('table')).toBeInTheDocument()
+    })
+
+    it('says there are no reports when the list is empty', async () => {
+        stored = []
+        mockReports()
+        await openReports()
+
+        expect(screen.getByRole('cell', { name: 'Không có báo cáo nào.' })).toBeInTheDocument()
+    })
+
+    it.each([400, 500])(
+        'currently: a list request failing with %i replaces the page and shows the raw English error',
+        async (status) => {
+            server.use(http.get(LIST_URL, serverError(status)))
+            renderApp('/lab-admin/reports')
+
+            expect(
+                await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
+            ).toBeInTheDocument()
+            expect(
+                screen.getByText(`Chi tiết lỗi: Request failed with status code ${status}`),
+            ).toBeInTheDocument()
+            expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
+            expect(screen.queryByRole('table')).not.toBeInTheDocument()
+        },
+    )
+
+    it('currently: only ever requests the first ten, whatever the API total says', async () => {
+        const ten = Array.from({ length: 10 }, (_, i) => report(i + 1))
+        server.use(
+            http.get(LIST_URL, ({ request }) => {
+                listReads.push(new URL(request.url).search)
+                return HttpResponse.json(
+                    apiResponse({ data: ten, totalElements: 25, totalPages: 3 }),
+                )
+            }),
+        )
+        const { router } = await openReports('/lab-admin/reports?page=2')
+
+        await waitFor(() => expect(router.state.location.search).toEqual({}))
+        expect(rows()).toHaveLength(10)
+        expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled()
+        expect(listReads).toEqual(['?page=1&size=10'])
+    })
+
+    it('currently: the search box keeps nothing that is typed and filters nothing', async () => {
+        mockReports()
+        const { user } = await openReports()
+        const search = screen.getByPlaceholderText('Tìm kiếm báo cáo...')
+
+        await user.type(search, 'thử 1')
+
+        expect(search).toHaveValue('')
+        expect(rows()).toHaveLength(2)
+    })
+
+    it.each([
+        ['Trạng thái', 'Chờ Lab Admin kiểm tra', 'status'],
+        ['Loại báo cáo', 'Báo cáo Tuần', 'reportType'],
+    ])(
+        'currently: choosing a "%s" filter hides every report, matching ones included',
+        async (filter, option, key) => {
+            mockReports()
+            const { user, router } = await openReports()
+
+            // The column header is a button of the same name; the filter opens a dialog.
+            const trigger = screen
+                .getAllByRole('button', { name: filter })
+                .find((button) => button.getAttribute('aria-haspopup') === 'dialog')!
+            await user.click(trigger)
+            await user.click(screen.getByRole('option', { name: option }))
+
+            expect(
+                await screen.findByRole('cell', { name: 'Không có báo cáo nào.', hidden: true }),
+            ).toBeInTheDocument()
+            expect(router.state.location.search).toEqual({ [key]: [option] })
+            expect(listReads).toHaveLength(1)
+        },
+    )
+})
+
+describe('reports screen: routes and roles', () => {
+    it('opens for a system admin on the lab-admin path', async () => {
+        mockReports()
+        mockSession('SYSTEM_ADMIN')
+        await openReports()
+
+        expect(rows()).toHaveLength(2)
+    })
+
+    it('currently: /admin/reports shows the error page, not the reports screen', async () => {
+        const log = silenceConsole()
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+        mockReports()
+        mockSession('SYSTEM_ADMIN')
+        const { router } = renderApp('/admin/reports')
+
+        // The app's error component; the page asks for the lab-admin route's search params.
+        expect(
+            await screen.findByText(/Đã xảy ra lỗi/, {}, { timeout: 5000 }),
+        ).toBeInTheDocument()
+        const logged = [...log.mock.calls, ...warn.mock.calls].flat().map(String).join('\n')
+        expect(logged).toContain('Could not find an active match')
+        expect(
+            screen.queryByRole('heading', { name: 'Quản lý báo cáo' }),
+        ).not.toBeInTheDocument()
+        expect(router.state.location.pathname).toBe('/admin/reports')
+        expect(listReads).toEqual([])
+    })
+
+    it('sends a mentor away without requesting reports', async () => {
+        // The mentor's own pages request things this test does not care about.
+        server.use(http.get(`${API}/*`, () => HttpResponse.json(apiResponse([]))))
+        mockSession('MENTOR')
+        mockReports()
+        silenceConsole()
+        const { router } = renderApp('/lab-admin/reports')
+
+        await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/mentor/), {
+            timeout: 5000,
+        })
+        expect(listReads).toEqual([])
+    })
+})
+
+describe('reports screen: detail', () => {
+    it('shows the row it was opened from without another request', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+
+        const dialog = detail()!
+        expect(dialog).toHaveTextContent('Báo cáo Tuần • Người nộp: Người Nộp 1 • 08:09:00 5/3/2026')
+        expect(dialog).toHaveTextContent('Chờ Lab Admin kiểm tra')
+        expect(dialog).toHaveTextContent('Tên dự án: Dự án thử 1')
+        expect(dialog).toHaveTextContent('Tên cột mốc: Cột mốc 1')
+        expect(dialog).toHaveTextContent('Tên công ty: Công ty Thử 1')
+        expect(dialog).toHaveTextContent('Nội dung báo cáo 1')
+        expect(dialog).not.toHaveTextContent('Tài liệu đính kèm')
+        expect(listReads).toHaveLength(1)
+    })
+
+    it('offers publish, reject and close, and no lab-admin approval', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+
+        expect(
+            within(detail()!)
+                .getAllByRole('button')
+                .map((button) => button.textContent?.trim()),
+        ).toEqual(['Gửi báo cáo đến công ty', 'Từ chối', 'Đóng', 'Close'])
+    })
+
+    it('closes without sending anything', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(screen.getByRole('button', { name: 'Đóng' }))
+
+        expect(detail()).not.toBeInTheDocument()
+        expect(sent).toEqual([])
+    })
+
+    it('lists an attachment by its file name and downloads it', async () => {
+        stored = [report(1, { attachmentsUrl: [FILE_URL] })]
+        mockReports()
+        server.use(http.get(FILE_URL, () => new HttpResponse('noi dung thu')))
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        const file = screen.getByText('bao-cao-thu.pdf').closest('.justify-between') as HTMLElement
+        await user.click(within(file).getByRole('button'))
+
+        await waitFor(() => expect(FileSaver.saveAs).toHaveBeenCalledTimes(1))
+        expect(vi.mocked(FileSaver.saveAs).mock.calls[0][1]).toBe('bao-cao-thu.pdf')
+    })
+
+    it('falls back to a new-tab link when the download fails', async () => {
+        stored = [report(1, { attachmentsUrl: [FILE_URL] })]
+        mockReports()
+        server.use(http.get(FILE_URL, serverError(500)))
+        silenceConsole()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        const file = screen.getByText('bao-cao-thu.pdf').closest('.justify-between') as HTMLElement
+        const opened: string[] = []
+        vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+            this: HTMLAnchorElement,
+        ) {
+            opened.push(`${this.target} ${this.href}`)
+        })
+        await user.click(within(file).getByRole('button'))
+
+        await waitFor(() => expect(opened).toEqual([`_blank ${FILE_URL}`]))
+        expect(FileSaver.saveAs).not.toHaveBeenCalled()
+    })
+})
+
+describe('reports screen: publish to company', () => {
+    it('sends one PUT without a body or a confirmation, closes and reloads the list', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(detail()).not.toBeInTheDocument()
+        await waitFor(() => expect(statusOf(1)).toBe('Chờ công ty xem xét'))
+        expect(listReads).toHaveLength(2)
+        expect(sent).toEqual([publication(1)])
+    })
+
+    it('cannot publish a report without a company user', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 2)
+
+        expect(publishButton()).toBeDisabled()
+        expect(detail()).toHaveTextContent('Tên công ty: -')
+    })
+
+    it.each(['ADMIN_REJECTED', 'PENDING_COMPANY_REVIEW', 'COMPANY_APPROVED'])(
+        'currently: still offers publish and reject for status %s',
+        async (status) => {
+            stored = [report(1, { status })]
+            mockReports()
+            const { user } = await openReports()
+
+            await openDetail(user, 1)
+
+            expect(publishButton()).toBeEnabled()
+            expect(screen.getByRole('button', { name: 'Từ chối' })).toBeEnabled()
+        },
+    )
+
+    it('blocks all three actions while sending', async () => {
+        const { held, release } = hold()
+        mockReports(async () => {
+            await held
+            return ok()
+        })
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+
+        expect(await screen.findByRole('button', { name: 'Đang xử lý...' })).toBeDisabled()
+        expect(screen.getByRole('button', { name: 'Từ chối' })).toBeDisabled()
+        expect(screen.getByRole('button', { name: 'Đóng' })).toBeDisabled()
+
+        release()
+        await waitFor(() => expect(detail()).not.toBeInTheDocument())
+        expect(sent).toHaveLength(1)
+    })
+
+    it('currently: on status 500, tells the user nothing and does not reload', async () => {
+        mockReports(serverError(500))
+        const log = silenceConsole()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+
+        await waitFor(() => expect(log).toHaveBeenCalled())
+        await waitFor(() => expect(publishButton()).toBeEnabled())
+        expect(detail()).toBeInTheDocument()
+        expect(document.querySelector('[data-sonner-toast]')).not.toBeInTheDocument()
+        expect(listReads).toHaveLength(1)
+        expect(sent).toEqual([publication(1)])
+    })
+
+    it('on status 400, shows the server message and keeps the dialog', async () => {
+        mockReports(serverError(400))
+        silenceConsole()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Lỗi máy chủ thử')).toBeInTheDocument()
+        expect(detail()).toBeInTheDocument()
+        expect(listReads).toHaveLength(1)
+    })
+
+    it('on status 401, refreshes the token and sends the request again', async () => {
+        // Same claims, another signature: the auth store decodes the new token.
+        const newToken = `${fakeAccessToken}-2`
+        let attempts = 0
+        mockReports(() => (++attempts === 1 ? serverError(401)() : ok()))
+        const refreshed: unknown[] = []
+        server.use(
+            http.post(`${API}/api/v1/auth/refresh`, async ({ request }) => {
+                refreshed.push(await request.json())
+                return HttpResponse.json(apiResponse({ accessToken: newToken }))
+            }),
+        )
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(refreshed).toEqual([{ userId: fakeUser.id, refreshToken: 'fake-refresh-token' }])
+        expect(sent).toEqual([publication(1), publication(1, newToken)])
+    })
+})
+
+describe('reports screen: reject', () => {
+    it('swaps the detail for the reject form, with the report named', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+
+        expect(detail()).not.toBeInTheDocument()
+        expect(rejectDialog()).toHaveTextContent('Dự án: Dự án thử 1')
+        expect(rejectDialog()).toHaveTextContent('Cột mốc: Cột mốc 1')
+        expect(rejectDialog()).toHaveTextContent('Người nộp: Người Nộp 1')
+        expect(sent).toEqual([])
+    })
+
+    it('keeps the reject button disabled for an empty or blank reason', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        expect(rejectButton()).toBeDisabled()
+        await user.type(feedbackInput(), '   ')
+
+        expect(rejectButton()).toBeDisabled()
+    })
+
+    it('asks first, then sends the reason as typed, closes and reloads the list', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await user.type(feedbackInput(), '  Thiếu tài liệu  ')
+        await user.click(rejectButton())
+        expect(confirmDialog()).toBeInTheDocument()
+        expect(sent).toEqual([])
+        await user.click(screen.getByRole('button', { name: 'Xác nhận từ chối' }))
+
+        expect(await screen.findByText('Từ chối báo cáo thành công')).toBeInTheDocument()
+        expect(confirmDialog()).not.toBeInTheDocument()
+        expect(rejectDialog()).not.toBeInTheDocument()
+        await waitFor(() => expect(statusOf(1)).toBe('Lab Admin Từ chối'))
+        expect(listReads).toHaveLength(2)
+        expect(sent).toEqual([rejection(1, '  Thiếu tài liệu  ')])
+    })
+
+    it('sends nothing when the confirmation is cancelled, and keeps the reason', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await user.type(feedbackInput(), 'Thiếu tài liệu')
+        await user.click(rejectButton())
+        await user.click(within(confirmDialog()!).getByRole('button', { name: 'Hủy' }))
+
+        expect(confirmDialog()).not.toBeInTheDocument()
+        expect(feedbackInput()).toHaveValue('Thiếu tài liệu')
+        expect(sent).toEqual([])
+    })
+
+    it('drops the reason when the form is cancelled', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await user.type(feedbackInput(), 'Thiếu tài liệu')
+        await user.click(within(rejectDialog()!).getByRole('button', { name: 'Hủy' }))
+        expect(rejectDialog()).not.toBeInTheDocument()
+        await openReject(user, 1)
+
+        expect(feedbackInput()).toHaveValue('')
+        expect(sent).toEqual([])
+    })
+
+    it('blocks the form and the confirmation while sending', async () => {
+        const { held, release } = hold()
+        mockReports(async () => {
+            await held
+            return ok()
+        })
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await submitRejection(user, 'Thiếu tài liệu')
+
+        const busy = await screen.findByRole('button', { name: 'Đang xử lý...' })
+        expect(busy).toBeDisabled()
+        expect(within(confirmDialog()!).getByRole('button', { name: 'Hủy' })).toBeDisabled()
+
+        release()
+        await waitFor(() => expect(rejectDialog()).not.toBeInTheDocument())
+        expect(sent).toHaveLength(1)
+    })
+
+    it('on status 500, says it failed, keeps both dialogs and does not reload', async () => {
+        mockReports(serverError(500))
+        silenceConsole()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await submitRejection(user, 'Thiếu tài liệu')
+
+        expect(await screen.findByText('Từ chối báo cáo thất bại')).toBeInTheDocument()
+        expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
+        expect(confirmDialog()).toBeInTheDocument()
+        expect(screen.getByDisplayValue('Thiếu tài liệu')).toBeInTheDocument()
+        expect(listReads).toHaveLength(1)
+        expect(sent).toEqual([rejection(1, 'Thiếu tài liệu')])
+    })
+
+    it('currently: on status 400, shows both the server message and its own', async () => {
+        mockReports(serverError(400))
+        silenceConsole()
+        const { user } = await openReports()
+
+        await openReject(user, 1)
+        await submitRejection(user, 'Thiếu tài liệu')
+
+        expect(await screen.findByText('Từ chối báo cáo thất bại')).toBeInTheDocument()
+        expect(await screen.findByText('Lỗi máy chủ thử')).toBeInTheDocument()
+    })
+})

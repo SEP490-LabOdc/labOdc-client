@@ -23,4 +23,4 @@ Paths start at the repository root.
 | Update request | update-requests | change to a user or company awaiting approval |
 
 ## Statuses
-Status names are defined in `src/hooks/api/<domain>/enums.ts`. For reports, "approved" means approved by the company (`COMPANY_APPROVED`); lab admin approval is `ADMIN_APPROVED` (src/hooks/api/report/enums.ts:11-14).
+Status names are defined in `src/hooks/api/<domain>/enums.ts` (`src/features/<feature>/api/enums.ts` once the feature has moved). For reports, "approved" means approved by the company (`COMPANY_APPROVED`); lab admin approval is `ADMIN_APPROVED` (src/features/reports/api/enums.ts:11-14).

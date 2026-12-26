@@ -9,7 +9,9 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog'
 import { XCircle, Loader2 } from 'lucide-react'
-import { ReportStatus, useReviewReportForLabAdmin, type Report } from '@/hooks/api/report'
+import { ReportStatus } from '../api/enums'
+import { useReviewReportForLabAdmin } from '../api/mutation'
+import type { Report } from '../api/types'
 import { toast } from 'sonner'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'

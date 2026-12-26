@@ -19,7 +19,7 @@ import {
 import { FileUpload } from '@/components/file/FileUpload'
 import { toast } from 'sonner'
 import { getReportTypeLabel } from '@/helpers/report'
-import { ReportType, useCreateReportForLabAdmin } from '@/hooks/api/report'
+import { ReportType, useCreateReportForLabAdmin } from '@/features/reports'
 
 interface SubmitReportModalProps {
   isOpen: boolean

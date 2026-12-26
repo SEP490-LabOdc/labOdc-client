@@ -2,9 +2,9 @@ import { Button } from '@/components/ui/button'
 import { type Row } from '@tanstack/react-table'
 import { Eye } from 'lucide-react'
 import { usePopUp } from '@/hooks/usePopUp'
-import { ReportDetailModal } from './report-detail-modal'
-import { RejectReportModal } from './reject-report-modal'
-import { type Report } from '@/hooks/api/report'
+import { ReportDetailModal } from './ReportDetailModal'
+import { RejectReportModal } from './RejectReportModal'
+import { type Report } from '../api/types'
 
 interface DataTableRowActionsProps {
     row: Row<Report>
