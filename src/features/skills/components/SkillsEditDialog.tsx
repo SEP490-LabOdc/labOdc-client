@@ -5,10 +5,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog'
-import { SkillsForm } from './skills-form'
-import { useUpdateSkill } from '@/hooks/api/skills/mutations'
+import { SkillsForm } from './SkillsForm'
+import { useUpdateSkill } from '../api/mutations'
 import { toast } from 'sonner'
-import { type SkillForm, type Skill } from '../data/schema'
+import { type SkillForm, type Skill } from '../types'
 
 interface SkillsEditDialogProps {
     isOpen: boolean

@@ -1,7 +1,7 @@
 import apiRequest from "@/config/request"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { SkillRequest } from "./types"
-import { skillKeys } from "./query-keys"
+import { skillKeys } from "./queryKeys"
 
 
 /**

@@ -22,8 +22,8 @@ import {
     TableRow,
 } from '@/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
-import { type Skill } from '../data/schema'
-import { createSkillsColumns } from './skills-columns'
+import { type Skill } from '../types'
+import { createSkillsColumns } from './skillsColumns'
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

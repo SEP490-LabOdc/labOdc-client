@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import apiRequest from '@/config/request';
-import { skillKeys } from './query-keys';
+import { skillKeys } from './queryKeys';
 
 /**
  * Hook to get all skills
