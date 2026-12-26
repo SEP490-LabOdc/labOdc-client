@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { FileText } from 'lucide-react'
 import { type Candidate } from '../schema'
-import { getCandidateStatusColor, getCandidateStatusLabel } from '@/lib/utils'
+import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
 import { CandidateActionsCell } from './candidate-actions-cell'
 
 export const candidatesColumns: ColumnDef<Candidate>[] = [

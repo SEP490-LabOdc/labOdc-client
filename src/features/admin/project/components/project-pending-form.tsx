@@ -17,7 +17,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
 import { ReferenceField } from '@/components/admin/ReferenceField'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { useUser } from '@/context/UserContext'
 import { CURRENCY_SUFFIX } from '@/const'
 

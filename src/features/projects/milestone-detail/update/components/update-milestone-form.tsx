@@ -23,7 +23,7 @@ import { getMilestoneStatusBadge } from '@/helpers/milestone'
 import type { MilestoneAttachment, MilestoneDetail } from '@/hooks/api/milestones/types'
 import { MilestoneStatus } from '@/hooks/api/milestones'
 import { useUser } from '@/context/UserContext'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 
 const updateMilestoneSchema = z.object({
     title: z.string().min(1, 'Tiêu đề không được để trống'),

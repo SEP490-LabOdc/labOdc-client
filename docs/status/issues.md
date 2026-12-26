@@ -1,13 +1,13 @@
 # Known issues
 
-**Updated:** 2026-12-26, `15c41d8`
+**Updated:** 2026-12-26, `15f35f4`
 
-F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-50, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-51, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
 | 🔴 high | 16 | 0 | 3 |
-| 🟡 medium | 33 | 0 | 2 |
+| 🟡 medium | 34 | 0 | 2 |
 | 🟢 low | 33 | 0 | 1 |
 
 ## Open
@@ -40,9 +40,9 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-16 | 🟡 medium | business | `toISOString()` shifts dates by one day in Vietnam time | `src/features/settings/components/profile-form.tsx:93-95`; `src/features/projects/milestone-detail/update/components/update-milestone-form.tsx:83-84,127-128` | open | none |
 | F-17 | 🟡 medium | quality | A bad or expired company update link crashes the page | `src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:49-56,76` | open | none |
 | F-18 | 🟡 medium | business | "Founded date" shows the record creation date | `src/features/company-classic/components/companies-approving-form.tsx:152-156` | open | none |
-| F-19 | 🟡 medium | business | SYSTEM_ADMIN links go to `/admin/companies`, which does not exist; wrong locked message | `src/features/company-classic/components/companies-approving-form.tsx:170,341,347-351`; `src/features/company-classic/components/companies-columns.tsx:54` | open | none |
+| F-19 | 🟡 medium | business | SYSTEM_ADMIN links go to `/admin/companies`, which does not exist; wrong locked message | `src/features/company-classic/components/companies-approving-form.tsx:170,341,347-351`; `src/features/company-classic/components/companies-columns.tsx:55` | open | none |
 | F-20 | 🟡 medium | business | SUPERVISOR and COMPLETE are still used where the API uses MENTOR and COMPLETED (Q-03) | `src/features/users/components/users-forms.tsx:64,98`; `src/features/users/data/schema.ts:27`; `src/components/layout/data/sidebar-data.ts:75-76,187,343`; `src/hooks/api/projects/enums.ts:8` | needs owner | none |
-| F-21 | 🟡 medium | experience | The redirect parameter is ignored after sign-in; "remember me" does nothing | `src/features/auth/sign-in/components/user-auth-form.tsx:30,50-57`; `src/features/auth/sign-in/components/company-auth-form.tsx:51-58,121-141` | open | none |
+| F-21 | 🟡 medium | experience | The redirect parameter is ignored after sign-in; "remember me" does nothing | `src/features/auth/sign-in/components/user-auth-form.tsx:31,51-58`; `src/features/auth/sign-in/components/company-auth-form.tsx:51-58,121-141` | open | none |
 | F-22 | 🟡 medium | experience | Submit buttons stay enabled while sending | `src/features/company-manage/project/components/project-create-form.tsx:317-319`; `src/features/company-manage/project/components/project-form.tsx:325`; `src/features/users/components/users-forms.tsx:338` | open | none |
 | F-23 | 🟡 medium | quality | 10 s timeout for all requests, including uploads and money actions | `src/config/request.ts:23-26`; `src/components/file/FileUpload.tsx:25` | open | none |
 | F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
@@ -62,6 +62,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-48 | 🟡 medium | experience | Cancel stays active while the company checklist is saving; it looks cancelled but the change is still saved | `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:159-163,291-299` | open | #230 |
 | F-49 | 🟡 medium | experience | If the reload after a successful save fails, the error view replaces the whole page on the system config and checklist screens | `src/features/system-config/components/SystemConfigPage.tsx:57-69`; `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:236-251`; `src/features/system-config/api/mutations.ts:49`; `src/features/company-checklist-config/api/mutations.ts:35-38` | open | #231 |
 | F-50 | 🟡 medium | experience | System config shows the raw English axios error, shows two toasts on a 400 and has no retry for a failed list load; the checklist screen shows the same message twice on a 400 | `src/features/system-config/components/SystemConfigPage.tsx:57-69`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:56-58`; `src/features/system-config/components/CreateConfigDialog.tsx:154-156`; `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:198-203`; `src/hooks/api/reactQuery.tsx:12-33` | open | #232 |
+| F-51 | 🟡 medium | business | A role without a home page is sent to `/talent`, whose guard redirects it to `/talent` again. Whether the backend issues such a role is UNCONFIRMED (Q-14) | `src/helpers/role.ts:5-12`; `src/routes/_authenticated/talent/route.tsx:10-15`; `src/const.ts:11`; `src/hooks/api/users/enums.ts:7` | needs owner | #234 |
 | F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
@@ -112,6 +113,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | Q-11 | Which payment provider is used? | UNCONFIRMED |
 | Q-12 | Which roles manage system templates? | UNCONFIRMED |
 | Q-13 | Does the fee distribution config hold properties other than the three rates, and does the backend merge or replace them on save? | UNCONFIRMED |
+| Q-14 | Which roles can sign in, and where should a role without a home page go? | UNCONFIRMED |
 
 ## Closed
 | ID | Problem | Fixed (PR) or won't fix (reason) |

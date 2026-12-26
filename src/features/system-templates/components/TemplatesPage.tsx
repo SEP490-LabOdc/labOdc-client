@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { formatDateLong } from '@/helpers/datetime'
 import { useUser } from '@/context/UserContext'
 import { useSystemTemplates, useGetAllSystemTemplates } from '../api/queries'

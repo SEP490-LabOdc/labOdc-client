@@ -80,7 +80,7 @@ A test moves and is renamed with its source.
 - Route files keep TanStack Router naming.
 - Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
 - The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
-- `src/lib/utils.ts` mixes `cn` with project status maps (src/lib/utils.ts:4), and `src/components` has both `index.ts` and `index.tsx`. Split them in a refactor PR before moving.
+- `src/components` has both `index.ts` and `index.tsx`. Split them in a refactor PR before moving.
 
 ### Business terms
 Some concepts have several names, and which one to use is not decided yet. See [glossary.md](glossary.md) and do not choose one here. If the glossary does not list the term, ask the owner.

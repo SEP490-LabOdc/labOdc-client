@@ -1,7 +1,7 @@
 import { UserPlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from '@tanstack/react-router';
-import { getRoleBasePath } from '@/lib/utils';
+import { getRoleBasePath } from '@/helpers/role';
 import { useUser } from '@/context/UserContext';
 
 export function UsersPrimaryButtons() {

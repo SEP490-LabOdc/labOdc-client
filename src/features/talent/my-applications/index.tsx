@@ -13,9 +13,9 @@ import {
     ExternalLink
 } from 'lucide-react'
 import { useGetMyApplications } from '@/hooks/api/projects'
-import { getCandidateStatusColor, getCandidateStatusLabel } from '@/lib/utils'
+import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
 import { useNavigate } from '@tanstack/react-router'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { usePermission } from '@/hooks/usePermission'
 import { CandidateDetailModal } from '@/features/projects/project-candidates/components/candidate-detail-modal'
 import { formatDateLongWithTime } from '@/helpers/datetime'

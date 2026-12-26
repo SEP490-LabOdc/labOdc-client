@@ -7,7 +7,7 @@ import {
 } from './components'
 import { ArrowRight, Wallet, FileText } from 'lucide-react'
 import { Button } from '@/components/ui/button.tsx'
-import { getRoleBasePath } from '@/lib/utils.ts'
+import { getRoleBasePath } from '@/helpers/role.ts'
 import { useUser } from '@/context/UserContext'
 import { UserRole } from '@/hooks/api/users'
 

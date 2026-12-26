@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { TalentLayout } from '@/features/talent/layout'
 import { ROLE } from '@/const.ts'
-import { getRoleBasePath } from '@/lib/utils.ts'
+import { getRoleBasePath } from '@/helpers/role.ts'
 
 export const Route = createFileRoute('/_authenticated/talent')({
   beforeLoad: ({ context }) => {

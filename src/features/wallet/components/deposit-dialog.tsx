@@ -14,7 +14,7 @@ import { Plus, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { usePaymentDeposit } from '@/hooks/api/payment'
 import { useUser } from '@/context/UserContext'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { CURRENCY_SUFFIX } from '@/const'
 
 interface DepositDialogProps {

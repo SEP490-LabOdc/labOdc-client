@@ -6,7 +6,7 @@ import {
   ArrowRight,
   UserPlus
 } from 'lucide-react'
-import { getRoleBasePath } from '@/lib/utils'
+import { getRoleBasePath } from '@/helpers/role'
 import { usePermission } from '@/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
 import { useAddMentorIntoMilestone, type Milestone } from '@/hooks/api/milestones'

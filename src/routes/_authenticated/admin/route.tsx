@@ -1,6 +1,6 @@
 import { AuthenticatedLayout } from "@/components/layout/authenticated-layout";
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { getRoleBasePath } from '@/lib/utils.ts'
+import { getRoleBasePath } from '@/helpers/role.ts'
 import { ROLE } from '@/const.ts'
 
 export const Route = createFileRoute('/_authenticated/admin')({

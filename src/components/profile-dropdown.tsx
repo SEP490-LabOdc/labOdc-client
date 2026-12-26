@@ -22,7 +22,7 @@ import {
   Wallet,
   Receipt
 } from 'lucide-react'
-import { getRoleBasePath } from '@/lib/utils.ts'
+import { getRoleBasePath } from '@/helpers/role.ts'
 import { ROLE } from '@/const.ts'
 
 export function ProfileDropdown() {
