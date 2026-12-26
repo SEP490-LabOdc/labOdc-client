@@ -9,6 +9,21 @@ Read the matching file in .github/ISSUE_TEMPLATE/ and keep its headings: bug.md,
   - one type: `bug`, `enhancement`, `type: refactor`, `type: chore`, `type: test` or `tracking`;
   - one level: `level: high`, `level: medium` or `level: low` (not on tracking issues);
   - one or more areas: `area: auth`, `area: company`, `area: projects`, `area: wallet`, `area: users`, `area: skills`, `area: reports`, `area: structure`, `area: typescript`, `area: security`, `area: infra`.
+- Every bug issue also gets one or more bug type labels:
+  - `bug: money`: amounts or money status wrong;
+  - `bug: data`: data missing, stale, not loaded or not sent;
+  - `bug: error-handling`: failures hidden or shown badly;
+  - `bug: ui`: a control or dialog misbehaves;
+  - `bug: access`: sign-in, session or permission fails, or a page cannot open;
+  - `bug: business-rule`: the screen allows what the flow should not;
+  - `bug: security`: secrets or private data exposed, or unsafe content or code can run;
+  - `bug: validation`: bad input accepted or good input rejected;
+  - `bug: crash`: the app or a screen stops working;
+  - `bug: performance`: slow loading or response, or wasted requests;
+  - `bug: accessibility`: keyboard or screen reader users are blocked or misled;
+  - `bug: compatibility`: fails on a supported browser or screen size;
+  - `bug: text`: wrong wording, language, date or number format;
+  - `bug: realtime`: notifications or live updates missing or wrong.
 - Ask before creating a new label.
 
 ## Pull request
