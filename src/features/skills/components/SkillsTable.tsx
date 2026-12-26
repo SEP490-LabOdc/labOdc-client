@@ -22,7 +22,7 @@ import {
     TableRow,
 } from '@/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
-import { type Skill } from '../types'
+import { type Skill } from '../utils/skillSchema'
 import { createSkillsColumns } from './skillsColumns'
 
 declare module '@tanstack/react-table' {

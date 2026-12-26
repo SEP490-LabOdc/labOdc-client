@@ -5,6 +5,8 @@ title: "fix: <expected result>"
 labels: bug
 ---
 
+<!-- Add one or more `bug: …` type labels (list: .claude/skills/doc-templates/references/github.md). Also add `critical-flow` if the bug touches sign-in, milestone deposit or release, wallet withdrawal or company approval. -->
+
 ## Problem
 What happens now, and who it affects.
 

@@ -5,6 +5,7 @@ title: "chore: <result>"
 ---
 
 <!-- Change the title prefix to chore, refactor, test or docs. -->
+<!-- Add the matching type label: type: refactor, type: chore or type: test. -->
 
 ## Problem
 Why this is needed, with `file:line`.
