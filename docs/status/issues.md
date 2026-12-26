@@ -1,13 +1,13 @@
 # Known issues
 
-**Updated:** 2026-12-26, `47a359c`
+**Updated:** 2026-12-26, `15c41d8`
 
-F items come from reading the code only, not from running the app, except F-40 to F-44 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-44, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
+F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186). F-32 was found while writing those tests. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-50, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 0 | 3 |
-| 🟡 medium | 29 | 0 | 2 |
+| 🔴 high | 16 | 0 | 3 |
+| 🟡 medium | 33 | 0 | 2 |
 | 🟢 low | 33 | 0 | 1 |
 
 ## Open
@@ -23,6 +23,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:14-32` | open | none |
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
 | F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/reports/components/ReportsPage.tsx:14-17` | open | #211 |
+| F-45 | 🔴 high | business | Saving the fee distribution sends only the three rates as the whole `properties` object, so any other property is left out of the request (Q-13) | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:18-22,51-54`; `src/features/system-config/api/mutations.ts:40-43` | needs owner | #227 |
+| F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | open | #228 |
 | A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
 | C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
@@ -56,6 +58,10 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-42 | 🟡 medium | experience | A failed load on template management (400 or 500) shows the empty state | `src/features/system-templates/components/TemplatesManagementPage.tsx:113-115,251-267` | open | #223 |
 | F-43 | 🟡 medium | quality | Searching project templates shows the error page when a template with a null `description` does not match by name. Whether the API returns null is UNCONFIRMED | `src/features/system-templates/components/TemplatesPage.tsx:156-160` | open | #224 |
 | F-44 | 🟡 medium | experience | After clearing the filters on project templates, the category select still shows the old choice and choosing it again does nothing; the selects on template management keep it too. Seen in jsdom only | `src/features/system-templates/components/TemplatesPage.tsx:235,298-301`; `src/features/system-templates/components/TemplatesManagementPage.tsx:184-185,205-206,230-233` | open | #225 |
+| F-47 | 🟡 medium | business | The company checklist sends blank group names, blank items and empty groups, and an emptied order field becomes 0 | `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:165-183,442-452` | open | #229 |
+| F-48 | 🟡 medium | experience | Cancel stays active while the company checklist is saving; it looks cancelled but the change is still saved | `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:159-163,291-299` | open | #230 |
+| F-49 | 🟡 medium | experience | If the reload after a successful save fails, the error view replaces the whole page on the system config and checklist screens | `src/features/system-config/components/SystemConfigPage.tsx:57-69`; `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:236-251`; `src/features/system-config/api/mutations.ts:49`; `src/features/company-checklist-config/api/mutations.ts:35-38` | open | #231 |
+| F-50 | 🟡 medium | experience | System config shows the raw English axios error, shows two toasts on a 400 and has no retry for a failed list load; the checklist screen shows the same message twice on a 400 | `src/features/system-config/components/SystemConfigPage.tsx:57-69`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:56-58`; `src/features/system-config/components/CreateConfigDialog.tsx:154-156`; `src/features/company-checklist-config/components/CompanyChecklistConfigPage.tsx:198-203`; `src/hooks/api/reactQuery.tsx:12-33` | open | #232 |
 | F-27 | 🟢 low | experience | Dead buttons, a missing placeholder image, leftover English | `src/components/notification-dropdown.tsx:211-218`; `src/features/companies/pages/public/CompanyDetailPage/index.tsx:256,264` | open | none |
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
@@ -105,6 +111,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | Q-10 | What marks a milestone completed? | UNCONFIRMED |
 | Q-11 | Which payment provider is used? | UNCONFIRMED |
 | Q-12 | Which roles manage system templates? | UNCONFIRMED |
+| Q-13 | Does the fee distribution config hold properties other than the three rates, and does the backend merge or replace them on save? | UNCONFIRMED |
 
 ## Closed
 | ID | Problem | Fixed (PR) or won't fix (reason) |
