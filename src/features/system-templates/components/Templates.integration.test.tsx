@@ -1,5 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import type { UserEvent } from '@testing-library/user-event'
+import { screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiResponse, fakeAccessToken } from '@/test/fixtures'
@@ -8,543 +7,342 @@ import { API, server } from '@/test/server'
 import {
     fakeTemplate,
     hold,
+    LATEST_URL,
     mockOtherPages,
     mockSession,
     SEARCH_URL,
-} from '@/test/system-templates'
+} from '@/test/systemTemplates'
 
-// Characterisation: what the screen does today, before it moves (#194).
+// Characterisation: what the screen does today (#194).
 
-const PATH = '/lab-admin/templates'
-const UPLOADED = { fileUrl: `${API}/files/tep-moi.docx`, fileName: 'tep-moi.docx' }
-
-let stored = [fakeTemplate(1), fakeTemplate(2)]
+let latest: Record<string, ReturnType<typeof fakeTemplate>> = {}
+let found: ReturnType<typeof fakeTemplate>[] = []
+let latestReads: string[] = []
 let searches: unknown[] = []
-let sent: { method: string; path: string; body: string; authorization: string | null }[] = []
-let uploads: { path: string; contentType: string | null }[] = []
+let authorizations: (string | null)[] = []
 
-type Reply = () => Response | Promise<Response>
-
-const ok: Reply = () => HttpResponse.json(apiResponse(null))
 const serverError = (status: number) => () =>
     HttpResponse.json({ message: 'Lỗi máy chủ thử' }, { status })
 
-const record = async (request: Request) =>
-    sent.push({
-        method: request.method,
-        path: new URL(request.url).pathname,
-        body: await request.text(),
-        authorization: request.headers.get('Authorization'),
-    })
-
-/** A successful write changes what the next search returns. */
-function mockTemplates(writeReply: Reply = ok) {
+function mockTemplates() {
     server.use(
+        http.get(LATEST_URL, ({ request }) => {
+            const url = new URL(request.url)
+            latestReads.push(url.pathname + url.search)
+            authorizations.push(request.headers.get('Authorization'))
+            return HttpResponse.json(
+                apiResponse(latest[url.searchParams.get('type') ?? ''] ?? null),
+            )
+        }),
         http.post(SEARCH_URL, async ({ request }) => {
             searches.push(await request.json())
-            return HttpResponse.json(apiResponse({ data: stored }))
-        }),
-        http.delete(`${API}/api/v1/system-templates/:id`, async ({ request, params }) => {
-            await record(request)
-            const response = await writeReply()
-            if (response.ok) stored = stored.filter((t) => t.id !== params.id)
-            return response
-        }),
-        http.post(`${API}/api/v1/system-templates`, async ({ request }) => {
-            await record(request)
-            const response = await writeReply()
-            if (response.ok) stored = [...stored, fakeTemplate(3)]
-            return response
-        }),
-        http.post(`${API}/api/v1/files/upload`, ({ request }) => {
-            // The multipart body is not read: jsdom's File does not survive the trip.
-            uploads.push({
-                path: new URL(request.url).pathname,
-                contentType: request.headers.get('Content-Type'),
-            })
-            return HttpResponse.json(apiResponse(UPLOADED))
+            return HttpResponse.json(apiResponse({ data: found }))
         }),
     )
 }
 
-const search = (filters: unknown[] = []) => ({ filters, sorts: [], page: 1, size: 100 })
+const latestPath = (type: string) => `/api/v1/system-templates/latest?type=${type}`
+const search = (filters: unknown[]) => ({ filters, sorts: [], page: 1, size: 100 })
 const equals = (key: string, value: string) => ({ key, operator: 'EQUAL', value, valueTo: {} })
 
 beforeEach(() => {
-    stored = [fakeTemplate(1), fakeTemplate(2)]
+    latest = {
+        REPORT_WEEKLY: fakeTemplate(1),
+        TASK_MANAGEMENT: fakeTemplate(2, { type: 'TASK_MANAGEMENT' }),
+    }
+    found = [fakeTemplate(3), fakeTemplate(4, { type: 'REPORT_MILESTONE' })]
+    latestReads = []
     searches = []
-    sent = []
-    uploads = []
-    mockSession('SYSTEM_ADMIN')
+    authorizations = []
+    mockSession('USER')
 })
 
 afterEach(() => {
     vi.restoreAllMocks()
-    vi.unstubAllGlobals()
 })
 
-async function openPage() {
-    const app = renderApp(PATH)
-    await screen.findByRole('heading', { name: 'Quản lý Template Hệ thống' }, { timeout: 5000 })
+async function openPage(base = 'talent') {
+    const app = renderApp(`/${base}/projects/project-1/templates`)
+    await screen.findByRole('heading', { name: 'Template Hệ thống' }, { timeout: 5000 })
     return app
 }
 
-async function openList() {
-    const app = await openPage()
-    await screen.findByRole('table')
-    return app
+const templateNames = () => screen.queryAllByText(/^Mẫu thử \d+$/).map((el) => el.textContent)
+const shows = (...names: string[]) => waitFor(() => expect(templateNames()).toEqual(names))
+
+const searchBox = () => screen.getByPlaceholderText('Tìm kiếm template...')
+const categorySelect = () => screen.getByRole('combobox')
+const typeButton = (name: string) => screen.getByRole('button', { name })
+const downloadButton = () => screen.getByRole('button', { name: 'Tải xuống Template' })
+const errorText = () =>
+    screen.queryByText('Không thể tải danh sách template. Vui lòng thử lại sau.')
+
+async function chooseCategory(user: Awaited<ReturnType<typeof openPage>>['user'], name: string) {
+    await user.click(categorySelect())
+    await user.click(await screen.findByRole('option', { name }))
 }
 
-const bodyRows = () => within(screen.getByRole('table')).getAllByRole('row').slice(1)
-const rows = () =>
-    bodyRows().map((row) =>
-        within(row)
-            .getAllByRole('cell')
-            .slice(0, -1)
-            .map((cell) => cell.textContent),
-    )
-
-/** The row buttons have no accessible name: download first, delete second. */
-const rowButton = (n: number, which: 'download' | 'delete') =>
-    within(bodyRows()[n - 1]).getAllByRole('button')[which === 'download' ? 0 : 1]
-
-const emptyState = () => screen.queryByRole('heading', { name: 'Chưa có template nào' })
-const toasts = () =>
-    [...document.querySelectorAll('[data-sonner-toast]')].map((toast) => toast.textContent)
-
-/** The selects have no accessible name; on the page they are category, then type. */
-const filterSelect = (which: 'category' | 'type') =>
-    screen.getAllByRole('combobox')[which === 'category' ? 0 : 1]
-
-async function choose(user: UserEvent, trigger: HTMLElement, option: string) {
-    await user.click(trigger)
-    await user.click(await screen.findByRole('option', { name: option }))
-}
-
-const dialog = () => screen.queryByRole('dialog', { name: 'Tạo Template Mới' })
-const form = () => within(dialog()!)
-const nameInput = () => form().getByPlaceholderText('Nhập tên template')
-const descriptionInput = () => form().getByPlaceholderText('Nhập mô tả template')
-const submit = () => form().getByRole('button', { name: 'Tạo Template' })
-const fileInput = () => dialog()!.querySelector('input[type="file"]') as HTMLInputElement
-const docx = () => new File(['noi dung thu'], 'tep-moi.docx')
-
-const openCreate = async (user: UserEvent) => {
-    await user.click(screen.getAllByRole('button', { name: 'Tạo Template Mới' })[0])
-}
-
-async function fillForm(user: UserEvent, { name = 'Mẫu mới', description = '' } = {}) {
-    await openCreate(user)
-    if (name) await user.type(nameInput(), name)
-    const [category, type] = form().getAllByRole('combobox')
-    await choose(user, category, 'Dự án')
-    await choose(user, type, 'Báo cáo Tuần')
-    if (description) await user.type(descriptionInput(), description)
-    await user.upload(fileInput(), docx())
-    await form().findByText(`File Name: ${UPLOADED.fileName}`)
-}
-
-const creation = (name: string, description: string) => ({
-    method: 'POST',
-    path: '/api/v1/system-templates',
-    body: JSON.stringify({
-        name,
-        category: 'PROJECT',
-        type: 'REPORT_WEEKLY',
-        fileUrl: UPLOADED.fileUrl,
-        fileName: UPLOADED.fileName,
-        description,
-    }),
-    authorization: `Bearer ${fakeAccessToken}`,
-})
-
-const deletion = (n: number) => ({
-    method: 'DELETE',
-    path: `/api/v1/system-templates/template-${n}`,
-    body: '',
-    authorization: `Bearer ${fakeAccessToken}`,
-})
-
-describe('templates management: list', () => {
-    it('searches page 1 of 100 without filters and shows the templates in API order', async () => {
-        stored = [
-            fakeTemplate(1),
-            fakeTemplate(2, { type: 'OTHER_TYPE', description: '', updatedAt: '' }),
-        ]
+describe.each([
+    ['USER', 'talent'],
+    ['COMPANY', 'company-manage'],
+    ['MENTOR', 'mentor'],
+    ['LAB_ADMIN', 'lab-admin'],
+    ['SYSTEM_ADMIN', 'admin'],
+])('project templates for %s on /%s', (role, base) => {
+    beforeEach(() => {
+        mockOtherPages()
+        mockSession(role)
         mockTemplates()
-        await openList()
-
-        expect(rows()).toEqual([
-            ['Mẫu thử 1', 'Báo cáo Tuần', 'mau-1.docx', 'Mô tả mẫu 1', '5 tháng 3, 2026'],
-            ['Mẫu thử 2', 'OTHER_TYPE', 'mau-2.docx', 'Không có mô tả', '-'],
-        ])
-        expect(searches).toEqual([search()])
     })
 
-    it('shows neither table nor empty text until the list arrives', async () => {
+    it('shows the latest weekly report template', async () => {
+        await openPage(base)
+        await shows('Mẫu thử 1')
+
+        expect(latestReads).toEqual([latestPath('REPORT_WEEKLY')])
+        // Currently: the search request is sent too, although its result is not shown.
+        expect(searches).toEqual([search([equals('type', 'REPORT_WEEKLY')])])
+        expect(authorizations).toEqual([`Bearer ${fakeAccessToken}`])
+    })
+
+    it('goes back to the project on the same base path', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        const { user, router } = await openPage(base)
+        await shows('Mẫu thử 1')
+
+        await user.click(screen.getByRole('button', { name: 'Quay lại' }))
+
+        await waitFor(() =>
+            expect(router.state.location.pathname).toBe(`/${base}/projects/project-1`),
+        )
+    })
+})
+
+describe('project templates: list and filters', () => {
+    beforeEach(() => mockTemplates())
+
+    it('shows the details of the template', async () => {
+        await openPage()
+        await shows('Mẫu thử 1')
+
+        expect(screen.getByText('Mô tả mẫu 1')).toBeInTheDocument()
+        expect(screen.getByText('mau-1.docx')).toBeInTheDocument()
+        expect(screen.getByText('5 tháng 3, 2026')).toBeInTheDocument()
+        expect(screen.getByText('Đang xem:').nextSibling).toHaveTextContent('Báo cáo Tuần')
+    })
+
+    it('loads another type with both requests', async () => {
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+
+        await user.click(typeButton('Quản lý Công việc'))
+        await shows('Mẫu thử 2')
+
+        expect(latestReads).toEqual([latestPath('REPORT_WEEKLY'), latestPath('TASK_MANAGEMENT')])
+        expect(searches.at(-1)).toEqual(search([equals('type', 'TASK_MANAGEMENT')]))
+    })
+
+    it('says so when the type has no template', async () => {
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+
+        await user.click(typeButton('Báo cáo bàn giao'))
+
+        expect(
+            await screen.findByText('Hiện chưa có template cho loại "Báo cáo bàn giao"'),
+        ).toBeInTheDocument()
+        expect(screen.queryByText('Đang xem:')).not.toBeInTheDocument()
+    })
+
+    it('lists every search result for a category and disables the type buttons', async () => {
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+
+        await chooseCategory(user, 'Báo cáo')
+        await shows('Mẫu thử 3', 'Mẫu thử 4')
+
+        expect(searches.at(-1)).toEqual(search([equals('category', 'REPORT')]))
+        expect(screen.getByText('Báo cáo (2 templates)')).toBeInTheDocument()
+        expect(typeButton('Báo cáo Tuần')).toBeDisabled()
+        // Currently: the "latest" request is also sent, with an empty type.
+        expect(latestReads).toEqual([latestPath('REPORT_WEEKLY'), latestPath('')])
+    })
+
+    it('says so when the category has no template', async () => {
+        found = []
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+
+        await chooseCategory(user, 'Dự án')
+
+        expect(
+            await screen.findByText('Hiện chưa có template cho category "Dự án"'),
+        ).toBeInTheDocument()
+    })
+
+    it('goes back to the weekly report when the filters are cleared', async () => {
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+        await chooseCategory(user, 'Báo cáo')
+        await shows('Mẫu thử 3', 'Mẫu thử 4')
+
+        await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
+        await shows('Mẫu thử 1')
+
+        // Currently: the select keeps showing the cleared category.
+        expect(categorySelect()).toHaveTextContent('Báo cáo')
+        expect(typeButton('Báo cáo Tuần')).toBeEnabled()
+    })
+
+    it('currently: ignores the same category chosen again after clearing', async () => {
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+        await chooseCategory(user, 'Báo cáo')
+        await shows('Mẫu thử 3', 'Mẫu thử 4')
+        await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
+        await shows('Mẫu thử 1')
+        const requests = searches.length + latestReads.length
+
+        await chooseCategory(user, 'Báo cáo')
+
+        expect(templateNames()).toEqual(['Mẫu thử 1'])
+        expect(typeButton('Báo cáo Tuần')).toBeEnabled()
+        expect(searches.length + latestReads.length).toBe(requests)
+    })
+
+    it('shows placeholders until the template arrives', async () => {
         const { held, release } = hold()
         server.use(
-            http.post(SEARCH_URL, async () => {
+            http.get(LATEST_URL, async () => {
                 await held
-                return HttpResponse.json(apiResponse({ data: stored }))
+                return HttpResponse.json(apiResponse(latest.REPORT_WEEKLY))
             }),
         )
         await openPage()
 
-        expect(screen.queryByRole('table')).not.toBeInTheDocument()
-        expect(emptyState()).not.toBeInTheDocument()
+        expect(templateNames()).toEqual([])
+        expect(document.querySelector('[data-slot="skeleton"]')).toBeInTheDocument()
+        expect(screen.queryByText('Không tìm thấy template')).not.toBeInTheDocument()
 
         release()
-        expect(await screen.findByRole('table')).toBeInTheDocument()
+        await shows('Mẫu thử 1')
     })
+})
 
-    it('shows the empty state, whose button also opens the create dialog', async () => {
-        stored = []
-        mockTemplates()
-        const { user } = await openPage()
+describe('project templates: search box', () => {
+    beforeEach(() => mockTemplates())
 
-        expect(await screen.findByRole('heading', { name: 'Chưa có template nào' })).toBeVisible()
-        await user.click(screen.getAllByRole('button', { name: 'Tạo Template Mới' })[1])
+    async function openCategory() {
+        const app = await openPage()
+        await shows('Mẫu thử 1')
+        await chooseCategory(app.user, 'Báo cáo')
+        await shows('Mẫu thử 3', 'Mẫu thử 4')
+        return app
+    }
 
-        expect(dialog()).toBeInTheDocument()
-    })
+    it.each(['THỬ 4', 'mô tả mẫu 4', 'milestone'])(
+        'filters on name, description or type code for "%s" without a request',
+        async (text) => {
+            const { user } = await openCategory()
+            const requests = searches.length + latestReads.length
 
-    it.each([400, 500])(
-        'currently: a list request failing with %i looks like an empty list, with no error',
-        async (status) => {
-            server.use(http.post(SEARCH_URL, serverError(status)))
-            await openPage()
+            await user.type(searchBox(), text)
 
-            expect(
-                await screen.findByRole('heading', { name: 'Chưa có template nào' }),
-            ).toBeInTheDocument()
-            expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
-            expect(toasts()).toEqual([])
+            expect(templateNames()).toEqual(['Mẫu thử 4'])
+            expect(searches.length + latestReads.length).toBe(requests)
         },
     )
-})
 
-describe('templates management: filters', () => {
-    it('sends a category filter, disables the type select and searches again on clear', async () => {
-        mockTemplates()
-        const { user } = await openList()
+    it('currently: does not match the type label the user sees', async () => {
+        const { user } = await openCategory()
 
-        await choose(user, filterSelect('category'), 'Báo cáo')
+        await user.type(searchBox(), 'Báo cáo Tuần')
 
-        await waitFor(() =>
-            expect(searches.at(-1)).toEqual(search([equals('category', 'REPORT')])),
-        )
-        await screen.findByRole('table')
-        expect(filterSelect('type')).toBeDisabled()
-
-        await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
-
-        await waitFor(() => expect(searches).toHaveLength(3))
-        expect(searches.at(-1)).toEqual(search())
-        expect(filterSelect('type')).toBeEnabled()
-        // Currently: the select keeps showing the cleared choice.
-        expect(filterSelect('category')).toHaveTextContent('Báo cáo')
-        expect(screen.queryByRole('button', { name: 'Xóa bộ lọc' })).not.toBeInTheDocument()
-    })
-
-    it('sends a type filter and drops it when a category is then chosen', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await choose(user, filterSelect('type'), 'Quản lý Công việc')
-
-        await waitFor(() =>
-            expect(searches.at(-1)).toEqual(search([equals('type', 'TASK_MANAGEMENT')])),
-        )
-        await screen.findByRole('table')
-
-        await choose(user, filterSelect('category'), 'Dự án')
-
-        await waitFor(() =>
-            expect(searches.at(-1)).toEqual(search([equals('category', 'PROJECT')])),
-        )
-        // Currently: the dropped type is still displayed, in the disabled select.
-        expect(filterSelect('type')).toHaveTextContent('Quản lý Công việc')
-        expect(filterSelect('type')).toBeDisabled()
-    })
-})
-
-describe('templates management: delete', () => {
-    const confirmWith = (answer: boolean) => {
-        const confirm = vi.fn(() => answer)
-        vi.stubGlobal('confirm', confirm)
-        return confirm
-    }
-
-    it('asks first and sends nothing when the user says no', async () => {
-        mockTemplates()
-        const confirm = confirmWith(false)
-        const { user } = await openList()
-
-        await user.click(rowButton(1, 'delete'))
-
-        expect(confirm).toHaveBeenCalledWith('Bạn có chắc chắn muốn xóa template này?')
-        expect(sent).toEqual([])
-        expect(rows()).toHaveLength(2)
-    })
-
-    it('currently: deletes, says so, but does not reload: the deleted row stays', async () => {
-        mockTemplates()
-        confirmWith(true)
-        const { user } = await openList()
-
-        await user.click(rowButton(1, 'delete'))
-
-        expect(await screen.findByText('Xóa template thành công')).toBeInTheDocument()
-        expect(sent).toEqual([deletion(1)])
-        expect(searches).toHaveLength(1)
-        expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2'])
-    })
-
-    it('on status 500, shows the failure message and keeps the row', async () => {
-        mockTemplates(serverError(500))
-        confirmWith(true)
-        const { user } = await openList()
-
-        await user.click(rowButton(1, 'delete'))
-
-        expect(await screen.findByText('Xóa template thất bại')).toBeInTheDocument()
-        expect(toasts()).toEqual(['Xóa template thất bại'])
-        expect(rows()).toHaveLength(2)
-        expect(searches).toHaveLength(1)
-    })
-
-    it('currently: on status 400, shows two error messages', async () => {
-        mockTemplates(serverError(400))
-        confirmWith(true)
-        const { user } = await openList()
-
-        await user.click(rowButton(1, 'delete'))
-
-        await waitFor(() =>
-            expect(toasts().sort()).toEqual(['Lỗi máy chủ thử', 'Xóa template thất bại']),
-        )
-    })
-})
-
-describe('templates management: download', () => {
-    const spyOnLinks = () => {
-        const clicked: { href: string; download: string }[] = []
-        vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-            this: HTMLAnchorElement,
-        ) {
-            clicked.push({ href: this.href, download: this.download })
-        })
-        return clicked
-    }
-
-    it('clicks a temporary link with the file address and name', async () => {
-        mockTemplates()
-        const { user } = await openList()
-        const clicked = spyOnLinks()
-
-        await user.click(rowButton(1, 'download'))
-
-        expect(clicked).toEqual([{ href: `${API}/files/mau-1.docx`, download: 'mau-1.docx' }])
-    })
-
-    it('does nothing for a template without a file address', async () => {
-        stored = [fakeTemplate(1, { fileUrl: '' })]
-        mockTemplates()
-        const { user } = await openList()
-        const clicked = spyOnLinks()
-
-        await user.click(rowButton(1, 'download'))
-
-        expect(clicked).toEqual([])
-    })
-})
-
-describe('templates management: create', () => {
-    it('uploads the file, sends the template and closes, but does not reload', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await fillForm(user, { description: 'Ghi chú thử' })
-        await user.click(submit())
-
-        expect(await screen.findByText('Tạo template thành công')).toBeInTheDocument()
-        expect(dialog()).not.toBeInTheDocument()
-        expect(uploads).toEqual([
-            { path: '/api/v1/files/upload', contentType: expect.stringContaining('multipart/') },
-        ])
-        expect(sent).toEqual([creation('Mẫu mới', 'Ghi chú thử')])
-        // Currently: the new template is missing from the table until something else reloads it.
-        expect(searches).toHaveLength(1)
-        expect(rows()).toHaveLength(2)
-
-        await openCreate(user)
-        expect(nameInput()).toHaveValue('')
-        expect(descriptionInput()).toHaveValue('')
-        expect(form().queryByText(/^File Name:/)).not.toBeInTheDocument()
-    })
-
-    it('currently: accepts a name of spaces only, and a category that does not fit the type', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        // fillForm chooses category "Dự án" with type "Báo cáo Tuần".
-        await fillForm(user, { name: '   ' })
-        await user.click(submit())
-
-        await waitFor(() => expect(sent).toEqual([creation('   ', '')]))
-    })
-
-    it('sends nothing while required fields are missing', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await openCreate(user)
-        await user.type(nameInput(), 'Mẫu mới')
-        await user.click(submit())
-
-        expect(await screen.findByText('Vui lòng điền đầy đủ thông tin')).toBeInTheDocument()
-        expect(dialog()).toBeInTheDocument()
-        expect(sent).toEqual([])
-    })
-
-    it('requires the file again once it is removed', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await fillForm(user)
-        await user.click(form().getByTitle('Xóa file'))
-        await user.click(submit())
-
-        expect(await screen.findByText('Vui lòng điền đầy đủ thông tin')).toBeInTheDocument()
-        expect(sent).toEqual([])
-    })
-
-    it('clears what was typed after Hủy', async () => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await openCreate(user)
-        await user.type(nameInput(), 'Bỏ đi')
-        await user.click(form().getByRole('button', { name: 'Hủy' }))
-        expect(dialog()).not.toBeInTheDocument()
-
-        await openCreate(user)
-        expect(nameInput()).toHaveValue('')
-    })
-
-    it('blocks both buttons while sending', async () => {
-        const { held, release } = hold()
-        mockTemplates(async () => {
-            await held
-            return ok()
-        })
-        const { user } = await openList()
-
-        await fillForm(user)
-        await user.click(submit())
-
-        expect(await screen.findByRole('button', { name: 'Đang tạo...' })).toBeDisabled()
-        expect(form().getByRole('button', { name: 'Hủy' })).toBeDisabled()
-
-        release()
-        await waitFor(() => expect(dialog()).not.toBeInTheDocument())
-        expect(sent).toHaveLength(1)
-    })
-
-    it('on status 500, keeps the dialog and its values', async () => {
-        mockTemplates(serverError(500))
-        const { user } = await openList()
-
-        await fillForm(user)
-        await user.click(submit())
-
-        expect(await screen.findByText('Tạo template thất bại')).toBeInTheDocument()
-        expect(toasts()).toEqual(['Tạo template thất bại'])
-        expect(nameInput()).toHaveValue('Mẫu mới')
-        expect(form().getByText(`File Name: ${UPLOADED.fileName}`)).toBeInTheDocument()
-    })
-
-    it('currently: on status 400, shows two error messages', async () => {
-        mockTemplates(serverError(400))
-        const { user } = await openList()
-
-        await fillForm(user)
-        await user.click(submit())
-
-        await waitFor(() =>
-            expect(toasts().sort()).toEqual(['Lỗi máy chủ thử', 'Tạo template thất bại']),
-        )
-    })
-
-    it.each([
-        [
-            'of another type',
-            () => new File(['x'], 'anh.png'),
-            'Định dạng file không được hỗ trợ. Chỉ chấp nhận: .doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf',
-        ],
-        [
-            'over 10MB',
-            () => new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'lon.pdf'),
-            'Kích thước file không được vượt quá 10MB',
-        ],
-    ])('refuses a file %s without uploading it', async (_case, file, message) => {
-        mockTemplates()
-        const { user } = await openList()
-
-        await openCreate(user)
-        // fireEvent, because user.upload would filter the file by "accept" itself.
-        fireEvent.change(fileInput(), { target: { files: [file()] } })
-
-        expect(await form().findByText(message)).toBeInTheDocument()
-        expect(uploads).toEqual([])
-    })
-
-    it('currently: shows the raw English error when the upload fails', async () => {
-        mockTemplates()
-        server.use(http.post(`${API}/api/v1/files/upload`, serverError(500)))
-        vi.spyOn(console, 'log').mockImplementation(() => {})
-        const { user } = await openList()
-
-        await openCreate(user)
-        await user.upload(fileInput(), docx())
-
+        expect(templateNames()).toEqual([])
         expect(
-            await form().findByText('Request failed with status code 500'),
+            screen.getByText(
+                'Thử thay đổi từ khóa tìm kiếm hoặc chọn loại template khác',
+            ),
         ).toBeInTheDocument()
-        expect(form().queryByText(/^File Name:/)).not.toBeInTheDocument()
     })
-})
 
-describe('templates management: roles', () => {
-    it('currently: sends a lab admin away, although the route and the menu are theirs', async () => {
-        mockOtherPages()
-        mockSession('LAB_ADMIN')
-        mockTemplates()
-        const { router } = renderApp(PATH)
+    it('currently: replaces the page with the error page when a description is null', async () => {
+        latest.REPORT_WEEKLY = fakeTemplate(1, { description: null })
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+        expect(screen.getByText('Không có mô tả')).toBeInTheDocument()
 
-        await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/lab-admin\/?$/), {
-            timeout: 5000,
-        })
+        await user.type(searchBox(), 'z')
+
+        expect(await screen.findByText(/Đã xảy ra lỗi/)).toBeInTheDocument()
         expect(
-            screen.queryByRole('heading', { name: 'Quản lý Template Hệ thống' }),
+            screen.queryByRole('heading', { name: 'Template Hệ thống' }),
         ).not.toBeInTheDocument()
     })
+})
 
-    it.each([
-        ['MENTOR', /^\/mentor/],
-        ['COMPANY', /^\/company-manage/],
-        ['USER', /^\/talent/],
-    ])('sends role %s away without searching templates', async (role, home) => {
+describe('project templates: API failure', () => {
+    beforeEach(() => mockTemplates())
+
+    it.each([404, 500])('shows an error when the latest request fails with %i', async (status) => {
+        server.use(http.get(LATEST_URL, serverError(status)))
+        await openPage()
+
+        await waitFor(() => expect(errorText()).toBeInTheDocument())
+        expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
+    })
+
+    it('shows an error when the category search fails', async () => {
+        server.use(http.post(SEARCH_URL, serverError(500)))
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+        // The failed search is ignored while a type is selected.
+        expect(errorText()).not.toBeInTheDocument()
+
+        await chooseCategory(user, 'Báo cáo')
+
+        await waitFor(() => expect(errorText()).toBeInTheDocument())
+        expect(templateNames()).toEqual([])
+    })
+})
+
+describe('project templates: download', () => {
+    beforeEach(() => mockTemplates())
+
+    it('opens the file address in a new tab', async () => {
+        const open = vi.spyOn(window, 'open').mockImplementation(() => null)
+        const { user } = await openPage()
+        await shows('Mẫu thử 1')
+
+        await user.click(downloadButton())
+
+        expect(open).toHaveBeenCalledExactlyOnceWith(`${API}/files/mau-1.docx`, '_blank')
+    })
+
+    it('disables the button and shows N/A without a file', async () => {
+        latest.REPORT_WEEKLY = fakeTemplate(1, { fileUrl: '', fileName: '' })
+        await openPage()
+        await shows('Mẫu thử 1')
+
+        expect(downloadButton()).toBeDisabled()
+        expect(screen.getByText('N/A')).toBeInTheDocument()
+    })
+})
+
+describe('project templates: wrong role', () => {
+    it('sends a mentor away from the talent path without asking for templates', async () => {
         mockOtherPages()
-        mockSession(role)
+        mockSession('MENTOR')
         mockTemplates()
         vi.spyOn(console, 'error').mockImplementation(() => {})
-        const { router } = renderApp(PATH)
+        const { router } = renderApp('/talent/projects/project-1/templates')
 
-        await waitFor(() => expect(router.state.location.pathname).toMatch(home), {
+        await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/mentor/), {
             timeout: 5000,
         })
+        expect(latestReads).toEqual([])
         expect(searches).toEqual([])
     })
 })
