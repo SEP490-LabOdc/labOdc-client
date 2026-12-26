@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { useDeleteSkill } from '../api/mutations'
 import { toast } from 'sonner'
-import type { Skill } from '../types'
+import type { Skill } from '../utils/skillSchema'
 
 interface SkillsConfirmDialogProps {
     isOpen: boolean

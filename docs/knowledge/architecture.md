@@ -28,7 +28,7 @@ Four import cycles:
 Features import each other's internals. The most frequent pair is `labAdmin` -> `company-classic` (for example src/features/labAdmin/companies/edit/index.tsx:1).
 
 ## Target (owner)
-Existing files move one feature at a time. So far only `skills` has moved (`src/features/skills`); use it as the example.
+Existing files move one feature at a time. So far only `skills` has moved (`src/features/skills`); use it as the example: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -37,12 +37,15 @@ src/
     <feature>/
       components/  hooks/  api/  utils/
       types.ts
-      index.ts     public API of the feature
+      index.ts     public API: only what other features need
   shared/     reusable code without business logic
 ```
 
 - Imports go one way: `app` -> `features` -> `shared`.
 - A feature uses another feature only through its `index.ts`.
+- `index.ts` exports only what other features need, not everything in the feature.
+- Route files import the page file directly (`@/features/skills/components/SkillsPage`), not `index.ts`.
+- Zod schemas, with the types inferred from them, go in `utils/` (`utils/skillSchema.ts`).
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.
