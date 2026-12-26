@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { projectKeys } from './query-keys.ts'
 import apiRequest from '@/config/request';
 import { useAuthStore } from '@/stores/auth-store.ts'
-import { toLocalISOString } from '@/helpers/datetime.ts';
+import { toLocalISOString } from '@/shared/lib/datetime.ts';
 
 export const useGetProjectHiring = (page: number = 1, pageSize: number = 3) =>
   useQuery({

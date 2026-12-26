@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu.tsx'
-import { getAvatarFallback } from '@/helpers/stringUtils.ts'
+import { getAvatarFallback } from '@/shared/lib/stringUtils.ts'
 import {
   LogOut,
   Palette,
@@ -22,8 +22,8 @@ import {
   Wallet,
   Receipt
 } from 'lucide-react'
-import { getRoleBasePath } from '@/helpers/role.ts'
-import { ROLE } from '@/const.ts'
+import { getRoleBasePath } from '@/shared/lib/role.ts'
+import { ROLE } from '@/shared/config/constants.ts'
 
 export function ProfileDropdown() {
   const logout = useAuthStore(state => state.logout)

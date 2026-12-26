@@ -15,7 +15,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import { routeTree } from './routeTree.gen.ts'
 import { NotFoundError } from './features/errors/not-found-error'
 //Constant
-import { GOOGLE_CLIENT_ID } from '@/const.ts'
+import { GOOGLE_CLIENT_ID } from '@/shared/config/constants.ts'
 // Styles
 import './styles/index.css'
 

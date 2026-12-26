@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import { type Candidate } from '../schema'
 import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
-import { formatDateLongWithTime } from '@/helpers/datetime'
+import { formatDateLongWithTime } from '@/shared/lib/datetime'
 
 interface CandidateDetailModalProps {
     isOpen: boolean

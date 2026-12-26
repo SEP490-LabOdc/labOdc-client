@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import { FileText, User, CircleDotDashed, Globe, Mail, Smartphone, MapPin, LinkIcon, Building2 } from 'lucide-react'
-import { getAvatarFallback } from '@/helpers/stringUtils.ts'
+import { getAvatarFallback } from '@/shared/lib/stringUtils.ts'
 import { COMPANY_STATUS_LABEL, type CompanyStatus } from '../data/schema'
 import { callTypes } from '../data/data'
 

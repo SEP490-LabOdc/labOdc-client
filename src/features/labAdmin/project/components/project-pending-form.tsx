@@ -24,7 +24,7 @@ import { AddMemberModal } from './add-member-modal'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
 import { ReferenceField } from '@/components/admin/ReferenceField'
-import { CURRENCY_SUFFIX } from '@/const'
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 /* -------------------- SCHEMA -------------------- */
 const projectSchema = z.object({

@@ -1,4 +1,4 @@
-import { getLastNameForAvatar } from '@/helpers/stringUtils.ts'
+import { getLastNameForAvatar } from '@/shared/lib/stringUtils.ts'
 
 export const getAvatarUrl = (fullName: string) => {
   const lastName = getLastNameForAvatar(fullName)

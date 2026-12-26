@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { Button } from '@/shared/components/ui/button'
 import { AlertTriangle, FileText, Download } from 'lucide-react'
 import { Spinner } from '@/shared/components/ui/spinner'
-import { formatDate } from '@/helpers/datetime'
+import { formatDate } from '@/shared/lib/datetime'
 import type { MilestoneFeedback } from '@/hooks/api/milestones/types'
 
 interface MilestoneFeedbackCardProps {

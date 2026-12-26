@@ -4,10 +4,10 @@ import { Checkbox } from '@/shared/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
 import { DataTableRowActions } from './DataTableRowActions'
-import { formatDateTime } from '@/helpers/datetime'
+import { formatDateTime } from '@/shared/lib/datetime'
 import { getReportTypeLabel, getReportStatusBadge } from '@/helpers/report'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
-import { getAvatarUrl } from '@/helpers/avatar'
+import { getAvatarUrl } from '@/shared/lib/avatar'
 import type { Report } from '../api/types'
 
 export const reportsColumns: ColumnDef<Report>[] = [

@@ -6,7 +6,7 @@ import { useGetProjectApplicationStatus } from '@/hooks/api/projects/queries.ts'
 import { format } from 'date-fns';
 import { getCandidateStatusLabel, getCandidateStatusColor } from '@/helpers/candidateStatus';
 import { usePermission } from '@/hooks/usePermission.ts';
-import { ROLE } from '@/const.ts';
+import { ROLE } from '@/shared/config/constants.ts';
 
 interface ProjectDetailViewProps {
   project: Project | null

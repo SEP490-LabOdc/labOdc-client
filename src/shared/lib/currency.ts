@@ -1,4 +1,4 @@
-import { CURRENCY_SUFFIX } from '@/const'
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 // Format tiền tệ VND
 export const formatVND = (value: number | string | null | undefined): string => {

@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/shared/components/ui/card'
 import { Progress } from '@/shared/components/ui/progress'
 import { Button } from '@/shared/components/ui/button'
 import { CalendarDays, CheckCircle2, Circle, Clock, Plus, UserPlus, Users } from 'lucide-react'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { useNavigate } from '@tanstack/react-router'
 import { MilestoneStatus, type Milestone } from '@/hooks/api/milestones'
 import type { ProjectDetail } from '@/hooks/api/projects/types'
@@ -15,7 +15,7 @@ import { toast } from 'sonner'
 import { usePermission } from '@/hooks/usePermission'
 import { calculateProgress, getMilestoneStatusBadge } from '@/helpers/milestone'
 import { StatusRenderer } from '@/components/status-renderer'
-import { CURRENCY_SUFFIX } from '@/const'
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 interface MilestonesTabProps {
   milestones: Milestone[]

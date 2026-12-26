@@ -1,6 +1,6 @@
 // Characterisation tests: they record what the code does today, including odd results.
 import { describe, expect, it } from 'vitest'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 describe('getRoleBasePath', () => {
     it.each([

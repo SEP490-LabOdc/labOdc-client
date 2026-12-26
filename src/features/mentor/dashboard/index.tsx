@@ -12,7 +12,7 @@ import { useUser } from '@/context/UserContext'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
 import { useGetMyProjects } from '@/hooks/api/projects'
 import ProjectsCard from './components/projects-card'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 export default function Dashboard() {
     const { user } = useUser()

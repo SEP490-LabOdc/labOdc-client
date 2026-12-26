@@ -1,7 +1,7 @@
 import React from 'react'
 import { Card, CardContent } from '@/shared/components/ui/card'
 import { Wallet, TrendingUp } from 'lucide-react'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 
 interface SummaryCardsProps {

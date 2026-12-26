@@ -13,7 +13,7 @@ import { Label } from '@/shared/components/ui/label'
 import { Textarea } from '@/shared/components/ui/textarea'
 import { useRejectWithdrawal } from '@/hooks/api/withdrawal/mutations'
 import { toast } from 'sonner'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 
 export function WithdrawalRejectDialog() {
     const { open, setOpen, currentRow } = useWithdrawal()

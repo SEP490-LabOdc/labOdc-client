@@ -12,8 +12,8 @@ import {
 } from '@/shared/components/ui/dialog'
 import { Wallet, AlertTriangle, CheckCircle, CreditCard } from 'lucide-react'
 import { toast } from 'sonner'
-import { formatVND } from '@/helpers/currency'
-import { CURRENCY_SUFFIX } from '@/const'
+import { formatVND } from '@/shared/lib/currency'
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import type { BankListResponse } from '@/hooks/api/banks/types'
 
 interface BankAccount {

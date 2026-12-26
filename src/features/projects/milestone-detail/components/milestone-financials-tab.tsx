@@ -15,9 +15,9 @@ import {
   Loader2,
   Crown
 } from 'lucide-react'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import { usePreviewDisbursement } from '@/hooks/api/disbursement'
-import { getAvatarUrl } from '@/helpers/avatar'
+import { getAvatarUrl } from '@/shared/lib/avatar'
 import { MilestoneStatus } from '@/hooks/api/milestones'
 
 interface MilestoneFinancialsTabProps {

@@ -2,7 +2,7 @@ import React from 'react'
 import { Badge } from '@/shared/components/ui/badge'
 import { cn } from '@/shared/lib/utils'
 import { getPercentage, getBarWidth } from '@/helpers/distribution'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 
 interface DistributionTableFooterSectionProps {
     totalAllocated: number

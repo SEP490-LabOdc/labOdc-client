@@ -20,7 +20,7 @@ import { toast } from 'sonner'
 import { USER_ROLE, USER_ROLE_OPTIONS, USER_STATUS } from '@/features/users/data/schema'
 import { useCreateUser } from '@/hooks/api/users/queries'
 import { useUser } from '@/context/UserContext'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 // ✅ Schema cập nhật
 const formSchema = z.object({

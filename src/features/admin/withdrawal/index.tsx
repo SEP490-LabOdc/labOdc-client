@@ -12,7 +12,7 @@ import { Label } from '@/shared/components/ui/label'
 import { WithdrawalStatus } from '@/hooks/api/withdrawal/enums'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/components/ui/select'
 import type { WithdrawalFilter } from '@/hooks/api/withdrawal/types'
-import { formatDateToString } from '@/helpers/datetime'
+import { formatDateToString } from '@/shared/lib/datetime'
 import { Separator } from '@/shared/components/ui/separator'
 
 const route = getRouteApi('/_authenticated/admin/withdrawal/')

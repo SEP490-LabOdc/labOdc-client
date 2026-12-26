@@ -4,10 +4,10 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Crown, User } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { getPercentage, getBarWidth, getPercentageColor } from '@/helpers/distribution'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import type { MilestoneMember } from '@/hooks/api/milestones'
 import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
-import { CURRENCY_SUFFIX } from '@/const'
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 interface DistributionTableRowProps {
     member: MilestoneMember

@@ -4,7 +4,7 @@ import { type ProjectMember } from '@/hooks/api/projects'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Users, Loader2 } from 'lucide-react'
 import { ProjectMembersTable } from './components'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { useUser } from '@/context/UserContext'
 
 export default function ProjectMembersPage() {

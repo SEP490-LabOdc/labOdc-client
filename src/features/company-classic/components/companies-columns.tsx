@@ -1,6 +1,6 @@
 import { type ColumnDef } from '@tanstack/react-table'
 import { cn } from '@/shared/lib/utils'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { Badge } from '@/shared/components/ui/badge'
 import { Checkbox } from '@/shared/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'
@@ -9,7 +9,7 @@ import { callTypes } from '../data/data'
 import { COMPANY_STATUS_LABEL, type Company } from '../data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 import { Link } from '@tanstack/react-router'
-import { formatDateOnly } from '@/helpers/datetime'
+import { formatDateOnly } from '@/shared/lib/datetime'
 import { useUser } from '@/context/UserContext'
 
 

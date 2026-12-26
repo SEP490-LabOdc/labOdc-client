@@ -1,6 +1,6 @@
 import React from "react"
 import { cn } from "@/shared/lib/utils"
-import { getRoleBasePath } from "@/helpers/role"
+import { getRoleBasePath } from "@/shared/lib/role"
 import { Info } from "lucide-react"
 import { Input } from "@/shared/components/ui/input";
 import { toast } from "sonner"

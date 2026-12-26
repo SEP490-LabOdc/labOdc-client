@@ -1,4 +1,4 @@
-import { COLOR_PALETTE } from '@/consts'
+import { COLOR_PALETTE } from '@/shared/consts'
 import { CompanyStatus } from '@/hooks/api/companies/enums'
 import { MilestoneStatus } from '@/hooks/api/milestones'
 import { ProjectStatus } from '@/hooks/api/projects'

@@ -33,4 +33,4 @@ In src/features/projects/milestone-detail/components/milestone-sidebar.tsx.
 - Payment provider: UNCONFIRMED.
 
 ## Dates
-The backend reads dates as Vietnam local time, so they are sent without a timezone (src/helpers/datetime.ts:111-118; owner).
+The backend reads dates as Vietnam local time, so they are sent without a timezone (src/shared/lib/datetime.ts:111-118; owner).

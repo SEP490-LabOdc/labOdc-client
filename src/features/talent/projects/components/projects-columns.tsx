@@ -6,7 +6,7 @@ import type { Project } from '@/features/projects/data/schema.ts'
 import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'
 import { MembersAvatarList } from '@/components/members-avatar-list'
 import type { ProjectMember } from '@/hooks/api/projects'
-import { ROLE } from '@/const'
+import { ROLE } from '@/shared/config/constants'
 
 export const projectsColumns: ColumnDef<Project>[] = [
   {
