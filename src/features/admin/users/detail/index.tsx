@@ -1,6 +1,6 @@
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 import { getRoleBasePath } from '@/shared/lib/role'
 import UserProfileView from '@/features/users/components/user-profile-view'
 import { Button } from '@/shared/components/ui/button'
@@ -26,7 +26,8 @@ export default function EditUser() {
 
     const {
         data: userData,
-        isLoading,
+        isPending,
+        isPaused,
         isError,
         error,
     } = useGetUserById(userId);
@@ -41,10 +42,16 @@ export default function EditUser() {
         )
     }
 
-    if (isLoading) {
+    // Offline with no data: the query is paused and resumes once back online.
+    if (isPending) {
         return (
-            <div >
-            </div>
+            <Main>
+                {isPaused && (
+                    <p role="status" className="text-muted-foreground">
+                        Không có kết nối mạng. Thông tin người dùng sẽ hiển thị khi có mạng trở lại.
+                    </p>
+                )}
+            </Main>
         )
     }
 

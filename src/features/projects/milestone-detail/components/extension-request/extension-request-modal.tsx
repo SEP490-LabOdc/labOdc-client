@@ -18,7 +18,7 @@ import {
 } from '@/shared/components/ui/form'
 import { Button } from '@/shared/components/ui/button'
 import { Textarea } from '@/shared/components/ui/textarea'
-import { DatePicker } from '@/components/date-picker'
+import { DatePicker } from '@/shared/components/DatePicker'
 import { useCreateExtensionRequest } from '@/hooks/api/milestones/mutations'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'

@@ -23,7 +23,7 @@ import {
 import { Spinner } from '@/shared/components/ui/spinner'
 import { getAvatarFallback } from '@/shared/lib/stringUtils'
 import { formatDateOnly } from '@/shared/lib/datetime'
-import { usePopUp } from '@/hooks/usePopUp'
+import { usePopUp } from '@/shared/hooks/usePopUp'
 
 interface Props {
   milestone: {

@@ -6,8 +6,8 @@ import {
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import NProgress from "nprogress";
 //Provider
-import { DirectionProvider } from './context/direction-provider'
-import { FontProvider } from './context/font-provider'
+import { DirectionProvider } from './shared/context/DirectionProvider'
+import { FontProvider } from './shared/context/FontProvider'
 import { ThemeProvider } from './shared/context/ThemeProvider'
 import { SocketProvider } from './context/socket-context'
 import { GoogleOAuthProvider } from '@react-oauth/google'

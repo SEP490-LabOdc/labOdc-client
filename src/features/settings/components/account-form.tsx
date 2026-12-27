@@ -12,7 +12,7 @@ import { Input } from "@/shared/components/ui/input";
 import { useGetUserById, useUpdatePassword } from "@/hooks/api/users";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
-import { PasswordInput } from "@/components/password-input";
+import { PasswordInput } from "@/shared/components/PasswordInput";
 
 export function AccountForm() {
     const userId =

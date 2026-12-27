@@ -18,7 +18,7 @@ import { Button } from "@/shared/components/ui/button"
 import { toast } from "sonner"
 import { useUpdateProject } from "@/hooks/api/projects"
 import { MoneyInput } from "@/components/admin/MoneyInput"
-import { DatePicker } from "@/components/date-picker"
+import { DatePicker } from "@/shared/components/DatePicker"
 import { CURRENCY_SUFFIX } from "@/shared/config/constants"
 import { toLocalISOString } from "@/shared/lib/datetime"
 

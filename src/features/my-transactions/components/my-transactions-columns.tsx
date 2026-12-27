@@ -1,9 +1,9 @@
 import { type ColumnDef } from '@tanstack/react-table'
 import { Badge } from '@/shared/components/ui/badge'
-import { DataTableColumnHeader } from '@/components/data-table'
+import { DataTableColumnHeader } from '@/shared/components/data-table'
 import { formatVND } from '@/shared/lib/currency'
 import { formatDateTime } from '@/shared/lib/datetime'
-import { LongText } from '@/components/long-text'
+import { LongText } from '@/shared/components/LongText'
 import { type Transaction } from './my-transactions-table'
 import {
     ArrowDownLeft,

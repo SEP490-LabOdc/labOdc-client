@@ -8,7 +8,7 @@ import { useGetExtensionRequestsOfCompany } from '@/hooks/api/milestones/queries
 import { MilestoneExtensionRequestStatus } from '@/hooks/api/milestones/enums'
 import { formatDateOnly, formatDateLong } from '@/shared/lib/datetime'
 import { usePermission } from '@/hooks/usePermission'
-import { usePopUp } from '@/hooks/usePopUp'
+import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ApproveRejectModal } from './approve-reject-modal'
 
 interface Props {

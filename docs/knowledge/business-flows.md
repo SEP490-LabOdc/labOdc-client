@@ -24,12 +24,12 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 In src/features/projects/milestone-detail/components/milestone-sidebar.tsx.
 1. Completed milestone: the company deposits from its wallet balance, with no checkout page expected (owner). Status becomes PAID.
 2. PAID: the company releases the money (:123). It needs a mentor leader and a student leader (:159). The system calculates the split, then executes it (:166-182). Status becomes DISTRIBUTED.
-3. The split between system, mentor and students comes from rates an admin configures, totalling 100% (owner; src/features/system-config/components/FeeDistributionConfigEditor.tsx:44).
+3. The split between system, mentor and students comes from rates an admin configures, totalling 100% (owner; src/features/system-config/components/FeeDistributionConfigEditor.tsx:74).
 4. The 10% / 20% / 70% on the screen is only a placeholder when no preview is available (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:105-115; owner).
 
 ## Wallet
 - Deposit: at least 2,000 VND, paid on an external checkout page (src/features/wallet/components/deposit-dialog.tsx:37). On return, success means `code=00` and not cancelled (src/features/wallet/index.tsx:75-106).
-- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/withdraw-dialog.tsx:51-52). A system admin approves or rejects it (src/hooks/api/withdrawal/mutations.ts:17-29).
+- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/withdraw-dialog.tsx:52-53). A system admin approves or rejects it (src/hooks/api/withdrawal/mutations.ts:25-53).
 - Payment provider: UNCONFIRMED.
 
 ## Dates

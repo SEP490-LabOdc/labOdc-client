@@ -383,7 +383,7 @@ describe('checklist config: edit', () => {
         expect(sent).toEqual([])
     })
 
-    it('blocks only the save button while saving, and Hủy does not stop the save', async () => {
+    it('blocks the save button while saving, then reports success', async () => {
         const { held, release } = hold()
         mockChecklist(async () => {
             await held
@@ -395,15 +395,30 @@ describe('checklist config: edit', () => {
         await user.click(button('Lưu'))
 
         expect(await screen.findByRole('button', { name: 'Đang lưu...' })).toBeDisabled()
-        expect(button('Hủy')).toBeEnabled()
-        // Currently: this looks like cancelling, but the update has been sent.
-        await user.click(button('Hủy'))
         release()
 
         expect(
             await screen.findByText('Cập nhật checklist template thành công'),
         ).toBeInTheDocument()
         expect(sent).toHaveLength(1)
+    })
+    it('disables Hủy while saving', async () => {
+        const { held, release } = hold()
+        mockChecklist(async () => {
+            await held
+            return null
+        })
+        const { user } = await openPage()
+        await user.click(button('Chỉnh sửa'))
+
+        await user.click(button('Lưu'))
+        await screen.findByRole('button', { name: 'Đang lưu...' })
+
+        try {
+            expect(button('Hủy')).toBeDisabled()
+        } finally {
+            release()
+        }
     })
 })
 

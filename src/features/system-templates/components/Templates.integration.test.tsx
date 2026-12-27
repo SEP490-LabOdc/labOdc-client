@@ -131,6 +131,14 @@ describe('project templates: list and filters', () => {
         expect(screen.getByText('Đang xem:').nextSibling).toHaveTextContent('Báo cáo Tuần')
     })
 
+    it('says so when the template has no description', async () => {
+        latest.REPORT_WEEKLY = fakeTemplate(1, { description: null })
+        await openPage()
+        await shows('Mẫu thử 1')
+
+        expect(screen.getByText('Không có mô tả')).toBeInTheDocument()
+    })
+
     it('loads another type with both requests', async () => {
         const { user } = await openPage()
         await shows('Mẫu thử 1')
@@ -265,28 +273,46 @@ describe('project templates: search box', () => {
             ),
         ).toBeInTheDocument()
     })
+})
 
-    it('currently: replaces the page with the error page when a description is null', async () => {
-        latest.REPORT_WEEKLY = fakeTemplate(1, { description: null })
-        vi.spyOn(console, 'error').mockImplementation(() => {})
-        vi.spyOn(console, 'warn').mockImplementation(() => {})
-        const { user } = await openPage()
-        await shows('Mẫu thử 1')
-        expect(screen.getByText('Không có mô tả')).toBeInTheDocument()
-
-        await user.type(searchBox(), 'z')
-
-        expect(await screen.findByText(/Đã xảy ra lỗi/)).toBeInTheDocument()
-        expect(
-            screen.queryByRole('heading', { name: 'Template Hệ thống' }),
-        ).not.toBeInTheDocument()
+// The same page serves every role, so each route gets the approved behaviour.
+describe.each([
+    ['USER', 'talent'],
+    ['COMPANY', 'company-manage'],
+    ['MENTOR', 'mentor'],
+    ['LAB_ADMIN', 'lab-admin'],
+    ['SYSTEM_ADMIN', 'admin'],
+])('project templates: search with a missing field for %s on /%s', (role, base) => {
+    beforeEach(() => {
+        mockOtherPages()
+        mockSession(role)
+        mockTemplates()
     })
+
+    // The text matches no field, so every searched field is read.
+    it.each(['name', 'description', 'type'])(
+        'APPROVED CHANGE (#224): searches when %s is null',
+        async (field) => {
+            latest.REPORT_WEEKLY = fakeTemplate(1, { [field]: null })
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            vi.spyOn(console, 'warn').mockImplementation(() => {})
+            const { user } = await openPage(base)
+            await waitFor(() => expect(downloadButton()).toBeInTheDocument())
+
+            await user.type(searchBox(), 'zzz')
+
+            expect(
+                screen.getByRole('heading', { name: 'Template Hệ thống' }),
+            ).toBeInTheDocument()
+            expect(screen.getByText('Không tìm thấy template')).toBeInTheDocument()
+        },
+    )
 })
 
 describe('project templates: API failure', () => {
     beforeEach(() => mockTemplates())
 
-    it.each([404, 500])('shows an error when the latest request fails with %i', async (status) => {
+    it.each([400, 404, 500])('shows an error when the latest request fails with %i', async (status) => {
         server.use(http.get(LATEST_URL, serverError(status)))
         await openPage()
 
@@ -294,8 +320,8 @@ describe('project templates: API failure', () => {
         expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
     })
 
-    it('shows an error when the category search fails', async () => {
-        server.use(http.post(SEARCH_URL, serverError(500)))
+    it.each([400, 500])('shows an error when the category search fails with %i', async (status) => {
+        server.use(http.post(SEARCH_URL, serverError(status)))
         const { user } = await openPage()
         await shows('Mẫu thử 1')
         // The failed search is ignored while a type is selected.

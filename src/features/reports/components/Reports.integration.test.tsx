@@ -258,7 +258,7 @@ describe('reports screen: list', () => {
         },
     )
 
-    it('currently: only ever requests the first ten, whatever the API total says', async () => {
+    it('stops asking when a later page repeats the same reports', async () => {
         const ten = Array.from({ length: 10 }, (_, i) => report(i + 1))
         server.use(
             http.get(LIST_URL, ({ request }) => {
@@ -273,7 +273,7 @@ describe('reports screen: list', () => {
         await waitFor(() => expect(router.state.location.search).toEqual({}))
         expect(rows()).toHaveLength(10)
         expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled()
-        expect(listReads).toEqual(['?page=1&size=10'])
+        expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
     })
 
     it('currently: the search box keeps nothing that is typed and filters nothing', async () => {
@@ -310,6 +310,188 @@ describe('reports screen: list', () => {
             expect(listReads).toHaveLength(1)
         },
     )
+})
+
+/**
+ * Answers one page of the stored reports, as `page` (from 1) and `size` ask. The wrapper is
+ * assumed from the other paged screens; it is not confirmed for this endpoint.
+ */
+function mockPagedReports(total: number, wrap?: (items: Report[]) => unknown) {
+    stored = Array.from({ length: total }, (_, i) => report(i + 1))
+    mockReports()
+    server.use(
+        http.get(LIST_URL, ({ request }) => {
+            const url = new URL(request.url)
+            listReads.push(url.search)
+            const page = Number(url.searchParams.get('page') ?? 1)
+            const size = Number(url.searchParams.get('size') ?? 10)
+            const totalPages = Math.ceil(stored.length / size)
+            const items = stored.slice((page - 1) * size, page * size)
+            if (wrap) return HttpResponse.json(apiResponse(wrap(items)))
+            return HttpResponse.json(
+                apiResponse({
+                    data: items,
+                    totalElements: stored.length,
+                    totalPages,
+                    currentPage: page,
+                    hasNext: page < totalPages,
+                    hasPrevious: page > 1,
+                }),
+            )
+        }),
+    )
+}
+
+const names = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => `Dự án thử ${from + i}`)
+
+const shownNames = () => rows().map((row) => row[0])
+
+const nextPage = () => screen.getByRole('button', { name: 'Go to next page' })
+
+/** Waits for rows: a new page may show the loading line, or keep the old rows, first. */
+const expectNames = (expected: string[]) => waitFor(() => expect(shownNames()).toEqual(expected))
+
+describe('reports screen: paging', () => {
+    it('APPROVED CHANGE (#211): next page leads through every report, once each', async () => {
+        mockPagedReports(25)
+        const { user } = await openReports()
+
+        await expectNames(names(1, 10))
+        await user.click(nextPage())
+        await expectNames(names(11, 20))
+        await user.click(nextPage())
+        await expectNames(names(21, 25))
+        expect(nextPage()).toBeDisabled()
+    })
+
+    it('APPROVED CHANGE (#211): ?page=3 opens the third page and keeps it', async () => {
+        mockPagedReports(25)
+        const { router } = await openReports('/lab-admin/reports?page=3')
+
+        await expectNames(names(21, 25))
+        expect(router.state.location.search).toEqual({ page: 3 })
+    })
+
+    it('APPROVED CHANGE (#211): with 20 rows a page the rest is on page 2', async () => {
+        mockPagedReports(25)
+        const { user } = await openReports('/lab-admin/reports?pageSize=20')
+
+        await expectNames(names(1, 20))
+        await user.click(nextPage())
+
+        await expectNames(names(21, 25))
+    })
+
+    it.each<[string, (items: Report[]) => unknown]>([
+        ['a plain array', (items) => items],
+        ['{data} only', (items) => ({ data: items })],
+    ])(
+        'APPROVED CHANGE (#211): loads every report when the reply is %s, without paging fields',
+        async (_shape, wrap) => {
+            mockPagedReports(25, wrap)
+            const { user } = await openReports()
+
+            await expectNames(names(1, 10))
+            await user.click(nextPage())
+            await expectNames(names(11, 20))
+            await user.click(nextPage())
+            await expectNames(names(21, 25))
+            expect(nextPage()).toBeDisabled()
+            expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10', '?page=3&size=10'])
+        },
+    )
+
+    it('APPROVED CHANGE (#211): a 500 on page 2 shows the error view, not a partial table', async () => {
+        const first = Array.from({ length: 10 }, (_, i) => report(i + 1))
+        server.use(
+            http.get(LIST_URL, ({ request }) => {
+                const url = new URL(request.url)
+                listReads.push(url.search)
+                if (url.searchParams.get('page') === '2') return serverError(500)()
+                return HttpResponse.json(
+                    apiResponse({ data: first, totalPages: 2, hasNext: true }),
+                )
+            }),
+        )
+        renderApp('/lab-admin/reports')
+
+        expect(
+            await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Chi tiết lỗi: Request failed with status code 500'),
+        ).toBeInTheDocument()
+        expect(screen.queryByRole('table')).not.toBeInTheDocument()
+        expect(screen.queryByText('Dự án thử 1')).not.toBeInTheDocument()
+        expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
+    })
+
+    it('APPROVED CHANGE (#211): a report past the tenth can be published', async () => {
+        mockPagedReports(12)
+        const { user } = await openReports()
+
+        await user.click(nextPage())
+        await expectNames(names(11, 12))
+        await openDetail(user, 2)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(sent).toEqual([publication(12)])
+    })
+
+    /** Opens page 2 of 12 reports: it holds reports 11 and 12. */
+    async function openSecondPage() {
+        mockPagedReports(12)
+        const app = await openReports()
+        await app.user.click(nextPage())
+        await expectNames(names(11, 12))
+        return app
+    }
+
+    /** Waits for the reloaded row: the old rows stay up until the new list arrives. */
+    const expectSecondPageWith = (status: string) =>
+        waitFor(() => {
+            expect(shownNames()).toEqual(names(11, 12))
+            expect(statusOf(2)).toBe(status)
+        })
+
+    // APPROVED CHANGE (#211)
+    it('stays on page 2 after publishing a report there', async () => {
+        const { user, router } = await openSecondPage()
+
+        await openDetail(user, 2)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(sent).toEqual([publication(12)])
+        await expectSecondPageWith('Chờ công ty xem xét')
+        expect(router.state.location.search).toEqual({ page: 2 })
+    })
+
+    // APPROVED CHANGE (#211)
+    it('stays on page 2 after rejecting a report there', async () => {
+        const { user, router } = await openSecondPage()
+
+        await openReject(user, 2)
+        await submitRejection(user, 'Thiếu tài liệu')
+
+        expect(await screen.findByText('Từ chối báo cáo thành công')).toBeInTheDocument()
+        expect(sent).toEqual([rejection(12, 'Thiếu tài liệu')])
+        await expectSecondPageWith('Lab Admin Từ chối')
+        expect(router.state.location.search).toEqual({ page: 2 })
+    })
+
+    // APPROVED CHANGE (#211): as on origin/dev, sorting returns to page 1.
+    it('returns to page 1 when a column is sorted on page 2', async () => {
+        const { user, router } = await openSecondPage()
+
+        await user.click(screen.getByRole('button', { name: 'Tên dự án' }))
+        await user.click(screen.getByRole('menuitem', { name: 'Giảm dần' }))
+
+        await waitFor(() => expect(router.state.location.search).toEqual({}))
+        expect(rows()).toHaveLength(10)
+    })
 })
 
 describe('reports screen: routes and roles', () => {

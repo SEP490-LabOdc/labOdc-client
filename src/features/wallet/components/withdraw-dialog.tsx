@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Button } from '@/shared/components/ui/button'
 import { Label } from '@/shared/components/ui/label'
-import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
+import { AutoMoneyInput } from '@/shared/components/auto-money-input'
 import {
     Dialog,
     DialogContent,
@@ -15,6 +15,7 @@ import { toast } from 'sonner'
 import { formatVND } from '@/shared/lib/currency'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import type { BankListResponse } from '@/hooks/api/banks/types'
+import { isAlreadyShown } from '@/hooks/api/reactQuery'
 
 interface BankAccount {
     bankName: string
@@ -87,7 +88,9 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
             setAmount(0)
             onClose()
         } catch (error) {
-            toast.error('Có lỗi xảy ra, vui lòng thử lại')
+            if (!isAlreadyShown(error)) {
+                toast.error('Có lỗi xảy ra khi rút tiền')
+            }
         } finally {
             setIsProcessing(false)
         }

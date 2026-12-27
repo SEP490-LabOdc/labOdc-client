@@ -288,7 +288,11 @@ export default function CompanyChecklistConfigPage() {
 
             {isEditing && (
               <>
-                <button className="text-sm px-3 py-1 border rounded" onClick={cancelEdit}>
+                <button
+                  className="text-sm px-3 py-1 border rounded"
+                  onClick={cancelEdit}
+                  disabled={saving}
+                >
                   Hủy
                 </button>
                 <button

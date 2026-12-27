@@ -1,9 +1,8 @@
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetReportsForLabAdmin } from '../api/queries'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { ReportsTable } from './ReportsTable'
-import type { Report } from '../api/types'
 
 const route = getRouteApi('/_authenticated/lab-admin/reports/')
 
@@ -11,10 +10,7 @@ export default function Reports() {
     const search = route.useSearch()
     const navigate = route.useNavigate()
 
-    const { data, isLoading, isError, error } = useGetReportsForLabAdmin({
-        page: 1,
-        pageSize: 10,
-    })
+    const { data: reports = [], isLoading, isError, error } = useGetReportsForLabAdmin()
 
     if (isError) {
         return (
@@ -25,14 +21,6 @@ export default function Reports() {
             />
         )
     }
-
-    // Map API response to UI schema
-    // Handle both data.data (nested) and data (direct array) structures
-    const reports: Report[] = data?.data?.data
-        ? (data.data.data as Report[])
-        : data?.data
-            ? (Array.isArray(data.data) ? (data.data as Report[]) : [])
-            : []
 
     return (
         <Main>
