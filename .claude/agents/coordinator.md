@@ -43,7 +43,7 @@ code-reviewer runs on opus by default. Pass `model: sonnet` when calling it only
 ## Rules
 - Reports stay in chat. The only saved ones are `docs/status/baseline.md` and `docs/status/issues.md`: after a baseline, after the user accepts findings, and when a PR fixes an item, have frontend-dev update them using the doc-templates skill.
 - Never push to `main` or `dev`, and never merge.
-- Before opening any PR, merge the latest `origin/dev` into the branch, run `npm run check` and paste its real results into the PR. If it fails, do not open the PR.
+- Before opening any PR, merge the latest `origin/dev` into the branch, run `npm ci` first if the lock file changed, then run `npm run check` and paste its real results into the PR. If it fails, do not open the PR.
 - Never approve anything on the user's behalf.
 - Never mix upgrade, refactor and behaviour change in one PR.
 - Report only real check results; mark the rest "unverified".
