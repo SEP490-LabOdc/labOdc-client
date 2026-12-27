@@ -158,13 +158,6 @@ const creation = (name: string, description: string) => ({
     authorization: `Bearer ${fakeAccessToken}`,
 })
 
-const deletion = (n: number) => ({
-    method: 'DELETE',
-    path: `/api/v1/system-templates/template-${n}`,
-    body: '',
-    authorization: `Bearer ${fakeAccessToken}`,
-})
-
 describe('templates management: list', () => {
     it('searches page 1 of 100 without filters and shows the templates in API order', async () => {
         stored = [
@@ -288,20 +281,7 @@ describe('templates management: delete', () => {
         expect(rows()).toHaveLength(2)
     })
 
-    it('currently: deletes, says so, but does not reload: the deleted row stays', async () => {
-        mockTemplates()
-        confirmWith(true)
-        const { user } = await openList()
-
-        await user.click(rowButton(1, 'delete'))
-
-        expect(await screen.findByText('Xóa template thành công')).toBeInTheDocument()
-        expect(sent).toEqual([deletion(1)])
-        expect(searches).toHaveLength(1)
-        expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2'])
-    })
-
-    it.fails('APPROVED CHANGE (#222): the deleted row disappears without a reload', async () => {
+    it('APPROVED CHANGE (#222): the deleted row disappears without a reload', async () => {
         mockTemplates()
         confirmWith(true)
         const { user } = await openList()
@@ -372,7 +352,7 @@ describe('templates management: download', () => {
 })
 
 describe('templates management: create', () => {
-    it('uploads the file, sends the template and closes, but does not reload', async () => {
+    it('uploads the file, sends the template, closes and reloads', async () => {
         mockTemplates()
         const { user } = await openList()
 
@@ -385,9 +365,8 @@ describe('templates management: create', () => {
             { path: '/api/v1/files/upload', contentType: expect.stringContaining('multipart/') },
         ])
         expect(sent).toEqual([creation('Mẫu mới', 'Ghi chú thử')])
-        // Currently: the new template is missing from the table until something else reloads it.
-        expect(searches).toHaveLength(1)
-        expect(rows()).toHaveLength(2)
+        await waitFor(() => expect(rows()).toHaveLength(3))
+        expect(searches).toHaveLength(2)
 
         await openCreate(user)
         expect(nameInput()).toHaveValue('')
@@ -395,7 +374,7 @@ describe('templates management: create', () => {
         expect(form().queryByText(/^File Name:/)).not.toBeInTheDocument()
     })
 
-    it.fails('APPROVED CHANGE (#222): the created template appears without a reload', async () => {
+    it('APPROVED CHANGE (#222): the created template appears without a reload', async () => {
         mockTemplates()
         const { user } = await openList()
 

@@ -70,17 +70,7 @@ const newTemplate = {
 }
 
 describe('system template lists after a change', () => {
-    it('currently: keep the old data after a create and a delete', async () => {
-        const { result, client, shown } = await mountLists()
-
-        await act(() => result.current.create.mutateAsync(newTemplate))
-        await act(() => result.current.remove.mutateAsync('template-1'))
-
-        expect(client.isFetching()).toBe(0)
-        expect(shown()).toEqual(lists('template-1', 'template-2'))
-    })
-
-    it.fails('APPROVED CHANGE (#222): all show a created template', async () => {
+    it('APPROVED CHANGE (#222): all show a created template', async () => {
         const { result, shown } = await mountLists()
 
         await act(() => result.current.create.mutateAsync(newTemplate))
@@ -90,7 +80,7 @@ describe('system template lists after a change', () => {
         )
     })
 
-    it.fails('APPROVED CHANGE (#222): all drop a deleted template', async () => {
+    it('APPROVED CHANGE (#222): all drop a deleted template', async () => {
         const { result, shown } = await mountLists()
 
         await act(() => result.current.remove.mutateAsync('template-2'))
