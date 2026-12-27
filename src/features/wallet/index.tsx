@@ -137,22 +137,15 @@ export const MyWalletPage: React.FC = () => {
     }) => {
         const { amount, bankAccount } = payload
 
-        try {
-            await withdrawMutation.mutateAsync({
-                amount,
-                bankName: bankAccount.bankName,
-                accountNumber: bankAccount.accountNumber,
-                accountName: bankAccount.accountHolder,
-                bin: bankAccount.bin
-            })
-
-            toast.success('Yêu cầu rút tiền đã được gửi thành công')
-            refetchWallet()
-
-        } catch (error) {
-            console.error('Error creating withdrawal request:', error)
-            toast.error('Có lỗi xảy ra khi rút tiền')
-        }
+        // A failure reaches WithdrawDialog, which shows the messages.
+        await withdrawMutation.mutateAsync({
+            amount,
+            bankName: bankAccount.bankName,
+            accountNumber: bankAccount.accountNumber,
+            accountName: bankAccount.accountHolder,
+            bin: bankAccount.bin
+        })
+        refetchWallet()
     }
 
     const handleOpenBankAccountDialog = (account?: {

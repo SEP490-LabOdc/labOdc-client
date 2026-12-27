@@ -38,6 +38,19 @@ let isHandlingAuthFailure = false; // Flag to prevent multiple auth failure hand
 const REJECTED_REFRESH_STATUSES = new Set([400, 401, 403]);
 const CONNECTION_ERROR_TOAST_ID = 'refresh-connection-failed';
 
+// Failures this client has already told the user about.
+const announcedErrors = new WeakSet<object>();
+
+const markAnnounced = (error: unknown): void => {
+  if (typeof error === 'object' && error !== null) {
+    announcedErrors.add(error);
+  }
+};
+
+/** True when the user has been told that the session expired or the server is unreachable. */
+export const isAnnouncedByRequestClient = (error: unknown): boolean =>
+  typeof error === 'object' && error !== null && announcedErrors.has(error);
+
 const processQueue = (error: Error | null, token: string | null = null): void => {
   failedQueue.forEach(({ resolve, reject }) => {
     if (error) {
@@ -77,11 +90,12 @@ apiRequest.interceptors.response.use(
     if (error.response?.status === 401) {
       // Skip handling if we're already handling auth failure to prevent loops
       if (isHandlingAuthFailure) {
+        markAnnounced(error);
         return Promise.reject(error);
       }
 
       if (originalRequest._retry) {
-        handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', error);
         return Promise.reject(error);
       }
 
@@ -89,7 +103,7 @@ apiRequest.interceptors.response.use(
 
       // If no refresh token, handle auth failure immediately
       if (!refreshToken) {
-        handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+        handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', error);
         return Promise.reject(error);
       }
 
@@ -130,12 +144,16 @@ apiRequest.interceptors.response.use(
         const status = axios.isAxiosError(refreshError) ? refreshError.response?.status : undefined;
 
         if (status !== undefined && REJECTED_REFRESH_STATUSES.has(status)) {
-          processQueue(new Error('Token refresh failed'), null);
-          handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+          const queueError = new Error('Token refresh failed');
+          processQueue(queueError, null);
+          handleAuthenticationFailure('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', refreshError, queueError);
         } else {
           // Temporary failure: keep the session so that a later request can refresh again.
-          processQueue(refreshError instanceof Error ? refreshError : new Error('Token refresh failed'));
+          const queueError = refreshError instanceof Error ? refreshError : new Error('Token refresh failed');
+          processQueue(queueError);
           showConnectionError();
+          markAnnounced(refreshError);
+          markAnnounced(queueError);
         }
         return Promise.reject(refreshError);
       } finally {
@@ -160,9 +178,10 @@ export const replayConnectionError = (): void => {
   }
 };
 
-const handleAuthenticationFailure = (message: string): void => {
+const handleAuthenticationFailure = (message: string, ...errors: unknown[]): void => {
   // Prevent multiple calls to this function
   if (isHandlingAuthFailure) {
+    errors.forEach(markAnnounced);
     return;
   }
 
@@ -175,6 +194,7 @@ const handleAuthenticationFailure = (message: string): void => {
       toast.error(message, {
         duration: 2000,
       });
+      errors.forEach(markAnnounced);
 
       setTimeout(() => {
         // Use replace to avoid adding to history

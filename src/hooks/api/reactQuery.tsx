@@ -2,8 +2,20 @@ import axios from 'axios'
 import { MutationCache, QueryClient } from '@tanstack/react-query'
 import { ApiErrorTypes, type TApiErrors } from './types.ts'
 import { toast } from 'sonner'
+import { isAnnouncedByRequestClient } from '@/config/request'
+
+/** True when the request client or onRequestError shows the message, so the screen must not add one. */
+export const isAlreadyShown = (error: unknown): boolean => {
+  if (isAnnouncedByRequestClient(error)) return true
+  if (!axios.isAxiosError<{ error?: string } | undefined>(error)) return false
+  const statusCode = error.response?.status
+  return statusCode === 400 || statusCode === 503
+    || error.response?.data?.error === ApiErrorTypes.ValidationError
+}
 
 export const onRequestError = (error: unknown) => {
+  if (isAnnouncedByRequestClient(error)) return
+
   if (axios.isAxiosError(error)) {
     const statusCode = error.response?.status
     const serverResponse = error.response?.data as TApiErrors | { message?: string }
