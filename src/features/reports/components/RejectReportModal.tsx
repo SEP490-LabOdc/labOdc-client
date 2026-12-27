@@ -15,8 +15,8 @@ import type { Report } from '../api/types'
 import { toast } from 'sonner'
 import { Textarea } from '@/shared/components/ui/textarea'
 import { Label } from '@/shared/components/ui/label'
-import { ConfirmDialog } from '@/components/confirm-dialog'
-import { usePopUp } from '@/hooks/usePopUp'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
+import { usePopUp } from '@/shared/hooks/usePopUp'
 
 interface RejectReportModalProps {
     isOpen: boolean
