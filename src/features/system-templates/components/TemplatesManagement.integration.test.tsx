@@ -209,17 +209,19 @@ describe('templates management: list', () => {
         expect(dialog()).toBeInTheDocument()
     })
 
+    // APPROVED CHANGE (#223): a failed load must not look like an empty list.
     it.each([400, 500])(
-        'currently: a list request failing with %i looks like an empty list, with no error',
+        'shows an error, not the empty state, when the list request fails with %i',
         async (status) => {
             server.use(http.post(SEARCH_URL, serverError(status)))
             await openPage()
 
             expect(
-                await screen.findByRole('heading', { name: 'Chưa có template nào' }),
+                await screen.findByText(
+                    'Không thể tải danh sách template. Vui lòng thử lại sau.',
+                ),
             ).toBeInTheDocument()
-            expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
-            expect(toasts()).toEqual([])
+            expect(emptyState()).not.toBeInTheDocument()
         },
     )
 })

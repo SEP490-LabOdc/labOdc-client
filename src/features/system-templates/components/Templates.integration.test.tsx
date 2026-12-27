@@ -286,7 +286,7 @@ describe('project templates: search box', () => {
 describe('project templates: API failure', () => {
     beforeEach(() => mockTemplates())
 
-    it.each([404, 500])('shows an error when the latest request fails with %i', async (status) => {
+    it.each([400, 404, 500])('shows an error when the latest request fails with %i', async (status) => {
         server.use(http.get(LATEST_URL, serverError(status)))
         await openPage()
 
@@ -294,8 +294,8 @@ describe('project templates: API failure', () => {
         expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
     })
 
-    it('shows an error when the category search fails', async () => {
-        server.use(http.post(SEARCH_URL, serverError(500)))
+    it.each([400, 500])('shows an error when the category search fails with %i', async (status) => {
+        server.use(http.post(SEARCH_URL, serverError(status)))
         const { user } = await openPage()
         await shows('Mẫu thử 1')
         // The failed search is ignored while a type is selected.

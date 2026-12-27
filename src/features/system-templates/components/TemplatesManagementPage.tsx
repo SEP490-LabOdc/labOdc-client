@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
+import { Alert, AlertDescription } from '@/shared/components/ui/alert'
 import {
     Table,
     TableBody,
@@ -110,7 +111,7 @@ export default function TemplatesManagementPage() {
         return filterArray
     }, [selectedCategory, selectedType])
 
-    const { data: templatesResponse, isLoading } = useGetAllSystemTemplates(1, 100, filters)
+    const { data: templatesResponse, isLoading, isError } = useGetAllSystemTemplates(1, 100, filters)
     // API search returns { data: { data: [...], totalElements, totalPages, ... } }
     const templates: Template[] = templatesResponse?.data?.data || []
 
@@ -248,6 +249,12 @@ export default function TemplatesManagementPage() {
                         <div className="flex items-center justify-center py-12">
                             <Loader2 className="h-6 w-6 animate-spin text-[#2a9d8f]" />
                         </div>
+                    ) : isError ? (
+                        <Alert className="border-red-200 bg-red-50">
+                            <AlertDescription className="text-red-800">
+                                Không thể tải danh sách template. Vui lòng thử lại sau.
+                            </AlertDescription>
+                        </Alert>
                     ) : templates.length === 0 ? (
                         <div className="text-center py-12">
                             <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
