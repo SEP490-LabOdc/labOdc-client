@@ -115,3 +115,15 @@ describe.each(VIEWERS)('milestone page for a %s', (_name, role, area) => {
         expect(panel.getAllByText(/Đã chuyển về ví/)).toHaveLength(2)
     })
 })
+
+describe('milestone page for a company', () => {
+    it.each([
+        [MilestoneStatus.COMPLETED, 'Chưa ký quỹ'],
+        [MilestoneStatus.PAID, 'Đã ký quỹ'],
+        [MilestoneStatus.DISTRIBUTED, 'Đã giải ngân'],
+    ])('%s: the financials tab badge reads "%s"', async (status, badge) => {
+        const panel = await openFinancials(status, 'COMPANY', 'company-manage')
+
+        expect(shownBadges(panel)).toEqual([badge])
+    })
+})

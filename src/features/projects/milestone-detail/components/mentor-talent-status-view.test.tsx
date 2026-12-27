@@ -10,6 +10,10 @@ const SAYS_RECEIVED = /đã (nhận|được chuyển|chuyển|giải ngân)/i
 const SAYS_DEPOSITED = /(đã (được )?(ký quỹ|nạp)|(ký quỹ|nạp tiền) thành công)/i
 const SAYS_RELEASE = /(giải ngân|phân bổ)/i
 const SAYS_WAITING_DEPOSIT = /chờ (doanh nghiệp )?(ký quỹ|nạp)/i
+// The money goes to the leader wallet and this screen does not know the viewer's amount.
+const SAYS_RELEASED = /đã (được )?(giải ngân|phân bổ|chuyển)|(giải ngân|phân bổ) thành công/i
+const SAYS_VIEWER_RECEIVED = /đã (được )?nhận|bạn (đã )?(được )?(nhận|chuyển)/i
+const STATES_AN_AMOUNT = /\d/
 
 // "student" is the account role USER (glossary).
 const VIEWERS = [
@@ -67,5 +71,28 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
 
         expect(text).toMatch(SAYS_RECEIVED)
         expect(text).not.toMatch(SAYS_WAITING_DEPOSIT)
+    })
+
+    // APPROVED CHANGE (#178)
+    it.fails('DISTRIBUTED says the money was released', () => {
+        expect(textFor(MilestoneStatus.DISTRIBUTED, role)).toMatch(SAYS_RELEASED)
+    })
+
+    // APPROVED CHANGE (#178)
+    it.fails('DISTRIBUTED does not claim the viewer received money', () => {
+        const text = textFor(MilestoneStatus.DISTRIBUTED, role)
+
+        expect(text).not.toBe('')
+        expect(text).not.toMatch(SAYS_VIEWER_RECEIVED)
+    })
+
+    // APPROVED CHANGE (#178)
+    // Only the mentor is shown an amount today, so the student case already holds.
+    const amountCase = role === 'MENTOR' ? it.fails : it
+    amountCase('DISTRIBUTED states no amount', () => {
+        const text = textFor(MilestoneStatus.DISTRIBUTED, role)
+
+        expect(text).not.toBe('')
+        expect(text).not.toMatch(STATES_AN_AMOUNT)
     })
 })
