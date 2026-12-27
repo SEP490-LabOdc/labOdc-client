@@ -222,6 +222,22 @@ describe('templates management: list', () => {
             expect(toasts()).toEqual([])
         },
     )
+
+    // APPROVED CHANGE (#223): a failed load must not look like an empty list.
+    it.fails.each([400, 500])(
+        'shows an error, not the empty state, when the list request fails with %i',
+        async (status) => {
+            server.use(http.post(SEARCH_URL, serverError(status)))
+            await openPage()
+
+            expect(
+                await screen.findByText(
+                    'Không thể tải danh sách template. Vui lòng thử lại sau.',
+                ),
+            ).toBeInTheDocument()
+            expect(emptyState()).not.toBeInTheDocument()
+        },
+    )
 })
 
 describe('templates management: filters', () => {
