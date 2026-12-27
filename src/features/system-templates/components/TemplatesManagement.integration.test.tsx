@@ -288,17 +288,16 @@ describe('templates management: delete', () => {
         expect(rows()).toHaveLength(2)
     })
 
-    it('currently: deletes, says so, but does not reload: the deleted row stays', async () => {
+    it('APPROVED CHANGE (#222): the deleted row disappears without a reload', async () => {
         mockTemplates()
         confirmWith(true)
         const { user } = await openList()
 
         await user.click(rowButton(1, 'delete'))
 
-        expect(await screen.findByText('Xóa template thành công')).toBeInTheDocument()
+        await screen.findByText('Xóa template thành công')
+        await waitFor(() => expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 2']))
         expect(sent).toEqual([deletion(1)])
-        expect(searches).toHaveLength(1)
-        expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2'])
     })
 
     it('on status 500, shows the failure message and keeps the row', async () => {
@@ -361,7 +360,7 @@ describe('templates management: download', () => {
 })
 
 describe('templates management: create', () => {
-    it('uploads the file, sends the template and closes, but does not reload', async () => {
+    it('uploads the file, sends the template, closes and reloads', async () => {
         mockTemplates()
         const { user } = await openList()
 
@@ -374,14 +373,26 @@ describe('templates management: create', () => {
             { path: '/api/v1/files/upload', contentType: expect.stringContaining('multipart/') },
         ])
         expect(sent).toEqual([creation('Mẫu mới', 'Ghi chú thử')])
-        // Currently: the new template is missing from the table until something else reloads it.
-        expect(searches).toHaveLength(1)
-        expect(rows()).toHaveLength(2)
+        await waitFor(() => expect(rows()).toHaveLength(3))
+        expect(searches).toHaveLength(2)
 
         await openCreate(user)
         expect(nameInput()).toHaveValue('')
         expect(descriptionInput()).toHaveValue('')
         expect(form().queryByText(/^File Name:/)).not.toBeInTheDocument()
+    })
+
+    it('APPROVED CHANGE (#222): the created template appears without a reload', async () => {
+        mockTemplates()
+        const { user } = await openList()
+
+        await fillForm(user)
+        await user.click(submit())
+
+        await screen.findByText('Tạo template thành công')
+        await waitFor(() =>
+            expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2', 'Mẫu thử 3']),
+        )
     })
 
     it('currently: accepts a name of spaces only, and a category that does not fit the type', async () => {

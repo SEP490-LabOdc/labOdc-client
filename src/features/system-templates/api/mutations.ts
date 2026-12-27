@@ -21,7 +21,7 @@ export function useCreateSystemTemplate() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: systemTemplateKeys.getAllSystemTemplates(),
+                queryKey: systemTemplateKeys.all,
             })
         }
     })
@@ -38,7 +38,7 @@ export function useDeleteSystemTemplate() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: systemTemplateKeys.getAllSystemTemplates(),
+                queryKey: systemTemplateKeys.all,
             })
         }
     })
