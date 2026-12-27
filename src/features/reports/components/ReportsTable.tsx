@@ -80,7 +80,11 @@ export function ReportsTable({ data, search, navigate }: DataTableProps) {
         onPaginationChange,
         onColumnFiltersChange,
         onRowSelectionChange: setRowSelection,
-        onSortingChange: setSorting,
+        onSortingChange: (updater) => {
+            setSorting(updater)
+            // A new order starts from page 1; automatic reset is off above.
+            table.setPageIndex(0)
+        },
         onColumnVisibilityChange: setColumnVisibility,
         getPaginationRowModel: getPaginationRowModel(),
         getCoreRowModel: getCoreRowModel(),

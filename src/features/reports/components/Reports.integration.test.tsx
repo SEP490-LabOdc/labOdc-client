@@ -482,9 +482,8 @@ describe('reports screen: paging', () => {
         expect(router.state.location.search).toEqual({ page: 2 })
     })
 
-    // APPROVED CHANGE (#211): as on origin/dev, sorting returns to page 1. Fails today:
-    // the page is kept since autoResetPageIndex was turned off.
-    it.fails('returns to page 1 when a column is sorted on page 2', async () => {
+    // APPROVED CHANGE (#211): as on origin/dev, sorting returns to page 1.
+    it('returns to page 1 when a column is sorted on page 2', async () => {
         const { user, router } = await openSecondPage()
 
         await user.click(screen.getByRole('button', { name: 'Tên dự án' }))
