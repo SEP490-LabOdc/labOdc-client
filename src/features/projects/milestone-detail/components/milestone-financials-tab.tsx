@@ -29,13 +29,6 @@ interface MilestoneFinancialsTabProps {
 
 const getStatusInfo = (status: MilestoneStatus) => {
   switch (status) {
-    case MilestoneStatus.COMPLETED:
-      return {
-        label: 'Chưa ký quỹ',
-        color: 'bg-orange-100 text-orange-800 border-orange-200',
-        iconColor: 'text-orange-500',
-        IconComponent: AlertCircle
-      }
     case MilestoneStatus.PAID:
       return {
         label: 'Đã ký quỹ',
@@ -49,6 +42,14 @@ const getStatusInfo = (status: MilestoneStatus) => {
         color: 'bg-green-100 text-green-800 border-green-200',
         iconColor: 'text-green-500',
         IconComponent: CheckCircle
+      }
+    // Every other status is before the deposit.
+    default:
+      return {
+        label: 'Chưa ký quỹ',
+        color: 'bg-orange-100 text-orange-800 border-orange-200',
+        iconColor: 'text-orange-500',
+        IconComponent: AlertCircle
       }
   }
 }

@@ -19,6 +19,8 @@ export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
     const getStatusText = () => {
         switch (status) {
             case MilestoneStatus.PAID:
+                return 'Đã ký quỹ'
+            case MilestoneStatus.DISTRIBUTED:
                 return 'Đã nhận tiền'
             case MilestoneStatus.COMPLETED:
                 return 'Đang chờ duyệt'
@@ -30,6 +32,8 @@ export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
     const getDescription = () => {
         switch (status) {
             case MilestoneStatus.PAID:
+                return 'Đang chờ doanh nghiệp giải ngân.'
+            case MilestoneStatus.DISTRIBUTED:
                 return `Bạn đã nhận ${userRole === UserRole.MENTOR ? formatVND(mentorShare) : 'phần của mình'}.`
             case MilestoneStatus.COMPLETED:
                 return 'Doanh nghiệp đang xem xét.'

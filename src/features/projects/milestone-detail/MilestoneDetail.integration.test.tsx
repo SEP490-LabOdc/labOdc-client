@@ -65,7 +65,7 @@ const shownBadges = (panel: ReturnType<typeof within>) =>
 
 describe.each(VIEWERS)('milestone page for a %s', (_name, role, area) => {
     // APPROVED CHANGE (#178)
-    it.fails('PAID: the page does not say the money was received', async () => {
+    it('PAID: the page does not say the money was received', async () => {
         mockMilestone(MilestoneStatus.PAID)
         openPage(role, area)
         await screen.findByText('Chi tiết Milestone')
@@ -95,7 +95,7 @@ describe.each(VIEWERS)('milestone page for a %s', (_name, role, area) => {
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('PAID: the financials tab shows the deposit', async () => {
+    it('PAID: the financials tab shows the deposit', async () => {
         const panel = await openFinancials(MilestoneStatus.PAID, role, area)
 
         expect(shownBadges(panel)).toEqual(['Đã ký quỹ'])
@@ -108,7 +108,7 @@ describe.each(VIEWERS)('milestone page for a %s', (_name, role, area) => {
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('DISTRIBUTED: the financials tab shows the release and the transfers', async () => {
+    it('DISTRIBUTED: the financials tab shows the release and the transfers', async () => {
         const panel = await openFinancials(MilestoneStatus.DISTRIBUTED, role, area)
 
         expect(shownBadges(panel)).toEqual(['Đã giải ngân'])

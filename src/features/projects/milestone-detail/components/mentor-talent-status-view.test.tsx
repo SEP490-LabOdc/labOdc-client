@@ -48,12 +48,12 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('PAID does not claim the money was received', () => {
+    it('PAID does not claim the money was received', () => {
         expect(textFor(MilestoneStatus.PAID, role)).not.toMatch(SAYS_RECEIVED)
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('PAID says the money is deposited and waits for release', () => {
+    it('PAID says the money is deposited and waits for release', () => {
         const text = textFor(MilestoneStatus.PAID, role)
 
         expect(text).toMatch(SAYS_DEPOSITED)
@@ -62,7 +62,7 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('DISTRIBUTED says the money was received', () => {
+    it('DISTRIBUTED says the money was received', () => {
         const text = textFor(MilestoneStatus.DISTRIBUTED, role)
 
         expect(text).toMatch(SAYS_RECEIVED)
