@@ -74,12 +74,12 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('DISTRIBUTED says the money was released', () => {
+    it('DISTRIBUTED says the money was released', () => {
         expect(textFor(MilestoneStatus.DISTRIBUTED, role)).toMatch(SAYS_RELEASED)
     })
 
     // APPROVED CHANGE (#178)
-    it.fails('DISTRIBUTED does not claim the viewer received money', () => {
+    it('DISTRIBUTED does not claim the viewer received money', () => {
         const text = textFor(MilestoneStatus.DISTRIBUTED, role)
 
         expect(text).not.toBe('')
@@ -87,9 +87,7 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
     })
 
     // APPROVED CHANGE (#178)
-    // Only the mentor is shown an amount today, so the student case already holds.
-    const amountCase = role === 'MENTOR' ? it.fails : it
-    amountCase('DISTRIBUTED states no amount', () => {
+    it('DISTRIBUTED states no amount', () => {
         const text = textFor(MilestoneStatus.DISTRIBUTED, role)
 
         expect(text).not.toBe('')

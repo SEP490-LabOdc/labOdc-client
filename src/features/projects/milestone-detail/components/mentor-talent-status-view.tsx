@@ -1,7 +1,6 @@
 import React from 'react'
 import { Info } from 'lucide-react'
 import { MilestoneStatus } from '@/hooks/api/milestones'
-import { UserRole } from '@/hooks/api/users'
 
 interface MentorTalentStatusViewProps {
     status: MilestoneStatus
@@ -12,16 +11,13 @@ interface MentorTalentStatusViewProps {
 
 export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
     status,
-    userRole,
-    mentorShare,
-    formatVND,
 }) => {
     const getStatusText = () => {
         switch (status) {
             case MilestoneStatus.PAID:
                 return 'Đã ký quỹ'
             case MilestoneStatus.DISTRIBUTED:
-                return 'Đã nhận tiền'
+                return 'Đã giải ngân'
             case MilestoneStatus.COMPLETED:
                 return 'Đang chờ duyệt'
             default:
@@ -34,7 +30,7 @@ export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
             case MilestoneStatus.PAID:
                 return 'Đang chờ doanh nghiệp giải ngân.'
             case MilestoneStatus.DISTRIBUTED:
-                return `Bạn đã nhận ${userRole === UserRole.MENTOR ? formatVND(mentorShare) : 'phần của mình'}.`
+                return 'Tiền của cột mốc đã được giải ngân.'
             case MilestoneStatus.COMPLETED:
                 return 'Doanh nghiệp đang xem xét.'
             default:
