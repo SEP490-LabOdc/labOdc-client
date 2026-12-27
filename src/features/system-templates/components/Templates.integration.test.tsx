@@ -283,6 +283,40 @@ describe('project templates: search box', () => {
     })
 })
 
+// The same page serves every role, so each route gets the approved behaviour.
+describe.each([
+    ['USER', 'talent'],
+    ['COMPANY', 'company-manage'],
+    ['MENTOR', 'mentor'],
+    ['LAB_ADMIN', 'lab-admin'],
+    ['SYSTEM_ADMIN', 'admin'],
+])('project templates: search with a missing field for %s on /%s', (role, base) => {
+    beforeEach(() => {
+        mockOtherPages()
+        mockSession(role)
+        mockTemplates()
+    })
+
+    // The text matches no field, so every searched field is read.
+    it.fails.each(['name', 'description', 'type'])(
+        'APPROVED CHANGE (#224): searches when %s is null',
+        async (field) => {
+            latest.REPORT_WEEKLY = fakeTemplate(1, { [field]: null })
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            vi.spyOn(console, 'warn').mockImplementation(() => {})
+            const { user } = await openPage(base)
+            await waitFor(() => expect(downloadButton()).toBeInTheDocument())
+
+            await user.type(searchBox(), 'zzz')
+
+            expect(
+                screen.getByRole('heading', { name: 'Template Hệ thống' }),
+            ).toBeInTheDocument()
+            expect(screen.getByText('Không tìm thấy template')).toBeInTheDocument()
+        },
+    )
+})
+
 describe('project templates: API failure', () => {
     beforeEach(() => mockTemplates())
 
