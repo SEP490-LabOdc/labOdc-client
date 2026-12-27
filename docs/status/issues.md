@@ -1,6 +1,6 @@
 # Known issues
 
-**Updated:** 2026-12-27, after PR #259 (F-41, F-42, F-43 and F-48 in progress)
+**Updated:** 2026-12-27, after PR #260 (F-41, F-42, F-43, F-48 and F-53 in progress)
 
 F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186), and F-52 (below). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-52 and F-53 were added from their GitHub issues (#236, #237); their file lines were checked by reading the code on the branch of PR #235. According to #236, F-52 was reproduced by a test with a mocked API; F-53 is from reading the code and was not reproduced. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-53, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
@@ -8,7 +8,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | --- | --- | --- | --- |
 | 🔴 high | 10 | 6 | 3 |
 | 🟡 medium | 31 | 4 | 2 |
-| 🟢 low | 34 | 0 | 1 |
+| 🟢 low | 33 | 1 | 1 |
 
 ## Open
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
@@ -71,7 +71,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-32 | 🟢 low | experience | Quick percentage buttons can fill an amount below the minimum withdrawal | `src/features/wallet/components/withdraw-dialog.tsx:51,101-104,295` | open | #188 |
 | F-37 | 🟢 low | quality | `/admin/reports` and `/admin/skills` show the error page | `src/routes/_authenticated/admin/reports/index.tsx:4-5`; `src/features/reports/components/ReportsPage.tsx:8`; `src/routes/_authenticated/admin/skills/index.tsx:4-5`; `src/features/skills/components/SkillsPage.tsx:12` | open | #215 |
 | F-39 | 🟢 low | experience | Error message and dialog defects on the skills and reports screens | `src/features/skills/components/SkillsConfirmDialog.tsx:25-34,61-67`; `src/features/reports/components/DataTableRowActions.tsx:36-38`; `src/features/reports/components/RejectReportModal.tsx:40-42,123` | open | #217 |
-| F-53 | 🟢 low | quality | On the user detail pages, a user query paused offline with no data passes no user to the profile view, which then crashes. Not reproduced | `src/features/admin/users/detail/index.tsx:27-51,68`; `src/features/labAdmin/users/detail/index.tsx:27-51,68`; `src/features/users/components/user-profile-view.tsx:53-54` | open | #237 |
+| F-53 | 🟢 low | quality | On the user detail pages, a user query paused offline with no data passes no user to the profile view, which then crashes. Not reproduced | `src/features/admin/users/detail/index.tsx:27-51,68`; `src/features/labAdmin/users/detail/index.tsx:27-51,68`; `src/features/users/components/user-profile-view.tsx:53-54` | in progress | #237 (PR #260) |
 | B1 | 🟢 low | dependencies | Update all minor and patch versions (2 type errors in the admin dashboard chart formatter) | [audit](../upgrade-audit/README.md) | open | none |
 | B2 | 🟢 low | dependencies | Upgrade Vite 7 to 8 with its companion plugins | [audit](../upgrade-audit/README.md) | open | none |
 | B3 | 🟢 low | dependencies | Upgrade TypeScript 5.8 to 6 | [audit](../upgrade-audit/README.md) | open | none |
