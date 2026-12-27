@@ -25,7 +25,7 @@ import { useEffect } from 'react'
 import { SelectDropdown } from '@/components/select-dropdown'
 import { DOMAIN_OPTIONS } from '@/features/company-classic/data/data'
 import { getChangedFields } from '@/helpers/getChangedFields'
-import type { UpdatePayload } from '@/types/update'
+import type { UpdatePayload } from '@/shared/types/update'
 import { toast } from 'sonner'
 import { useUpdateCompanyInfo } from '@/hooks/api/requests'
 

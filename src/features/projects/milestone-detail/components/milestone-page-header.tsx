@@ -13,7 +13,7 @@ import { milestoneKeys } from '@/hooks/api/milestones/query-keys'
 import { useNavigate } from '@tanstack/react-router'
 import { usePopUp } from '@/hooks/usePopUp'
 import { useUser } from '@/context/UserContext'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 interface MilestonePageHeaderProps {
   milestone: MilestoneDetail

@@ -13,8 +13,8 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(g
 | --- | --- |
 | `src/routes` | route files |
 | `src/features` | screens, split both by role (`admin`, `labAdmin`, `company-classic`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
-| `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `hooks/useMobile.ts`, `context/ThemeProvider.tsx` |
-| `src/components`, `hooks`, `helpers`, `context`, `stores`, `config`, `types`, `consts`, `const.ts` | shared-ish code |
+| `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `config/constants.ts`, `consts`, `types`, `hooks/useMobile.ts`, `context/ThemeProvider.tsx` |
+| `src/components`, `hooks`, `helpers`, `context`, `stores`, `config` | shared-ish code |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
 The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:57, vitest.config.ts:12.

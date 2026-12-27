@@ -11,7 +11,7 @@ import { Button } from '@/shared/components/ui/button'
 import { Label } from '@/shared/components/ui/label'
 import { useApproveWithdrawal } from '@/hooks/api/withdrawal/mutations'
 import { toast } from 'sonner'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 
 export function WithdrawalApproveDialog() {
     const { open, setOpen, currentRow } = useWithdrawal()

@@ -4,7 +4,7 @@ import { useGetProjectApplicants } from '@/hooks/api/projects/queries'
 import { CandidatesTable } from './components/candidate-table'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { useUser } from '@/context/UserContext'
 
 export const CandidateListPage: React.FC = () => {

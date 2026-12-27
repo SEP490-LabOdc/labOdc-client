@@ -1,5 +1,5 @@
 import axios, { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from "axios";
-import { BASE_URL } from "@/const";
+import { BASE_URL } from "@/shared/config/constants";
 import { useAuthStore } from "@/stores/auth-store";
 import { toast } from "sonner";
 

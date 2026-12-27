@@ -6,7 +6,7 @@ import {
   ArrowRight,
   UserPlus
 } from 'lucide-react'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { usePermission } from '@/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
 import { useAddMentorIntoMilestone, type Milestone } from '@/hooks/api/milestones'
@@ -26,7 +26,7 @@ import { DepositedAction } from './deposited-action'
 import { ReleasedStatus } from './released-status'
 import { MentorTalentStatusView } from './mentor-talent-status-view'
 import { MilestoneStatus } from '@/hooks/api/milestones/enums'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import { Button } from '@/shared/components/ui/button'
 import { AddMemberModal } from '@/features/projects/components/add-member-modal'
 import { 

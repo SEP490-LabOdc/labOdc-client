@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { TransactionDirection, TransactionStatus } from '@/hooks/api/transactions'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import type { Transaction } from '@/hooks/api/transactions'
 
 interface WalletTransactionHistoryProps {

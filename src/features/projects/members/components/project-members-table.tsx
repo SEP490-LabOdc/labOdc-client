@@ -9,11 +9,11 @@ import {
 } from '@/shared/components/ui/table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import { Badge } from '@/shared/components/ui/badge'
-import { getAvatarUrl } from '@/helpers/avatar'
+import { getAvatarUrl } from '@/shared/lib/avatar'
 import type { ProjectMember } from '@/hooks/api/projects'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Users } from 'lucide-react'
-import { formatDateOnly } from '@/helpers/datetime'
+import { formatDateOnly } from '@/shared/lib/datetime'
 
 interface ProjectMembersTableProps {
     members: ProjectMember[]

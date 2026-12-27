@@ -15,7 +15,7 @@ import {
     Briefcase,
 } from 'lucide-react'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import { useGetCompanyDashboardOverview, useGetCompanyLast6MonthStatistic, useGetMyWallet, useGetProjectDashboardOverview, useGetProjectLast6MonthStatistic, useGetUserDashboardOverview } from '@/hooks/api/dashboard'
 
 const formatMonthLabel = (month: string) => {

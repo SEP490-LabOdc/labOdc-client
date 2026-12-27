@@ -11,7 +11,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useUser } from '@/context/UserContext'
 import { USER_ROLE } from '@/features/users/data/schema'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 type ChecklistItem = {
     id: string

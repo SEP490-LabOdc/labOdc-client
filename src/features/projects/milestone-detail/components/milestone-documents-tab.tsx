@@ -10,9 +10,9 @@ import {
 } from '@/shared/components/ui/dropdown-menu'
 import { useGetProjectMilestoneDocuments } from '@/hooks/api/projects/queries'
 import { usePermission } from '@/hooks/usePermission'
-import { ROLE } from '@/const.ts'
+import { ROLE } from '@/shared/config/constants.ts'
 import { CreateDocumentModal } from './create-document-modal.tsx'
-import { formatDate } from '@/helpers/datetime'
+import { formatDate } from '@/shared/lib/datetime'
 
 interface MilestoneDocument {
   id: string

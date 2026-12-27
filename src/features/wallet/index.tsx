@@ -19,7 +19,7 @@ import { useSearch, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { toast } from 'sonner'
 import { usePopUp } from '@/hooks/usePopUp'
-import { ROLE } from '@/const'
+import { ROLE } from '@/shared/config/constants'
 import { useGetBanks } from '@/hooks/api/banks'
 import type { BankListResponse } from '@/hooks/api/banks/types'
 

@@ -13,7 +13,7 @@ import { History, Eye, Plus, Filter, FileText } from 'lucide-react'
 import { ReportDetailModal, SubmitReportModal, ReportTemplateModal, ReportNotice, RejectReportModal } from './report'
 import { usePermission } from '@/hooks/usePermission'
 import { useGetProjectMilestoneReports } from '@/hooks/api/projects'
-import { ROLE } from '@/const.ts'
+import { ROLE } from '@/shared/config/constants.ts'
 import { ReportType, type Report } from '@/features/reports'
 import {
   getReportTypeLabel,
@@ -21,8 +21,8 @@ import {
   getStatusBadge,
 } from '@/helpers/report'
 import { Spinner } from '@/shared/components/ui/spinner'
-import { getAvatarFallback } from '@/helpers/stringUtils'
-import { formatDateOnly } from '@/helpers/datetime'
+import { getAvatarFallback } from '@/shared/lib/stringUtils'
+import { formatDateOnly } from '@/shared/lib/datetime'
 import { usePopUp } from '@/hooks/usePopUp'
 
 interface Props {

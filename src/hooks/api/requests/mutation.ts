@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
 import apiRequest from '@/config/request'
-import type { UpdatePayload } from "@/types/update";
+import type { UpdatePayload } from "@/shared/types/update";
 import { toast } from "sonner";
 
 export const useUpdateCompanyInfo = (

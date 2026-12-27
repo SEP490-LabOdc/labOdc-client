@@ -17,7 +17,7 @@ import {
   findProvinceCodeByName,
   findWardCodeByName,
   parseAddressParts,
-} from '@/helpers/stringUtils.ts'
+} from '@/shared/lib/stringUtils.ts'
 import {
   type CompanyRegisterData, companySchema,
 } from '@/features/companies/pages/public/CompanySignUpPage/components/company-register.schema.ts'

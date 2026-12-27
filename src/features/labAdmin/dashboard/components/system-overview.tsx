@@ -2,7 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/sha
 import { Wallet, Building2, FolderKanban, Briefcase, UserCheck, GraduationCap } from 'lucide-react'
 
 import { useGetCompanyDashboardOverview, useGetProjectDashboardOverview, useGetUserDashboardOverview, useGetMyWallet } from '@/hooks/api/dashboard'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import OverviewItem from './overview-item'
 
 export default function SystemOverview() {

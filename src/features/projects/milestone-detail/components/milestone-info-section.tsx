@@ -2,7 +2,7 @@ import { Badge } from "@/shared/components/ui/badge"
 import { calculateDaysRemaining, getMilestoneStatusBadge } from "@/helpers/milestone"
 import type { Milestone } from "@/hooks/api/milestones"
 import { CalendarDays, DollarSign } from "lucide-react"
-import { CURRENCY_SUFFIX } from "@/const"
+import { CURRENCY_SUFFIX } from "@/shared/config/constants"
 
 interface MilestoneInfoSectionProps {
     milestone: Milestone

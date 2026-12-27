@@ -1,6 +1,6 @@
 // Characterisation tests: they record what the code does today, including odd results.
 import { describe, expect, it } from 'vitest'
-import { getAvatarUrl } from '@/helpers/avatar'
+import { getAvatarUrl } from '@/shared/lib/avatar'
 
 describe('getAvatarUrl', () => {
     const base = 'https://api.dicebear.com/7.x/adventurer/svg?seed='

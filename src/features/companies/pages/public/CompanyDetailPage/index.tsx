@@ -10,7 +10,7 @@ import { useGetProjectsByCompanyId } from '@/hooks/api/projects'
 import { GeneralError } from '@/features/errors/general-error'
 import { Skeleton } from '@/shared/components/ui/skeleton'
 import { useGetPublicCompanyDetails } from '@/hooks/api/companies'
-import { COMPANY_BANNER_DEFAULT, COMPANY_LOGO_DEFAULT } from '@/const'
+import { COMPANY_BANNER_DEFAULT, COMPANY_LOGO_DEFAULT } from '@/shared/config/constants'
 
 export default function CompanyDetailPage() {
     const { companyId } = useParams({ from: '/(public)/companies/$companyId' });

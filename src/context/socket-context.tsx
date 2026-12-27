@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState, useRef, type ReactNode } from 'react';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
-import { BASE_URL } from '@/const';
+import { BASE_URL } from '@/shared/config/constants';
 import { useAuthStore } from '@/stores/auth-store';
 
 interface SocketProviderProps {

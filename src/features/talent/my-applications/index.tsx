@@ -15,10 +15,10 @@ import {
 import { useGetMyApplications } from '@/hooks/api/projects'
 import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
 import { useNavigate } from '@tanstack/react-router'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import { usePermission } from '@/hooks/usePermission'
 import { CandidateDetailModal } from '@/features/projects/project-candidates/components/candidate-detail-modal'
-import { formatDateLongWithTime } from '@/helpers/datetime'
+import { formatDateLongWithTime } from '@/shared/lib/datetime'
 
 interface Application {
     id: string

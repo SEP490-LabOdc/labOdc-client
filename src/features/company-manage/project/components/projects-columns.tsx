@@ -8,7 +8,7 @@ import { PROJECT_STATUS_LABEL, type Project } from '../data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 import { Link } from '@tanstack/react-router'
 import { callTypes } from '../data/data'
-import { formatDateOnly } from '@/helpers/datetime'
+import { formatDateOnly } from '@/shared/lib/datetime'
 
 // Column definitions
 export const projectsColumns: ColumnDef<Project>[] = [

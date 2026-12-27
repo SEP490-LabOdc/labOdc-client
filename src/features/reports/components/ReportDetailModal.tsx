@@ -13,7 +13,7 @@ import { usePublishReportToCompany } from '../api/mutation'
 import type { Report } from '../api/types'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
-import { downloadFileFromUrl } from '@/helpers/download'
+import { downloadFileFromUrl } from '../utils/download'
 
 interface ReportDetailModalProps {
     isOpen: boolean

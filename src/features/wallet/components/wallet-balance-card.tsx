@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
 import { Wallet, DollarSign, Clock, TrendingUp, CreditCard, Plus } from 'lucide-react'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 
 interface WalletBalanceCardProps {
     availableBalance: number

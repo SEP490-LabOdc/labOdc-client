@@ -1,4 +1,4 @@
-import { ROLE } from '@/const.ts'
+import { ROLE } from '@/shared/config/constants.ts'
 
 // Define helper function inside component
 export const getRoleBasePath = (role: string): string => {

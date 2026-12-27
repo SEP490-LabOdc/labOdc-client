@@ -33,7 +33,7 @@ import { toast } from 'sonner'
 import { usePermission } from '@/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
 import { CreateTemplateModal } from './CreateTemplateModal'
-import { formatDateLong } from '@/helpers/datetime'
+import { formatDateLong } from '@/shared/lib/datetime'
 
 export const TEMPLATE_TYPES = {
     REPORT_WEEKLY: 'REPORT_WEEKLY',

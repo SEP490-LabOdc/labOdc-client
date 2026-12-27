@@ -12,7 +12,7 @@ import {
 import { type User } from '../data/schema'
 import { useNavigate } from '@tanstack/react-router'
 import { useUser } from '@/context/UserContext'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 
 type DataTableRowActionsProps = {
     row: Row<User>

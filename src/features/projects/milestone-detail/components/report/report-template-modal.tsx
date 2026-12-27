@@ -13,7 +13,7 @@ import { Skeleton } from '@/shared/components/ui/skeleton'
 import { Alert, AlertDescription } from '@/shared/components/ui/alert'
 import { FileText, Download, CheckCircle2, Calendar } from 'lucide-react'
 import { useSystemTemplates } from '@/features/system-templates'
-import { formatDateLong } from '@/helpers/datetime'
+import { formatDateLong } from '@/shared/lib/datetime'
 
 interface ReportTemplateModalProps {
     isOpen: boolean

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
-import { formatVND } from '@/helpers/currency'
+import { formatVND } from '@/shared/lib/currency'
 import ProjectStatusBadge from './project-status-badge'
 
 export default function CompanyProjectsCard({ projects }: { projects: any[] }) {

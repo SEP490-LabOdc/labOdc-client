@@ -1,7 +1,7 @@
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { ErrorView } from '@/components/admin/ErrorView'
-import { getRoleBasePath } from '@/helpers/role'
+import { getRoleBasePath } from '@/shared/lib/role'
 import UserProfileView from '@/features/users/components/user-profile-view'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
