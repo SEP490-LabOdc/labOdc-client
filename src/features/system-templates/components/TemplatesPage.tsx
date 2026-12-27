@@ -154,9 +154,9 @@ export const TemplatesPage: React.FC = () => {
         if (searchQuery.trim()) {
             const query = searchQuery.toLowerCase()
             return templates.filter(template =>
-                template.name.toLowerCase().includes(query) ||
-                template.description.toLowerCase().includes(query) ||
-                template.type.toLowerCase().includes(query)
+                template.name?.toLowerCase().includes(query) ||
+                template.description?.toLowerCase().includes(query) ||
+                template.type?.toLowerCase().includes(query)
             )
         }
 

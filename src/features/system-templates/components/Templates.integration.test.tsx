@@ -265,22 +265,6 @@ describe('project templates: search box', () => {
             ),
         ).toBeInTheDocument()
     })
-
-    it('currently: replaces the page with the error page when a description is null', async () => {
-        latest.REPORT_WEEKLY = fakeTemplate(1, { description: null })
-        vi.spyOn(console, 'error').mockImplementation(() => {})
-        vi.spyOn(console, 'warn').mockImplementation(() => {})
-        const { user } = await openPage()
-        await shows('Mẫu thử 1')
-        expect(screen.getByText('Không có mô tả')).toBeInTheDocument()
-
-        await user.type(searchBox(), 'z')
-
-        expect(await screen.findByText(/Đã xảy ra lỗi/)).toBeInTheDocument()
-        expect(
-            screen.queryByRole('heading', { name: 'Template Hệ thống' }),
-        ).not.toBeInTheDocument()
-    })
 })
 
 // The same page serves every role, so each route gets the approved behaviour.
@@ -298,7 +282,7 @@ describe.each([
     })
 
     // The text matches no field, so every searched field is read.
-    it.fails.each(['name', 'description', 'type'])(
+    it.each(['name', 'description', 'type'])(
         'APPROVED CHANGE (#224): searches when %s is null',
         async (field) => {
             latest.REPORT_WEEKLY = fakeTemplate(1, { [field]: null })
