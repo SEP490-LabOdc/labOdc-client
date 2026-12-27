@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiResponse, fakeAccessToken, fakeWallet } from '@/test/fixtures'
 import { renderPage } from '@/test/render-app'
 import { API, server } from '@/test/server'
@@ -39,9 +39,29 @@ beforeEach(() => {
     sent = []
 })
 
+afterEach(() => {
+    vi.restoreAllMocks()
+})
+
 const dialog = () => screen.queryByRole('dialog', { name: 'Rút tiền về ngân hàng' })
 const amountInput = () => screen.getByRole('textbox', { name: 'Số tiền muốn rút (VND)' })
 const confirmButton = () => screen.getByRole('button', { name: 'Xác nhận rút tiền' })
+// Counts error toasts whatever their text: #174 does not say which message remains.
+const errorToasts = () => document.querySelectorAll('[data-sonner-toast][data-type="error"]')
+
+const failures = [
+    {
+        name: 'status 500',
+        reply: () => HttpResponse.json({ message: 'Lỗi máy chủ thử' }, { status: 500 }),
+        serverMessages: [] as string[],
+    },
+    {
+        name: 'status 400',
+        reply: () => HttpResponse.json({ message: 'Số dư không đủ (thử)' }, { status: 400 }),
+        serverMessages: ['Số dư không đủ (thử)'],
+    },
+    { name: 'a network error', reply: () => HttpResponse.error(), serverMessages: [] as string[] },
+]
 
 async function openDialog(user: UserEvent) {
     const open = await screen.findByRole('button', { name: 'Rút tiền' })
@@ -77,6 +97,7 @@ describe('wallet page: withdrawal', () => {
         ])
     })
 
+    // APPROVED CHANGE (#174): success is to be announced once.
     it('T-10 [F-01 #174] currently: the success message shows twice and the dialog closes', async () => {
         mockWallet()
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
@@ -88,7 +109,17 @@ describe('wallet page: withdrawal', () => {
         expect(screen.queryByText(FAILURE)).not.toBeInTheDocument()
     })
 
-    it.todo('[F-01 #174] shows the success message once')
+    // APPROVED CHANGE (#174): drop `.fails` with the fix.
+    it.fails('[F-01 #174] shows the success message once', async () => {
+        mockWallet()
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+
+        await withdrawQuarter(user)
+        await waitFor(() => expect(dialog()).not.toBeInTheDocument())
+        await screen.findAllByText(SUCCESS)
+
+        expect(screen.getAllByText(SUCCESS)).toHaveLength(1)
+    })
 
     it('T-11 reads the wallet again and shows the new balance', async () => {
         mockWallet()
@@ -103,21 +134,11 @@ describe('wallet page: withdrawal', () => {
         expect(walletReads).toBe(2)
     })
 
-    it.each([
-        [
-            'status 500',
-            () => HttpResponse.json({ message: 'Lỗi máy chủ thử' }, { status: 500 }),
-            [],
-        ],
-        [
-            'status 400',
-            () => HttpResponse.json({ message: 'Số dư không đủ (thử)' }, { status: 400 }),
-            ['Số dư không đủ (thử)'],
-        ],
-        ['a network error', () => HttpResponse.error(), []],
-    ])(
-        'T-12 [F-01 #174] currently: on %s both error and success messages show and the dialog closes',
-        async (_name, reply, serverMessages) => {
+    // APPROVED CHANGE (#174): a failure is to show one error and no success,
+    // and keep the dialog open with its input.
+    it.each(failures)(
+        'T-12 [F-01 #174] currently: on $name both error and success messages show and the dialog closes',
+        async ({ reply, serverMessages }) => {
             const log = vi.spyOn(console, 'error').mockImplementation(() => {})
             mockWallet(reply)
             const { user } = renderPage(MyWalletPage, '/talent/wallet')
@@ -138,7 +159,83 @@ describe('wallet page: withdrawal', () => {
         },
     )
 
-    it.todo('[F-01 #174] on a failed request, keeps the dialog and the amount and shows no success message')
+    // APPROVED CHANGE (#174): drop `.fails` with the fix.
+    it.fails.each(failures)('[F-01 #174] on $name, shows no success message', async ({ reply }) => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        mockWallet(reply)
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+
+        await withdrawQuarter(user)
+        await waitFor(() => expect(errorToasts().length).toBeGreaterThan(0))
+
+        expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
+    })
+
+    // APPROVED CHANGE (#174): drop `.fails` with the fix.
+    it.fails.each(failures)(
+        '[F-01 #174] on $name, keeps the dialog open with the amount and account',
+        async ({ reply }) => {
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            mockWallet(reply)
+            const { user } = renderPage(MyWalletPage, '/talent/wallet')
+            await openDialog(user)
+            await user.selectOptions(screen.getByRole('combobox'), '0000000002')
+            await user.click(screen.getByRole('button', { name: '25%' }))
+
+            await user.click(confirmButton())
+            await waitFor(() => expect(errorToasts().length).toBeGreaterThan(0))
+
+            expect(dialog()).toBeInTheDocument()
+            expect(amountInput()).toHaveValue('250.000 VND')
+            expect(screen.getByRole('combobox')).toHaveValue('0000000002')
+        },
+    )
+
+    it.each(failures.filter(({ name }) => name !== 'status 400'))(
+        '[F-01 #174] on $name, shows one error',
+        async ({ reply }) => {
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            mockWallet(reply)
+            const { user } = renderPage(MyWalletPage, '/talent/wallet')
+
+            await withdrawQuarter(user)
+            await screen.findByText(FAILURE)
+
+            expect(errorToasts()).toHaveLength(1)
+        },
+    )
+
+    // APPROVED CHANGE (#174): drop `.fails` with the fix. Today the server message
+    // and the page message both show.
+    it.fails('[F-01 #174] on status 400, shows one error', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        mockWallet(failures[1].reply)
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+
+        await withdrawQuarter(user)
+        await waitFor(() => expect(errorToasts().length).toBeGreaterThan(0))
+
+        expect(errorToasts()).toHaveLength(1)
+    })
+
+    it('a double click on confirm sends one request', async () => {
+        let release = () => {}
+        const held = new Promise<void>((resolve) => (release = resolve))
+        mockWallet(async () => {
+            await held
+            return HttpResponse.json(apiResponse(null))
+        })
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+        await openDialog(user)
+        await user.click(screen.getByRole('button', { name: '25%' }))
+
+        await user.dblClick(confirmButton())
+        await user.click(await screen.findByRole('button', { name: 'Đang xử lý...' }))
+
+        release()
+        await waitFor(() => expect(dialog()).not.toBeInTheDocument())
+        expect(sent).toHaveLength(1)
+    })
 
     it('while sending, shows the sending state and blocks confirm and cancel', async () => {
         let release = () => {}
@@ -174,6 +271,7 @@ describe('wallet page: withdrawal', () => {
         expect(dialog()).not.toBeInTheDocument()
 
         release()
+        // APPROVED CHANGE (#174): success is to be announced once.
         await waitFor(() => expect(screen.getAllByText(SUCCESS)).toHaveLength(2))
         expect(sent).toHaveLength(1)
     })
