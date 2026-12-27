@@ -13,9 +13,9 @@ import {
     FormMessage,
 } from '@/shared/components/ui/form'
 import { Input } from '@/shared/components/ui/input'
-import { SelectDropdown } from '@/components/select-dropdown'
+import { SelectDropdown } from '@/shared/components/SelectDropdown'
 import { useNavigate } from '@tanstack/react-router'
-import { DatePicker } from '@/components/date-picker'
+import { DatePicker } from '@/shared/components/DatePicker'
 import { toast } from 'sonner'
 import { USER_ROLE, USER_ROLE_OPTIONS, USER_STATUS } from '@/features/users/data/schema'
 import { useCreateUser } from '@/hooks/api/users/queries'

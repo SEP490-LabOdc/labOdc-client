@@ -25,7 +25,7 @@ import { useCreateMilestone } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'
 import { FileUpload } from '@/components/file/FileUpload'
 import type { ProjectDetail } from '@/hooks/api/projects/types'
-import { DatePicker } from '@/components/date-picker'
+import { DatePicker } from '@/shared/components/DatePicker'
 import { toLocalISOString } from '@/shared/lib/datetime'
 
 const createMilestoneSchema = z.object({

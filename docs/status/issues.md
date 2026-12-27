@@ -1,12 +1,12 @@
 # Known issues
 
-**Updated:** 2026-12-26, `def96d8`
+**Updated:** 2026-12-27, `0c183dc`
 
 F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186), and F-52 (below). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-52 and F-53 were added from their GitHub issues (#236, #237); their file lines were checked by reading the code on the branch of PR #235. According to #236, F-52 was reproduced by a test with a mocked API; F-53 is from reading the code and was not reproduced. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-53, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 2 | 3 |
+| 🔴 high | 13 | 3 | 3 |
 | 🟡 medium | 35 | 0 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
@@ -14,7 +14,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:149-155`; `src/features/wallet/components/withdraw-dialog.tsx:80-91` | open | none |
-| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
+| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/shared/components/auto-money-input/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
 | F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
 | F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
@@ -27,7 +27,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | open | #228 |
 | A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
-| C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
+| C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md); `.github/workflows/pr.yml` | in progress | #173 |
 | D1 | 🔴 high | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
 | A2 | 🟡 medium | security | 11 `window.open(url, '_blank')` calls have no `noopener` | [audit](../upgrade-audit/README.md) | open | none |
 | A3 | 🟡 medium | security | No security headers (CSP, frame protection) in `vercel.json` | [audit](../upgrade-audit/README.md) | open | none |
@@ -46,7 +46,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-22 | 🟡 medium | experience | Submit buttons stay enabled while sending | `src/features/company-manage/project/components/project-create-form.tsx:317-319`; `src/features/company-manage/project/components/project-form.tsx:325`; `src/features/users/components/users-forms.tsx:338` | open | none |
 | F-23 | 🟡 medium | quality | 10 s timeout for all requests, including uploads and money actions | `src/config/request.ts:23-26`; `src/components/file/FileUpload.tsx:25` | open | none |
 | F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
-| F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
+| F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/shared/hooks/useTableUrlState.ts:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
 | F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
 | F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:118,289` | open | #187 |
 | F-34 | 🟡 medium | experience | Report search box and filters do not work | `src/features/reports/components/ReportsTable.tsx:59-63,96-118` | open | #212 |

@@ -1,10 +1,10 @@
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 import ProjectPendingForm from '../components/project-pending-form'
 import { useGetProjectById } from '@/hooks/api/projects'
 import { PROJECT_STATUS } from '../data/schema'
-import { StatusAlert } from '@/components/admin/StatusAlert'
+import { StatusAlert } from '@/shared/components/StatusAlert'
 import ProjectDetailPage from '@/features/projects/project-detail'
 
 const route = getRouteApi('/_authenticated/lab-admin/projects/$projectId/')
