@@ -131,6 +131,14 @@ describe('project templates: list and filters', () => {
         expect(screen.getByText('Đang xem:').nextSibling).toHaveTextContent('Báo cáo Tuần')
     })
 
+    it('says so when the template has no description', async () => {
+        latest.REPORT_WEEKLY = fakeTemplate(1, { description: null })
+        await openPage()
+        await shows('Mẫu thử 1')
+
+        expect(screen.getByText('Không có mô tả')).toBeInTheDocument()
+    })
+
     it('loads another type with both requests', async () => {
         const { user } = await openPage()
         await shows('Mẫu thử 1')
