@@ -23,13 +23,9 @@ const PAGES = [
     ['lab admin', 'LAB_ADMIN', `/lab-admin/users/${OTHER_USER.id}`],
 ] as const
 
-let otherUserReads: number
-
 beforeEach(() => {
-    otherUserReads = 0
     server.use(
         http.get(`${API}/api/v1/users/${OTHER_USER.id}`, () => {
-            otherUserReads += 1
             return HttpResponse.json(apiResponse(OTHER_USER))
         }),
         // The layout reads notifications.
@@ -74,15 +70,7 @@ async function openOffline(role: string, path: string) {
 }
 
 describe.each(PAGES)('%s user detail page: offline with no data', (_name, role, path) => {
-    // Today's behaviour. Remove with the fix.
-    it('shows the crash page', async () => {
-        await openOffline(role, path)
-
-        expect(crashPage()).toBeInTheDocument()
-        expect(otherUserReads).toBe(0)
-    })
-
-    it.fails('APPROVED CHANGE (#237): does not crash, and shows the user once back online', async () => {
+    it('APPROVED CHANGE (#237): does not crash, and shows the user once back online', async () => {
         await openOffline(role, path)
 
         expect(crashPage()).not.toBeInTheDocument()
