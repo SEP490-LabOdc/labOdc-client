@@ -387,15 +387,15 @@ describe('wallet page: withdrawal with an expired access token', () => {
         },
     )
 
-    // APPROVED CHANGE (#174): one error only. Today there are two.
-    it.fails.each(rejected)('[F-01 #174] when the refresh answers $name, shows one error', async ({ refresh }) => {
+    // APPROVED CHANGE (#174): one error only.
+    it.each(rejected)('[F-01 #174] when the refresh answers $name, shows one error', async ({ refresh }) => {
         await withdrawWithExpiredToken(refresh, EXPIRED)
 
         expect(errorToasts()).toHaveLength(1)
     })
 
-    // APPROVED CHANGE (#174): one error only. Today there are two.
-    it.fails.each(temporary)('[F-01 #174] when the refresh fails with $name, shows one error', async ({ refresh }) => {
+    // APPROVED CHANGE (#174): one error only.
+    it.each(temporary)('[F-01 #174] when the refresh fails with $name, shows one error', async ({ refresh }) => {
         await withdrawWithExpiredToken(refresh, UNREACHABLE)
 
         expect(errorToasts()).toHaveLength(1)

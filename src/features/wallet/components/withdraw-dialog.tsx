@@ -15,7 +15,7 @@ import { toast } from 'sonner'
 import { formatVND } from '@/shared/lib/currency'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import type { BankListResponse } from '@/hooks/api/banks/types'
-import { isShownByGlobalHandler } from '@/hooks/api/reactQuery'
+import { isAlreadyShown } from '@/hooks/api/reactQuery'
 
 interface BankAccount {
     bankName: string
@@ -88,7 +88,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
             setAmount(0)
             onClose()
         } catch (error) {
-            if (!isShownByGlobalHandler(error)) {
+            if (!isAlreadyShown(error)) {
                 toast.error('Có lỗi xảy ra khi rút tiền')
             }
         } finally {
