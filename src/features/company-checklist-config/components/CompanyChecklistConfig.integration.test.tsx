@@ -405,6 +405,24 @@ describe('checklist config: edit', () => {
         ).toBeInTheDocument()
         expect(sent).toHaveLength(1)
     })
+    it.fails('APPROVED CHANGE (#230): disables Hủy while saving', async () => {
+        const { held, release } = hold()
+        mockChecklist(async () => {
+            await held
+            return null
+        })
+        const { user } = await openPage()
+        await user.click(button('Chỉnh sửa'))
+
+        await user.click(button('Lưu'))
+        await screen.findByRole('button', { name: 'Đang lưu...' })
+
+        try {
+            expect(button('Hủy')).toBeDisabled()
+        } finally {
+            release()
+        }
+    })
 })
 
 describe('checklist config: save failures', () => {
