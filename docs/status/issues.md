@@ -6,15 +6,15 @@ F items come from reading the code only, not from running the app, except F-40 t
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 2 | 3 |
+| 🔴 high | 13 | 3 | 3 |
 | 🟡 medium | 35 | 0 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
 ## Open
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
 | --- | --- | --- | --- | --- | --- | --- |
-| F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:149-155`; `src/features/wallet/components/withdraw-dialog.tsx:80-91` | open | none |
-| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
+| F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:140-148`; `src/features/wallet/components/withdraw-dialog.tsx:81-95` | in progress | #174 |
+| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:209-218`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
 | F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
 | F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
@@ -45,10 +45,10 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-21 | 🟡 medium | experience | The redirect parameter is ignored after sign-in; "remember me" does nothing | `src/features/auth/sign-in/components/user-auth-form.tsx:31,51-58`; `src/features/auth/sign-in/components/company-auth-form.tsx:51-58,121-141` | open | none |
 | F-22 | 🟡 medium | experience | Submit buttons stay enabled while sending | `src/features/company-manage/project/components/project-create-form.tsx:317-319`; `src/features/company-manage/project/components/project-form.tsx:325`; `src/features/users/components/users-forms.tsx:338` | open | none |
 | F-23 | 🟡 medium | quality | 10 s timeout for all requests, including uploads and money actions | `src/config/request.ts:23-26`; `src/components/file/FileUpload.tsx:25` | open | none |
-| F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
+| F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:159-173,322-325`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
 | F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
 | F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
-| F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:118,289` | open | #187 |
+| F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:121,292` | open | #187 |
 | F-34 | 🟡 medium | experience | Report search box and filters do not work | `src/features/reports/components/ReportsTable.tsx:59-63,96-118` | open | #212 |
 | F-35 | 🟡 medium | experience | A 500 when sending a report to the company shows nothing | `src/features/reports/components/ReportDetailModal.tsx:39-48`; `src/hooks/api/reactQuery.tsx:12-40` | open | #213 |
 | F-36 | 🟡 medium | business | Send and reject are offered whatever the report status; send has no confirmation. Backend guard unknown | `src/features/reports/components/ReportDetailModal.tsx:34-49,115-137` | needs owner | #214 |
@@ -68,7 +68,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-28 | 🟢 low | experience | Accessibility: clickable `div`s, unlabelled icon buttons and select | `src/components/file/FileUpload.tsx:191-195`; `src/components/admin/ImageUpload.tsx:113-114` | open | none |
 | F-29 | 🟢 low | quality | Effect-synced checklist can lose ticks; `.sort` mutates cached data; three near-duplicate project modules | `src/features/company-classic/components/companies-approving-form.tsx:81-83,270-271` | open | none |
 | F-30 | 🟢 low | quality | Fee config tolerates a 0.1% error; the project page crashes if milestones fail to load; the disbursement preview is fetched for all roles | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:45,62`; `src/features/projects/project-detail/index.tsx:113`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:95-101` | open | none |
-| F-32 | 🟢 low | experience | Quick percentage buttons can fill an amount below the minimum withdrawal | `src/features/wallet/components/withdraw-dialog.tsx:51,101-104,295` | open | #188 |
+| F-32 | 🟢 low | experience | Quick percentage buttons can fill an amount below the minimum withdrawal | `src/features/wallet/components/withdraw-dialog.tsx:52,104-107,298` | open | #188 |
 | F-37 | 🟢 low | quality | `/admin/reports` and `/admin/skills` show the error page | `src/routes/_authenticated/admin/reports/index.tsx:4-5`; `src/features/reports/components/ReportsPage.tsx:8`; `src/routes/_authenticated/admin/skills/index.tsx:4-5`; `src/features/skills/components/SkillsPage.tsx:12` | open | #215 |
 | F-39 | 🟢 low | experience | Error message and dialog defects on the skills and reports screens | `src/features/skills/components/SkillsConfirmDialog.tsx:25-34,61-67`; `src/features/reports/components/DataTableRowActions.tsx:36-38`; `src/features/reports/components/RejectReportModal.tsx:40-42,123` | open | #217 |
 | F-53 | 🟢 low | quality | On the user detail pages, a user query paused offline with no data passes no user to the profile view, which then crashes. Not reproduced | `src/features/admin/users/detail/index.tsx:27-51,68`; `src/features/labAdmin/users/detail/index.tsx:27-51,68`; `src/features/users/components/user-profile-view.tsx:53-54` | open | #237 |

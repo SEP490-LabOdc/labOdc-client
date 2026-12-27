@@ -98,19 +98,19 @@ describe('wallet page: withdrawal', () => {
     })
 
     // APPROVED CHANGE (#174): success is to be announced once.
-    it('T-10 [F-01 #174] currently: the success message shows twice and the dialog closes', async () => {
+    it('T-10 [F-01 #174] after success, closes the dialog and shows no error', async () => {
         mockWallet()
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
 
         await withdrawQuarter(user)
 
-        await waitFor(() => expect(screen.getAllByText(SUCCESS)).toHaveLength(2))
+        expect(await screen.findByText(SUCCESS)).toBeInTheDocument()
         expect(dialog()).not.toBeInTheDocument()
         expect(screen.queryByText(FAILURE)).not.toBeInTheDocument()
     })
 
-    // APPROVED CHANGE (#174): drop `.fails` with the fix.
-    it.fails('[F-01 #174] shows the success message once', async () => {
+    // APPROVED CHANGE (#174)
+    it('[F-01 #174] shows the success message once', async () => {
         mockWallet()
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
 
@@ -137,30 +137,26 @@ describe('wallet page: withdrawal', () => {
     // APPROVED CHANGE (#174): a failure is to show one error and no success,
     // and keep the dialog open with its input.
     it.each(failures)(
-        'T-12 [F-01 #174] currently: on $name both error and success messages show and the dialog closes',
+        'T-12 [F-01 #174] on $name, shows the error once, keeps the dialog open and does not reload',
         async ({ reply, serverMessages }) => {
-            const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+            vi.spyOn(console, 'error').mockImplementation(() => {})
             mockWallet(reply)
             const { user } = renderPage(MyWalletPage, '/talent/wallet')
 
             await withdrawQuarter(user)
 
-            expect(await screen.findByText(FAILURE)).toBeInTheDocument()
-            expect(await screen.findByText(SUCCESS)).toBeInTheDocument()
-            expect(screen.getAllByText(SUCCESS)).toHaveLength(1)
-            for (const message of serverMessages) {
-                expect(screen.getByText(message)).toBeInTheDocument()
-            }
+            expect(await screen.findByText(serverMessages[0] ?? FAILURE)).toBeInTheDocument()
+            expect(errorToasts()).toHaveLength(1)
+            expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
             expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
-            expect(dialog()).not.toBeInTheDocument()
+            expect(dialog()).toBeInTheDocument()
             expect(sent).toHaveLength(1)
             expect(walletReads).toBe(1)
-            log.mockRestore()
         },
     )
 
-    // APPROVED CHANGE (#174): drop `.fails` with the fix.
-    it.fails.each(failures)('[F-01 #174] on $name, shows no success message', async ({ reply }) => {
+    // APPROVED CHANGE (#174)
+    it.each(failures)('[F-01 #174] on $name, shows no success message', async ({ reply }) => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
         mockWallet(reply)
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
@@ -171,8 +167,8 @@ describe('wallet page: withdrawal', () => {
         expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
     })
 
-    // APPROVED CHANGE (#174): drop `.fails` with the fix.
-    it.fails.each(failures)(
+    // APPROVED CHANGE (#174)
+    it.each(failures)(
         '[F-01 #174] on $name, keeps the dialog open with the amount and account',
         async ({ reply }) => {
             vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -205,9 +201,8 @@ describe('wallet page: withdrawal', () => {
         },
     )
 
-    // APPROVED CHANGE (#174): drop `.fails` with the fix. Today the server message
-    // and the page message both show.
-    it.fails('[F-01 #174] on status 400, shows one error', async () => {
+    // APPROVED CHANGE (#174): only the server message shows.
+    it('[F-01 #174] on status 400, shows one error', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
         mockWallet(failures[1].reply)
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
@@ -272,7 +267,7 @@ describe('wallet page: withdrawal', () => {
 
         release()
         // APPROVED CHANGE (#174): success is to be announced once.
-        await waitFor(() => expect(screen.getAllByText(SUCCESS)).toHaveLength(2))
+        await waitFor(() => expect(screen.getAllByText(SUCCESS)).toHaveLength(1))
         expect(sent).toHaveLength(1)
     })
 

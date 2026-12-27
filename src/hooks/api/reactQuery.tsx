@@ -3,6 +3,14 @@ import { MutationCache, QueryClient } from '@tanstack/react-query'
 import { ApiErrorTypes, type TApiErrors } from './types.ts'
 import { toast } from 'sonner'
 
+/** True when onRequestError shows its own toast, so the screen must not add a second one. */
+export const isShownByGlobalHandler = (error: unknown): boolean => {
+  if (!axios.isAxiosError<{ error?: string } | undefined>(error)) return false
+  const statusCode = error.response?.status
+  return statusCode === 400 || statusCode === 503
+    || error.response?.data?.error === ApiErrorTypes.ValidationError
+}
+
 export const onRequestError = (error: unknown) => {
   if (axios.isAxiosError(error)) {
     const statusCode = error.response?.status
