@@ -397,6 +397,76 @@ describe('system config: fee distribution', () => {
         },
     )
 
+    type Field = Parameters<typeof rate>[0]
+    const INCOMPLETE: [string, object, Field[]][] = [
+        ['only a system fee of 1', { systemFeeRate: 1 }, ['Mentor Share', 'Talent Share']],
+        ['two rates totalling 1', { systemFeeRate: 0.1, mentorShareRate: 0.9 }, ['Talent Share']],
+    ]
+
+    it.fails.each(INCOMPLETE)(
+        'APPROVED CHANGE (#228): a stored config with %s leaves the missing fields empty',
+        async (_case, properties, missing) => {
+            stored = [feeConfig(properties)]
+            mockConfigs()
+            const { user } = await openPage()
+
+            await openFee(user)
+
+            expect(missing.map((field) => rate(field).value)).toEqual(missing.map(() => ''))
+        },
+    )
+
+    it.fails.each(INCOMPLETE)(
+        'APPROVED CHANGE (#228): a stored config with %s cannot be saved, and nothing is sent',
+        async (_case, properties) => {
+            stored = [feeConfig(properties)]
+            mockConfigs()
+            const { user } = await openPage()
+            await openFee(user)
+
+            expect(save()).toBeDisabled()
+            await user.click(save())
+            expect(sent).toEqual([])
+        },
+    )
+
+    it.each(INCOMPLETE)(
+        'a stored config with %s saves exactly the three typed rates, an explicit 0 included',
+        async (_case, properties) => {
+            stored = [feeConfig(properties)]
+            mockConfigs()
+            const { user } = await openPage()
+            await openFee(user)
+
+            setRate('System Fee', '0.3')
+            setRate('Mentor Share', '0')
+            setRate('Talent Share', '0.7')
+            await user.click(save())
+
+            await waitFor(() =>
+                expect(sent).toEqual([
+                    feeUpdate({ systemFeeRate: 0.3, mentorShareRate: 0, talentShareRate: 0.7 }),
+                ]),
+            )
+        },
+    )
+
+    it.fails('APPROVED CHANGE (#228): shows rates stored as numeric strings, never 0', async () => {
+        stored = [
+            feeConfig({ systemFeeRate: '0.1', mentorShareRate: '0.2', talentShareRate: '0.7' }),
+        ]
+        mockConfigs()
+        const { user } = await openPage()
+
+        await openFee(user)
+
+        expect([
+            rate('System Fee').value,
+            rate('Mentor Share').value,
+            rate('Talent Share').value,
+        ]).toEqual(['0.1', '0.2', '0.7'])
+    })
+
     it('blocks the button and the fields while saving', async () => {
         const { held, release } = hold()
         mockConfigs(async () => {
