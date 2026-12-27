@@ -74,6 +74,9 @@ export function ReportsTable({ data, search, navigate }: DataTableProps) {
             columnVisibility,
         },
         enableRowSelection: true,
+        // Reloading the list after a review must not send the reader back to page 1;
+        // ensurePageInRange below still handles a page that no longer exists.
+        autoResetPageIndex: false,
         onPaginationChange,
         onColumnFiltersChange,
         onRowSelectionChange: setRowSelection,

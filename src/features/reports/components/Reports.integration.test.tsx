@@ -411,7 +411,7 @@ describe('reports screen: paging', () => {
         })
 
     // APPROVED CHANGE (#211)
-    it.fails('stays on page 2 after publishing a report there', async () => {
+    it('stays on page 2 after publishing a report there', async () => {
         const { user, router } = await openSecondPage()
 
         await openDetail(user, 2)
@@ -424,7 +424,7 @@ describe('reports screen: paging', () => {
     })
 
     // APPROVED CHANGE (#211)
-    it.fails('stays on page 2 after rejecting a report there', async () => {
+    it('stays on page 2 after rejecting a report there', async () => {
         const { user, router } = await openSecondPage()
 
         await openReject(user, 2)
