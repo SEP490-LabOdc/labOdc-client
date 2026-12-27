@@ -65,8 +65,7 @@ async function renderWithReads<T>(useSubject: () => T) {
 }
 
 describe('milestone mutations: reloading', () => {
-    // APPROVED CHANGE (#176): both keys are passed as one nested key, which matches nothing.
-    it.fails('after an extension request, reads the milestone and the requests again', async () => {
+    it('after an extension request, reads the milestone and the requests again', async () => {
         const result = await renderWithReads(useCreateExtensionRequest)
 
         await act(() =>
@@ -81,8 +80,7 @@ describe('milestone mutations: reloading', () => {
         await waitFor(() => expect([detailReads, requestReads]).toEqual([2, 2]))
     })
 
-    // APPROVED CHANGE (#176)
-    it.fails('after an extension decision, reads the milestone and the requests again', async () => {
+    it('after an extension decision, reads the milestone and the requests again', async () => {
         const result = await renderWithReads(useUpdateExtensionRequest)
 
         await act(() =>
@@ -97,8 +95,7 @@ describe('milestone mutations: reloading', () => {
         await waitFor(() => expect([detailReads, requestReads]).toEqual([2, 2]))
     })
 
-    // APPROVED CHANGE (#176)
-    it.fails('after adding a mentor, reads the milestone again', async () => {
+    it('after adding a mentor, reads the milestone again', async () => {
         const result = await renderWithReads(useAddMentorIntoMilestone)
 
         await act(() =>

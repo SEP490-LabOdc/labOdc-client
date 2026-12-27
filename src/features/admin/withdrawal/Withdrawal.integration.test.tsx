@@ -95,8 +95,7 @@ describe.each([
         ])
     })
 
-    // APPROVED CHANGE (#176): today the list is not read again.
-    it.fails('reads the list again and stops offering the decision', async () => {
+    it('reads the list again and stops offering the decision', async () => {
         mockWithdrawals()
         const { user } = openPage()
 

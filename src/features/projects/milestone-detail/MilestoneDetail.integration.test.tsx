@@ -206,8 +206,7 @@ describe('milestone page: release', () => {
         ])
     })
 
-    // APPROVED CHANGE (#176): today the milestone is not read again after a release.
-    it.fails('reads the milestone again and stops offering the release', async () => {
+    it('reads the milestone again and stops offering the release', async () => {
         mockMilestone('COMPANY')
         const { user } = openPage('COMPANY')
 
@@ -287,9 +286,7 @@ describe('milestone page: extension request (mentor)', () => {
         ])
     })
 
-    // APPROVED CHANGE (#176): the open request list is not read again. It is cached under
-    // milestoneKeys.extensionRequests, which no invalidation names.
-    it.fails('reads the open request list again and shows the new request', async () => {
+    it('reads the open request list again and shows the new request', async () => {
         mockMilestone('MENTOR')
         const { user } = openPage('MENTOR')
         await user.click(await screen.findByRole('tab', { name: 'Yêu cầu gia hạn' }))
@@ -350,8 +347,7 @@ describe('milestone page: extension approval (company)', () => {
         ])
     })
 
-    // APPROVED CHANGE (#176): the nested query key means the end date stays as it was.
-    it.fails('reads the milestone again and shows the new end date', async () => {
+    it('reads the milestone again and shows the new end date', async () => {
         mockMilestone('COMPANY')
         const { user } = openPage('COMPANY')
 

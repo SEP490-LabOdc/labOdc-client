@@ -48,14 +48,18 @@ export function useCreateExtensionRequest() {
             const { data } = await apiRequest.post(`/api/v1/project-milestones/${payload.milestoneId}/extension-requests`, payload)
             return data
         },
-        onSuccess: (_, variables) => {
-            queryClient.invalidateQueries({
-                queryKey: [
-                    milestoneKeys.detail(variables.milestoneId),
-                    milestoneKeys.milestoneExtensionRequests(variables.milestoneId)
-                ]
-            })
-        }
+        onSuccess: (_, variables) =>
+            Promise.all([
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.detail(variables.milestoneId)
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.milestoneExtensionRequests(variables.milestoneId)
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.extensionRequestsByMilestone(variables.milestoneId)
+                }),
+            ])
     })
 }
 
@@ -74,15 +78,18 @@ export function useUpdateExtensionRequest() {
             })
             return data
         },
-        onSuccess: (_, variables) => {
-            // Invalidate all extension request queries for this milestone
-            queryClient.invalidateQueries({
-                queryKey: [
-                    milestoneKeys.milestoneExtensionRequests(variables.milestoneId),
-                    milestoneKeys.detail(variables.milestoneId)
-                ]
-            })
-        }
+        onSuccess: (_, variables) =>
+            Promise.all([
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.detail(variables.milestoneId)
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.milestoneExtensionRequests(variables.milestoneId)
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: milestoneKeys.extensionRequestsByMilestone(variables.milestoneId)
+                }),
+            ])
     })
 }
 
@@ -99,13 +106,9 @@ export function useAddMentorIntoMilestone() {
             })
             return data
         },
-        onSuccess: (_, variables) => {
-            // Invalidate all extension request queries for this milestone
+        onSuccess: (_, variables) =>
             queryClient.invalidateQueries({
-                queryKey: [
-                    milestoneKeys.detail(variables.milestoneId)
-                ]
+                queryKey: milestoneKeys.detail(variables.milestoneId)
             })
-        }
     })
 }

@@ -6,8 +6,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 2 | 3 |
-| 🟡 medium | 35 | 0 | 2 |
+| 🔴 high | 12 | 4 | 3 |
+| 🟡 medium | 34 | 1 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
 ## Open
@@ -15,8 +15,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 | --- | --- | --- | --- | --- | --- | --- |
 | F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:149-155`; `src/features/wallet/components/withdraw-dialog.tsx:80-91` | open | none |
 | F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
-| F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
-| F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
+| F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:39-65`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | in progress | #176 |
+| F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:18-53` | in progress | #176 |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
 | F-06 | 🔴 high | business | Mentor/talent see "Đã nhận tiền" when money is only in escrow (PAID) and "waiting for deposit" after DISTRIBUTED; the financials tab gets a hard-coded status | `src/features/projects/milestone-detail/components/mentor-talent-status-view.tsx:19-39`; `src/features/projects/milestone-detail/index.tsx:79` | open | none |
 | F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:37-38,129-139` | in progress | #179 |
@@ -35,7 +35,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-11 | 🟡 medium | experience | Several failures show nothing (`console.error` only); the global handler covers only 400, 503 and ValidationError | `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:147-149`; `src/features/admin/withdrawal/components/withdrawal-approve-dialog.tsx:33-35`; `src/features/wallet/components/bank-account-dialog.tsx:59-60`; `src/features/projects/project-detail/components/create-milestone-modal.tsx:129-131`; `src/hooks/api/reactQuery.tsx:6-42` | open | none |
 | F-12 | 🟡 medium | business | "Close project" calls `/complete`, with no confirmation or success/error message (Q-04) | `src/hooks/api/projects/mutation.ts:303-323`; `src/features/projects/project-detail/components/project-header.tsx:36-38,120-131` | open | none |
 | F-13 | 🟡 medium | quality | Extension tab crashes without `companyId` or on an API error | `src/features/projects/milestone-detail/components/extension-request/extension-tab.tsx:83,115`; `src/hooks/api/milestones/queries.ts:106` | open | none |
-| F-14 | 🟡 medium | quality | Nested query keys, so invalidation matches nothing | `src/hooks/api/milestones/mutations.ts:52-57,79-84,104-108`; `src/hooks/api/disbursement/mutations.ts:50-67` unverified (no query key or invalidation in these lines) | open | none |
+| F-14 | 🟡 medium | quality | Nested query keys, so invalidation matches nothing | `src/hooks/api/milestones/mutations.ts:51-62,81-92,109-112`; `src/hooks/api/disbursement/mutations.ts:67-99` | in progress | #176 |
 | F-15 | 🟡 medium | quality | Two hooks share a query key with different data shapes | `src/hooks/api/milestones/queries.ts:20-42` | open | none |
 | F-16 | 🟡 medium | business | `toISOString()` shifts dates by one day in Vietnam time | `src/features/settings/components/profile-form.tsx:93-95`; `src/features/projects/milestone-detail/update/components/update-milestone-form.tsx:83-84,127-128` | open | none |
 | F-17 | 🟡 medium | quality | A bad or expired company update link crashes the page | `src/features/companies/pages/public/CompanyRegisterUpdatePage/index.tsx:49-56,76` | open | none |

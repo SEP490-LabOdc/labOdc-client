@@ -101,8 +101,7 @@ describe('team fund page: distribution', () => {
         ])
     })
 
-    // APPROVED CHANGE (#176): today nothing is read again, so the milestone stays listed.
-    it.fails('reads the paid milestones again and stops offering the distributed one', async () => {
+    it('reads the paid milestones again and stops offering the distributed one', async () => {
         mockFund()
         const { user } = openPage()
 
