@@ -22,6 +22,8 @@ interface CreateConfigDialogProps {
     onSuccess?: () => void
 }
 
+const FEE_RATE_KEYS = ['systemFeeRate', 'mentorShareRate', 'talentShareRate']
+
 interface PropertyPair {
     id: string
     key: string
@@ -131,6 +133,15 @@ export function CreateConfigDialog({
 
         if (duplicateKeys.length > 0) {
             toast.error(`Các key sau bị trùng: ${duplicateKeys.join(', ')}`)
+            return
+        }
+
+        // The fee distribution editor needs all three rates to be numbers.
+        if (
+            formData.name.trim() === 'fee-distribution' &&
+            !FEE_RATE_KEYS.every((key) => Number.isFinite(propertiesObj[key]))
+        ) {
+            toast.error(`Cấu hình fee-distribution cần giá trị số cho: ${FEE_RATE_KEYS.join(', ')}`)
             return
         }
 

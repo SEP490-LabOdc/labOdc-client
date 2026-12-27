@@ -12,25 +12,49 @@ interface FeeDistributionConfigEditorProps {
     config: FeeDistributionConfig
 }
 
+type RateField = keyof FeeDistributionProperties
+type RateForm = Record<RateField, number | ''>
+
+// A missing or non-numeric stored rate stays empty: a 0 would look like a chosen rate.
+function toRate(value: unknown): number | '' {
+    if (typeof value !== 'number' && typeof value !== 'string') return ''
+    if (typeof value === 'string' && value.trim() === '') return ''
+    const rate = Number(value)
+    return Number.isFinite(rate) ? rate : ''
+}
+
+function readRates(properties: Record<RateField, unknown>): RateForm {
+    return {
+        systemFeeRate: toRate(properties.systemFeeRate),
+        mentorShareRate: toRate(properties.mentorShareRate),
+        talentShareRate: toRate(properties.talentShareRate),
+    }
+}
+
+/** Returns null until all three rates are entered. */
+function toProperties(form: RateForm): FeeDistributionProperties | null {
+    const { systemFeeRate, mentorShareRate, talentShareRate } = form
+    if (systemFeeRate === '' || mentorShareRate === '' || talentShareRate === '') return null
+    return { systemFeeRate, mentorShareRate, talentShareRate }
+}
+
+function formatShare(rate: number | '') {
+    return rate === '' ? 'Chưa nhập tỷ lệ' : `${(rate * 100).toFixed(1)}% của tổng số tiền`
+}
+
 export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEditorProps) {
     const updateMutation = useUpdateSystemConfig<FeeDistributionProperties>()
 
-    const [formData, setFormData] = useState<FeeDistributionProperties>({
-        systemFeeRate: config.properties.systemFeeRate,
-        mentorShareRate: config.properties.mentorShareRate,
-        talentShareRate: config.properties.talentShareRate,
-    })
+    const [formData, setFormData] = useState<RateForm>(() =>
+        readRates(config.properties)
+    )
 
     // Update form data when config changes
     useEffect(() => {
-        setFormData({
-            systemFeeRate: config.properties.systemFeeRate,
-            mentorShareRate: config.properties.mentorShareRate,
-            talentShareRate: config.properties.talentShareRate,
-        })
+        setFormData(readRates(config.properties))
     }, [config])
 
-    const handleChange = (field: keyof FeeDistributionProperties, value: number) => {
+    const handleChange = (field: RateField, value: number) => {
         setFormData((prev) => ({
             ...prev,
             [field]: value,
@@ -40,8 +64,15 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
 
+        const properties = toProperties(formData)
+        if (!properties) {
+            toast.error('Vui lòng nhập đủ ba tỷ lệ')
+            return
+        }
+
         // Validate: tổng các rate phải bằng 1
-        const total = formData.systemFeeRate + formData.mentorShareRate + formData.talentShareRate
+        const total =
+            properties.systemFeeRate + properties.mentorShareRate + properties.talentShareRate
         if (Math.abs(total - 1) > 0.001) {
             toast.error('Tổng tỷ lệ phải bằng 1 (100%)')
             return
@@ -50,7 +81,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
         try {
             await updateMutation.mutateAsync({
                 id: config.id,
-                properties: formData,
+                properties,
             })
             toast.success('Cập nhật cấu hình phân chia phí thành công!')
         } catch (error: any) {
@@ -58,8 +89,12 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
         }
     }
 
-    const totalRate = formData.systemFeeRate + formData.mentorShareRate + formData.talentShareRate
-    const isValid = Math.abs(totalRate - 1) < 0.001
+    const isComplete = toProperties(formData) !== null
+    const totalRate =
+        Number(formData.systemFeeRate) +
+        Number(formData.mentorShareRate) +
+        Number(formData.talentShareRate)
+    const isValid = isComplete && Math.abs(totalRate - 1) < 0.001
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -81,7 +116,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     disabled={updateMutation.isPending}
                 />
                 <p className="text-sm text-muted-foreground">
-                    {((formData.systemFeeRate * 100).toFixed(1))}% của tổng số tiền
+                    {formatShare(formData.systemFeeRate)}
                 </p>
             </div>
 
@@ -103,7 +138,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     disabled={updateMutation.isPending}
                 />
                 <p className="text-sm text-muted-foreground">
-                    {((formData.mentorShareRate * 100).toFixed(1))}% của tổng số tiền
+                    {formatShare(formData.mentorShareRate)}
                 </p>
             </div>
 
@@ -125,7 +160,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     disabled={updateMutation.isPending}
                 />
                 <p className="text-sm text-muted-foreground">
-                    {((formData.talentShareRate * 100).toFixed(1))}% của tổng số tiền
+                    {formatShare(formData.talentShareRate)}
                 </p>
             </div>
 
@@ -151,7 +186,9 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     <div className="flex items-center gap-2 text-sm text-red-600">
                         <AlertCircle className="h-4 w-4" />
                         <span>
-                            Tỷ lệ không hợp lệ. Tổng phải bằng 100% (hiện tại:{(totalRate * 100).toFixed(2)}%)
+                            {isComplete
+                                ? `Tỷ lệ không hợp lệ. Tổng phải bằng 100% (hiện tại:${(totalRate * 100).toFixed(2)}%)`
+                                : 'Vui lòng nhập đủ ba tỷ lệ.'}
                         </span>
                     </div>
                 )}
