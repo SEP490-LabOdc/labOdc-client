@@ -158,6 +158,13 @@ const creation = (name: string, description: string) => ({
     authorization: `Bearer ${fakeAccessToken}`,
 })
 
+const deletion = (n: number) => ({
+    method: 'DELETE',
+    path: `/api/v1/system-templates/template-${n}`,
+    body: '',
+    authorization: `Bearer ${fakeAccessToken}`,
+})
+
 describe('templates management: list', () => {
     it('searches page 1 of 100 without filters and shows the templates in API order', async () => {
         stored = [
@@ -290,6 +297,7 @@ describe('templates management: delete', () => {
 
         await screen.findByText('Xóa template thành công')
         await waitFor(() => expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 2']))
+        expect(sent).toEqual([deletion(1)])
     })
 
     it('on status 500, shows the failure message and keeps the row', async () => {
