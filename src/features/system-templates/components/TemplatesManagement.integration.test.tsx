@@ -301,6 +301,17 @@ describe('templates management: delete', () => {
         expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2'])
     })
 
+    it.fails('APPROVED CHANGE (#222): the deleted row disappears without a reload', async () => {
+        mockTemplates()
+        confirmWith(true)
+        const { user } = await openList()
+
+        await user.click(rowButton(1, 'delete'))
+
+        await screen.findByText('Xóa template thành công')
+        await waitFor(() => expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 2']))
+    })
+
     it('on status 500, shows the failure message and keeps the row', async () => {
         mockTemplates(serverError(500))
         confirmWith(true)
@@ -382,6 +393,19 @@ describe('templates management: create', () => {
         expect(nameInput()).toHaveValue('')
         expect(descriptionInput()).toHaveValue('')
         expect(form().queryByText(/^File Name:/)).not.toBeInTheDocument()
+    })
+
+    it.fails('APPROVED CHANGE (#222): the created template appears without a reload', async () => {
+        mockTemplates()
+        const { user } = await openList()
+
+        await fillForm(user)
+        await user.click(submit())
+
+        await screen.findByText('Tạo template thành công')
+        await waitFor(() =>
+            expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 1', 'Mẫu thử 2', 'Mẫu thử 3']),
+        )
     })
 
     it('currently: accepts a name of spaces only, and a category that does not fit the type', async () => {
