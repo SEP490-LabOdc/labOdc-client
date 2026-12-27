@@ -6,7 +6,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 2 | 3 |
+| 🔴 high | 13 | 3 | 3 |
 | 🟡 medium | 35 | 0 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
@@ -18,7 +18,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
 | F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
-| F-06 | 🔴 high | business | Mentor/talent see "Đã nhận tiền" when money is only in escrow (PAID) and "waiting for deposit" after DISTRIBUTED; the financials tab gets a hard-coded status | `src/features/projects/milestone-detail/components/mentor-talent-status-view.tsx:19-39`; `src/features/projects/milestone-detail/index.tsx:79` | open | none |
+| F-06 | 🔴 high | business | Mentor/talent see "Đã nhận tiền" when money is only in escrow (PAID) and "waiting for deposit" after DISTRIBUTED; the financials tab gets a hard-coded status | `src/features/projects/milestone-detail/components/mentor-talent-status-view.tsx:19-39`; `src/features/projects/milestone-detail/index.tsx:79` | in progress | #178 |
 | F-07 | 🔴 high | security | Any token refresh failure (timeout, network, 5xx) logs the user out and clears storage | `src/config/request.ts:37-38,129-139` | in progress | #179 |
 | F-08 | 🔴 high | business | Root route fetches the user without error handling, so one failure breaks every page for signed-in users | `src/routes/__root.tsx:25-45`; `src/context/UserContext/UserContext.tsx:11-22`; `src/features/settings/components/profile-form.tsx:118-128` | in progress | #179 |
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | open | none |
