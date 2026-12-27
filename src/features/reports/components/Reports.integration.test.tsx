@@ -312,6 +312,89 @@ describe('reports screen: list', () => {
     )
 })
 
+/**
+ * Answers one page of the stored reports, as `page` (from 1) and `size` ask. The wrapper is
+ * assumed from the other paged screens; it is not confirmed for this endpoint.
+ */
+function mockPagedReports(total: number) {
+    stored = Array.from({ length: total }, (_, i) => report(i + 1))
+    mockReports()
+    server.use(
+        http.get(LIST_URL, ({ request }) => {
+            const url = new URL(request.url)
+            listReads.push(url.search)
+            const page = Number(url.searchParams.get('page') ?? 1)
+            const size = Number(url.searchParams.get('size') ?? 10)
+            const totalPages = Math.ceil(stored.length / size)
+            return HttpResponse.json(
+                apiResponse({
+                    data: stored.slice((page - 1) * size, page * size),
+                    totalElements: stored.length,
+                    totalPages,
+                    currentPage: page,
+                    hasNext: page < totalPages,
+                    hasPrevious: page > 1,
+                }),
+            )
+        }),
+    )
+}
+
+const names = (from: number, to: number) =>
+    Array.from({ length: to - from + 1 }, (_, i) => `Dự án thử ${from + i}`)
+
+const shownNames = () => rows().map((row) => row[0])
+
+const nextPage = () => screen.getByRole('button', { name: 'Go to next page' })
+
+/** Waits for rows: a new page may show the loading line, or keep the old rows, first. */
+const expectNames = (expected: string[]) => waitFor(() => expect(shownNames()).toEqual(expected))
+
+describe('reports screen: paging', () => {
+    it.fails('APPROVED CHANGE (#211): next page leads through every report, once each', async () => {
+        mockPagedReports(25)
+        const { user } = await openReports()
+
+        await expectNames(names(1, 10))
+        await user.click(nextPage())
+        await expectNames(names(11, 20))
+        await user.click(nextPage())
+        await expectNames(names(21, 25))
+        expect(nextPage()).toBeDisabled()
+    })
+
+    it.fails('APPROVED CHANGE (#211): ?page=3 opens the third page and keeps it', async () => {
+        mockPagedReports(25)
+        const { router } = await openReports('/lab-admin/reports?page=3')
+
+        await expectNames(names(21, 25))
+        expect(router.state.location.search).toEqual({ page: 3 })
+    })
+
+    it.fails('APPROVED CHANGE (#211): with 20 rows a page the rest is on page 2', async () => {
+        mockPagedReports(25)
+        const { user } = await openReports('/lab-admin/reports?pageSize=20')
+
+        await expectNames(names(1, 20))
+        await user.click(nextPage())
+
+        await expectNames(names(21, 25))
+    })
+
+    it.fails('APPROVED CHANGE (#211): a report past the tenth can be published', async () => {
+        mockPagedReports(12)
+        const { user } = await openReports()
+
+        await user.click(nextPage())
+        await expectNames(names(11, 12))
+        await openDetail(user, 2)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(sent).toEqual([publication(12)])
+    })
+})
+
 describe('reports screen: routes and roles', () => {
     it('opens for a system admin on the lab-admin path', async () => {
         mockReports()
