@@ -14,7 +14,7 @@ import {
 type DataTableBulkActionsProps<TData> = {
     table: Table<TData>
     entityName: string
-    children: React.ReactNode
+    children?: React.ReactNode
 }
 
 /**
@@ -195,13 +195,16 @@ export function DataTableBulkActions<TData>({
                         được chọn {/* selected */}
                     </div>
 
-                    <Separator
-                        className='h-5'
-                        orientation='vertical'
-                        aria-hidden='true'
-                    />
-
-                    {children}
+                    {children ? (
+                        <>
+                            <Separator
+                                className='h-5'
+                                orientation='vertical'
+                                aria-hidden='true'
+                            />
+                            {children}
+                        </>
+                    ) : null}
                 </div>
             </div>
         </>

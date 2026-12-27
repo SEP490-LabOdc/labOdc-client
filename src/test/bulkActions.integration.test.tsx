@@ -115,7 +115,7 @@ describe.each(TABLES)('bulk actions on $path', (table) => {
         expect(checkboxes()[2]).toBeChecked()
     })
 
-    it.fails.for(['Kích hoạt', 'Khóa', 'Xóa'])(
+    it.for(['Kích hoạt', 'Khóa', 'Xóa'])(
         'APPROVED CHANGE (#180): does not offer "%s" for the selected rows',
         async (verb) => {
             const { checkboxes } = await openWithOneRowSelected(table)
