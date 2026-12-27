@@ -15,11 +15,11 @@ import {
 } from '@/shared/components/ui/form'
 
 import { Input } from '@/shared/components/ui/input'
-import { SelectDropdown } from '@/components/select-dropdown'
+import { SelectDropdown } from '@/shared/components/SelectDropdown'
 import { useGetUserById, useUpdateProfile } from '@/hooks/api/users'
 import { toast } from 'sonner'
 import type { UpdateProfilePayload } from '@/hooks/api/users/queries'
-import { DatePicker } from '@/components/date-picker'
+import { DatePicker } from '@/shared/components/DatePicker'
 import { ImageUpload } from '@/components/admin/ImageUpload'
 
 // ============================

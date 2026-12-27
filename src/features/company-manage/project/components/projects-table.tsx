@@ -12,7 +12,7 @@ import {
     useReactTable,
 } from '@tanstack/react-table'
 import { cn } from '@/shared/lib/utils'
-import { type NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
+import { type NavigateFn, useTableUrlState } from '@/shared/hooks/useTableUrlState'
 import {
     Table,
     TableBody,
@@ -21,7 +21,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/shared/components/ui/table'
-import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
+import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
 import { PROJECT_STATUS_OPTIONS, type Project } from '../data/schema' // ✅ đổi sang project
 import { projectsColumns as columns } from './projects-columns' // ✅ cần bạn tạo file này tương tự companies-columns
 import { DataTableBulkActions } from './data-table-bulk-action' // ✅ giữ nguyên nếu có hỗ trợ bulk actions

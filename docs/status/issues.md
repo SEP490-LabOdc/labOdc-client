@@ -14,7 +14,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | ID | Level | Area | Problem | Evidence (file:line) | Status | Issue / PR |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-01 | 🔴 high | business | Wallet page catches the withdraw error and does not rethrow, so the dialog still reports success, clears and closes; the success toast shows twice | `src/features/wallet/index.tsx:149-155`; `src/features/wallet/components/withdraw-dialog.tsx:80-91` | open | none |
-| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/components/v2/AutoMoneyInput/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
+| F-02 | 🔴 high | business | Money input clamps to min/max on every keystroke, so typing produces wrong amounts | `src/shared/components/auto-money-input/AutoMoneyInput.tsx:118-124`; `src/features/wallet/components/withdraw-dialog.tsx:206-215`; `src/features/wallet/components/deposit-dialog.tsx:96-103` | open | none |
 | F-03 | 🔴 high | business | Nothing reloads after disbursement and the release button re-enables. Backend guard unknown (Q-01) | `src/hooks/api/disbursement/mutations.ts:34-48`; `src/features/projects/milestone-detail/components/milestone-sidebar.tsx:123,181-188` | open | none |
 | F-04 | 🔴 high | business | Withdrawal approve/reject do not invalidate the list; the row stays PENDING | `src/hooks/api/withdrawal/mutations.ts:13-35` | open | none |
 | F-05 | 🔴 high | business | Admin withdrawal list defaults to today's PENDING requests only and cannot page past 10 (Q-05) | `src/features/admin/withdrawal/index.tsx:24-28,38-48`; `src/features/admin/withdrawal/components/withdrawal-table.tsx:59-65,83` | needs owner | none |
@@ -25,9 +25,9 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/reports/components/ReportsPage.tsx:14-17` | open | #211 |
 | F-45 | 🔴 high | business | Saving the fee distribution sends only the three rates as the whole `properties` object, so any other property is left out of the request (Q-13) | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:18-22,51-54`; `src/features/system-config/api/mutations.ts:40-43` | needs owner | #227 |
 | F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | open | #228 |
-| A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range. #181 covers only `xlsx` and `@faker-js/faker`; `next-themes` and the update remain | [audit](../upgrade-audit/README.md) | in progress | #181 |
+| A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
-| C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
+| C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md); `.github/workflows/pr.yml` | in progress | #173 |
 | D1 | 🔴 high | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
 | A2 | 🟡 medium | security | 11 `window.open(url, '_blank')` calls have no `noopener` | [audit](../upgrade-audit/README.md) | open | none |
 | A3 | 🟡 medium | security | No security headers (CSP, frame protection) in `vercel.json` | [audit](../upgrade-audit/README.md) | open | none |
@@ -46,7 +46,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-22 | 🟡 medium | experience | Submit buttons stay enabled while sending | `src/features/company-manage/project/components/project-create-form.tsx:317-319`; `src/features/company-manage/project/components/project-form.tsx:325`; `src/features/users/components/users-forms.tsx:338` | open | none |
 | F-23 | 🟡 medium | quality | 10 s timeout for all requests, including uploads and money actions | `src/config/request.ts:23-26`; `src/components/file/FileUpload.tsx:25` | open | none |
 | F-24 | 🟡 medium | business | "Update bank account" calls create (POST) (Q-06) | `src/features/wallet/index.tsx:166-180,329-332`; `src/hooks/api/wallet/mutations.ts:19` | needs owner | none |
-| F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/hooks/use-table-url-state.tsx:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
+| F-25 | 🟡 medium | experience | Transaction history is limited to 20 rows; 3 tables get an empty `navigate`, so paging and filtering fail | `src/features/my-transactions/index.tsx:39-49`; `src/shared/hooks/useTableUrlState.ts:108-145`; `src/features/mentor/projects/index.tsx:14,79-80`; `src/features/talent/projects/index.tsx:14,57`; `src/features/projects/project-candidates/index.tsx:19,56` | open | none |
 | F-26 | 🟡 medium | experience | Public project search filters only the current page of 3; the skill filter button does nothing | `src/features/projects/ProjectListPage/ProjectListPage.tsx:29-32,44-57,181-184,192` | open | none |
 | F-31 | 🟡 medium | experience | Escape closes the withdrawal dialog while the request is being sent | `src/features/wallet/components/withdraw-dialog.tsx:118,289` | open | #187 |
 | F-34 | 🟡 medium | experience | Report search box and filters do not work | `src/features/reports/components/ReportsTable.tsx:59-63,96-118` | open | #212 |
@@ -87,8 +87,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 | C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
 | C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
 | C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
-| D2 | 🟢 low | quality | 173 unused exports, 80 unused types; #181 removes the last 3 unused app files (the user import pair and `InputFile`) | [audit](../upgrade-audit/README.md) | open | none |
-| D3 | 🟢 low | quality | 131 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
+| D2 | 🟢 low | quality | 3 unused app files (the user import pair, #181, and `InputFile`, kept because `users-import-dialog.tsx` imports it; it becomes unused once #181 lands), 173 unused exports, 80 unused types | [audit](../upgrade-audit/README.md) | open | none |
+| D3 | 🟢 low | quality | 141 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
 | D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |
 | D5 | 🟢 low | quality | 24 source files over 300 lines; 68 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
 | D6 | 🟢 low | quality | README describes React 18, Jest and coverage targets that do not exist | [audit](../upgrade-audit/README.md) | open | none |

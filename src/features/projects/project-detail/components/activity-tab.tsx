@@ -13,7 +13,7 @@ import { Button } from '@/shared/components/ui/button'
 import { ReviewClosureRequestModal } from './review-closure-request-modal'
 import { useCancelClosureRequest } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'
-import { ConfirmDialog } from '@/components/confirm-dialog'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 
 interface ProjectActivityTabProps {
   projectId: string;
