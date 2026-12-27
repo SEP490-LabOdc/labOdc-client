@@ -7,6 +7,7 @@ export const projectKeys = {
   list: () => [...projectKeys.all, 'list'] as const,
   getProjectHiring: ['project-hiring'] as const,
   getProjectParticipants: (projectId: string) => ['project-participants', { projectId }] as const,
+  allProjectMilestones: ['project-milestones'] as const,
   getProjectMilestones: (projectId: string) => ['project-milestones', { projectId }] as const,
   getProjectApplicants: (projectId: string) => ['project-applicants', { projectId }] as const,
   getMyProjects: (status: string) => ['my-projects', { status }] as const,
