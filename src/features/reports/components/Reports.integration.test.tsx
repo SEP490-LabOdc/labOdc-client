@@ -393,6 +393,48 @@ describe('reports screen: paging', () => {
         expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
         expect(sent).toEqual([publication(12)])
     })
+
+    /** Opens page 2 of 12 reports: it holds reports 11 and 12. */
+    async function openSecondPage() {
+        mockPagedReports(12)
+        const app = await openReports()
+        await app.user.click(nextPage())
+        await expectNames(names(11, 12))
+        return app
+    }
+
+    /** Waits for the reloaded row: the old rows stay up until the new list arrives. */
+    const expectSecondPageWith = (status: string) =>
+        waitFor(() => {
+            expect(shownNames()).toEqual(names(11, 12))
+            expect(statusOf(2)).toBe(status)
+        })
+
+    // APPROVED CHANGE (#211)
+    it.fails('stays on page 2 after publishing a report there', async () => {
+        const { user, router } = await openSecondPage()
+
+        await openDetail(user, 2)
+        await user.click(publishButton())
+
+        expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(sent).toEqual([publication(12)])
+        await expectSecondPageWith('Chờ công ty xem xét')
+        expect(router.state.location.search).toEqual({ page: 2 })
+    })
+
+    // APPROVED CHANGE (#211)
+    it.fails('stays on page 2 after rejecting a report there', async () => {
+        const { user, router } = await openSecondPage()
+
+        await openReject(user, 2)
+        await submitRejection(user, 'Thiếu tài liệu')
+
+        expect(await screen.findByText('Từ chối báo cáo thành công')).toBeInTheDocument()
+        expect(sent).toEqual([rejection(12, 'Thiếu tài liệu')])
+        await expectSecondPageWith('Lab Admin Từ chối')
+        expect(router.state.location.search).toEqual({ page: 2 })
+    })
 })
 
 describe('reports screen: routes and roles', () => {
