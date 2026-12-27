@@ -258,7 +258,7 @@ describe('reports screen: list', () => {
         },
     )
 
-    it('currently: only ever requests the first ten, whatever the API total says', async () => {
+    it('stops asking when a later page repeats the same reports', async () => {
         const ten = Array.from({ length: 10 }, (_, i) => report(i + 1))
         server.use(
             http.get(LIST_URL, ({ request }) => {
@@ -273,7 +273,7 @@ describe('reports screen: list', () => {
         await waitFor(() => expect(router.state.location.search).toEqual({}))
         expect(rows()).toHaveLength(10)
         expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled()
-        expect(listReads).toEqual(['?page=1&size=10'])
+        expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
     })
 
     it('currently: the search box keeps nothing that is typed and filters nothing', async () => {
@@ -351,7 +351,7 @@ const nextPage = () => screen.getByRole('button', { name: 'Go to next page' })
 const expectNames = (expected: string[]) => waitFor(() => expect(shownNames()).toEqual(expected))
 
 describe('reports screen: paging', () => {
-    it.fails('APPROVED CHANGE (#211): next page leads through every report, once each', async () => {
+    it('APPROVED CHANGE (#211): next page leads through every report, once each', async () => {
         mockPagedReports(25)
         const { user } = await openReports()
 
@@ -363,7 +363,7 @@ describe('reports screen: paging', () => {
         expect(nextPage()).toBeDisabled()
     })
 
-    it.fails('APPROVED CHANGE (#211): ?page=3 opens the third page and keeps it', async () => {
+    it('APPROVED CHANGE (#211): ?page=3 opens the third page and keeps it', async () => {
         mockPagedReports(25)
         const { router } = await openReports('/lab-admin/reports?page=3')
 
@@ -371,7 +371,7 @@ describe('reports screen: paging', () => {
         expect(router.state.location.search).toEqual({ page: 3 })
     })
 
-    it.fails('APPROVED CHANGE (#211): with 20 rows a page the rest is on page 2', async () => {
+    it('APPROVED CHANGE (#211): with 20 rows a page the rest is on page 2', async () => {
         mockPagedReports(25)
         const { user } = await openReports('/lab-admin/reports?pageSize=20')
 
@@ -381,7 +381,7 @@ describe('reports screen: paging', () => {
         await expectNames(names(21, 25))
     })
 
-    it.fails('APPROVED CHANGE (#211): a report past the tenth can be published', async () => {
+    it('APPROVED CHANGE (#211): a report past the tenth can be published', async () => {
         mockPagedReports(12)
         const { user } = await openReports()
 
