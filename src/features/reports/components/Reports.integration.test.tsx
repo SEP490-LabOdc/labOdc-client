@@ -316,7 +316,7 @@ describe('reports screen: list', () => {
  * Answers one page of the stored reports, as `page` (from 1) and `size` ask. The wrapper is
  * assumed from the other paged screens; it is not confirmed for this endpoint.
  */
-function mockPagedReports(total: number) {
+function mockPagedReports(total: number, wrap?: (items: Report[]) => unknown) {
     stored = Array.from({ length: total }, (_, i) => report(i + 1))
     mockReports()
     server.use(
@@ -326,9 +326,11 @@ function mockPagedReports(total: number) {
             const page = Number(url.searchParams.get('page') ?? 1)
             const size = Number(url.searchParams.get('size') ?? 10)
             const totalPages = Math.ceil(stored.length / size)
+            const items = stored.slice((page - 1) * size, page * size)
+            if (wrap) return HttpResponse.json(apiResponse(wrap(items)))
             return HttpResponse.json(
                 apiResponse({
-                    data: stored.slice((page - 1) * size, page * size),
+                    data: items,
                     totalElements: stored.length,
                     totalPages,
                     currentPage: page,
@@ -379,6 +381,50 @@ describe('reports screen: paging', () => {
         await user.click(nextPage())
 
         await expectNames(names(21, 25))
+    })
+
+    it.each<[string, (items: Report[]) => unknown]>([
+        ['a plain array', (items) => items],
+        ['{data} only', (items) => ({ data: items })],
+    ])(
+        'APPROVED CHANGE (#211): loads every report when the reply is %s, without paging fields',
+        async (_shape, wrap) => {
+            mockPagedReports(25, wrap)
+            const { user } = await openReports()
+
+            await expectNames(names(1, 10))
+            await user.click(nextPage())
+            await expectNames(names(11, 20))
+            await user.click(nextPage())
+            await expectNames(names(21, 25))
+            expect(nextPage()).toBeDisabled()
+            expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10', '?page=3&size=10'])
+        },
+    )
+
+    it('APPROVED CHANGE (#211): a 500 on page 2 shows the error view, not a partial table', async () => {
+        const first = Array.from({ length: 10 }, (_, i) => report(i + 1))
+        server.use(
+            http.get(LIST_URL, ({ request }) => {
+                const url = new URL(request.url)
+                listReads.push(url.search)
+                if (url.searchParams.get('page') === '2') return serverError(500)()
+                return HttpResponse.json(
+                    apiResponse({ data: first, totalPages: 2, hasNext: true }),
+                )
+            }),
+        )
+        renderApp('/lab-admin/reports')
+
+        expect(
+            await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Chi tiết lỗi: Request failed with status code 500'),
+        ).toBeInTheDocument()
+        expect(screen.queryByRole('table')).not.toBeInTheDocument()
+        expect(screen.queryByText('Dự án thử 1')).not.toBeInTheDocument()
+        expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
     })
 
     it('APPROVED CHANGE (#211): a report past the tenth can be published', async () => {
@@ -434,6 +480,18 @@ describe('reports screen: paging', () => {
         expect(sent).toEqual([rejection(12, 'Thiếu tài liệu')])
         await expectSecondPageWith('Lab Admin Từ chối')
         expect(router.state.location.search).toEqual({ page: 2 })
+    })
+
+    // APPROVED CHANGE (#211): as on origin/dev, sorting returns to page 1. Fails today:
+    // the page is kept since autoResetPageIndex was turned off.
+    it.fails('returns to page 1 when a column is sorted on page 2', async () => {
+        const { user, router } = await openSecondPage()
+
+        await user.click(screen.getByRole('button', { name: 'Tên dự án' }))
+        await user.click(screen.getByRole('menuitem', { name: 'Giảm dần' }))
+
+        await waitFor(() => expect(router.state.location.search).toEqual({}))
+        expect(rows()).toHaveLength(10)
     })
 })
 
