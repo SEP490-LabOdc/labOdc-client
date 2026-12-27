@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -9,7 +9,10 @@ import { MyWalletPage } from '.'
 
 const SUCCESS = 'Yêu cầu rút tiền đã được gửi thành công'
 const FAILURE = 'Có lỗi xảy ra khi rút tiền'
+const EXPIRED = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+const UNREACHABLE = 'Không thể kết nối đến máy chủ. Vui lòng thử lại.'
 const WITHDRAW_URL = `${API}/api/v1/wallets/withdraw`
+const REFRESH_URL = `${API}/api/v1/auth/refresh`
 
 let walletReads = 0
 let sent: { body: unknown; authorization: string | null }[] = []
@@ -49,18 +52,31 @@ const confirmButton = () => screen.getByRole('button', { name: 'Xác nhận rút
 // Counts error toasts whatever their text: #174 does not say which message remains.
 const errorToasts = () => document.querySelectorAll('[data-sonner-toast][data-type="error"]')
 
+// `message` is the error text the user reads today.
 const failures = [
     {
         name: 'status 500',
         reply: () => HttpResponse.json({ message: 'Lỗi máy chủ thử' }, { status: 500 }),
-        serverMessages: [] as string[],
+        message: FAILURE,
     },
     {
         name: 'status 400',
         reply: () => HttpResponse.json({ message: 'Số dư không đủ (thử)' }, { status: 400 }),
-        serverMessages: ['Số dư không đủ (thử)'],
+        message: 'Số dư không đủ (thử)',
     },
-    { name: 'a network error', reply: () => HttpResponse.error(), serverMessages: [] as string[] },
+    {
+        name: 'status 503',
+        reply: () => HttpResponse.json({ message: 'Hệ thống đang bảo trì (thử)' }, { status: 503 }),
+        message: 'Hệ thống đang bảo trì (thử)',
+    },
+    {
+        name: 'a ValidationError (422)',
+        reply: () =>
+            HttpResponse.json({ error: 'ValidationFailure', message: 'Lỗi máy chủ thử' }, { status: 422 }),
+        // In English, on a Vietnamese screen.
+        message: 'Please check the input and try again.',
+    },
+    { name: 'a network error', reply: () => HttpResponse.error(), message: FAILURE },
 ]
 
 async function openDialog(user: UserEvent) {
@@ -138,14 +154,14 @@ describe('wallet page: withdrawal', () => {
     // and keep the dialog open with its input.
     it.each(failures)(
         'T-12 [F-01 #174] on $name, shows the error once, keeps the dialog open and does not reload',
-        async ({ reply, serverMessages }) => {
+        async ({ reply, message }) => {
             vi.spyOn(console, 'error').mockImplementation(() => {})
             mockWallet(reply)
             const { user } = renderPage(MyWalletPage, '/talent/wallet')
 
             await withdrawQuarter(user)
 
-            expect(await screen.findByText(serverMessages[0] ?? FAILURE)).toBeInTheDocument()
+            expect(await screen.findByText(message)).toBeInTheDocument()
             expect(errorToasts()).toHaveLength(1)
             expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
             expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
@@ -187,28 +203,14 @@ describe('wallet page: withdrawal', () => {
         },
     )
 
-    it.each(failures.filter(({ name }) => name !== 'status 400'))(
-        '[F-01 #174] on $name, shows one error',
-        async ({ reply }) => {
-            vi.spyOn(console, 'error').mockImplementation(() => {})
-            mockWallet(reply)
-            const { user } = renderPage(MyWalletPage, '/talent/wallet')
-
-            await withdrawQuarter(user)
-            await screen.findByText(FAILURE)
-
-            expect(errorToasts()).toHaveLength(1)
-        },
-    )
-
-    // APPROVED CHANGE (#174): only the server message shows.
-    it('[F-01 #174] on status 400, shows one error', async () => {
+    // APPROVED CHANGE (#174): one error only. For 400, 503 and 422 the global handler shows it.
+    it.each(failures)('[F-01 #174] on $name, shows one error', async ({ reply, message }) => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
-        mockWallet(failures[1].reply)
+        mockWallet(reply)
         const { user } = renderPage(MyWalletPage, '/talent/wallet')
 
         await withdrawQuarter(user)
-        await waitFor(() => expect(errorToasts().length).toBeGreaterThan(0))
+        await screen.findByText(message)
 
         expect(errorToasts()).toHaveLength(1)
     })
@@ -286,5 +288,116 @@ describe('wallet page: withdrawal', () => {
         expect(screen.getByRole('combobox')).toHaveValue('0000000002')
         expect(confirmButton()).toBeDisabled()
         expect(sent).toEqual([])
+    })
+})
+
+// The withdrawal answers 401 and the request client tries to refresh the token.
+describe('wallet page: withdrawal with an expired access token', () => {
+    let refreshes = 0
+    const replace = vi.fn()
+
+    beforeEach(() => {
+        refreshes = 0
+        replace.mockClear()
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        // jsdom cannot navigate, so stand in for window.location.
+        const location = { pathname: '/talent/wallet', replace }
+        vi.stubGlobal(
+            'window',
+            new Proxy(window, {
+                get: (target, key) => (key === 'location' ? location : Reflect.get(target, key)),
+            }),
+        )
+    })
+
+    afterEach(async () => {
+        // The client redirects 2 seconds after signing out and ignores any 401 until then.
+        if (vi.isFakeTimers()) await act(() => vi.runOnlyPendingTimersAsync())
+        vi.useRealTimers()
+        vi.unstubAllGlobals()
+    })
+
+    /** Confirms a withdrawal of a quarter to the second account, then waits for `message`. */
+    async function withdrawWithExpiredToken(refresh: () => Response, message: string) {
+        mockWallet(() => HttpResponse.json({ message: 'fake' }, { status: 401 }))
+        server.use(
+            http.post(REFRESH_URL, () => {
+                refreshes += 1
+                return refresh()
+            }),
+        )
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+        await openDialog(user)
+        await user.selectOptions(screen.getByRole('combobox'), '0000000002')
+        await user.click(screen.getByRole('button', { name: '25%' }))
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true })
+
+        await user.click(confirmButton())
+        await screen.findByText(message)
+        // Both toasts are raised before the dialog leaves its sending state.
+        await waitFor(() =>
+            expect(screen.queryByRole('button', { name: 'Đang xử lý...' })).not.toBeInTheDocument(),
+        )
+        // Let the toaster render the last one.
+        await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())))
+    }
+
+    const answer = (status: number) => () =>
+        HttpResponse.json({ message: 'Làm mới thất bại (thử)' }, { status })
+
+    const rejected = [401, 403, 400].map((status) => ({
+        name: `status ${status}`,
+        refresh: answer(status),
+    }))
+
+    const temporary = [
+        { name: 'status 500', refresh: answer(500) },
+        { name: 'status 503', refresh: answer(503) },
+        { name: 'a network error', refresh: () => HttpResponse.error() },
+    ]
+
+    it.each(rejected)(
+        'when the refresh answers $name, signs the user out and goes to sign-in',
+        async ({ refresh }) => {
+            await withdrawWithExpiredToken(refresh, EXPIRED)
+
+            expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
+            expect(localStorage.getItem('refresh_token')).toBeNull()
+            expect(sent).toHaveLength(1)
+            expect(refreshes).toBe(1)
+            await act(() => vi.advanceTimersByTimeAsync(2000))
+            expect(replace).toHaveBeenCalledExactlyOnceWith('/sign-in')
+        },
+    )
+
+    it.each(temporary)(
+        'when the refresh fails with $name, keeps the session and the dialog input',
+        async ({ refresh }) => {
+            await withdrawWithExpiredToken(refresh, UNREACHABLE)
+
+            expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
+            expect(dialog()).toBeInTheDocument()
+            expect(amountInput()).toHaveValue('250.000 VND')
+            expect(screen.getByRole('combobox')).toHaveValue('0000000002')
+            expect(localStorage.getItem('refresh_token')).toBe('fake-refresh-token')
+            expect(sent).toHaveLength(1)
+            expect(refreshes).toBe(1)
+            await act(() => vi.advanceTimersByTimeAsync(2000))
+            expect(replace).not.toHaveBeenCalled()
+        },
+    )
+
+    // APPROVED CHANGE (#174): one error only. Today there are two.
+    it.fails.each(rejected)('[F-01 #174] when the refresh answers $name, shows one error', async ({ refresh }) => {
+        await withdrawWithExpiredToken(refresh, EXPIRED)
+
+        expect(errorToasts()).toHaveLength(1)
+    })
+
+    // APPROVED CHANGE (#174): one error only. Today there are two.
+    it.fails.each(temporary)('[F-01 #174] when the refresh fails with $name, shows one error', async ({ refresh }) => {
+        await withdrawWithExpiredToken(refresh, UNREACHABLE)
+
+        expect(errorToasts()).toHaveLength(1)
     })
 })
