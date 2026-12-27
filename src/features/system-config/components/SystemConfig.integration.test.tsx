@@ -403,7 +403,7 @@ describe('system config: fee distribution', () => {
         ['two rates totalling 1', { systemFeeRate: 0.1, mentorShareRate: 0.9 }, ['Talent Share']],
     ]
 
-    it.fails.each(INCOMPLETE)(
+    it.each(INCOMPLETE)(
         'APPROVED CHANGE (#228): a stored config with %s leaves the missing fields empty',
         async (_case, properties, missing) => {
             stored = [feeConfig(properties)]
@@ -416,7 +416,7 @@ describe('system config: fee distribution', () => {
         },
     )
 
-    it.fails.each(INCOMPLETE)(
+    it.each(INCOMPLETE)(
         'APPROVED CHANGE (#228): a stored config with %s cannot be saved, and nothing is sent',
         async (_case, properties) => {
             stored = [feeConfig(properties)]
@@ -451,7 +451,7 @@ describe('system config: fee distribution', () => {
         },
     )
 
-    it.fails('APPROVED CHANGE (#228): shows rates stored as numeric strings, never 0', async () => {
+    it('APPROVED CHANGE (#228): shows rates stored as numeric strings, never 0', async () => {
         stored = [
             feeConfig({ systemFeeRate: '0.1', mentorShareRate: '0.2', talentShareRate: '0.7' }),
         ]
