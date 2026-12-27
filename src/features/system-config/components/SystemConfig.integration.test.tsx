@@ -350,6 +350,66 @@ describe('system config: fee distribution', () => {
         expect(save()).toBeDisabled()
     })
 
+    const PARTIAL: [string, object][] = [
+        ['no rates', {}],
+        ['only one rate', { systemFeeRate: 0.1 }],
+        ['only another property', { 'bat-ky': 1 }],
+    ]
+
+    it.each(PARTIAL)(
+        'a stored fee config with %s can be completed by typing all three rates',
+        async (_case, properties) => {
+            stored = [feeConfig(properties)]
+            mockConfigs()
+            const { user } = await openPage()
+            await openFee(user)
+
+            setRate('System Fee', '0.15')
+            setRate('Mentor Share', '0.2')
+            setRate('Talent Share', '0.65')
+            await user.click(save())
+
+            await waitFor(() =>
+                expect(sent).toEqual([
+                    feeUpdate({ systemFeeRate: 0.15, mentorShareRate: 0.2, talentShareRate: 0.65 }),
+                ]),
+            )
+        },
+    )
+
+    // APPROVED CHANGE (#228): make these `it` once the editor handles a missing rate.
+    it.fails.each(PARTIAL)(
+        'APPROVED CHANGE (#228): a fee config with %s shows no NaN and cannot be saved as it is',
+        async (_case, properties) => {
+            stored = [feeConfig(properties)]
+            mockConfigs()
+            const { user } = await openPage()
+
+            await openFee(user)
+
+            expect(document.body).not.toHaveTextContent('NaN')
+            expect(save()).toBeDisabled()
+        },
+    )
+
+    // APPROVED CHANGE (#228)
+    it.fails(
+        'APPROVED CHANGE (#228): a fee config without rates does not show the rates of the one opened before',
+        async () => {
+            stored = [feeConfig(), fakeConfig('cfg-empty', 'fee-distribution')]
+            mockConfigs()
+            const { user } = await openPage()
+
+            await user.click(bodyRows()[0])
+            expect(rate('System Fee').value).toBe('0.1')
+            await user.click(bodyRows()[1])
+
+            expect(['', '0']).toContain(rate('System Fee').value)
+            expect(['', '0']).toContain(rate('Mentor Share').value)
+            expect(['', '0']).toContain(rate('Talent Share').value)
+        },
+    )
+
     it('blocks the button and the fields while saving', async () => {
         const { held, release } = hold()
         mockConfigs(async () => {
@@ -506,6 +566,65 @@ describe('system config: create', () => {
             name: 'fee-distribution',
             properties: { 'bat-ky': 1 },
         })
+    })
+
+    // APPROVED CHANGE (#228): make these `it` once the dialog refuses a fee config without rates.
+    it.fails.each([
+        ['no rate', 'fee-distribution', [['bat-ky', '1']]],
+        [
+            'one rate missing',
+            'fee-distribution',
+            [
+                ['systemFeeRate', '0.1'],
+                ['mentorShareRate', '0.9'],
+            ],
+        ],
+        [
+            'a rate that is not a number',
+            'fee-distribution',
+            [
+                ['systemFeeRate', '0.1'],
+                ['mentorShareRate', '0.2'],
+                ['talentShareRate', 'bay muoi'],
+            ],
+        ],
+        ['spaces around the name', '  fee-distribution  ', [['bat-ky', '1']]],
+    ] as [string, string, [string, string][]][])(
+        'APPROVED CHANGE (#228): refuses a fee-distribution config with %s',
+        async (_case, name, pairs) => {
+            mockConfigs()
+            const { user } = await openPage()
+
+            await fillCreate(user, pairs, name)
+            await user.click(create())
+
+            // One message, whatever its wording; nothing is sent and the form stays.
+            await waitFor(() => expect(toasts()).toHaveLength(1))
+            expect(sent).toEqual([])
+            expect(dialog()).toBeInTheDocument()
+        },
+    )
+
+    it('accepts a fee-distribution config that has all three rates', async () => {
+        mockConfigs()
+        const { user } = await openPage()
+
+        await fillCreate(
+            user,
+            Object.entries(RATES).map(([key, value]): [string, string] => [key, String(value)]),
+            'fee-distribution',
+        )
+        await user.click(create())
+
+        await waitFor(() =>
+            expect(sent).toEqual([
+                write('POST', '/api/v1/system-configs', {
+                    name: 'fee-distribution',
+                    description: 'Mô tả thử',
+                    properties: RATES,
+                }),
+            ]),
+        )
     })
 
     it('enables the button only with a name, a description and every key filled', async () => {
