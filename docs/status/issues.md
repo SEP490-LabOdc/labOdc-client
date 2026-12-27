@@ -1,12 +1,12 @@
 # Known issues
 
-**Updated:** 2026-12-26, `def96d8`
+**Updated:** 2026-12-27, `0c183dc`
 
 F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186), and F-52 (below). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-52 and F-53 were added from their GitHub issues (#236, #237); their file lines were checked by reading the code on the branch of PR #235. According to #236, F-52 was reproduced by a test with a mocked API; F-53 is from reading the code and was not reproduced. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-53, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 14 | 2 | 3 |
+| 🔴 high | 13 | 3 | 3 |
 | 🟡 medium | 35 | 0 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
@@ -25,7 +25,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/reports/components/ReportsPage.tsx:14-17` | open | #211 |
 | F-45 | 🔴 high | business | Saving the fee distribution sends only the three rates as the whole `properties` object, so any other property is left out of the request (Q-13) | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:18-22,51-54`; `src/features/system-config/api/mutations.ts:40-43` | needs owner | #227 |
 | F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | open | #228 |
-| A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
+| A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range. #181 covers only `xlsx` and `@faker-js/faker`; `next-themes` and the update remain | [audit](../upgrade-audit/README.md) | in progress | #181 |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
 | C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
 | D1 | 🔴 high | tests | No app tests | [audit](../upgrade-audit/README.md) | open | none |
@@ -87,8 +87,8 @@ F items come from reading the code only, not from running the app, except F-40 t
 | C2 | 🟢 low | quality | Node version is not pinned (`.nvmrc`, `engines`) | [audit](../upgrade-audit/README.md) | open | none |
 | C3 | 🟢 low | quality | Old `actions/checkout@v2` and unpinned Vercel CLI version | [audit](../upgrade-audit/README.md) | open | none |
 | C4 | 🟢 low | quality | `format:check` fails: the sort-imports Prettier plugin is not installed | [audit](../upgrade-audit/README.md) | open | none |
-| D2 | 🟢 low | quality | 3 unused app files (the user import pair, #181, and `InputFile`, kept because `users-import-dialog.tsx` imports it; it becomes unused once #181 lands), 173 unused exports, 80 unused types | [audit](../upgrade-audit/README.md) | open | none |
-| D3 | 🟢 low | quality | 141 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
+| D2 | 🟢 low | quality | 173 unused exports, 80 unused types; #181 removes the last 3 unused app files (the user import pair and `InputFile`) | [audit](../upgrade-audit/README.md) | open | none |
+| D3 | 🟢 low | quality | 131 lint errors and 4 warnings, mostly `any` | [audit](../upgrade-audit/README.md) | open | none |
 | D4 | 🟢 low | quality | Stricter TypeScript flags are off | [audit](../upgrade-audit/README.md) | open | none |
 | D5 | 🟢 low | quality | 24 source files over 300 lines; 68 `console.` lines | [audit](../upgrade-audit/README.md) | open | none |
 | D6 | 🟢 low | quality | README describes React 18, Jest and coverage targets that do not exist | [audit](../upgrade-audit/README.md) | open | none |
