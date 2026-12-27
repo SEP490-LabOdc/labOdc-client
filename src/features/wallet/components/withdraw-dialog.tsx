@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Button } from '@/shared/components/ui/button'
 import { Label } from '@/shared/components/ui/label'
-import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
+import { AutoMoneyInput } from '@/shared/components/auto-money-input'
 import {
     Dialog,
     DialogContent,

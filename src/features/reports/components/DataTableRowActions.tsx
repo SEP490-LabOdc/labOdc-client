@@ -1,7 +1,7 @@
 import { Button } from '@/shared/components/ui/button'
 import { type Row } from '@tanstack/react-table'
 import { Eye } from 'lucide-react'
-import { usePopUp } from '@/hooks/usePopUp'
+import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ReportDetailModal } from './ReportDetailModal'
 import { RejectReportModal } from './RejectReportModal'
 import { type Report } from '../api/types'

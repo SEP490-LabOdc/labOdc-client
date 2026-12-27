@@ -1,4 +1,4 @@
-import { ErrorView } from "@/components/admin/ErrorView";
+import { ErrorView } from "@/shared/components/ErrorView";
 import { useGetCompanyById } from "@/hooks/api/companies";
 import type { UpdateDetailRequest } from "../data/schema";
 import { cn } from "@/shared/lib/utils";

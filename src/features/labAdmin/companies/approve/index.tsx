@@ -3,8 +3,8 @@ import {
     useGetCheckList,
     useGetCompanyChecklists,
 } from '@/hooks/api/companies/queries'
-import { ErrorView } from '@/components/admin/ErrorView'
-import { StatusAlert } from '@/components/admin/StatusAlert'
+import { ErrorView } from '@/shared/components/ErrorView'
+import { StatusAlert } from '@/shared/components/StatusAlert'
 import { COMPANY_STATUS } from '@/features/company-classic/data/schema'
 
 const ApprovingTableSkeleton = () => (
