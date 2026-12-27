@@ -1,12 +1,12 @@
 # Known issues
 
-**Updated:** 2026-12-26, `def96d8`
+**Updated:** 2026-12-27, after PR #255 (F-46 in progress)
 
 F items come from reading the code only, not from running the app, except F-40 to F-50 (below) and F-31, which was found by a component test with a mocked API (PR #186), and F-52 (below). F-32 was found while writing those tests. F-51 was added from its GitHub issue (#234); its file lines were checked by reading the code on the branch of PR #233, and it was not reproduced in the running app. F-52 and F-53 were added from their GitHub issues (#236, #237); their file lines were checked by reading the code on the branch of PR #235. According to #236, F-52 was reproduced by a test with a mocked API; F-53 is from reading the code and was not reproduced. F-01 to F-04 and F-06 to F-09 (F-09 for the users table only) were re-checked in code by the coordinator; the other F items, apart from F-31 and F-40 to F-53, are unverified. F-33 to F-39 were added from their GitHub issues; their file lines were checked by reading the code (the report items again after the reports screen moved to `src/features/reports`, #210). F-40 to F-44 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #220, which moves the templates to `src/features/system-templates`. Their behaviour was recorded by tests with a mocked API, not against the real backend. F-45 to F-50 were added from their GitHub issues; their file lines were checked by reading the code on the branch of PR #226, which moves the config screens to `src/features/system-config` and `src/features/company-checklist-config`. Their behaviour was recorded by tests with a mocked API, not against the real backend. A, B, C, D and E items keep their IDs from the [upgrade audit](../upgrade-audit/README.md); their levels were assigned when this list was written.
 
 | Level | Open | In progress | Fixed |
 | --- | --- | --- | --- |
-| 🔴 high | 11 | 5 | 3 |
+| 🔴 high | 10 | 6 | 3 |
 | 🟡 medium | 35 | 0 | 2 |
 | 🟢 low | 34 | 0 | 1 |
 
@@ -24,7 +24,7 @@ F items come from reading the code only, not from running the app, except F-40 t
 | F-09 | 🔴 high | business | Bulk actions are fake (2 s sleep, then success) with no API call, in 5 tables and the users multi-delete dialog | `src/features/users/components/data-table-bulk-actions.tsx:26-37`; `src/features/users/components/users-multi-delete-dialog.tsx:40-48`; `src/features/company-classic/components/data-table-bulk-action.tsx:28`; `src/features/admin/project/components/data-table-bulk-action.tsx:28`; `src/features/labAdmin/project/components/data-table-bulk-action.tsx:28`; `src/features/company-manage/project/components/data-table-bulk-action.tsx:28` | in progress | #180 |
 | F-33 | 🔴 high | business | Lab admin reports screen loads only the first 10 reports; the rest cannot be reached | `src/features/reports/components/ReportsPage.tsx:14-17` | in progress | #211 |
 | F-45 | 🔴 high | business | Saving the fee distribution sends only the three rates as the whole `properties` object, so any other property is left out of the request (Q-13) | `src/features/system-config/components/FeeDistributionConfigEditor.tsx:18-22,51-54`; `src/features/system-config/api/mutations.ts:40-43` | needs owner | #227 |
-| F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | open | #228 |
+| F-46 | 🔴 high | business | A second `fee-distribution` config can be created without rates; opening it shows a total of `NaN%` and the save button is disabled | `src/features/system-config/components/CreateConfigDialog.tsx:93-101,137-142`; `src/features/system-config/components/FeeDistributionConfigEditor.tsx:61-62,142,164`; `src/features/system-config/components/configRegistry.tsx:13` | in progress | #228 |
 | A1 | 🔴 high | security | Remove unused `xlsx` and `@faker-js/faker` (both high) and `next-themes`, then update in range | [audit](../upgrade-audit/README.md) | open | none |
 | A4 | 🔴 high | security | Login tokens are in `localStorage`; moving to `httpOnly` cookies needs backend changes | [audit](../upgrade-audit/README.md) | open | none |
 | C1 | 🔴 high | quality | No pull request checks; a push to `main` deploys to production | [audit](../upgrade-audit/README.md) | open | none |
