@@ -8,7 +8,7 @@ import { sleep } from '@/shared/lib/utils'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Input } from '@/shared/components/ui/input'
 import { Label } from '@/shared/components/ui/label'
-import { ConfirmDialog } from '@/components/confirm-dialog'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 
 type UserMultiDeleteDialogProps<TData> = {
     open: boolean

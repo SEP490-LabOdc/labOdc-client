@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react'
 import { Main } from '@/components/layout/main'
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetMyCompanyInfo } from '@/hooks/api/companies'
 import { useGetMyCompanyProjects } from '@/hooks/api/projects'
 import CompanyProjectsCard from './components/company-projects-card'

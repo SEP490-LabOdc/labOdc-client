@@ -2,8 +2,8 @@ import { Cross2Icon } from '@radix-ui/react-icons'
 import { type Table } from '@tanstack/react-table'
 import { Button } from '@/shared/components/ui/button'
 import { Input } from '@/shared/components/ui/input'
-import { DataTableFacetedFilter } from './faceted-filter'
-import { DataTableViewOptions } from './view-options'
+import { DataTableFacetedFilter } from './DataTableFacetedFilter'
+import { DataTableViewOptions } from './DataTableViewOptions'
 
 type DataTableToolbarProps<TData> = {
     table: Table<TData>

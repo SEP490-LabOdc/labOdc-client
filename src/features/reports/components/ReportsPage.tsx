@@ -1,4 +1,4 @@
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetReportsForLabAdmin } from '../api/queries'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
