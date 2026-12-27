@@ -6,7 +6,7 @@ import { showSubmittedData } from '@/shared/lib/showSubmittedData'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { Input } from '@/shared/components/ui/input'
 import { Label } from '@/shared/components/ui/label'
-import { ConfirmDialog } from '@/components/confirm-dialog'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { type User } from '../data/schema'
 
 type UserDeleteDialogProps = {

@@ -3,7 +3,7 @@ import { Button } from "@/shared/components/ui/button";
 import * as XLSX from "xlsx";
 import { memo, useState } from "react";
 import { toast } from "sonner";
-import { LongText } from "@/components/long-text";
+import { LongText } from "@/shared/components/LongText";
 import { InputFile } from "@/components/admin/InputFile";
 import { Input } from "@/shared/components/ui/input";
 
