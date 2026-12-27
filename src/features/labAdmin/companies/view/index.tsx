@@ -1,4 +1,4 @@
-import { ErrorView } from "@/components/admin/ErrorView"
+import { ErrorView } from "@/shared/components/ErrorView"
 import { Main } from "@/components/layout/main"
 import { useGetCompanyById } from "@/hooks/api/companies/queries"
 import { COMPANY_STATUS } from "@/features/company-classic/data/schema"

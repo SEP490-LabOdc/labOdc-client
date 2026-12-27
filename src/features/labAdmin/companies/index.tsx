@@ -5,7 +5,7 @@ import { CompaniesTable } from '@/features/company-classic/components/companies-
 //import { companies } from './data/companies'
 import { CompaniesDialogs } from '@/features/company-classic/components/companies-dialogs'
 import { useGetCompanies } from '@/hooks/api/companies'
-import { ErrorView } from '@/components/admin/ErrorView'
+import { ErrorView } from '@/shared/components/ErrorView'
 
 
 const route = getRouteApi('/_authenticated/lab-admin/companies/')

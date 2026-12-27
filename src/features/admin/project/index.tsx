@@ -1,4 +1,4 @@
-import { ErrorView } from "@/components/admin/ErrorView"
+import { ErrorView } from "@/shared/components/ErrorView"
 import { useGetProjects } from "@/hooks/api/projects/queries"
 import { getRouteApi } from "@tanstack/react-router"
 import { ProjectsProvider } from "./components/project-provider"

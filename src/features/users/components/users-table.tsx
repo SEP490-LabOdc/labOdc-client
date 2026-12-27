@@ -12,7 +12,7 @@ import {
     useReactTable,
 } from '@tanstack/react-table'
 import { cn } from '@/shared/lib/utils'
-import { type NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
+import { type NavigateFn, useTableUrlState } from '@/shared/hooks/useTableUrlState'
 import {
     Table,
     TableBody,
@@ -21,7 +21,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/shared/components/ui/table'
-import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
+import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
 import { USER_ROLE_OPTIONS, USER_STATUS_OPTIONS, type User } from '../data/schema'
 import { DataTableBulkActions } from './data-table-bulk-actions'
 import { usersColumns as columns } from './users-columns'

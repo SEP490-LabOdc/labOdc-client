@@ -7,7 +7,7 @@ import { useUser } from '@/context/UserContext'
 import { usePermission } from '@/hooks/usePermission'
 import { ProjectStatus, useCloseProject, useCompleteProject } from '@/hooks/api/projects'
 import type { ProjectDetail } from '@/hooks/api/projects/types'
-import { ConfirmDialog } from '@/components/confirm-dialog'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { RequestCloseProjectModal } from './request-close-project'
 
 interface ProjectPageHeaderProps {

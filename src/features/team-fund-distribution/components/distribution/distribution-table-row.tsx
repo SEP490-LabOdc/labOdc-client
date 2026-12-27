@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/utils'
 import { getPercentage, getBarWidth, getPercentageColor } from '@/helpers/distribution'
 import { formatVND } from '@/shared/lib/currency'
 import type { MilestoneMember } from '@/hooks/api/milestones'
-import { AutoMoneyInput } from '@/components/v2/AutoMoneyInput'
+import { AutoMoneyInput } from '@/shared/components/auto-money-input'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 interface DistributionTableRowProps {

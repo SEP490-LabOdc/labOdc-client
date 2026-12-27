@@ -22,7 +22,7 @@ import { useCreateProject } from '@/hooks/api/projects/queries'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { Badge } from '@/shared/components/ui/badge'
 import { MoneyInput } from '@/components/admin/MoneyInput'
-import { DatePicker } from '@/components/date-picker'
+import { DatePicker } from '@/shared/components/DatePicker'
 
 const formSchema = z.object({
     title: z.string().min(3, 'Tên dự án là bắt buộc và ít nhất 3 kí tự.').max(50, 'Tên dự án phải nhỏ hơn 50 kí tự'),

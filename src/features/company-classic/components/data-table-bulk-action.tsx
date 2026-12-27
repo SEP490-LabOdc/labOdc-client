@@ -9,7 +9,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/shared/components/ui/tooltip'
-import { DataTableBulkActions as BulkActionsToolbar } from '@/components/data-table'
+import { DataTableBulkActions as BulkActionsToolbar } from '@/shared/components/data-table'
 import { type Company } from '../data/schema'
 import { UsersMultiDeleteDialog } from './users-multi-delete-dialog'
 
