@@ -12,22 +12,27 @@ interface FeeDistributionConfigEditorProps {
     config: FeeDistributionConfig
 }
 
+// A stored config can lack a rate; show it as 0 so it cannot turn into NaN.
+function readRates(properties: FeeDistributionProperties): FeeDistributionProperties {
+    const toRate = (value: number) => (Number.isFinite(value) ? value : 0)
+
+    return {
+        systemFeeRate: toRate(properties.systemFeeRate),
+        mentorShareRate: toRate(properties.mentorShareRate),
+        talentShareRate: toRate(properties.talentShareRate),
+    }
+}
+
 export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEditorProps) {
     const updateMutation = useUpdateSystemConfig<FeeDistributionProperties>()
 
-    const [formData, setFormData] = useState<FeeDistributionProperties>({
-        systemFeeRate: config.properties.systemFeeRate,
-        mentorShareRate: config.properties.mentorShareRate,
-        talentShareRate: config.properties.talentShareRate,
-    })
+    const [formData, setFormData] = useState<FeeDistributionProperties>(() =>
+        readRates(config.properties)
+    )
 
     // Update form data when config changes
     useEffect(() => {
-        setFormData({
-            systemFeeRate: config.properties.systemFeeRate,
-            mentorShareRate: config.properties.mentorShareRate,
-            talentShareRate: config.properties.talentShareRate,
-        })
+        setFormData(readRates(config.properties))
     }, [config])
 
     const handleChange = (field: keyof FeeDistributionProperties, value: number) => {

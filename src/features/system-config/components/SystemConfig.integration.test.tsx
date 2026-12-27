@@ -339,17 +339,6 @@ describe('system config: fee distribution', () => {
         },
     )
 
-    it('currently: a fee config without rates shows NaN and cannot be saved', async () => {
-        stored = [feeConfig({})]
-        mockConfigs()
-        const { user } = await openPage()
-
-        await openFee(user)
-
-        expect(screen.getByText('NaN%')).toBeInTheDocument()
-        expect(save()).toBeDisabled()
-    })
-
     const PARTIAL: [string, object][] = [
         ['no rates', {}],
         ['only one rate', { systemFeeRate: 0.1 }],
@@ -377,9 +366,8 @@ describe('system config: fee distribution', () => {
         },
     )
 
-    // APPROVED CHANGE (#228): make these `it` once the editor handles a missing rate.
-    it.fails.each(PARTIAL)(
-        'APPROVED CHANGE (#228): a fee config with %s shows no NaN and cannot be saved as it is',
+    it.each(PARTIAL)(
+        'a fee config with %s shows no NaN and cannot be saved as it is',
         async (_case, properties) => {
             stored = [feeConfig(properties)]
             mockConfigs()
@@ -392,9 +380,8 @@ describe('system config: fee distribution', () => {
         },
     )
 
-    // APPROVED CHANGE (#228)
-    it.fails(
-        'APPROVED CHANGE (#228): a fee config without rates does not show the rates of the one opened before',
+    it(
+        'a fee config without rates does not show the rates of the one opened before',
         async () => {
             stored = [feeConfig(), fakeConfig('cfg-empty', 'fee-distribution')]
             mockConfigs()
@@ -554,22 +541,7 @@ describe('system config: create', () => {
         expect(keys()[0]).toHaveValue('')
     })
 
-    it('currently: accepts a second fee-distribution config without any rate', async () => {
-        mockConfigs()
-        const { user } = await openPage()
-
-        await fillCreate(user, [['bat-ky', '1']], 'fee-distribution')
-        await user.click(create())
-
-        await waitFor(() => expect(sent).toHaveLength(1))
-        expect(sent[0].body).toMatchObject({
-            name: 'fee-distribution',
-            properties: { 'bat-ky': 1 },
-        })
-    })
-
-    // APPROVED CHANGE (#228): make these `it` once the dialog refuses a fee config without rates.
-    it.fails.each([
+    it.each([
         ['no rate', 'fee-distribution', [['bat-ky', '1']]],
         [
             'one rate missing',
@@ -590,7 +562,7 @@ describe('system config: create', () => {
         ],
         ['spaces around the name', '  fee-distribution  ', [['bat-ky', '1']]],
     ] as [string, string, [string, string][]][])(
-        'APPROVED CHANGE (#228): refuses a fee-distribution config with %s',
+        'refuses a fee-distribution config with %s',
         async (_case, name, pairs) => {
             mockConfigs()
             const { user } = await openPage()
