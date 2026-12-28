@@ -31,8 +31,13 @@ const createTestQueryClient = () =>
  * Mounts one page, signed in as the fake user, with a real router, query client,
  * auth store and toaster. The app's layout and route guards are not mounted.
  */
-export function renderPage(Page: RouteComponent, path: string) {
-    useAuthStore.getState().setTokens(fakeAccessToken, 'fake-refresh-token')
+export function renderPage(
+    Page: RouteComponent,
+    path: string,
+    // For a path with params, `entry` is the address to open.
+    { entry = path, token = fakeAccessToken } = {},
+) {
+    useAuthStore.getState().setTokens(token, 'fake-refresh-token')
 
     const queryClient = createTestQueryClient()
 
@@ -40,7 +45,7 @@ export function renderPage(Page: RouteComponent, path: string) {
     const pageRoute = createRoute({ getParentRoute: () => rootRoute, path, component: Page })
     const router = createRouter({
         routeTree: rootRoute.addChildren([pageRoute]),
-        history: createMemoryHistory({ initialEntries: [path] }),
+        history: createMemoryHistory({ initialEntries: [entry] }),
     })
 
     render(

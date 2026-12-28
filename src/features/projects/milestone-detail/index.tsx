@@ -11,7 +11,6 @@ import {
   MilestoneDocumentsTab,
   MilestoneFinancialsTab
 } from './components'
-import { MilestoneStatus } from '@/hooks/api/milestones'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { ExtensionTab } from './components/extension-request'
 import { UserRole } from '@/hooks/api/users'
@@ -76,7 +75,7 @@ const MilestoneDetailPage: React.FC = () => {
             <TabsContent value="financials" className="mt-6">
               <MilestoneFinancialsTab
                 amount={milestone.budget}
-                status={MilestoneStatus.COMPLETED}
+                status={milestone.status}
                 userRole={userRole}
                 milestoneId={milestone.id}
               />
