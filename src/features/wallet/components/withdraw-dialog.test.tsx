@@ -63,13 +63,18 @@ describe('WithdrawDialog', () => {
         })
     })
 
-    it('T-05 a percentage below the minimum is filled in and cannot be sent', async () => {
+    // APPROVED CHANGE (#188)
+    it('T-05 disables only the percentages that give less than the minimum', async () => {
         const { user } = renderDialog({ availableBalance: 100_000 })
 
-        await user.click(percentButton('25%'))
+        expect(percentButton('25%')).toBeDisabled()
+        expect(percentButton('50%')).toBeEnabled()
+        expect(percentButton('75%')).toBeEnabled()
+        expect(percentButton('100%')).toBeEnabled()
 
-        expect(amountInput()).toHaveValue('25.000 VND')
-        expect(confirmButton()).toBeDisabled()
+        await user.click(percentButton('50%'))
+        expect(amountInput()).toHaveValue('50.000 VND')
+        expect(confirmButton()).toBeEnabled()
     })
 
     it.each([
@@ -124,12 +129,13 @@ describe('WithdrawDialog', () => {
         expect(confirmButton()).toBeDisabled()
     })
 
-    it('T-07 with a balance below the minimum, 100% cannot be sent', async () => {
-        const { user } = renderDialog({ availableBalance: 30_000 })
+    // APPROVED CHANGE (#188)
+    it('T-07 with a balance below the minimum, every percentage is disabled', () => {
+        renderDialog({ availableBalance: 30_000 })
 
-        await user.click(percentButton('100%'))
-
-        expect(amountInput()).toHaveValue('30.000 VND')
+        for (const label of ['25%', '50%', '75%', '100%']) {
+            expect(percentButton(label)).toBeDisabled()
+        }
         expect(confirmButton()).toBeDisabled()
     })
 

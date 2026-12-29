@@ -2,12 +2,20 @@ import apiRequest from "@/config/request"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { WithdrawPayload, BankInfoPayload } from "./types"
 import { walletKeys } from "./query-keys"
+import { transactionKeys } from "../transactions/query-keys"
+import { isWithdrawOutcomeUnknown } from "./withdrawOutcome"
 
 export const useWithdraw = () => {
+    const queryClient = useQueryClient();
     return useMutation({
         mutationFn: async (payload: WithdrawPayload) => {
             const { data } = await apiRequest.post('/api/v1/wallets/withdraw', payload)
             return data
+        },
+        onSettled: (_data, error) => {
+            if (error && !isWithdrawOutcomeUnknown(error)) return
+            queryClient.invalidateQueries({ queryKey: walletKeys.getMyWallet })
+            queryClient.invalidateQueries({ queryKey: transactionKeys.getTransactions })
         }
     })
 }
