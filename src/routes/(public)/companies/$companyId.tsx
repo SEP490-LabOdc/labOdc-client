@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import CompanyDetailPage from '@/features/companies/pages/public/CompanyDetailPage'
 import { useGetPublicCompanyDetailsQueryOptions } from '@/hooks/api/companies'
-import { queryClient } from '@/hooks/api/reactQuery'
+import { queryClient } from '@/shared/api/queryClient'
 
 export const Route = createFileRoute('/(public)/companies/$companyId')({
     component: CompanyDetailPage,

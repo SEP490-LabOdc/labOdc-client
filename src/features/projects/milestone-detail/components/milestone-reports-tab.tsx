@@ -11,7 +11,7 @@ import {
 } from '@/shared/components/ui/select'
 import { History, Eye, Plus, Filter, FileText } from 'lucide-react'
 import { ReportDetailModal, SubmitReportModal, ReportTemplateModal, ReportNotice, RejectReportModal } from './report'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { useGetProjectMilestoneReports } from '@/hooks/api/projects'
 import { ROLE } from '@/shared/config/constants.ts'
 import { ReportType, type Report } from '@/features/reports'

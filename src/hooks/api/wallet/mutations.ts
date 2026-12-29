@@ -1,4 +1,4 @@
-import apiRequest from "@/config/request"
+import apiRequest from "@/shared/api/request"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { WithdrawPayload, BankInfoPayload } from "./types"
 import { walletKeys } from "./query-keys"

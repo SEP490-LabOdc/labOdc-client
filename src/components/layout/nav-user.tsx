@@ -24,7 +24,7 @@ import {
 } from '@/shared/components/ui/sidebar'
 import { toast } from 'sonner'
 import { useUser } from '@/context/UserContext'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import { Button } from '@/shared/components/ui/button'
 
 // Define helper function inside component

@@ -11,11 +11,11 @@ import { Button } from "@/shared/components/ui/button.tsx"
 import { Label } from "@/shared/components/ui/label.tsx"
 import { Badge } from "@/shared/components/ui/badge.tsx"
 import { Alert, AlertDescription } from "@/shared/components/ui/alert.tsx"
-import { FileUpload } from "@/components/file/FileUpload.tsx"
+import { FileUpload } from "@/shared/components/FileUpload.tsx"
 import { toast } from "sonner"
 import type { Project } from '@/hooks/api/projects'
 import { useCreateProjectApplication } from '@/hooks/api/projects/mutation.ts'
-import { useAuthStore } from '@/stores/auth-store.ts'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import { useGetMySubmittedCv } from '@/hooks/api/users/queries.ts'
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group.tsx"

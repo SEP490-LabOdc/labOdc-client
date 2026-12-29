@@ -8,7 +8,7 @@ import {
 import { SkillsForm } from './SkillsForm'
 import { useUpdateSkill } from '../api/mutations'
 import { toast } from 'sonner'
-import { isAlreadyShown } from '@/hooks/api/reactQuery'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { type SkillForm, type Skill } from '../utils/skillSchema'
 
 interface SkillsEditDialogProps {

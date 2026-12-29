@@ -18,7 +18,7 @@ const OLD = `Bearer ${fakeAccessToken}`
 const NEW = `Bearer ${NEW_TOKEN}`
 
 let apiRequest: typeof import('./request').default
-let store: typeof import('@/stores/auth-store').useAuthStore
+let store: typeof import('@/shared/stores/authStore').useAuthStore
 let location: { pathname: string; replace: ReturnType<typeof vi.fn> }
 /** Path and Authorization header of each data request, in order. */
 let sent: string[]
@@ -36,7 +36,7 @@ beforeEach(async () => {
     vi.spyOn(toast, 'error')
     sent = []
     refreshes = []
-    store = (await import('@/stores/auth-store')).useAuthStore
+    store = (await import('@/shared/stores/authStore')).useAuthStore
     store.getState().setTokens(fakeAccessToken, 'fake-refresh-token')
     apiRequest = (await import('./request')).default
 })
@@ -209,7 +209,7 @@ describe('request client: the refresh fails for a temporary reason', () => {
         try {
             // The client copies the default adapter when it loads.
             vi.resetModules()
-            store = (await import('@/stores/auth-store')).useAuthStore
+            store = (await import('@/shared/stores/authStore')).useAuthStore
             apiRequest = (await import('./request')).default
             mockData()
 

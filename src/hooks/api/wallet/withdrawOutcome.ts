@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { isAlreadyShown } from '@/hooks/api/reactQuery'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 
 // The gateway gave up waiting, so the server behind it may still have done the work.
 const GATEWAY_FAILURE_STATUSES = new Set([502, 504])

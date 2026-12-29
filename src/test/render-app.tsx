@@ -14,10 +14,10 @@ import { Toaster } from '@/shared/components/ui/sonner'
 import { DirectionProvider } from '@/shared/context/DirectionProvider'
 import { FontProvider } from '@/shared/context/FontProvider'
 import { ThemeProvider } from '@/shared/context/ThemeProvider'
-import { onRequestError } from '@/hooks/api/reactQuery'
+import { onRequestError } from '@/shared/api/queryClient'
 import { routeTree } from '@/routeTree.gen'
 import { GeneralError } from '@/features/errors/general-error'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import { fakeAccessToken } from './fixtures'
 
 const createTestQueryClient = () =>

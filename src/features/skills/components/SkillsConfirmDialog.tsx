@@ -10,7 +10,7 @@ import {
 } from '@/shared/components/ui/alert-dialog'
 import { useDeleteSkill } from '../api/mutations'
 import { toast } from 'sonner'
-import { isAlreadyShown } from '@/hooks/api/reactQuery'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import type { Skill } from '../utils/skillSchema'
 
 interface SkillsConfirmDialogProps {

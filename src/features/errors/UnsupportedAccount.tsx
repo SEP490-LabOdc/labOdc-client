@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { Button } from '@/shared/components/ui/button'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 
 export function UnsupportedAccount() {
   const logout = useAuthStore((state) => state.logout)

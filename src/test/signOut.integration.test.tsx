@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import { fakeAccessToken } from './fixtures'
 import { renderApp } from './render-app'
 import { mockOtherPages, mockSession } from './systemTemplates'

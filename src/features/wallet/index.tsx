@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react'
 import { Wallet } from 'lucide-react'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import {
     WalletBalanceCard,
     WalletTransactionHistory,
@@ -14,7 +14,7 @@ import {
 import { useUser } from '@/context/UserContext'
 import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } from '@/hooks/api/wallet'
 import { useGetMyTransactions } from '@/hooks/api/transactions'
-import { Sort } from '@/hooks/api/types'
+import { Sort } from '@/shared/api/types'
 import { useSearch, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { toast } from 'sonner'

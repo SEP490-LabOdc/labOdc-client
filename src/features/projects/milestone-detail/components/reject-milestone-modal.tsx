@@ -18,7 +18,7 @@ import {
 } from '@/shared/components/ui/form'
 import { Button } from '@/shared/components/ui/button'
 import { Textarea } from '@/shared/components/ui/textarea'
-import { FileUpload } from '@/components/file/FileUpload'
+import { FileUpload } from '@/shared/components/FileUpload'
 import { useRejectMilestone } from '@/hooks/api/projects/mutation'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'

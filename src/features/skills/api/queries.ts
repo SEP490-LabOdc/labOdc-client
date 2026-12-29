@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import apiRequest from '@/config/request';
+import apiRequest from '@/shared/api/request';
 import { skillKeys } from './queryKeys';
 
 /**

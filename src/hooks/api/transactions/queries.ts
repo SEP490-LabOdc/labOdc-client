@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
-import apiRequest from "@/config/request"
+import apiRequest from "@/shared/api/request"
 import { transactionKeys } from "./query-keys"
-import type { Sort } from "../types"
+import type { Sort } from "@/shared/api/types"
 import type { ApiResponse, Page, Transaction } from "./types"
 
 /**

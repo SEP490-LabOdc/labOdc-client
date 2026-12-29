@@ -2,7 +2,7 @@ import { createContext, useEffect, useState, useRef, type ReactNode } from 'reac
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { BASE_URL } from '@/shared/config/constants';
-import { useAuthStore } from '@/stores/auth-store';
+import { useAuthStore } from '@/shared/stores/authStore';
 
 interface SocketProviderProps {
   children: ReactNode;

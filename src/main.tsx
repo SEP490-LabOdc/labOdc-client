@@ -21,8 +21,8 @@ import './styles/index.css'
 
 import "nprogress/nprogress.css";
 import { GeneralError } from './features/errors/general-error.tsx';
-import { useAuthStore } from '@/stores/auth-store.ts'
-import { queryClient } from '@/hooks/api/reactQuery.tsx'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
+import { queryClient } from '@/shared/api/queryClient.ts'
 import { Spinner } from './shared/components/ui/spinner.tsx';
 
 
