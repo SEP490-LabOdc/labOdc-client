@@ -51,6 +51,14 @@ describe.each(VIEWERS)('milestone money status seen by a %s', (_name, role) => {
         expect(text).not.toMatch(SAYS_RECEIVED)
     })
 
+    // APPROVED CHANGE (#178): the company has already approved the work.
+    it('COMPLETED waits for the company to deposit', () => {
+        const text = textFor(MilestoneStatus.COMPLETED, role)
+
+        expect(text).toContain('Chờ doanh nghiệp nạp tiền')
+        expect(text).not.toMatch(/xem xét|chờ duyệt/i)
+    })
+
     // APPROVED CHANGE (#178)
     it('PAID does not claim the money was received', () => {
         expect(textFor(MilestoneStatus.PAID, role)).not.toMatch(SAYS_RECEIVED)
