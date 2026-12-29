@@ -2,7 +2,7 @@
 Paths start at the repository root. A `:123` after a path, or alone, is a line number in that file.
 
 ## Company registration and approval
-1. A company registers publicly, then confirms a code (src/features/companies/pages/public/CompanySignUpPage/index.tsx:32, src/features/companies/pages/public/CompanyOtpPage/components/otp-company-form.tsx:50).
+1. A company registers publicly, then confirms a code (src/features/company-registration/components/CompanySignUpPage.tsx:32, src/features/company-registration/components/OtpForm.tsx:50).
 2. Lab admin reviews a checklist (src/features/company-classic/components/companies-approving-form.tsx).
    - Approval needs every required item checked (:166-168, :324).
    - Only LAB_ADMIN may act; SYSTEM_ADMIN can view but not act (:170).

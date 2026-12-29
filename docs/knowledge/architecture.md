@@ -69,8 +69,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 | `src/features/projects/project-detail/components/create-milestone-modal.tsx` | `src/features/projects/milestones/components/CreateMilestoneModal.tsx` |
 | `src/features/company-classic/components/companies-table.tsx` | `src/features/companies/components/CompaniesTable.tsx` |
 | `src/hooks/api/companies/queries.ts` | `src/features/companies/api/queries.ts` |
-| `src/features/companies/pages/public/CompanySignUpPage/index.tsx` | `src/features/company-registration/components/CompanySignUpPage.tsx` |
-| `src/features/companies/pages/public/CompanySignUpPage/components/company-register.schema.ts` | `src/features/company-registration/utils/companyRegisterSchema.ts` |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 | `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
