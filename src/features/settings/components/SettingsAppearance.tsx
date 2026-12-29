@@ -1,5 +1,5 @@
-import { ContentSection } from '../components/content-section'
-import { AppearanceForm } from '../components/appearance-form'
+import { ContentSection } from './ContentSection'
+import { AppearanceForm } from './AppearanceForm'
 
 export function SettingsAppearance() {
     return (
