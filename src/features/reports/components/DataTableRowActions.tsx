@@ -33,7 +33,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
 
     return (
         <>
-            <Button variant="ghost" size="icon" onClick={() => handleOpenDetail()}>
+            <Button variant="ghost" size="icon" aria-label="Xem chi tiết báo cáo" onClick={() => handleOpenDetail()}>
                 <Eye />
             </Button>
 

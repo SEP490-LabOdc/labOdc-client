@@ -13,6 +13,7 @@ import { ReportStatus } from '../api/enums'
 import { useReviewReportForLabAdmin } from '../api/mutation'
 import type { Report } from '../api/types'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/hooks/api/reactQuery'
 import { Textarea } from '@/shared/components/ui/textarea'
 import { Label } from '@/shared/components/ui/label'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
@@ -61,7 +62,7 @@ export const RejectReportModal: React.FC<RejectReportModalProps> = ({ isOpen, on
             onClose()
             setFeedback('')
         } catch (error) {
-            toast.error('Từ chối báo cáo thất bại')
+            if (!isAlreadyShown(error)) toast.error('Từ chối báo cáo thất bại')
             console.error(error)
         }
     }
@@ -120,7 +121,7 @@ export const RejectReportModal: React.FC<RejectReportModalProps> = ({ isOpen, on
                         <Button
                             variant="destructive"
                             onClick={handleRejectClick}
-                            disabled={isPending || !feedback.trim()}
+                            disabled={isPending}
                             className="w-full sm:w-auto"
                         >
                             <XCircle className="w-4 h-4 mr-2" /> Từ chối báo cáo

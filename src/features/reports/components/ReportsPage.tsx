@@ -10,14 +10,13 @@ export default function Reports() {
     const search = route.useSearch()
     const navigate = route.useNavigate()
 
-    const { data: reports = [], isLoading, isError, error } = useGetReportsForLabAdmin()
+    const { data: reports = [], isLoading, isError } = useGetReportsForLabAdmin()
 
     if (isError) {
         return (
             <ErrorView
                 title="Lỗi Tải Dữ Liệu"
                 description="Không thể kết nối đến server hoặc tải danh sách báo cáo."
-                details={error?.message}
             />
         )
     }
