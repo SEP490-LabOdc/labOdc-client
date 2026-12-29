@@ -22,9 +22,9 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { USER_ROLE_OPTIONS, USER_STATUS_OPTIONS, type User } from '../data/schema'
-import { DataTableBulkActions } from './data-table-bulk-actions'
-import { usersColumns as columns } from './users-columns'
+import { USER_ROLE_OPTIONS, USER_STATUS_OPTIONS, type User } from '../utils/userSchema'
+import { DataTableBulkActions } from './DataTableBulkActions'
+import { usersColumns as columns } from './usersColumns'
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

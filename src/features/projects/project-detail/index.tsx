@@ -8,8 +8,8 @@ import {
 import { ArrowRight, Wallet, FileText } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { getRoleBasePath } from '@/shared/lib/role.ts'
-import { useUser } from '@/context/UserContext'
-import { UserRole } from '@/hooks/api/users'
+import { useUser } from '@/features/users'
+import { UserRole } from '@/features/users'
 
 const ProjectDetailPage = () => {
   const { user } = useUser()

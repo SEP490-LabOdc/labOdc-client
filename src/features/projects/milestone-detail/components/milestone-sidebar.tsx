@@ -33,7 +33,7 @@ import {
   useAddTalentToMilestone, 
   useGetProjectMembers
 } from '@/hooks/api/projects'
-import { UserRole } from '@/hooks/api/users/enums'
+import { UserRole } from '@/features/users'
 
 interface MilestoneSidebarProps {
   milestone: Milestone

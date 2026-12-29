@@ -10,7 +10,7 @@ import { COMPANY_STATUS_LABEL, type Company } from '../data/schema'
 import { DataTableRowActions } from './data-table-row-actions'
 import { Link } from '@tanstack/react-router'
 import { formatDateOnly } from '@/shared/lib/datetime'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 
 
 export const companiesColumns: ColumnDef<Company>[] = [

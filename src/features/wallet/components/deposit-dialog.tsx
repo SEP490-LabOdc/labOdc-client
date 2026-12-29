@@ -13,7 +13,7 @@ import {
 import { Plus, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { usePaymentDeposit } from '@/hooks/api/payment'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { getRoleBasePath } from '@/shared/lib/role'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 

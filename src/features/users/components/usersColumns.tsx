@@ -5,11 +5,11 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Checkbox } from '@/shared/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/shared/components/data-table'
 import { LongText } from '@/shared/components/LongText'
-import { callTypes, roles } from '../data/data'
-import { USER_ROLE_LABEL, USER_STATUS_LABEL, type User, type UserRole } from '../data/schema'
-import { DataTableRowActions } from './data-table-row-actions'
+import { callTypes, roles } from '../utils/userOptions'
+import { USER_ROLE_LABEL, USER_STATUS_LABEL, type User, type UserRole } from '../utils/userSchema'
+import { DataTableRowActions } from './DataTableRowActions'
 import { Link } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users/hooks/useUser'
 
 export const usersColumns: ColumnDef<User>[] = [
     {

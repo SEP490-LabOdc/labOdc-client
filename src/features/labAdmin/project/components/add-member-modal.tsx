@@ -16,7 +16,7 @@ import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import { Badge } from '@/shared/components/ui/badge'
 import { Search, X, Users } from 'lucide-react'
 import { Label } from '@/shared/components/ui/label.tsx'
-import { useGetMentorByProjectId } from '@/hooks/api/users'
+import { useGetMentorByProjectId } from '@/features/users'
 import { toast } from 'sonner'
 
 interface SystemUser {

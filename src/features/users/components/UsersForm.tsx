@@ -17,9 +17,9 @@ import { SelectDropdown } from '@/shared/components/SelectDropdown'
 import { useNavigate } from '@tanstack/react-router'
 import { DatePicker } from '@/shared/components/DatePicker'
 import { toast } from 'sonner'
-import { USER_ROLE, USER_ROLE_OPTIONS, USER_STATUS } from '@/features/users/data/schema'
-import { useCreateUser } from '@/hooks/api/users/queries'
-import { useUser } from '@/context/UserContext'
+import { USER_ROLE, USER_ROLE_OPTIONS, USER_STATUS } from '@/features/users/utils/userSchema'
+import { useCreateUser } from '@/features/users/api/queries'
+import { useUser } from '@/features/users/hooks/useUser'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 // ✅ Schema cập nhật

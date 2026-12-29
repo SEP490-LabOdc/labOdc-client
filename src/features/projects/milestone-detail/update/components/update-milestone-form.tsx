@@ -22,7 +22,7 @@ import { FileUpload } from '@/shared/components/FileUpload'
 import { getMilestoneStatusBadge } from '@/helpers/milestone'
 import type { MilestoneAttachment, MilestoneDetail } from '@/hooks/api/milestones/types'
 import { MilestoneStatus } from '@/hooks/api/milestones'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 const updateMilestoneSchema = z.object({

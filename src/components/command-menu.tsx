@@ -20,7 +20,7 @@ import {
 } from '@/shared/components/ui/command'
 import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './layout/data/sidebar-data'
 import { ScrollArea } from '@/shared/components/ui/scroll-area'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import type { SidebarData } from './layout/types'
 
 export function CommandMenu() {

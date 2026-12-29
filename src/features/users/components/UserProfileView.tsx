@@ -2,9 +2,9 @@ import { Card } from "@/shared/components/ui/card";
 import { Badge } from "@/shared/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/shared/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
-import { USER_ROLE_LABEL, USER_STATUS, USER_STATUS_LABEL, type UserRole, type UserStatus } from "../data/schema";
-import { callTypes } from "../data/data";
-import { useUpdateUserStatus } from "@/hooks/api/users";
+import { USER_ROLE_LABEL, USER_STATUS, USER_STATUS_LABEL, type UserRole, type UserStatus } from "../utils/userSchema";
+import { callTypes } from "../utils/userOptions";
+import { useUpdateUserStatus } from "@/features/users/api/queries";
 import { toast } from "sonner";
 import { Button } from "@/shared/components/ui/button";
 

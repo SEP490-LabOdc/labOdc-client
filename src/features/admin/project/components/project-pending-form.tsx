@@ -18,7 +18,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/
 import { AutoMoneyInput } from '@/shared/components/auto-money-input'
 import { ReferenceField } from '@/components/admin/ReferenceField'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 /* -------------------- SCHEMA -------------------- */

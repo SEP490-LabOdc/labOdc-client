@@ -5,7 +5,7 @@ import { CandidatesTable } from './components/candidate-table'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 
 export const CandidateListPage: React.FC = () => {
   const { projectId } = useParams({ strict: false })

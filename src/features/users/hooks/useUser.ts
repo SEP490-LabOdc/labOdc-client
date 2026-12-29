@@ -1,5 +1,5 @@
-import { userKeys } from "@/hooks/api/users"
-import { fetchUserById } from "@/hooks/api/users/queries"
+import { userKeys } from "../api/queryKeys"
+import { fetchUserById } from "../api/queries"
 import { useAuthStore } from "@/shared/stores/authStore"
 import { useQuery } from "@tanstack/react-query"
 
