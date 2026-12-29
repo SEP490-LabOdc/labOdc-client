@@ -1,5 +1,5 @@
 import { Button } from "@/shared/components/ui/button"
-import { ProjectsTable } from "./components"
+import { ProjectsTable } from './ProjectsTable'
 import { useUser } from '@/features/users'
 import { useGetMyProjects } from '@/hooks/api/projects'
 import { useSearch } from '@tanstack/react-router'
