@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/features/wallet/**"
-  - "src/features/projects/milestone-detail/**"
+  - "src/features/projects/milestones/**"
   - "src/features/admin/withdrawal/**"
 ---
 # Money

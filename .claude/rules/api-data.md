@@ -2,6 +2,7 @@
 paths:
   - "src/hooks/api/**"
   - "src/features/*/api/**"
+  - "src/features/projects/milestones/api/**"
   - "src/shared/api/**"
   - "src/shared/stores/**"
   - "src/routes/**"
