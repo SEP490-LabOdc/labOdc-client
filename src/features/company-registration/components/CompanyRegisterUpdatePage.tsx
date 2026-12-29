@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import type { CompanyPayload } from '@/features/companies/types.ts'
 import {
   RegisterCompanyForm
-} from '../CompanySignUpPage/components/register-company-form.tsx'
+} from './RegisterCompanyForm.tsx'
 import { useUpdateCompanyRegistration } from '@/hooks/api/companies/queries.ts'
 import { TwoColumnAuthLayout, type Feature } from '@/features/auth'
 
