@@ -12,7 +12,7 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(g
 | Path | Holds |
 | --- | --- |
 | `src/routes` | route files |
-| `src/features` | screens, split both by role (`admin`, `labAdmin`, `company-classic`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
+| `src/features` | screens, split both by role (`admin`, `labAdmin`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
 | `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
 | `src/components`, `hooks`, `helpers`, `context` | layout, business helpers and app providers that move with their feature or with `src/app` |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
@@ -26,10 +26,10 @@ Four import cycles:
 - `src/features/system-templates/components`: `TemplatesManagementPage.tsx` and `CreateTemplateModal.tsx`
 - `src/features/my-transactions/components`: table, columns and row actions. It closes only through `import { type Transaction }`, which `verbatimModuleSyntax` keeps as an import.
 
-Features import each other's internals. The most frequent pair is `labAdmin` -> `company-classic` (for example src/features/labAdmin/companies/edit/index.tsx:1).
+Features import each other's internals. For example `dashboard` -> `labAdmin` (src/features/dashboard/talent/components/ProjectStatusBadge.tsx:2).
 
 ## Target (owner)
-Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth` and `company-registration` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
+Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration` and `companies` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -67,8 +67,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 | --- | --- |
 | `src/features/labAdmin/project/components/projects-table.tsx` | `src/features/projects/lab-admin/components/ProjectsTable.tsx` |
 | `src/features/projects/project-detail/components/create-milestone-modal.tsx` | `src/features/projects/milestones/components/CreateMilestoneModal.tsx` |
-| `src/features/company-classic/components/companies-table.tsx` | `src/features/companies/components/CompaniesTable.tsx` |
-| `src/hooks/api/companies/queries.ts` | `src/features/companies/api/queries.ts` |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 | `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
