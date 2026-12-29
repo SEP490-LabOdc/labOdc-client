@@ -12,7 +12,7 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(g
 | Path | Holds |
 | --- | --- |
 | `src/routes` | route files |
-| `src/features` | screens, split both by role (`admin`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
+| `src/features` | screens, split both by role (`admin`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
 | `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
 | `src/components`, `hooks`, `helpers`, `context` | layout, business helpers and app providers that move with their feature or with `src/app` |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
