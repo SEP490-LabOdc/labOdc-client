@@ -54,7 +54,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
         setFormData(readRates(config.properties))
     }, [config])
 
-    const handleChange = (field: RateField, value: number) => {
+    const handleChange = (field: RateField, value: number | '') => {
         setFormData((prev) => ({
             ...prev,
             [field]: value,
@@ -81,7 +81,8 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
         try {
             await updateMutation.mutateAsync({
                 id: config.id,
-                properties,
+                // The backend replaces the whole object, so send back what this form does not edit.
+                properties: { ...config.properties, ...properties },
             })
             toast.success('Cập nhật cấu hình phân chia phí thành công!')
         } catch (error: any) {
@@ -111,7 +112,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     max="1"
                     value={formData.systemFeeRate}
                     onChange={(e) =>
-                        handleChange('systemFeeRate', parseFloat(e.target.value) || 0)
+                        handleChange('systemFeeRate', toRate(e.target.value))
                     }
                     disabled={updateMutation.isPending}
                 />
@@ -133,7 +134,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     max="1"
                     value={formData.mentorShareRate}
                     onChange={(e) =>
-                        handleChange('mentorShareRate', parseFloat(e.target.value) || 0)
+                        handleChange('mentorShareRate', toRate(e.target.value))
                     }
                     disabled={updateMutation.isPending}
                 />
@@ -155,7 +156,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     max="1"
                     value={formData.talentShareRate}
                     onChange={(e) =>
-                        handleChange('talentShareRate', parseFloat(e.target.value) || 0)
+                        handleChange('talentShareRate', toRate(e.target.value))
                     }
                     disabled={updateMutation.isPending}
                 />

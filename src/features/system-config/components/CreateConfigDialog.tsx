@@ -136,13 +136,18 @@ export function CreateConfigDialog({
             return
         }
 
-        // The fee distribution editor needs all three rates to be numbers.
-        if (
-            formData.name.trim() === 'fee-distribution' &&
-            !FEE_RATE_KEYS.every((key) => Number.isFinite(propertiesObj[key]))
-        ) {
-            toast.error(`Cấu hình fee-distribution cần giá trị số cho: ${FEE_RATE_KEYS.join(', ')}`)
-            return
+        // The fee distribution editor needs all three rates to be numbers, totalling 100%.
+        if (formData.name.trim() === 'fee-distribution') {
+            const rates = FEE_RATE_KEYS.map((key) => propertiesObj[key])
+            if (!rates.every((rate) => Number.isFinite(rate))) {
+                toast.error(`Cấu hình fee-distribution cần giá trị số cho: ${FEE_RATE_KEYS.join(', ')}`)
+                return
+            }
+            const total = rates.reduce((sum, rate) => sum + rate, 0)
+            if (Math.abs(total - 1) > 0.001) {
+                toast.error('Tổng tỷ lệ phải bằng 1 (100%)')
+                return
+            }
         }
 
         try {
