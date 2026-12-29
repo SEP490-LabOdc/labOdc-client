@@ -1,9 +1,9 @@
 import { ErrorView } from "@/shared/components/ErrorView"
 import { useGetProjects } from "@/hooks/api/projects/queries"
 import { getRouteApi } from "@tanstack/react-router"
-import { ProjectsProvider } from "./components/project-provider"
+import { ProjectsProvider } from "./ProjectsProvider"
 import { Main } from "@/components/layout/main"
-import { ProjectsTable } from "./components/projects-table"
+import { ProjectsTable } from "./ProjectsTable"
 
 const route = getRouteApi('/_authenticated/lab-admin/projects/')
 
