@@ -3,8 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import { Badge } from '@/shared/components/ui/badge'
 import { getAvatarFallback } from '@/shared/lib/stringUtils.ts'
-import { COMPANY_STATUS_LABEL, type CompanyStatus } from '../data/schema'
-import { callTypes } from '../data/data'
+import { COMPANY_STATUS_LABEL, type CompanyStatus } from '../utils/companySchema'
+import { callTypes } from '../utils/companyOptions'
 
 
 interface CompanySidebarProps {

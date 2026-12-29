@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { companyKeys } from './query-keys'
+import { companyKeys } from './queryKeys'
 import apiRequest from '@/shared/api/request';
 import type { MyCompanyInfo, PatchPendingCompanyPayload } from './types';
 

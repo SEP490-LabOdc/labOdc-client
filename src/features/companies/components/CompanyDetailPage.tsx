@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui
 import { useGetProjectsByCompanyId } from '@/hooks/api/projects'
 import { GeneralError } from '@/features/errors/general-error'
 import { Skeleton } from '@/shared/components/ui/skeleton'
-import { useGetPublicCompanyDetails } from '@/hooks/api/companies'
+import { useGetPublicCompanyDetails } from '@/features/companies/api'
 import { COMPANY_BANNER_DEFAULT, COMPANY_LOGO_DEFAULT } from '@/shared/config/constants'
 
 export default function CompanyDetailPage() {

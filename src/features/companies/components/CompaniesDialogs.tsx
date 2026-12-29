@@ -1,6 +1,6 @@
-import { CompaniesActionDialog } from './companies-action-dialog'
-import { CompaniesDeleteDialog } from './companies-delete-dialog'
-import { useCompanies } from './companies-provider'
+import { CompaniesActionDialog } from './CompaniesActionDialog'
+import { CompaniesDeleteDialog } from './CompaniesDeleteDialog'
+import { useCompanies } from './CompaniesProvider'
 
 export function CompaniesDialogs() {
     const { open, setOpen, currentRow, setCurrentRow } = useCompanies()

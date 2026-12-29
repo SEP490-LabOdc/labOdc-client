@@ -1,10 +1,10 @@
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { CompaniesProvider } from '@/features/company-classic/components/companies-provider'
-import { CompaniesTable } from '@/features/company-classic/components/companies-table'
+import { CompaniesProvider } from '@/features/companies/components/CompaniesProvider'
+import { CompaniesTable } from '@/features/companies/components/CompaniesTable'
 //import { companies } from './data/companies'
-import { CompaniesDialogs } from '@/features/company-classic/components/companies-dialogs'
-import { useGetCompanies } from '@/hooks/api/companies'
+import { CompaniesDialogs } from '@/features/companies/components/CompaniesDialogs'
+import { useGetCompanies } from '@/features/companies/api'
 import { ErrorView } from '@/shared/components/ErrorView'
 
 

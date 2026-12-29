@@ -3,7 +3,7 @@ import { RegisterCompanyForm } from './RegisterCompanyForm';
 import { useCompanyRegister } from '@/features/auth'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import type { CompanyCreatePayload, CompanyPayload } from '@/features/companies/types.ts'
+import type { CompanyCreatePayload, CompanyPayload } from '@/features/companies'
 import { TwoColumnAuthLayout, type Feature } from '@/features/auth'
 
 const signUpFeatures: Feature[] = [

@@ -7,7 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/aler
 import { Input } from '@/shared/components/ui/input'
 import { Label } from '@/shared/components/ui/label'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
-import { type Company } from '../data/schema'
+import { type Company } from '../utils/companySchema'
 
 type CompanyDeleteDialogProps = {
     open: boolean

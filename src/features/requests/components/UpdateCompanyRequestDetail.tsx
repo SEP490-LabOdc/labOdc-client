@@ -1,5 +1,5 @@
 import { ErrorView } from "@/shared/components/ErrorView";
-import { useGetCompanyById } from "@/hooks/api/companies";
+import { useGetCompanyById } from "@/features/companies";
 import type { UpdateDetailRequest } from "../utils/requestSchema";
 import { cn } from "@/shared/lib/utils";
 

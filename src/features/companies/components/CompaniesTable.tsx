@@ -22,10 +22,10 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { COMPANY_STATUS_OPTIONS, type Company } from '../data/schema'
+import { COMPANY_STATUS_OPTIONS, type Company } from '../utils/companySchema'
 //import { DataTableBulkActions } from './data-table-bulk-actions'
-import { companiesColumns as columns } from './companies-columns'
-import { DataTableBulkActions } from './data-table-bulk-action'
+import { companiesColumns as columns } from './companiesColumns'
+import { DataTableBulkActions } from './DataTableBulkActions'
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import useDialogState from '@/shared/hooks/useDialogState'
-import { type Company } from '../data/schema'
+import { type Company } from '../utils/companySchema'
 
 type CompaniesDialogType = 'add' | 'edit' | 'delete'
 

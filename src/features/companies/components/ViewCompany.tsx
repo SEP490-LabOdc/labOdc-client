@@ -1,10 +1,10 @@
 import { ErrorView } from "@/shared/components/ErrorView"
 import { Main } from "@/components/layout/main"
-import { useGetCompanyById } from "@/hooks/api/companies/queries"
-import { COMPANY_STATUS } from "@/features/company-classic/data/schema"
-import ApproveCompany from "../approve"
+import { useGetCompanyById } from "@/features/companies/api/queries"
+import { COMPANY_STATUS } from "@/features/companies/utils/companySchema"
+import ApproveCompany from "./ApproveCompany"
 import { getRouteApi } from "@tanstack/react-router"
-import EditCompany from "../edit"
+import EditCompany from "./EditCompany"
 
 
 const route = getRouteApi('/_authenticated/lab-admin/companies/$companyId/')
