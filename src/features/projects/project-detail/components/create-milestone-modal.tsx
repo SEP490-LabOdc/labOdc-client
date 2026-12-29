@@ -21,10 +21,10 @@ import {
 import { Input } from '@/shared/components/ui/input'
 import { Textarea } from '@/shared/components/ui/textarea'
 import { Button } from '@/shared/components/ui/button'
-import { useCreateMilestone } from '@/hooks/api/projects/mutation'
+import { useCreateMilestone } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { FileUpload } from '@/shared/components/FileUpload'
-import type { ProjectDetail } from '@/hooks/api/projects/types'
+import type { ProjectDetail } from '@/features/projects/api/types'
 import { DatePicker } from '@/shared/components/DatePicker'
 import { toLocalISOString } from '@/shared/lib/datetime'
 

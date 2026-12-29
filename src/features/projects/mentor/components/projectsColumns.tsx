@@ -2,11 +2,11 @@ import { type ColumnDef } from '@tanstack/react-table'
 import { Checkbox } from '@/shared/components/ui/checkbox'
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
-import type { Project } from '@/features/projects/data/schema.ts'
+import type { Project } from '@/features/projects/utils/projectSchema.ts'
 import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'
 import { LongText } from '@/shared/components/LongText.tsx'
 import { MembersAvatarList } from '@/components/members-avatar-list'
-import type { ProjectMember } from '@/hooks/api/projects'
+import type { ProjectMember } from '@/features/projects/api'
 import { UserRole } from '@/features/users'
 
 export const projectsColumns: ColumnDef<Project>[] = [

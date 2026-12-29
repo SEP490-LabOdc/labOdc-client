@@ -1,5 +1,5 @@
 import { ErrorView } from "@/shared/components/ErrorView"
-import { useGetMyCompanyProjects } from "@/hooks/api/projects"
+import { useGetMyCompanyProjects } from "@/features/projects/api"
 import { getRouteApi } from "@tanstack/react-router"
 import { ProjectsProvider } from "./ProjectsProvider"
 import { Main } from "@/components/layout/main"

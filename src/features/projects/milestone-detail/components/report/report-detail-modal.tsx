@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from '@/shared/components/ui/dialog'
 import { FileText, CheckCircle, XCircle, AlertTriangle, DollarSign, Download, Loader2 } from 'lucide-react'
-import { useReviewReport } from '@/hooks/api/projects/mutation'
+import { useReviewReport } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
 import { ReportStatus, type Report } from '@/features/reports'

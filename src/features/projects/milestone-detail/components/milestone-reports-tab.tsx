@@ -12,7 +12,7 @@ import {
 import { History, Eye, Plus, Filter, FileText } from 'lucide-react'
 import { ReportDetailModal, SubmitReportModal, ReportTemplateModal, ReportNotice, RejectReportModal } from './report'
 import { usePermission } from '@/shared/hooks/usePermission'
-import { useGetProjectMilestoneReports } from '@/hooks/api/projects'
+import { useGetProjectMilestoneReports } from '@/features/projects/api'
 import { ROLE } from '@/shared/config/constants.ts'
 import { ReportType, type Report } from '@/features/reports'
 import {

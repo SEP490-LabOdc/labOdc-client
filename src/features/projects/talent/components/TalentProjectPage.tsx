@@ -1,7 +1,7 @@
 import { Button } from "@/shared/components/ui/button"
 import { ProjectsTable } from './ProjectsTable'
 import { useUser } from '@/features/users'
-import { useGetMyProjects } from '@/hooks/api/projects'
+import { useGetMyProjects } from '@/features/projects/api'
 import { useSearch } from '@tanstack/react-router'
 
 export default function TalentProjectPage() {

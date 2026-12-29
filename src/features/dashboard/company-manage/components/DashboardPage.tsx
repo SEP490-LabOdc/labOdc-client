@@ -2,7 +2,7 @@
 import { Main } from '@/components/layout/main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetMyCompanyInfo } from '@/features/companies'
-import { useGetMyCompanyProjects } from '@/hooks/api/projects'
+import { useGetMyCompanyProjects } from '@/features/projects'
 import CompanyProjectsCard from './CompanyProjectsCard'
 import CompanyInfoCard from './CompanyInfoCard'
 import UpdateCompanyModal from './UpdateCompanyModal'

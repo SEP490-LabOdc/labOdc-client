@@ -15,7 +15,7 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 3. The company can edit it only while an update is required (src/features/projects/company-manage/components/ProjectForm.tsx).
 
 ## Milestone
-1. The mentor creates it (src/features/projects/project-detail/components/milestones-tab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/project-detail/components/create-milestone-modal.tsx:87-90).
+1. The mentor creates it (src/features/projects/components/detail/MilestonesTab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/project-detail/components/create-milestone-modal.tsx:87-90).
 2. The company approves or rejects it (src/features/projects/milestone-detail/components/milestone-page-header.tsx:84).
 3. The mentor starts it (:103), edits it when an update is required (:115), and may request an extension while it runs (:123).
 4. What marks it completed: UNCONFIRMED (no screen action found).

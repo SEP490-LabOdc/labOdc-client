@@ -2,7 +2,7 @@ import React from 'react'
 import { Badge } from '@/shared/components/ui/badge'
 import { MilestoneStatus } from "@/hooks/api/milestones"
 import type { Milestone } from "@/hooks/api/milestones/types"
-import type { ProjectMember } from "@/hooks/api/projects"
+import type { ProjectMember } from "@/features/projects"
 
 // ===== MILESTONE STATUS LABELS =====
 /**

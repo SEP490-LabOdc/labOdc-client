@@ -28,11 +28,11 @@ import { MentorTalentStatusView } from './mentor-talent-status-view'
 import { MilestoneStatus } from '@/hooks/api/milestones/enums'
 import { formatVND } from '@/shared/lib/currency'
 import { Button } from '@/shared/components/ui/button'
-import { AddMemberModal } from '@/features/projects/components/add-member-modal'
+import { AddMemberModal } from '@/features/projects/components/members/AddMemberModal'
 import { 
   useAddTalentToMilestone, 
   useGetProjectMembers
-} from '@/hooks/api/projects'
+} from '@/features/projects/api'
 import { UserRole } from '@/features/users'
 
 interface MilestoneSidebarProps {

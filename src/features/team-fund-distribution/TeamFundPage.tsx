@@ -7,7 +7,7 @@ import {
     MilestoneDetailCard,
     EmptyMilestoneState
 } from './components'
-import { useGetMyProjects } from '@/hooks/api/projects'
+import { useGetMyProjects } from '@/features/projects'
 import { useGetMilestonesPaid } from '@/hooks/api/milestones/queries'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { Spinner } from '@/shared/components/ui/spinner'

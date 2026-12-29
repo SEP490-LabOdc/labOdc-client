@@ -9,7 +9,7 @@ import {
   IconHistory,
 } from '@tabler/icons-react'
 import type { SidebarData } from '@/components/layout/types.ts'
-import { ProjectStatus } from '@/hooks/api/projects'
+import { ProjectStatus } from '@/features/projects'
 
 export const talentSidebarData: SidebarData = {
   navGroups: [
