@@ -2,8 +2,8 @@
 paths:
   - "src/hooks/api/**"
   - "src/features/*/api/**"
-  - "src/config/request.ts"
-  - "src/stores/**"
+  - "src/shared/api/**"
+  - "src/shared/stores/**"
   - "src/routes/**"
 ---
 # API and data
