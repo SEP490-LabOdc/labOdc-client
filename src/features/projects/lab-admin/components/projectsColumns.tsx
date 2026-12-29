@@ -4,10 +4,10 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Checkbox } from '@/shared/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/shared/components/data-table'
 import { LongText } from '@/shared/components/LongText'
-import { PROJECT_STATUS_LABEL, type Project } from '../data/schema'
-import { DataTableRowActions } from './data-table-row-actions'
+import { PROJECT_STATUS_LABEL, type Project } from '../utils/projectSchema'
+import { DataTableRowActions } from './DataTableRowActions'
 import { Link } from '@tanstack/react-router'
-import { callTypes } from '../data/data'
+import { callTypes } from '../utils/projectOptions'
 import { formatDateOnly } from '@/shared/lib/datetime'
 
 // Column definitions

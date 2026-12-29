@@ -11,7 +11,7 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 
 ## Project
 1. A company creates it: title 3–50 characters, description 5–4000, budget above 0 and at most 10 billion VND, start at least 5 days ahead, end after start (src/features/company-manage/project/components/project-create-form.tsx:27-59; owner).
-2. Lab admin approves it and assigns at least one mentor, or asks for an update (src/features/labAdmin/project/components/project-pending-form.tsx:81, :321, :395).
+2. Lab admin approves it and assigns at least one mentor, or asks for an update (src/features/projects/lab-admin/components/ProjectForm.tsx:81, :321, :395).
 3. The company can edit it only while an update is required (src/features/company-manage/project/components/project-form.tsx).
 
 ## Milestone
