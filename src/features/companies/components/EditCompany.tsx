@@ -1,8 +1,8 @@
-import { CompanySidebar } from '@/features/company-classic/company-detail/companies-sidebar'
+import { CompanySidebar } from '@/features/companies/components/CompanySidebar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
-import { CompanyOverviewTab } from '@/features/company-classic/company-detail/companies-overview-tab'
-import { CompanyProjects } from '@/features/company-classic/company-detail/companies-projects'
-import { CompanyPageHeader } from '@/features/company-classic/components/companies-page-header-props'
+import { CompanyOverviewTab } from '@/features/companies/components/CompanyOverviewTab'
+import { CompanyProjects } from '@/features/companies/components/CompanyProjects'
+import { CompanyPageHeader } from '@/features/companies/components/CompanyPageHeader'
 
 export default function EditCompany({ company }: { company: any }) {
 

@@ -1,11 +1,11 @@
-import CompanyApprovingForm from '@/features/company-classic/components/companies-approving-form'
+import CompanyApprovingForm from '@/features/companies/components/CompanyApprovingForm'
 import {
     useGetCheckList,
     useGetCompanyChecklists,
-} from '@/hooks/api/companies/queries'
+} from '@/features/companies/api/queries'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { StatusAlert } from '@/shared/components/StatusAlert'
-import { COMPANY_STATUS } from '@/features/company-classic/data/schema'
+import { COMPANY_STATUS } from '@/features/companies/utils/companySchema'
 
 const ApprovingTableSkeleton = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 animate-pulse">

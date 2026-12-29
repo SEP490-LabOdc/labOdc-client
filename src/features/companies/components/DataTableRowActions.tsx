@@ -9,7 +9,7 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { COMPANY_STATUS, type Company } from '../data/schema'
+import { COMPANY_STATUS, type Company } from '../utils/companySchema'
 // import { useCompanies } from './companies-provider'
 import { useNavigate } from '@tanstack/react-router'
 import { useUser } from '@/features/users'

@@ -21,7 +21,7 @@ import {
 } from '@/shared/components/ui/form'
 import { Input } from '@/shared/components/ui/input'
 import { Textarea } from '@/shared/components/ui/textarea' // Thêm Textarea cho Description
-import { type Company } from '../data/schema' // Đảm bảo đường dẫn này đúng
+import { type Company } from '../utils/companySchema' // Đảm bảo đường dẫn này đúng
 
 const formSchema = z.object({
     companyName: z.string().min(1, 'Tên công ty là bắt buộc.'),

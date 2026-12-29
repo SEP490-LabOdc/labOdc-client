@@ -2,11 +2,11 @@ import { Building2, Users2, FileText } from 'lucide-react';
 import { useCompanyRegisterUpdate } from '@/features/auth'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import type { CompanyPayload } from '@/features/companies/types.ts'
+import type { CompanyPayload } from '@/features/companies'
 import {
   RegisterCompanyForm
 } from './RegisterCompanyForm.tsx'
-import { useUpdateCompanyRegistration } from '@/hooks/api/companies/queries.ts'
+import { useUpdateCompanyRegistration } from '@/features/companies'
 import { TwoColumnAuthLayout, type Feature } from '@/features/auth'
 
 const updateFeatures: Feature[] = [

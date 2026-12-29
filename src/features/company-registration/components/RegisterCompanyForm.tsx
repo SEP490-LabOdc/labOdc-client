@@ -21,7 +21,7 @@ import {
 import {
   type CompanyRegisterData, companySchema,
 } from '@/features/company-registration/utils/companyRegisterSchema.ts'
-import type { CompanyCreatePayload, CompanyPayload, CompanyUpdateRegister } from '@/features/companies/types.ts'
+import type { CompanyCreatePayload, CompanyPayload, CompanyUpdateRegister } from '@/features/companies'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileUpload } from '@/shared/components/FileUpload.tsx'
 

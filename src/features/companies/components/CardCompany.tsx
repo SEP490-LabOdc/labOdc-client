@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/shared/components/ui/card';
 import { Globe, Mail, MapPin } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import type { Company } from '@/hooks/api/companies/types';
+import type { Company } from '@/features/companies/api/types';
 import { COMPANY_LOGO_DEFAULT, COMPANY_BANNER_DEFAULT } from '@/shared/config/constants';
 
 export function CardCompany({ company }: { company: Company }) {

@@ -4,8 +4,8 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 import { FileText, User, CircleDotDashed, Globe, Mail, Smartphone, MapPin, LinkIcon, Building2 } from 'lucide-react'
 import { getAvatarFallback } from '@/shared/lib/stringUtils.ts'
-import { COMPANY_STATUS_LABEL, type CompanyStatus } from '../data/schema'
-import { callTypes } from '../data/data'
+import { COMPANY_STATUS_LABEL, type CompanyStatus } from '../utils/companySchema'
+import { callTypes } from '../utils/companyOptions'
 
 interface CompanyOverviewTabProps {
     company: {

@@ -1,4 +1,4 @@
-import type { CompanyStatus } from "./schema";
+import type { CompanyStatus } from "./companySchema";
 
 export const callTypes = new Map<CompanyStatus, string>([
     ['ACTIVE', 'bg-teal-100/30 text-teal-900 dark:text-teal-200 border-teal-200'],
