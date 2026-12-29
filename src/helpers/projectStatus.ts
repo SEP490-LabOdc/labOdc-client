@@ -1,4 +1,4 @@
-import { ProjectStatus } from '@/hooks/api/projects'
+import { ProjectStatus } from '@/features/projects'
 
 // Project status color mapping
 const StatusColorMap: Record<ProjectStatus, string> = {

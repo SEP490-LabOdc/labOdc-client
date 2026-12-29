@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@/shared/components/ui/dialog'
 import { AlertTriangle, Loader2 } from 'lucide-react'
-import { useReviewReport } from '@/hooks/api/projects/mutation'
+import { useReviewReport } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { ReportStatus } from '@/features/reports'
 

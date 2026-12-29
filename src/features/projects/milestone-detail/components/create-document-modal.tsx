@@ -9,7 +9,7 @@ import {
     DialogTitle,
 } from '@/shared/components/ui/dialog'
 import { FileUpload } from '@/shared/components/FileUpload'
-import { useCreateMilestoneDocument } from '@/hooks/api/projects/mutation'
+import { useCreateMilestoneDocument } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { Loader2, FileText } from 'lucide-react'
 

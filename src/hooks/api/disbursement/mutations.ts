@@ -1,7 +1,7 @@
 import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { milestoneKeys } from '../milestones/query-keys.ts'
-import { projectKeys } from '../projects/query-keys.ts'
+import { projectKeys } from '@/features/projects'
 import { transactionKeys } from '../transactions/query-keys.ts'
 import { walletKeys } from '../wallet/query-keys.ts'
 import { disbursementKeys } from './query-keys.ts'

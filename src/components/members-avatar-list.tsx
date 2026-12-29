@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avat
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { Users } from 'lucide-react'
 import { getAvatarUrl } from '@/shared/lib/avatar'
-import type { ProjectMember } from '@/hooks/api/projects'
+import type { ProjectMember } from '@/features/projects'
 import { ROLE } from '@/shared/config/constants'
 
 export interface MembersAvatarListProps {

@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { useGetProjectMilestoneDocuments } from '@/hooks/api/projects/queries'
+import { useGetProjectMilestoneDocuments } from '@/features/projects/api/queries'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { ROLE } from '@/shared/config/constants.ts'
 import { CreateDocumentModal } from './create-document-modal.tsx'

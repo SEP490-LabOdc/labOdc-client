@@ -22,7 +22,7 @@ import {
   TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { PROJECT_STATUS_OPTIONS, type Project } from '@/features/projects/data/schema.ts'
+import { PROJECT_STATUS_OPTIONS, type Project } from '@/features/projects/utils/projectSchema.ts'
 import { projectsColumns as columns } from './projectsColumns'
 
 type ProjectsTableProps = {

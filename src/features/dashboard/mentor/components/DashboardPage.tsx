@@ -10,7 +10,7 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { useUser } from '@/features/users'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
-import { useGetMyProjects } from '@/hooks/api/projects'
+import { useGetMyProjects } from '@/features/projects'
 import ProjectsCard from './ProjectsCard'
 import { getRoleBasePath } from '@/shared/lib/role'
 
