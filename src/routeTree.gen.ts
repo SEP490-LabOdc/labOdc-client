@@ -26,6 +26,7 @@ import { Route as AuthenticatedCompanyManageRouteRouteImport } from './routes/_a
 import { Route as AuthenticatedLabAdminRouteRouteImport } from './routes/_authenticated/lab-admin/route'
 import { Route as AuthenticatedMentorRouteRouteImport } from './routes/_authenticated/mentor/route'
 import { Route as AuthenticatedTalentRouteRouteImport } from './routes/_authenticated/talent/route'
+import { Route as AuthenticatedUnsupportedAccountRouteImport } from './routes/_authenticated/unsupported-account'
 import { Route as CompanyRegisterSuccessIndexRouteImport } from './routes/company-register-success/index'
 import { Route as CompanyRegisterIndexRouteImport } from './routes/company-register/index'
 import { Route as CompanyRegisterUpdateRouteRouteImport } from './routes/company-register/update/route'
@@ -49,11 +50,9 @@ import { Route as AuthenticatedTalentIndexRouteImport } from './routes/_authenti
 import { Route as AuthenticatedTalentSettingsRouteRouteImport } from './routes/_authenticated/talent/settings/route'
 import { Route as AuthenticatedAdminCompanyChecklistConfigIndexRouteImport } from './routes/_authenticated/admin/company-checklist-config/index'
 import { Route as AuthenticatedAdminProjectsIndexRouteImport } from './routes/_authenticated/admin/projects/index'
-import { Route as AuthenticatedAdminReportsIndexRouteImport } from './routes/_authenticated/admin/reports/index'
 import { Route as AuthenticatedAdminSettingsIndexRouteImport } from './routes/_authenticated/admin/settings/index'
 import { Route as AuthenticatedAdminSettingsAccountRouteImport } from './routes/_authenticated/admin/settings/account'
 import { Route as AuthenticatedAdminSettingsAppearanceRouteImport } from './routes/_authenticated/admin/settings/appearance'
-import { Route as AuthenticatedAdminSkillsIndexRouteImport } from './routes/_authenticated/admin/skills/index'
 import { Route as AuthenticatedAdminSystemConfigIndexRouteImport } from './routes/_authenticated/admin/system-config/index'
 import { Route as AuthenticatedAdminUsersIndexRouteImport } from './routes/_authenticated/admin/users/index'
 import { Route as AuthenticatedAdminWithdrawalIndexRouteImport } from './routes/_authenticated/admin/withdrawal/index'
@@ -213,6 +212,12 @@ const AuthenticatedTalentRouteRoute =
     path: '/talent',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedUnsupportedAccountRoute =
+  AuthenticatedUnsupportedAccountRouteImport.update({
+    id: '/unsupported-account',
+    path: '/unsupported-account',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CompanyRegisterSuccessIndexRoute =
   CompanyRegisterSuccessIndexRouteImport.update({
     id: '/company-register-success/',
@@ -344,12 +349,6 @@ const AuthenticatedAdminProjectsIndexRoute =
     path: '/projects/',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminReportsIndexRoute =
-  AuthenticatedAdminReportsIndexRouteImport.update({
-    id: '/reports/',
-    path: '/reports/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
 const AuthenticatedAdminSettingsIndexRoute =
   AuthenticatedAdminSettingsIndexRouteImport.update({
     id: '/',
@@ -367,12 +366,6 @@ const AuthenticatedAdminSettingsAppearanceRoute =
     id: '/appearance',
     path: '/appearance',
     getParentRoute: () => AuthenticatedAdminSettingsRouteRoute,
-  } as any)
-const AuthenticatedAdminSkillsIndexRoute =
-  AuthenticatedAdminSkillsIndexRouteImport.update({
-    id: '/skills/',
-    path: '/skills/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminSystemConfigIndexRoute =
   AuthenticatedAdminSystemConfigIndexRouteImport.update({
@@ -833,6 +826,7 @@ export interface FileRoutesByFullPath {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
+  '/unsupported-account': typeof AuthenticatedUnsupportedAccountRoute
   '/company-register-success/': typeof CompanyRegisterSuccessIndexRoute
   '/company-register/': typeof CompanyRegisterIndexRoute
   '/company/': typeof CompanyIndexRoute
@@ -865,9 +859,7 @@ export interface FileRoutesByFullPath {
   '/talent/settings/appearance': typeof AuthenticatedTalentSettingsAppearanceRoute
   '/admin/company-checklist-config/': typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
   '/admin/projects/': typeof AuthenticatedAdminProjectsIndexRoute
-  '/admin/reports/': typeof AuthenticatedAdminReportsIndexRoute
   '/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
-  '/admin/skills/': typeof AuthenticatedAdminSkillsIndexRoute
   '/admin/system-config/': typeof AuthenticatedAdminSystemConfigIndexRoute
   '/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
   '/admin/withdrawal/': typeof AuthenticatedAdminWithdrawalIndexRoute
@@ -942,6 +934,7 @@ export interface FileRoutesByTo {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
+  '/unsupported-account': typeof AuthenticatedUnsupportedAccountRoute
   '/company-register-success': typeof CompanyRegisterSuccessIndexRoute
   '/company-register': typeof CompanyRegisterIndexRoute
   '/company': typeof CompanyIndexRoute
@@ -968,9 +961,7 @@ export interface FileRoutesByTo {
   '/talent/settings/appearance': typeof AuthenticatedTalentSettingsAppearanceRoute
   '/admin/company-checklist-config': typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsIndexRoute
-  '/admin/reports': typeof AuthenticatedAdminReportsIndexRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsIndexRoute
-  '/admin/skills': typeof AuthenticatedAdminSkillsIndexRoute
   '/admin/system-config': typeof AuthenticatedAdminSystemConfigIndexRoute
   '/admin/users': typeof AuthenticatedAdminUsersIndexRoute
   '/admin/withdrawal': typeof AuthenticatedAdminWithdrawalIndexRoute
@@ -1055,6 +1046,7 @@ export interface FileRoutesById {
   '/(errors)/404': typeof errors404Route
   '/(errors)/500': typeof errors500Route
   '/(errors)/503': typeof errors503Route
+  '/_authenticated/unsupported-account': typeof AuthenticatedUnsupportedAccountRoute
   '/(public)/': typeof publicIndexRoute
   '/company-register-success/': typeof CompanyRegisterSuccessIndexRoute
   '/company-register/': typeof CompanyRegisterIndexRoute
@@ -1088,9 +1080,7 @@ export interface FileRoutesById {
   '/_authenticated/talent/settings/appearance': typeof AuthenticatedTalentSettingsAppearanceRoute
   '/_authenticated/admin/company-checklist-config/': typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
   '/_authenticated/admin/projects/': typeof AuthenticatedAdminProjectsIndexRoute
-  '/_authenticated/admin/reports/': typeof AuthenticatedAdminReportsIndexRoute
   '/_authenticated/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
-  '/_authenticated/admin/skills/': typeof AuthenticatedAdminSkillsIndexRoute
   '/_authenticated/admin/system-config/': typeof AuthenticatedAdminSystemConfigIndexRoute
   '/_authenticated/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
   '/_authenticated/admin/withdrawal/': typeof AuthenticatedAdminWithdrawalIndexRoute
@@ -1174,6 +1164,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
+    | '/unsupported-account'
     | '/company-register-success/'
     | '/company-register/'
     | '/company/'
@@ -1206,9 +1197,7 @@ export interface FileRouteTypes {
     | '/talent/settings/appearance'
     | '/admin/company-checklist-config/'
     | '/admin/projects/'
-    | '/admin/reports/'
     | '/admin/settings/'
-    | '/admin/skills/'
     | '/admin/system-config/'
     | '/admin/users/'
     | '/admin/withdrawal/'
@@ -1283,6 +1272,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
+    | '/unsupported-account'
     | '/company-register-success'
     | '/company-register'
     | '/company'
@@ -1309,9 +1299,7 @@ export interface FileRouteTypes {
     | '/talent/settings/appearance'
     | '/admin/company-checklist-config'
     | '/admin/projects'
-    | '/admin/reports'
     | '/admin/settings'
-    | '/admin/skills'
     | '/admin/system-config'
     | '/admin/users'
     | '/admin/withdrawal'
@@ -1395,6 +1383,7 @@ export interface FileRouteTypes {
     | '/(errors)/404'
     | '/(errors)/500'
     | '/(errors)/503'
+    | '/_authenticated/unsupported-account'
     | '/(public)/'
     | '/company-register-success/'
     | '/company-register/'
@@ -1428,9 +1417,7 @@ export interface FileRouteTypes {
     | '/_authenticated/talent/settings/appearance'
     | '/_authenticated/admin/company-checklist-config/'
     | '/_authenticated/admin/projects/'
-    | '/_authenticated/admin/reports/'
     | '/_authenticated/admin/settings/'
-    | '/_authenticated/admin/skills/'
     | '/_authenticated/admin/system-config/'
     | '/_authenticated/admin/users/'
     | '/_authenticated/admin/withdrawal/'
@@ -1634,6 +1621,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTalentRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/unsupported-account': {
+      id: '/_authenticated/unsupported-account'
+      path: '/unsupported-account'
+      fullPath: '/unsupported-account'
+      preLoaderRoute: typeof AuthenticatedUnsupportedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/company-register-success/': {
       id: '/company-register-success/'
       path: '/company-register-success'
@@ -1795,13 +1789,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProjectsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/_authenticated/admin/reports/': {
-      id: '/_authenticated/admin/reports/'
-      path: '/reports'
-      fullPath: '/admin/reports/'
-      preLoaderRoute: typeof AuthenticatedAdminReportsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
     '/_authenticated/admin/settings/': {
       id: '/_authenticated/admin/settings/'
       path: '/'
@@ -1822,13 +1809,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/settings/appearance'
       preLoaderRoute: typeof AuthenticatedAdminSettingsAppearanceRouteImport
       parentRoute: typeof AuthenticatedAdminSettingsRouteRoute
-    }
-    '/_authenticated/admin/skills/': {
-      id: '/_authenticated/admin/skills/'
-      path: '/skills'
-      fullPath: '/admin/skills/'
-      preLoaderRoute: typeof AuthenticatedAdminSkillsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/system-config/': {
       id: '/_authenticated/admin/system-config/'
@@ -2407,8 +2387,6 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminCompanyChecklistConfigIndexRoute: typeof AuthenticatedAdminCompanyChecklistConfigIndexRoute
   AuthenticatedAdminProjectsIndexRoute: typeof AuthenticatedAdminProjectsIndexRoute
-  AuthenticatedAdminReportsIndexRoute: typeof AuthenticatedAdminReportsIndexRoute
-  AuthenticatedAdminSkillsIndexRoute: typeof AuthenticatedAdminSkillsIndexRoute
   AuthenticatedAdminSystemConfigIndexRoute: typeof AuthenticatedAdminSystemConfigIndexRoute
   AuthenticatedAdminUsersIndexRoute: typeof AuthenticatedAdminUsersIndexRoute
   AuthenticatedAdminWithdrawalIndexRoute: typeof AuthenticatedAdminWithdrawalIndexRoute
@@ -2429,8 +2407,6 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminCompanyChecklistConfigIndexRoute:
       AuthenticatedAdminCompanyChecklistConfigIndexRoute,
     AuthenticatedAdminProjectsIndexRoute: AuthenticatedAdminProjectsIndexRoute,
-    AuthenticatedAdminReportsIndexRoute: AuthenticatedAdminReportsIndexRoute,
-    AuthenticatedAdminSkillsIndexRoute: AuthenticatedAdminSkillsIndexRoute,
     AuthenticatedAdminSystemConfigIndexRoute:
       AuthenticatedAdminSystemConfigIndexRoute,
     AuthenticatedAdminUsersIndexRoute: AuthenticatedAdminUsersIndexRoute,
@@ -2777,6 +2753,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLabAdminRouteRoute: typeof AuthenticatedLabAdminRouteRouteWithChildren
   AuthenticatedMentorRouteRoute: typeof AuthenticatedMentorRouteRouteWithChildren
   AuthenticatedTalentRouteRoute: typeof AuthenticatedTalentRouteRouteWithChildren
+  AuthenticatedUnsupportedAccountRoute: typeof AuthenticatedUnsupportedAccountRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -2786,6 +2763,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLabAdminRouteRoute: AuthenticatedLabAdminRouteRouteWithChildren,
   AuthenticatedMentorRouteRoute: AuthenticatedMentorRouteRouteWithChildren,
   AuthenticatedTalentRouteRoute: AuthenticatedTalentRouteRouteWithChildren,
+  AuthenticatedUnsupportedAccountRoute: AuthenticatedUnsupportedAccountRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
