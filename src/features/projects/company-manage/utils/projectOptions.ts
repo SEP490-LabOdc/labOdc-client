@@ -1,4 +1,4 @@
-import type { ProjectStatus } from "./schema";
+import type { ProjectStatus } from "./projectSchema";
 
 export const callTypes = new Map<ProjectStatus, string>([
     [

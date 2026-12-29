@@ -10,9 +10,9 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 3. For UPDATE_REQUIRED the company corrects its details at /company-register/update, using a link that carries a token (src/routes/company-register/update/route.tsx). How the link is sent: UNCONFIRMED.
 
 ## Project
-1. A company creates it: title 3–50 characters, description 5–4000, budget above 0 and at most 10 billion VND, start at least 5 days ahead, end after start (src/features/company-manage/project/components/project-create-form.tsx:27-59; owner).
+1. A company creates it: title 3–50 characters, description 5–4000, budget above 0 and at most 10 billion VND, start at least 5 days ahead, end after start (src/features/projects/company-manage/components/ProjectsForm.tsx:27-59; owner).
 2. Lab admin approves it and assigns at least one mentor, or asks for an update (src/features/projects/lab-admin/components/ProjectForm.tsx:81, :321, :395).
-3. The company can edit it only while an update is required (src/features/company-manage/project/components/project-form.tsx).
+3. The company can edit it only while an update is required (src/features/projects/company-manage/components/ProjectForm.tsx).
 
 ## Milestone
 1. The mentor creates it (src/features/projects/project-detail/components/milestones-tab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/project-detail/components/create-milestone-modal.tsx:87-90).

@@ -1,5 +1,5 @@
 import { Main } from '@/components/layout/main'
-import ProjectForm from '../components/project-create-form'
+import ProjectForm from './ProjectsForm'
 
 export default function CreateProject() {
 

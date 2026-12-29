@@ -1,10 +1,10 @@
 import { ErrorView } from "@/shared/components/ErrorView"
 import { useGetMyCompanyProjects } from "@/hooks/api/projects"
 import { getRouteApi } from "@tanstack/react-router"
-import { ProjectsProvider } from "./components/project-provider"
+import { ProjectsProvider } from "./ProjectsProvider"
 import { Main } from "@/components/layout/main"
-import { ProjectsTable } from "./components/projects-table"
-import { ProjectPrimaryButtons } from "./components/project-primary-buttons"
+import { ProjectsTable } from "./ProjectsTable"
+import { ProjectPrimaryButtons } from "./ProjectPrimaryButtons"
 
 const route = getRouteApi('/_authenticated/company-manage/projects/')
 
