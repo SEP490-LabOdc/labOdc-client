@@ -159,24 +159,14 @@ describe('skills screen: list', () => {
         expect(names()).toEqual(['Kỹ năng 2', 'Kỹ năng 1'])
     })
 
-    it('currently: /admin/skills shows the error page, not the skills screen', async () => {
-        const log = vi.spyOn(console, 'error').mockImplementation(() => {})
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    // APPROVED CHANGE (#215)
+    it('has no /admin/skills page', async () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
         mockSkills()
         mockSession('SYSTEM_ADMIN')
-        const { router } = renderApp('/admin/skills')
+        renderApp('/admin/skills')
 
-        // The app's error component; the page asks for the lab-admin route's search params.
-        expect(
-            await screen.findByText(/Đã xảy ra lỗi/, {}, { timeout: 5000 }),
-        ).toBeInTheDocument()
-        const logged = [...log.mock.calls, ...warn.mock.calls].flat().map(String).join('\n')
-        expect(logged).toContain('Could not find an active match')
-        expect(screen.queryByRole('heading', { name: 'Quản lý kỹ năng' })).not.toBeInTheDocument()
-        expect(router.state.location.pathname).toBe('/admin/skills')
-        expect(listReads).toBe(0)
-        log.mockRestore()
-        warn.mockRestore()
+        expect(await screen.findByText('Not Found')).toBeInTheDocument()
     })
 
     it('shows a loading line until the list arrives', async () => {
@@ -207,16 +197,14 @@ describe('skills screen: list', () => {
         expect(screen.getByRole('cell', { name: 'Không có kỹ năng nào.' })).toBeInTheDocument()
     })
 
-    it('currently: a failed list request replaces the page and shows the raw English error', async () => {
+    it('APPROVED CHANGE (#217): a failed list request replaces the page, without the raw English error', async () => {
         server.use(http.get(SKILLS_URL, serverError(500)))
         renderApp('/lab-admin/skills')
 
         expect(
             await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
         ).toBeInTheDocument()
-        expect(
-            screen.getByText('Chi tiết lỗi: Request failed with status code 500'),
-        ).toBeInTheDocument()
+        expect(screen.queryByText(/Request failed/)).not.toBeInTheDocument()
         expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
         expect(screen.queryByRole('button', { name: 'Tạo kỹ năng mới' })).not.toBeInTheDocument()
     })
@@ -269,14 +257,13 @@ describe('skills screen: create', () => {
         ])
     })
 
-    it('currently: drops the inactive tick and sends an empty description', async () => {
+    it('APPROVED CHANGE (#216): offers no inactive tick, and sends an empty description', async () => {
         mockSkills()
         const { user } = await openSkills()
 
         await openCreate(user)
         await user.type(nameInput(), 'Rust')
-        await user.click(inactiveBox())
-        expect(inactiveBox()).toBeChecked()
+        expect(screen.queryByRole('checkbox', { name: /không hoạt động/ })).not.toBeInTheDocument()
         await user.click(screen.getByRole('button', { name: 'Tạo mới' }))
 
         await waitFor(() => expect(createDialog()).not.toBeInTheDocument())
@@ -333,7 +320,7 @@ describe('skills screen: create', () => {
         expect(listReads).toBe(1)
     })
 
-    it('currently: on status 400, shows both the server message and its own', async () => {
+    it('APPROVED CHANGE (#217): on status 400, shows only the server message', async () => {
         mockSkills(serverError(400))
         const { user } = await openSkills()
 
@@ -341,8 +328,8 @@ describe('skills screen: create', () => {
         await user.type(nameInput(), 'Rust')
         await user.click(screen.getByRole('button', { name: 'Tạo mới' }))
 
-        expect(await screen.findByText('Tạo kỹ năng thất bại!')).toBeInTheDocument()
         expect(await screen.findByText('Lỗi máy chủ thử')).toBeInTheDocument()
+        expect(screen.queryByText('Tạo kỹ năng thất bại!')).not.toBeInTheDocument()
         expect(createDialog()).toBeInTheDocument()
     })
 })
@@ -439,7 +426,7 @@ describe('skills screen: delete', () => {
         expect(sent).toEqual([])
     })
 
-    it('currently: closes the dialog on confirm, before the request ends', async () => {
+    it('APPROVED CHANGE (#217): keeps the dialog open and blocked until the request ends', async () => {
         let release = () => {}
         const held = new Promise<void>((resolve) => (release = resolve))
         mockSkills(async () => {
@@ -452,14 +439,17 @@ describe('skills screen: delete', () => {
         await confirmDelete(user)
 
         await waitFor(() => expect(sent).toHaveLength(1))
-        expect(deleteDialog()).not.toBeInTheDocument()
+        expect(await screen.findByRole('button', { name: 'Đang xóa...' })).toBeDisabled()
+        await user.keyboard('{Escape}')
+        expect(deleteDialog()).toBeInTheDocument()
         expect(screen.queryByText('Xóa kỹ năng thành công!')).not.toBeInTheDocument()
 
         release()
         expect(await screen.findByText('Xóa kỹ năng thành công!')).toBeInTheDocument()
+        await waitFor(() => expect(deleteDialog()).not.toBeInTheDocument())
     })
 
-    it('on status 500, says it failed, keeps the row and does not reload', async () => {
+    it('on status 500, says it failed, keeps the dialog and the row and does not reload', async () => {
         mockSkills(serverError(500))
         const { user } = await openSkills()
 
@@ -467,7 +457,8 @@ describe('skills screen: delete', () => {
         await confirmDelete(user)
 
         expect(await screen.findByText('Xóa kỹ năng thất bại!')).toBeInTheDocument()
-        expect(deleteDialog()).not.toBeInTheDocument()
+        expect(deleteDialog()).toBeInTheDocument()
+        await user.click(screen.getByRole('button', { name: 'Hủy' }))
         expect(names()).toContain('Kỹ năng 1')
         expect(listReads).toBe(1)
     })

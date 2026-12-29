@@ -8,6 +8,7 @@ import {
 import { SkillsForm } from './SkillsForm'
 import { useCreateSkill } from '../api/mutations'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/hooks/api/reactQuery'
 import { type SkillForm } from '../utils/skillSchema'
 
 interface SkillsCreateDialogProps {
@@ -27,7 +28,7 @@ export function SkillsCreateDialog({ isOpen, onOpenChange }: SkillsCreateDialogP
             toast.success('Tạo kỹ năng thành công!')
             onOpenChange(false)
         } catch (error) {
-            toast.error('Tạo kỹ năng thất bại!')
+            if (!isAlreadyShown(error)) toast.error('Tạo kỹ năng thất bại!')
         }
     }
 

@@ -21,7 +21,7 @@ export default function Skills() {
         'deleteSkills',
     ] as const)
 
-    const { data, isLoading, isError, error } = useGetSkills()
+    const { data, isLoading, isError } = useGetSkills()
 
     if (isError) {
         return (
@@ -30,7 +30,6 @@ export default function Skills() {
                 <p className="text-muted-foreground mt-2">
                     Không thể kết nối đến server hoặc tải danh sách kỹ năng.
                 </p>
-                <p className="text-sm italic mt-1">Chi tiết lỗi: {error?.message}</p>
             </div>
         )
     }

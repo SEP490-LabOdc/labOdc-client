@@ -10,6 +10,7 @@ import {
 } from '@/shared/components/ui/alert-dialog'
 import { useDeleteSkill } from '../api/mutations'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/hooks/api/reactQuery'
 import type { Skill } from '../utils/skillSchema'
 
 interface SkillsConfirmDialogProps {
@@ -29,7 +30,7 @@ export function SkillsConfirmDialog({ isOpen, onOpenChange, skill }: SkillsConfi
             toast.success('Xóa kỹ năng thành công!')
             onOpenChange(false)
         } catch (error) {
-            toast.error('Xóa kỹ năng thất bại!')
+            if (!isAlreadyShown(error)) toast.error('Xóa kỹ năng thất bại!')
         }
     }
 
@@ -43,7 +44,7 @@ export function SkillsConfirmDialog({ isOpen, onOpenChange, skill }: SkillsConfi
         <AlertDialog
             open={isOpen}
             onOpenChange={(open) => {
-                if (!open) {
+                if (!open && !isDeleteLoading) {
                     handleClose()
                 }
             }}
@@ -59,7 +60,11 @@ export function SkillsConfirmDialog({ isOpen, onOpenChange, skill }: SkillsConfi
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={isDeleteLoading}>Hủy</AlertDialogCancel>
                     <AlertDialogAction
-                        onClick={handleDelete}
+                        onClick={(event) => {
+                            // Keep the dialog open until the request ends.
+                            event.preventDefault()
+                            handleDelete()
+                        }}
                         disabled={isDeleteLoading}
                         className='bg-destructive text-destructive-foreground hover:bg-destructive/90'
                     >
