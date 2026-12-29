@@ -1,4 +1,4 @@
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ExtensionRequestPayload, UpdateMilestonePayload } from './types'
 import { milestoneKeys } from './query-keys'

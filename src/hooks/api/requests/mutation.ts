@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query"
-import apiRequest from '@/config/request'
+import apiRequest from '@/shared/api/request'
 import type { UpdatePayload } from "@/shared/types/update";
 import { toast } from "sonner";
 

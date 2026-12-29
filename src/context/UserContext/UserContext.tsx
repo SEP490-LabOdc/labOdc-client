@@ -1,6 +1,6 @@
 import { userKeys } from "@/hooks/api/users"
 import { fetchUserById } from "@/hooks/api/users/queries"
-import { useAuthStore } from "@/stores/auth-store"
+import { useAuthStore } from "@/shared/stores/authStore"
 import { useQuery } from "@tanstack/react-query"
 
 export type UserRole = 'SYSTEM_ADMIN' | 'LAB_ADMIN' | 'MENTOR' | 'COMPANY' | 'USER';

@@ -2,7 +2,7 @@ import axios from 'axios'
 import { MutationCache, QueryClient } from '@tanstack/react-query'
 import { ApiErrorTypes, type TApiErrors } from './types.ts'
 import { toast } from 'sonner'
-import { isAnnouncedByRequestClient } from '@/config/request'
+import { isAnnouncedByRequestClient } from '@/shared/api/request'
 
 /** True when the request client or onRequestError shows the message, so the screen must not add one. */
 export const isAlreadyShown = (error: unknown): boolean => {

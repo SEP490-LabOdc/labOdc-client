@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
 import { useGetProjectMilestoneDocuments } from '@/hooks/api/projects/queries'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { ROLE } from '@/shared/config/constants.ts'
 import { CreateDocumentModal } from './create-document-modal.tsx'
 import { formatDate } from '@/shared/lib/datetime'

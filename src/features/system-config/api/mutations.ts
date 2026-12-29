@@ -1,7 +1,7 @@
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { UpdateSystemConfigPayload, CreateSystemConfigPayload, SystemConfigsResponse, SystemConfig } from './types.ts'
-import type { ApiResponse } from '@/hooks/api/types'
+import type { ApiResponse } from '@/shared/api/types'
 import { systemConfigKeys } from './queryKeys.ts'
 
 /**

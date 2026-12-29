@@ -19,7 +19,7 @@ import {
     SelectValue,
 } from '@/shared/components/ui/select'
 import { Loader2 } from 'lucide-react'
-import { FileUpload } from '@/components/file/FileUpload'
+import { FileUpload } from '@/shared/components/FileUpload'
 import { useCreateSystemTemplate } from '../api/mutations'
 import { toast } from 'sonner'
 import { TEMPLATE_TYPES, TEMPLATE_TYPE_LABELS } from './TemplatesManagementPage'

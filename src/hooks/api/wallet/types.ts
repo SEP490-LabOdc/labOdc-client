@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@/hooks/api/types'
+import type { ApiResponse } from '@/shared/api/types'
 
 export interface WalletData {
     id: string

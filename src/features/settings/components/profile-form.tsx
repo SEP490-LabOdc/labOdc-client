@@ -20,7 +20,7 @@ import { useGetUserById, useUpdateProfile } from '@/hooks/api/users'
 import { toast } from 'sonner'
 import type { UpdateProfilePayload } from '@/hooks/api/users/queries'
 import { DatePicker } from '@/shared/components/DatePicker'
-import { ImageUpload } from '@/components/admin/ImageUpload'
+import { ImageUpload } from '@/shared/components/ImageUpload'
 
 // ============================
 //  SCHEMA

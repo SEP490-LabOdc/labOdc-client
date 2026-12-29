@@ -1,6 +1,6 @@
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { useMutation } from '@tanstack/react-query'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import type { TCompanyRegisterDTO, TRefreshTokenDTO, UserLoginGooglePayload, UserLoginPayload } from './types.ts'
 
 const login = async (payload: UserLoginPayload) => {

@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import ProjectDetailPage from '@/features/projects/project-detail'
 import { getProjectByIdQueryOptions } from '@/hooks/api/projects'
-import { queryClient } from '@/hooks/api/reactQuery.tsx'
+import { queryClient } from '@/shared/api/queryClient.ts'
 
 export const Route = createFileRoute('/_authenticated/mentor/projects/$projectId/')({
   component: ProjectDetailPage,

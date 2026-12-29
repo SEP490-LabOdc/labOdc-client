@@ -1,11 +1,11 @@
 import { Toaster } from "@/shared/components/ui/sonner";
-import { replayConnectionError } from '@/config/request'
+import { replayConnectionError } from '@/shared/api/request'
 import { useEffect } from 'react'
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-import type { useAuthStore } from '@/stores/auth-store.ts'
+import type { useAuthStore } from '@/shared/stores/authStore.ts'
 import { userKeys } from '@/hooks/api/users'
 import { fetchUserById } from '@/hooks/api/users/queries.ts'
 

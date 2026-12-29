@@ -8,7 +8,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/shared/components/ui/dialog'
-import { FileUpload } from '@/components/file/FileUpload'
+import { FileUpload } from '@/shared/components/FileUpload'
 import { useCreateMilestoneDocument } from '@/hooks/api/projects/mutation'
 import { toast } from 'sonner'
 import { Loader2, FileText } from 'lucide-react'

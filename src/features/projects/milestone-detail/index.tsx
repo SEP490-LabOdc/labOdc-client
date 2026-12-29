@@ -2,7 +2,7 @@ import React from 'react'
 import { useParams, useSearch } from '@tanstack/react-router'
 import { useGetMilestoneById } from '@/hooks/api/milestones/queries'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import {
   MilestonePageHeader,
   MilestoneOverviewTab,

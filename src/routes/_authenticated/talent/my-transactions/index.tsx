@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import MyTransactions from '@/features/my-transactions'
-import type { Sort } from '@/hooks/api/types'
+import type { Sort } from '@/shared/api/types'
 
 export const Route = createFileRoute('/_authenticated/talent/my-transactions/')({
     component: MyTransactions,

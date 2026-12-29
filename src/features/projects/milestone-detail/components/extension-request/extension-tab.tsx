@@ -7,7 +7,7 @@ import { Clock, CheckCircle, XCircle, Calendar, FileText } from 'lucide-react'
 import { useGetExtensionRequestsOfCompany } from '@/hooks/api/milestones/queries'
 import { MilestoneExtensionRequestStatus } from '@/hooks/api/milestones/enums'
 import { formatDateOnly, formatDateLong } from '@/shared/lib/datetime'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ApproveRejectModal } from './approve-reject-modal'
 

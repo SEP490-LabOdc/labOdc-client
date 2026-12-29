@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { toast } from 'sonner'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import { apiResponse, fakeAccessToken, fakeUser } from './fixtures'
 import { renderApp } from './render-app'
 import { API, server } from './server'
@@ -141,7 +141,7 @@ describe('root route: the user fetch is 401', () => {
         // The client keeps "signing out" until the redirect: load the app afresh.
         vi.resetModules()
         const app = await import('./render-app')
-        const { useAuthStore: store } = await import('@/stores/auth-store')
+        const { useAuthStore: store } = await import('@/shared/stores/authStore')
 
         app.renderApp(path)
 

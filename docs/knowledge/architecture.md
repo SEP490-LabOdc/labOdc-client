@@ -13,8 +13,8 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(g
 | --- | --- |
 | `src/routes` | route files |
 | `src/features` | screens, split both by role (`admin`, `labAdmin`, `company-classic`, `company-manage`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
-| `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks`, `context` (theme, direction and font providers) |
-| `src/components`, `hooks`, `helpers`, `context`, `stores`, `config` | shared-ish code |
+| `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
+| `src/components`, `hooks`, `helpers`, `context` | layout, business helpers and app providers that move with their feature or with `src/app` |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
 The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:57, vitest.config.ts:12.
@@ -52,7 +52,8 @@ src/
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.
-- Moving `app` and `shared` files (for example `src/config/request.ts`, the auth store) gets its own migration PR.
+- `src/context/UserContext` calls the users API, so it moves with the `users` feature, not to `shared`.
+- Moving `app` files gets its own migration PR.
 
 ### Features (by business)
 These names are provisional.

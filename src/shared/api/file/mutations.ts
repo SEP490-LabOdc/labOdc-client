@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 
 export const useUploadFile = () => {
   return useMutation({

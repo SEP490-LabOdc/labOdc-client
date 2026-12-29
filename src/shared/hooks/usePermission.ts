@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useAuthStore } from '@/stores/auth-store.ts'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { ROLE } from '@/shared/config/constants.ts'
 
 export const usePermission = () => {

@@ -6,7 +6,7 @@ import { ProfileDropdown } from '../profile-dropdown'
 import { NotificationDropdown } from '../notification-dropdown'
 import logo from '@/assets/logo-black-text.png'
 import { Button } from '@/shared/components/ui/button.tsx'
-import { useAuthStore } from '@/stores/auth-store.ts'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
 
 export default function LandingHeader() {
   const href: string = useLocation({ select: (location) => location.href })

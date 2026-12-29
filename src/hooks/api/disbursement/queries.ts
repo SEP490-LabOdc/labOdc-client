@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { disbursementKeys } from './query-keys.ts'
 import type { Disbursement, PreviewDisbursementParams, PreviewDisbursementResponse } from './types.ts'
-import type { ApiResponse } from '../types.ts'
+import type { ApiResponse } from '@/shared/api/types.ts'
 
 /**
  * Hook to preview disbursement before executing
