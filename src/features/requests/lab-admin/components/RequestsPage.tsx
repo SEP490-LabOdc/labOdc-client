@@ -2,8 +2,8 @@ import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { UsersDialogs } from '@/features/users'
 import { UsersProvider } from '@/features/users'
-import { RequestTable } from '@/features/requests/components/request-table'
-import { useGetRequests } from '@/hooks/api/requests'
+import { RequestTable } from '@/features/requests/components/RequestTable'
+import { useGetRequests } from '@/features/requests/api/queries'
 
 const route = getRouteApi('/_authenticated/lab-admin/requests/')
 

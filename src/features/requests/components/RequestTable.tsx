@@ -22,8 +22,8 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { REQUEST_STATUS_OPTIONS, REQUEST_TYPE_OPTIONS, type RequestList } from '../data/schema'
-import { requestColumns as columns } from './request-columns'
+import { REQUEST_STATUS_OPTIONS, REQUEST_TYPE_OPTIONS, type RequestList } from '../utils/requestSchema'
+import { requestColumns as columns } from './requestColumns'
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
