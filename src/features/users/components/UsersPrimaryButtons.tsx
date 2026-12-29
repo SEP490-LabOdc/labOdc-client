@@ -2,7 +2,7 @@ import { UserPlus } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { useNavigate } from '@tanstack/react-router';
 import { getRoleBasePath } from '@/shared/lib/role';
-import { useUser } from '@/context/UserContext';
+import { useUser } from '@/features/users/hooks/useUser';
 
 export function UsersPrimaryButtons() {
     const { user } = useUser();

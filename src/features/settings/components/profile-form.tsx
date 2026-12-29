@@ -16,9 +16,9 @@ import {
 
 import { Input } from '@/shared/components/ui/input'
 import { SelectDropdown } from '@/shared/components/SelectDropdown'
-import { useGetUserById, useUpdateProfile } from '@/hooks/api/users'
+import { useGetUserById, useUpdateProfile } from '@/features/users'
 import { toast } from 'sonner'
-import type { UpdateProfilePayload } from '@/hooks/api/users/queries'
+import type { UpdateProfilePayload } from '@/features/users'
 import { DatePicker } from '@/shared/components/DatePicker'
 import { ImageUpload } from '@/shared/components/ImageUpload'
 

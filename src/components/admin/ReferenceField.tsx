@@ -4,7 +4,7 @@ import { getRoleBasePath } from "@/shared/lib/role"
 import { Info } from "lucide-react"
 import { Input } from "@/shared/components/ui/input";
 import { toast } from "sonner"
-import { useUser } from "@/context/UserContext";
+import { useUser } from "@/features/users";
 
 interface ReferenceFieldProps
     extends React.InputHTMLAttributes<HTMLInputElement> {

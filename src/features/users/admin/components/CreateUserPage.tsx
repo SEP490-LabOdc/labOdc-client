@@ -1,5 +1,5 @@
 import { Main } from '@/components/layout/main'
-import UsersForm from '../../../users/components/users-forms'
+import UsersForm from '@/features/users/components/UsersForm'
 
 export default function CreateUser() {
 

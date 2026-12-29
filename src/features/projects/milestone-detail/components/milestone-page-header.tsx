@@ -12,7 +12,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { milestoneKeys } from '@/hooks/api/milestones/query-keys'
 import { useNavigate } from '@tanstack/react-router'
 import { usePopUp } from '@/shared/hooks/usePopUp'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 interface MilestonePageHeaderProps {

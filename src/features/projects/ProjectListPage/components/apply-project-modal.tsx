@@ -17,7 +17,7 @@ import type { Project } from '@/hooks/api/projects'
 import { useCreateProjectApplication } from '@/hooks/api/projects/mutation.ts'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { cn } from '@/shared/lib/utils.ts'
-import { useGetMySubmittedCv } from '@/hooks/api/users/queries.ts'
+import { useGetMySubmittedCv } from '@/features/users'
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group.tsx"
 
 interface ApplyProjectModalProps {

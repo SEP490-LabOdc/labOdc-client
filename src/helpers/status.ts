@@ -3,7 +3,7 @@ import { CompanyStatus } from '@/hooks/api/companies/enums'
 import { MilestoneStatus } from '@/hooks/api/milestones'
 import { ProjectStatus } from '@/hooks/api/projects'
 import { ReportStatus } from '@/features/reports'
-import { UserStatus } from '@/hooks/api/users/enums'
+import { UserStatus } from '@/features/users'
 
 export const PROJECT_STATUS_LABEL: Record<string, string> = {
     [ProjectStatus.PENDING]: 'Chờ duyệt',

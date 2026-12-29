@@ -6,8 +6,8 @@ import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import type { useAuthStore } from '@/shared/stores/authStore.ts'
-import { userKeys } from '@/hooks/api/users'
-import { fetchUserById } from '@/hooks/api/users/queries.ts'
+import { userKeys } from '@/features/users'
+import { fetchUserById } from '@/features/users'
 
 // Rendered after the Toaster, so its effect runs once the Toaster listens.
 function ReplayConnectionError() {

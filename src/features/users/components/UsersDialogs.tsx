@@ -1,5 +1,5 @@
-import { UsersDeleteDialog } from './users-delete-dialog'
-import { useUsers } from './users-provider'
+import { UsersDeleteDialog } from './UsersDeleteDialog'
+import { useUsers } from './UsersProvider'
 
 export function UsersDialogs() {
     const { open, setOpen, currentRow, setCurrentRow } = useUsers()

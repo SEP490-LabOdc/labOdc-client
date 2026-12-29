@@ -9,8 +9,8 @@ import { usePostPendingCompany } from '@/hooks/api/companies'
 import { Loader2 } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { useUser } from '@/context/UserContext'
-import { USER_ROLE } from '@/features/users/data/schema'
+import { useUser } from '@/features/users'
+import { USER_ROLE } from '@/features/users'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 type ChecklistItem = {

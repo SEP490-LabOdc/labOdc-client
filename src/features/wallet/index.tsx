@@ -11,7 +11,7 @@ import {
     PaymentSuccessDialog,
     PaymentFailureDialog,
 } from './components'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } from '@/hooks/api/wallet'
 import { useGetMyTransactions } from '@/hooks/api/transactions'
 import { Sort } from '@/shared/api/types'

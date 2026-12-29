@@ -29,7 +29,7 @@ Four import cycles:
 Features import each other's internals. The most frequent pair is `labAdmin` -> `company-classic` (for example src/features/labAdmin/companies/edit/index.tsx:1).
 
 ## Target (owner)
-Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config` and `company-checklist-config` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
+Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config` and `users` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -52,7 +52,7 @@ src/
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.
-- `src/context/UserContext` calls the users API, so it moves with the `users` feature, not to `shared`.
+- `useUser` calls the users API, so it lives in `src/features/users/hooks`, not in `shared`.
 - Moving `app` files gets its own migration PR.
 
 ### Features (by business)

@@ -9,7 +9,7 @@ import {
     FormLabel,
 } from "@/shared/components/ui/form";
 import { Input } from "@/shared/components/ui/input";
-import { useGetUserById, useUpdatePassword } from "@/hooks/api/users";
+import { useGetUserById, useUpdatePassword } from "@/features/users";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { PasswordInput } from "@/shared/components/PasswordInput";
