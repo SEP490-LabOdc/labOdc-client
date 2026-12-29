@@ -10,8 +10,8 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { PROJECT_STATUS, type Project } from '../data/schema'
-import { useProjects } from './project-provider'
+import { PROJECT_STATUS, type Project } from '../utils/projectSchema'
+import { useProjects } from './ProjectsProvider'
 // import { useNavigate } from '@tanstack/react-router'
 
 type DataTableRowActionsProps = {

@@ -22,9 +22,9 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { PROJECT_STATUS_OPTIONS, type Project } from '../data/schema' // ✅ đổi sang project
-import { projectsColumns as columns } from './projects-columns' // ✅ cần bạn tạo file này tương tự companies-columns
-import { DataTableBulkActions } from './data-table-bulk-action' // ✅ giữ nguyên nếu có hỗ trợ bulk actions
+import { PROJECT_STATUS_OPTIONS, type Project } from '../utils/projectSchema' // ✅ đổi sang project
+import { projectsColumns as columns } from './projectsColumns' // ✅ cần bạn tạo file này tương tự companies-columns
+import { DataTableBulkActions } from './DataTableBulkActions' // ✅ giữ nguyên nếu có hỗ trợ bulk actions
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
