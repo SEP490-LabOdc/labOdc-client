@@ -1,6 +1,6 @@
 import { Badge } from '@/shared/components/ui/badge'
-import { PROJECT_STATUS_LABEL, type ProjectStatus } from '../../project/data/schema'
-import { callTypes } from '../../project/data/data'
+import { PROJECT_STATUS_LABEL, type ProjectStatus } from '@/features/company-manage/project/data/schema'
+import { callTypes } from '@/features/company-manage/project/data/data'
 
 export default function ProjectStatusBadge({ status }: { status: ProjectStatus }) {
     const className =

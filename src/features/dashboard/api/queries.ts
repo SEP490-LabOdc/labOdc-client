@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { dashboardKey, walletKeys } from './query-keys'
+import { dashboardKey, walletKeys } from './queryKeys'
 import apiRequest from '@/shared/api/request';
 
 export const useGetCompanyLast6MonthStatistic = () =>

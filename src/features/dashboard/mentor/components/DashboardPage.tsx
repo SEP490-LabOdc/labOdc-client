@@ -11,7 +11,7 @@ import { Link } from '@tanstack/react-router'
 import { useUser } from '@/features/users'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
 import { useGetMyProjects } from '@/hooks/api/projects'
-import ProjectsCard from './components/projects-card'
+import ProjectsCard from './ProjectsCard'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 export default function Dashboard() {

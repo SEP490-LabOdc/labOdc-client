@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis } from 'recharts'
-import { useGetCompanyLast6MonthStatistic, useGetProjectLast6MonthStatistic } from '@/hooks/api/dashboard'
+import { useGetCompanyLast6MonthStatistic, useGetProjectLast6MonthStatistic } from '@/features/dashboard/api/queries'
 
 const formatMonthLabel = (month: string) => {
     const [year, m] = month.split('-')

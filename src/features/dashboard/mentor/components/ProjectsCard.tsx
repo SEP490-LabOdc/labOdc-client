@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/sha
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { formatVND } from '@/shared/lib/currency'
-import ProjectStatusBadge from './project-status-badge'
+import ProjectStatusBadge from './ProjectStatusBadge'
 
 export default function ProjectsCard({ projects }: { projects: any[] }) {
     return (
