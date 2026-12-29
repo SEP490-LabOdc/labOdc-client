@@ -29,7 +29,7 @@ Four import cycles:
 Features import each other's internals.
 
 ## Target (owner)
-Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration` and `companies` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
+Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration`, `companies` and `projects` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`, `src/features/projects`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -65,7 +65,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 ### Examples
 | Today | Target |
 | --- | --- |
-| `src/features/projects/project-detail/components/create-milestone-modal.tsx` | `src/features/projects/milestones/components/CreateMilestoneModal.tsx` |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 | `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
@@ -77,7 +76,7 @@ A test moves and is renamed with its source.
 - `shared/components/ui` keeps shadcn naming. `components.json` points `shadcn add` at `src/shared`; it names new files in kebab-case, so a generated hook such as `use-mobile` duplicates `shared/hooks/useMobile.ts` and has to be merged by hand.
 - Route files keep TanStack Router naming.
 - Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
-- The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
+- The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestones/components/MilestoneSidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
 
 ### Business terms
 Some concepts have several names, and which one to use is not decided yet. See [glossary.md](glossary.md) and do not choose one here. If the glossary does not list the term, ask the owner.
