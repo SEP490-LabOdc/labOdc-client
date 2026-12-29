@@ -12,9 +12,9 @@ import {
     Eye
 } from 'lucide-react'
 import { Spinner } from '@/shared/components/ui/spinner'
-import { TransactionDirection, TransactionStatus } from '@/hooks/api/transactions'
+import { TransactionDirection, TransactionStatus } from '@/features/my-transactions'
 import { formatVND } from '@/shared/lib/currency'
-import type { Transaction } from '@/hooks/api/transactions'
+import type { Transaction } from '@/features/my-transactions'
 
 interface WalletTransactionHistoryProps {
     transactions: Transaction[]

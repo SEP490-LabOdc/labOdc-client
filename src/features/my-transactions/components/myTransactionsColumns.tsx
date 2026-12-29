@@ -4,7 +4,7 @@ import { DataTableColumnHeader } from '@/shared/components/data-table'
 import { formatVND } from '@/shared/lib/currency'
 import { formatDateTime } from '@/shared/lib/datetime'
 import { LongText } from '@/shared/components/LongText'
-import { type Transaction } from './my-transactions-table'
+import { type Transaction } from './MyTransactionsTable'
 import {
     ArrowDownLeft,
     ArrowUpRight,
@@ -13,7 +13,7 @@ import {
     XCircle,
 } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import { DataTableRowActions } from './data-table-row-actions'
+import { DataTableRowActions } from './DataTableRowActions'
 
 const getTypeConfig = (type: Transaction['type']) => {
     switch (type) {

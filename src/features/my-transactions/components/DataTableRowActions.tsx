@@ -9,8 +9,8 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { type Transaction } from './my-transactions-table'
-import { useMyTransactions } from './my-transactions-provider'
+import { type Transaction } from './MyTransactionsTable'
+import { useMyTransactions } from './MyTransactionsProvider'
 
 type DataTableRowActionsProps = {
     row: Row<Transaction>

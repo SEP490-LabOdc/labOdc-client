@@ -19,8 +19,8 @@ import {
     XCircle,
 } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import { type Transaction } from './my-transactions-table'
-import { useMyTransactions } from './my-transactions-provider'
+import { type Transaction } from './MyTransactionsTable'
+import { useMyTransactions } from './MyTransactionsProvider'
 
 const getTypeConfig = (type: Transaction['type']) => {
     switch (type) {

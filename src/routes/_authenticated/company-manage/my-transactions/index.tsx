@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import MyTransactions from '@/features/my-transactions'
+import MyTransactions from '@/features/my-transactions/components/MyTransactionsPage'
 
 export const Route = createFileRoute('/_authenticated/company-manage/my-transactions/')({
     component: MyTransactions,
