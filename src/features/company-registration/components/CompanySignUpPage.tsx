@@ -1,5 +1,5 @@
 import { Building2, Users2, FileText } from 'lucide-react';
-import { RegisterCompanyForm } from './components/register-company-form';
+import { RegisterCompanyForm } from './RegisterCompanyForm';
 import { useCompanyRegister } from '@/features/auth'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'

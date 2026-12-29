@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { OtpForm } from './components/otp-company-form'; // Đảm bảo đường dẫn import chính xác
+import { OtpForm } from './OtpForm'; // Đảm bảo đường dẫn import chính xác
 import { ShieldCheck } from 'lucide-react';
 
 export default function VerifyOtpPage() {

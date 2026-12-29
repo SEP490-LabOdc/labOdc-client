@@ -9,7 +9,7 @@ import { Link } from '@tanstack/react-router'
 import {
   type IData,
   LocationSelect,
-} from '@/features/companies/pages/public/CompanySignUpPage/components/LocationSelect.tsx'
+} from '@/features/company-registration/components/LocationSelect.tsx'
 import { useGetProvinces, useGetWardsByProvinceCode } from '@/hooks/api/external'
 import { removeProperties } from '@/helpers/objectUtils.ts'
 import {
@@ -20,7 +20,7 @@ import {
 } from '@/shared/lib/stringUtils.ts'
 import {
   type CompanyRegisterData, companySchema,
-} from '@/features/companies/pages/public/CompanySignUpPage/components/company-register.schema.ts'
+} from '@/features/company-registration/utils/companyRegisterSchema.ts'
 import type { CompanyCreatePayload, CompanyPayload, CompanyUpdateRegister } from '@/features/companies/types.ts'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileUpload } from '@/shared/components/FileUpload.tsx'

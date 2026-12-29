@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import VerifyOtpPage from '@/features/companies/pages/public/CompanyOtpPage'
+import VerifyOtpPage from '@/features/company-registration/components/VerifyOtpPage'
 import z from 'zod'
 
 const verifyOtpSearchSchema = z.object({

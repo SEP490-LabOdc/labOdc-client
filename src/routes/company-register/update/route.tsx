@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
   CompanyRegisterUpdatePage,
-} from '@/features/companies/pages/public/CompanyRegisterUpdatePage'
+} from '@/features/company-registration/components/CompanyRegisterUpdatePage'
 import z from 'zod'
 
 const CompanyQueryParamsSchema = z.object({
