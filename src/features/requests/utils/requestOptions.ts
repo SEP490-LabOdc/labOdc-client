@@ -1,5 +1,5 @@
-import { type RequestStatus } from './schema'
-import { type RequestType } from './schema'
+import { type RequestStatus } from './requestSchema'
+import { type RequestType } from './requestSchema'
 
 export const requestStatusCallTypes = new Map<RequestStatus, string>([
     [

@@ -27,7 +27,7 @@ import { DOMAIN_OPTIONS } from '@/features/company-classic/data/data'
 import { getChangedFields } from '@/helpers/getChangedFields'
 import type { UpdatePayload } from '@/shared/types/update'
 import { toast } from 'sonner'
-import { useUpdateCompanyInfo } from '@/hooks/api/requests'
+import { useUpdateCompanyInfo } from '@/features/requests'
 
 export const updateCompanySchema = z.object({
     name: z
