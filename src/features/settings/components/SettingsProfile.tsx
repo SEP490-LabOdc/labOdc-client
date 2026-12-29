@@ -1,5 +1,5 @@
-import { ContentSection } from './content-section'
-import { ProfileForm } from './profile-form'
+import { ContentSection } from './ContentSection'
+import { ProfileForm } from './ProfileForm'
 
 export function SettingsProfile() {
     return (

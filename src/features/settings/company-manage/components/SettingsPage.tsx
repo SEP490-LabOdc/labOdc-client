@@ -2,22 +2,22 @@ import { Outlet } from '@tanstack/react-router'
 import { Palette, Wrench, UserCog } from 'lucide-react'
 import { Separator } from '@/shared/components/ui/separator'
 import { Main } from '@/components/layout/main'
-import { SidebarNav } from '@/features/settings/components/sidebar-nav'
+import { SidebarNav } from '@/features/settings/components/SidebarNav'
 
 const sidebarNavItems = [
   {
     title: 'Hồ sơ',
-    href: '/talent/settings',
+    href: '/company-manage/settings',
     icon: <UserCog size={18} />,
   },
   {
     title: 'Tài khoản',
-    href: '/talent/settings/account',
+    href: '/company-manage/settings/account',
     icon: <Wrench size={18} />,
   },
   {
     title: 'Giao diện',
-    href: '/talent/settings/appearance',
+    href: '/company-manage/settings/appearance',
     icon: <Palette size={18} />,
   }
 ]
