@@ -1,6 +1,6 @@
 import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { milestoneKeys } from '@/hooks/api/milestones'
+import { milestoneKeys } from '@/features/projects/milestones/api'
 import { projectKeys } from './queryKeys'
 
 // export function useCreateProject() {

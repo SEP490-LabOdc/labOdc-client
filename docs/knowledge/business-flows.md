@@ -15,17 +15,17 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 3. The company can edit it only while an update is required (src/features/projects/company-manage/components/ProjectForm.tsx).
 
 ## Milestone
-1. The mentor creates it (src/features/projects/components/detail/MilestonesTab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/project-detail/components/create-milestone-modal.tsx:87-90).
-2. The company approves or rejects it (src/features/projects/milestone-detail/components/milestone-page-header.tsx:84).
+1. The mentor creates it (src/features/projects/components/detail/MilestonesTab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/milestones/components/CreateMilestoneModal.tsx:87-90).
+2. The company approves or rejects it (src/features/projects/milestones/components/MilestonePageHeader.tsx:84).
 3. The mentor starts it (:103), edits it when an update is required (:115), and may request an extension while it runs (:123).
 4. What marks it completed: UNCONFIRMED (no screen action found).
 
 ## Milestone money
-In src/features/projects/milestone-detail/components/milestone-sidebar.tsx.
+In src/features/projects/milestones/components/MilestoneSidebar.tsx.
 1. Completed milestone: the company deposits from its wallet balance, with no checkout page expected (owner). Status becomes PAID.
 2. PAID: the company releases the money (:123). It needs a mentor leader and a student leader (:159). The system calculates the split, then executes it (:166-182). Status becomes DISTRIBUTED.
 3. The split between system, mentor and students comes from rates an admin configures, totalling 100% (owner; src/features/system-config/components/FeeDistributionConfigEditor.tsx:74).
-4. The 10% / 20% / 70% on the screen is only a placeholder when no preview is available (src/features/projects/milestone-detail/components/milestone-sidebar.tsx:105-115; owner).
+4. The 10% / 20% / 70% on the screen is only a placeholder when no preview is available (src/features/projects/milestones/components/MilestoneSidebar.tsx:105-115; owner).
 
 ## Wallet
 - Deposit: at least 2,000 VND, paid on an external checkout page (src/features/wallet/components/deposit-dialog.tsx:37). On return, success means `code=00` and not cancelled (src/features/wallet/index.tsx:75-106).

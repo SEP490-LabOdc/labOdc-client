@@ -1,6 +1,6 @@
 import { COLOR_PALETTE } from '@/shared/consts'
 import { CompanyStatus } from '@/features/companies'
-import { MilestoneStatus } from '@/hooks/api/milestones'
+import { MilestoneStatus } from '@/features/projects'
 import { ProjectStatus } from '@/features/projects'
 import { ReportStatus } from '@/features/reports'
 import { UserStatus } from '@/features/users'

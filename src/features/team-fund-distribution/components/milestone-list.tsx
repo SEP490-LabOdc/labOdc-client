@@ -4,7 +4,7 @@ import { Badge } from '@/shared/components/ui/badge'
 import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import { Layers } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import type { Milestone } from '@/hooks/api/milestones/types'
+import type { Milestone } from '@/features/projects'
 
 interface MilestoneListProps {
     milestones: Milestone[]

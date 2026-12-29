@@ -5,7 +5,7 @@ import { Crown, User } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { getPercentage, getBarWidth, getPercentageColor } from '@/helpers/distribution'
 import { formatVND } from '@/shared/lib/currency'
-import type { MilestoneMember } from '@/hooks/api/milestones'
+import type { MilestoneMember } from '@/features/projects'
 import { AutoMoneyInput } from '@/shared/components/auto-money-input'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
