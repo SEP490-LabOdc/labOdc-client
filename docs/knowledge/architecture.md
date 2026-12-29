@@ -29,7 +29,7 @@ Four import cycles:
 Features import each other's internals.
 
 ## Target (owner)
-Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration` and `companies` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
+Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration`, `companies` and `projects` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`, `src/features/projects`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -65,7 +65,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 ### Examples
 | Today | Target |
 | --- | --- |
-| `src/features/projects/milestones/components/CreateMilestoneModal.tsx` | `src/features/projects/milestones/components/CreateMilestoneModal.tsx` |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 | `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
