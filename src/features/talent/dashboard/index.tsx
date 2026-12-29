@@ -8,7 +8,7 @@ import {
 } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
 import { useGetMyProjects } from '@/hooks/api/projects'
 import ProjectsCard from './components/projects-card'

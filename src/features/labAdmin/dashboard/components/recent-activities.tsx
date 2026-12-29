@@ -1,7 +1,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
 
 export default function RecentActivities() {

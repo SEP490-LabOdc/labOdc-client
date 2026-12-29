@@ -1,5 +1,5 @@
 import { LockKeyhole, FlaskConical, ShieldCheck, User, Building2 } from 'lucide-react'
-import { type UserStatus } from './schema'
+import { type UserStatus } from './userSchema'
 
 export const callTypes = new Map<UserStatus, string>([
     ['ACTIVE', 'bg-teal-100/30 text-teal-900 dark:text-teal-200 border-teal-200'],

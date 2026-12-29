@@ -1,7 +1,7 @@
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
-import { UsersDialogs } from '@/features/users/components/users-dialogs'
-import { UsersProvider } from '@/features/users/components/users-provider'
+import { UsersDialogs } from '@/features/users'
+import { UsersProvider } from '@/features/users'
 import { RequestTable } from '@/features/requests/components/request-table'
 import { useGetRequests } from '@/hooks/api/requests'
 

@@ -6,7 +6,7 @@ import { REQUEST_TYPE } from "@/features/requests/data/schema"
 import { UpdateCompanyRequestDetail } from "@/features/requests/components/update-company-detail"
 import { Button } from "@/shared/components/ui/button"
 import { getRoleBasePath } from "@/shared/lib/role"
-import { useUser } from "@/context/UserContext"
+import { useUser } from "@/features/users"
 
 
 const route = getRouteApi('/_authenticated/lab-admin/requests/$requestId/')

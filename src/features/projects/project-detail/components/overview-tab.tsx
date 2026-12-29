@@ -23,10 +23,10 @@ import { toast } from 'sonner'
 import { projectKeys, useUpdateStatusHiring, useGetProjectApplicants } from '@/hooks/api/projects'
 import { useQueryClient } from '@tanstack/react-query'
 import { usePermission } from '@/shared/hooks/usePermission'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { MembersAvatarList } from '@/components/members-avatar-list'
 import type { ProjectMember } from '@/hooks/api/projects'
-import { UserRole } from '@/hooks/api/users'
+import { UserRole } from '@/features/users'
 
 interface ProjectOverviewTabProps {
   projectData: ProjectDetail;

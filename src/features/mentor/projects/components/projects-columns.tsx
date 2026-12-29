@@ -7,7 +7,7 @@ import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'
 import { LongText } from '@/shared/components/LongText.tsx'
 import { MembersAvatarList } from '@/components/members-avatar-list'
 import type { ProjectMember } from '@/hooks/api/projects'
-import { UserRole } from '@/hooks/api/users'
+import { UserRole } from '@/features/users'
 
 export const projectsColumns: ColumnDef<Project>[] = [
   {

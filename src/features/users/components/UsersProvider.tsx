@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import useDialogState from '@/shared/hooks/useDialogState'
-import { type User } from '../data/schema'
+import { type User } from '../utils/userSchema'
 
 type UsersDialogType = 'add' | 'edit' | 'delete'
 

@@ -1,4 +1,4 @@
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'

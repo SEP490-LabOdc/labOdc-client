@@ -17,7 +17,7 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Search, X, Users } from 'lucide-react'
 import { Label } from '@/shared/components/ui/label'
 import { getAvatarUrl } from '@/shared/lib/avatar.ts'
-import { UserRole } from '@/hooks/api/users/enums'
+import { UserRole } from '@/features/users'
 
 interface SystemUser {
   projectMemberId: string

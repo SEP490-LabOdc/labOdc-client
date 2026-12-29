@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Users, Loader2 } from 'lucide-react'
 import { ProjectMembersTable } from './components'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 
 export default function ProjectMembersPage() {
   const { projectId } = useParams({ strict: false })

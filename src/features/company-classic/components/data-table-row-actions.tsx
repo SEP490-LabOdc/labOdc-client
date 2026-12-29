@@ -12,7 +12,7 @@ import {
 import { COMPANY_STATUS, type Company } from '../data/schema'
 // import { useCompanies } from './companies-provider'
 import { useNavigate } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 type DataTableRowActionsProps = {

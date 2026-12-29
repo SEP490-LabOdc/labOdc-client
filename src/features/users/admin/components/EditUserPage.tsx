@@ -2,10 +2,10 @@ import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { getRoleBasePath } from '@/shared/lib/role'
-import UserProfileView from '@/features/users/components/user-profile-view'
+import UserProfileView from '@/features/users/components/UserProfileView'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft } from 'lucide-react'
-import { useGetUserById } from '@/hooks/api/users'
+import { useGetUserById } from '@/features/users/api/queries'
 
 const route = getRouteApi('/_authenticated/admin/users/$userId/')
 

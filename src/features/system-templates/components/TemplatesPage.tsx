@@ -19,7 +19,7 @@ import { Input } from '@/shared/components/ui/input'
 import { cn } from '@/shared/lib/utils'
 import { getRoleBasePath } from '@/shared/lib/role'
 import { formatDateLong } from '@/shared/lib/datetime'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users'
 import { useSystemTemplates, useGetAllSystemTemplates } from '../api/queries'
 import {
     Select,

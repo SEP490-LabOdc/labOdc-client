@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import apiRequest from '@/shared/api/request';
-import { userKeys } from './query-keys';
+import { userKeys } from './queryKeys';
 
 export type UpdateProfilePayload = {
     fullName: string

@@ -13,7 +13,7 @@ import {
 } from './components'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { ExtensionTab } from './components/extension-request'
-import { UserRole } from '@/hooks/api/users'
+import { UserRole } from '@/features/users'
 
 const MilestoneDetailPage: React.FC = () => {
   const { milestoneId, projectId } = useParams({ strict: false })

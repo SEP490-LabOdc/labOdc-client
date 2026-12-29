@@ -9,9 +9,9 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { type User } from '../data/schema'
+import { type User } from '../utils/userSchema'
 import { useNavigate } from '@tanstack/react-router'
-import { useUser } from '@/context/UserContext'
+import { useUser } from '@/features/users/hooks/useUser'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 type DataTableRowActionsProps = {
