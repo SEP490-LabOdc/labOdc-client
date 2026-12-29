@@ -15,7 +15,7 @@ import { toast } from 'sonner'
 import { formatVND } from '@/shared/lib/currency'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import type { BankListResponse } from '@/hooks/api/banks/types'
-import { isAlreadyShown } from '@/hooks/api/reactQuery'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 
 interface BankAccount {
     bankName: string

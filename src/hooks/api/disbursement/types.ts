@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@/hooks/api/types'
+import type { ApiResponse } from '@/shared/api/types'
 import type { DisbursementStatus } from './enums'
 
 /**

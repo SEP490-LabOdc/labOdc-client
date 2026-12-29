@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { milestoneKeys } from './query-keys'
-import apiRequest from '@/config/request';
+import apiRequest from '@/shared/api/request';
 import type { ExtensionRequestParams, MilestoneFeedback, MilestoneMembersResponse } from './types';
-import type { ApiResponse } from '../types';
+import type { ApiResponse } from '@/shared/api/types';
 
 export function useGetMilestonesByProjectId(projectId: string) {
     return useQuery({

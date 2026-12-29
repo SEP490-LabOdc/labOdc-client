@@ -1,5 +1,5 @@
 import { useUser } from '@/context/UserContext'
-import { useAuthStore } from '@/stores/auth-store.ts'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'

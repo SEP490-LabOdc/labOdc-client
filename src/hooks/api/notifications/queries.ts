@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { notificationsKeys } from './query-keys.ts'
 import { useSocket } from '@/hooks/use-socket.tsx'
 

@@ -16,7 +16,7 @@ import { useGetMyApplications } from '@/hooks/api/projects'
 import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
 import { useNavigate } from '@tanstack/react-router'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { CandidateDetailModal } from '@/features/projects/project-candidates/components/candidate-detail-modal'
 import { formatDateLongWithTime } from '@/shared/lib/datetime'
 

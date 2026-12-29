@@ -10,7 +10,7 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
 import { useNavigate } from '@tanstack/react-router'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { getRoleBasePath } from '@/shared/lib/role'
 import type { Request } from '../data/schema'
 

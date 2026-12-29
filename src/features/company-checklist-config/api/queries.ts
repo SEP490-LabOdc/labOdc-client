@@ -1,4 +1,4 @@
-import apiRequest from '@/config/request'
+import apiRequest from '@/shared/api/request'
 import { useQuery } from '@tanstack/react-query'
 import { checklistKeys } from './queryKeys'
 import type { ApiResponse, Checklist, ChecklistSearchPayload, PageData } from './types'

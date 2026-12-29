@@ -5,7 +5,7 @@ import { Button } from "@/shared/components/ui/button.tsx";
 import { useGetProjectApplicationStatus } from '@/hooks/api/projects/queries.ts';
 import { format } from 'date-fns';
 import { getCandidateStatusLabel, getCandidateStatusColor } from '@/helpers/candidateStatus';
-import { usePermission } from '@/hooks/usePermission.ts';
+import { usePermission } from '@/shared/hooks/usePermission.ts';
 import { ROLE } from '@/shared/config/constants.ts';
 
 interface ProjectDetailViewProps {

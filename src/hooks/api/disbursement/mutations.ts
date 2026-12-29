@@ -1,4 +1,4 @@
-import apiRequest from '@/config/request.ts'
+import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { milestoneKeys } from '../milestones/query-keys.ts'
 import { projectKeys } from '../projects/query-keys.ts'
@@ -11,7 +11,7 @@ import type {
     ExecuteDisbursementPayload,
     ExecuteDisbursementResponse,
 } from './types.ts'
-import type { ApiResponse } from '../types.ts'
+import type { ApiResponse } from '@/shared/api/types.ts'
 import type { DisbursePayload } from './types.ts'
 
 /**

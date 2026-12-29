@@ -16,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog'
-import { FileUpload } from '@/components/file/FileUpload'
+import { FileUpload } from '@/shared/components/FileUpload'
 import { toast } from 'sonner'
 import { getReportTypeLabel } from '@/helpers/report'
 import { ReportType, useCreateReportForLabAdmin } from '@/features/reports'

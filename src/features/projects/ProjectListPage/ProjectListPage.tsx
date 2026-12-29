@@ -15,7 +15,7 @@ import {
 import { type Project } from '@/hooks/api/projects/types.ts'
 import { ApplyProjectModal, ProjectCard, ProjectDetailView } from './components'
 import { useGetProjectHiring } from '@/hooks/api/projects'
-import { useAuthStore } from '@/stores/auth-store.ts'
+import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 

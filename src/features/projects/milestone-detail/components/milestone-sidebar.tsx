@@ -7,7 +7,7 @@ import {
   UserPlus
 } from 'lucide-react'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
 import { useAddMentorIntoMilestone, type Milestone } from '@/hooks/api/milestones'
 import { ConfirmReleaseDialog } from './confirm-release-dialog'

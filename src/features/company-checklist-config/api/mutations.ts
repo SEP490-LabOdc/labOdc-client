@@ -1,4 +1,4 @@
-import apiRequest from '@/config/request'
+import apiRequest from '@/shared/api/request'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { checklistKeys } from './queryKeys'
 import type { ApiResponse, Checklist, CreateChecklistPayload, UpdateChecklistPayload } from './types'

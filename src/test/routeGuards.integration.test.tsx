@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@/shared/stores/authStore'
 import { fakeTokenFor } from './fixtures'
 import { renderApp } from './render-app'
 import { mockOtherPages, mockSession } from './systemTemplates'
@@ -125,7 +125,7 @@ describe('a stored token at start', () => {
         localStorage.setItem('refresh_token', 'fake-refresh-token')
         vi.resetModules()
 
-        const { useAuthStore: fresh } = await import('@/stores/auth-store')
+        const { useAuthStore: fresh } = await import('@/shared/stores/authStore')
 
         expect(fresh).not.toBe(useAuthStore)
         expect(fresh.getState()).toMatchObject({ user: null, accessToken: '', refreshToken: '' })

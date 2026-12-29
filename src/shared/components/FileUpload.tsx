@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { Upload, X, FileIcon, AlertCircle, Loader2, Eye, RotateCcw } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button.tsx';
 import { cn } from '@/shared/lib/utils.ts';
-import { useUploadFile } from '@/hooks/api/file'
+import { useUploadFile } from '@/shared/api/file'
 
 interface FileUploadProps {
   value?: string | null;

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { systemTemplateKeys, type FilterOption } from "./queryKeys";
-import apiRequest from "@/config/request";
+import apiRequest from "@/shared/api/request";
 
 export function useSystemTemplates(templateType: string) {
     return useQuery({

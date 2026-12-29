@@ -1,6 +1,6 @@
 import { type RequestList, type UpdateDetailRequest } from './../../../features/requests/data/schema';
 import { useQuery } from "@tanstack/react-query";
-import apiRequest from "@/config/request";
+import apiRequest from "@/shared/api/request";
 import { requestKeys } from './query-keys';
 
 export const useGetRequests = (

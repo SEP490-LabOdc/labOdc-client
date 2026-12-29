@@ -9,7 +9,7 @@ import {
 } from './components'
 import { useGetMyProjects } from '@/hooks/api/projects'
 import { useGetMilestonesPaid } from '@/hooks/api/milestones/queries'
-import { usePermission } from '@/hooks/usePermission'
+import { usePermission } from '@/shared/hooks/usePermission'
 import { Spinner } from '@/shared/components/ui/spinner'
 import type { Milestone } from '@/features/labAdmin/data'
 import { useGetMilestoneWallet } from '@/hooks/api/wallet'
