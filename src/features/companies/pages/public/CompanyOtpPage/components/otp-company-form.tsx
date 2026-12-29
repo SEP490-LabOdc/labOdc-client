@@ -6,7 +6,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/ui/form';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/shared/components/ui/input-otp';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
-import { useResendOtp, useVerifyOtp } from '@/hooks/api'
+import { useResendOtp, useVerifyOtp } from '@/features/auth'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
 

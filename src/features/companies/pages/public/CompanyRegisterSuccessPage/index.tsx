@@ -1,6 +1,6 @@
 import { Users2, FileText, Clock, ShieldCheck, CheckCircle } from 'lucide-react';
 import { SuccessRegisterForm } from './Components/success-register-form';
-import { TwoColumnAuthLayout, type Feature } from '@/features/auth/components/two-column-auth-layout';
+import { TwoColumnAuthLayout, type Feature } from '@/features/auth';
 
 const successFeatures: Feature[] = [
     {

@@ -1,10 +1,10 @@
 import { Building2, Users2, FileText } from 'lucide-react';
 import { RegisterCompanyForm } from './components/register-company-form';
-import { useCompanyRegister } from '@/hooks/api'
+import { useCompanyRegister } from '@/features/auth'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import type { CompanyCreatePayload, CompanyPayload } from '@/features/companies/types.ts'
-import { TwoColumnAuthLayout, type Feature } from '@/features/auth/components/two-column-auth-layout'
+import { TwoColumnAuthLayout, type Feature } from '@/features/auth'
 
 const signUpFeatures: Feature[] = [
     {
