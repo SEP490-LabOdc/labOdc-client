@@ -100,7 +100,7 @@ export function CreateTemplateModal({
                 <DialogHeader>
                     <DialogTitle>Tạo Template Mới</DialogTitle>
                     <DialogDescription>
-                        Tạo template mới cho hệ thống. Chỉ lab-admin mới có quyền tạo template.
+                        Tạo template mới cho hệ thống. Chỉ quản trị hệ thống và quản lý lab có quyền tạo template.
                     </DialogDescription>
                 </DialogHeader>
 

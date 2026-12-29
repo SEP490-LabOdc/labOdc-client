@@ -530,18 +530,14 @@ describe('templates management: create', () => {
 })
 
 describe('templates management: roles', () => {
-    it('currently: sends a lab admin away, although the route and the menu are theirs', async () => {
-        mockOtherPages()
-        mockSession('LAB_ADMIN')
+    // APPROVED CHANGE (#221)
+    it.each(['LAB_ADMIN', 'SYSTEM_ADMIN'])('opens for %s, whose menu links to it', async (role) => {
+        mockSession(role)
         mockTemplates()
-        const { router } = renderApp(PATH)
+        await openList()
 
-        await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/lab-admin\/?$/), {
-            timeout: 5000,
-        })
-        expect(
-            screen.queryByRole('heading', { name: 'Quản lý Template Hệ thống' }),
-        ).not.toBeInTheDocument()
+        expect(rows()).toHaveLength(2)
+        expect(screen.getByRole('link', { name: 'Quản lý Template' })).toHaveAttribute('href', PATH)
     })
 
     it.each([

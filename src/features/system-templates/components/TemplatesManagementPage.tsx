@@ -31,8 +31,6 @@ import {
 import { useGetAllSystemTemplates } from '../api/queries'
 import { useDeleteSystemTemplate } from '../api/mutations'
 import { toast } from 'sonner'
-import { usePermission } from '@/hooks/usePermission'
-import { useNavigate } from '@tanstack/react-router'
 import { CreateTemplateModal } from './CreateTemplateModal'
 import { formatDateLong } from '@/shared/lib/datetime'
 
@@ -82,8 +80,6 @@ export const TEMPLATE_CATEGORY_LABELS: Record<string, string> = {
 }
 
 export default function TemplatesManagementPage() {
-    const { isSystemAdmin } = usePermission()
-    const navigate = useNavigate()
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
     const [selectedType, setSelectedType] = useState<string>('')
     const [selectedCategory, setSelectedCategory] = useState<string>('')
@@ -117,14 +113,6 @@ export default function TemplatesManagementPage() {
 
     const deleteMutation = useDeleteSystemTemplate()
 
-    // Redirect if not lab-admin
-    React.useEffect(() => {
-        if (!isSystemAdmin) {
-            navigate({ to: '/lab-admin' })
-        }
-    }, [isSystemAdmin, navigate])
-
-
     const handleDelete = async (templateId: string) => {
         if (!confirm('Bạn có chắc chắn muốn xóa template này?')) {
             return
@@ -149,10 +137,6 @@ export default function TemplatesManagementPage() {
         }
     }
 
-
-    if (!isSystemAdmin) {
-        return null
-    }
 
     return (
         <div className="container mx-auto px-8 py-6">
