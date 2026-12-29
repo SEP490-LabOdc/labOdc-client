@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { createFileRoute } from '@tanstack/react-router'
-import TalentProjectPage from '@/features/talent/projects'
+import TalentProjectPage from '@/features/projects/talent/components/TalentProjectPage'
 
 const projectSearchSchema = z.object({
   status: z.enum([
