@@ -9,8 +9,8 @@ import { Button } from '@/shared/components/ui/button'
 import { Checkbox } from '@/shared/components/ui/checkbox'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { useSignIn } from '@/hooks/api/auth'
-import { extractRoleFromAuthResponse } from '@/hooks/utils/auth-utils'
+import { useSignIn } from '@/features/auth/api/mutations'
+import { extractRoleFromAuthResponse } from '@/features/auth/utils/authUtils'
 import { getRoleBasePath } from '@/shared/lib/role'
 
 const schema = z.object({

@@ -11,8 +11,8 @@ import { Button } from '@/shared/components/ui/button'
 import { Loader2, LogIn } from 'lucide-react'
 import { PasswordInput } from '@/shared/components/PasswordInput'
 import { toast } from 'sonner'
-import { useSignIn } from '@/hooks/api/auth'
-import { extractRoleFromAuthResponse } from '@/hooks/utils/auth-utils'
+import { useSignIn } from '@/features/auth/api/mutations'
+import { extractRoleFromAuthResponse } from '@/features/auth/utils/authUtils'
 
 const formSchema = z.object({
   email: z.email({

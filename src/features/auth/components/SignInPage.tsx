@@ -1,10 +1,10 @@
 import { Building2, User, Briefcase } from 'lucide-react'
 import { useSearch } from '@tanstack/react-router'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
-import { UserAuthForm } from './components/user-auth-form'
-import { CompanyAuthForm } from './components/company-auth-form'
-import { GoogleLoginButton } from './components/google-login-button'
-import { TwoColumnAuthLayout } from '../components/two-column-auth-layout'
+import { UserAuthForm } from './UserAuthForm'
+import { CompanyAuthForm } from './CompanyAuthForm'
+import { GoogleLoginButton } from './GoogleLoginButton'
+import { TwoColumnAuthLayout } from './TwoColumnAuthLayout'
 import { useState, useEffect } from 'react'
 
 export default function SignIn() {
