@@ -1,8 +1,8 @@
 ﻿import { Main } from '@/components/layout/main'
-import ApprovalSection from './components/approval-section'
-import SystemOverview from './components/system-overview'
-import MonthlyBarChart from './components/monthly-bar-chart'
-import RecentActivities from './components/recent-activities'
+import ApprovalSection from './ApprovalSection'
+import SystemOverview from './SystemOverview'
+import MonthlyBarChart from './MonthlyBarChart'
+import RecentActivities from './RecentActivities'
 
 export default function Dashboard() {
     return (

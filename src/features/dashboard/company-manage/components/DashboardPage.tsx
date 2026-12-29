@@ -3,9 +3,9 @@ import { Main } from '@/components/layout/main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetMyCompanyInfo } from '@/hooks/api/companies'
 import { useGetMyCompanyProjects } from '@/hooks/api/projects'
-import CompanyProjectsCard from './components/company-projects-card'
-import CompanyInfoCard from './components/company-info-card'
-import UpdateCompanyModal from './components/update-company-modal'
+import CompanyProjectsCard from './CompanyProjectsCard'
+import CompanyInfoCard from './CompanyInfoCard'
+import UpdateCompanyModal from './UpdateCompanyModal'
 
 export default function CompanyDashboard() {
     const [openEdit, setOpenEdit] = useState(false)

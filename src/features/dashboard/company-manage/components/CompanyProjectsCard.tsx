@@ -2,27 +2,27 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/sha
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { formatVND } from '@/shared/lib/currency'
-import ProjectStatusBadge from './project-status-badge'
+import ProjectStatusBadge from './ProjectStatusBadge'
 
-export default function ProjectsCard({ projects }: { projects: any[] }) {
+export default function CompanyProjectsCard({ projects }: { projects: any[] }) {
     return (
         <Card className='gap-3'>
             <CardHeader>
-                <CardTitle>Dự án của bạn</CardTitle>
+                <CardTitle>Dự án của công ty</CardTitle>
                 <CardDescription>Các dự án đã và đang triển khai</CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-2">
                 {projects.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                        Bạn chưa có dự án nào
+                        Công ty chưa có dự án nào
                     </p>
                 )}
 
                 {projects.map((project) => (
                     <Link
                         key={project.id}
-                        to={'/talent/projects/' + project.id}
+                        to={'/company-manage/projects/' + project.id}
                         className="block"
                     >
                         <div className="rounded-lg border p-4 hover:shadow-sm transition">

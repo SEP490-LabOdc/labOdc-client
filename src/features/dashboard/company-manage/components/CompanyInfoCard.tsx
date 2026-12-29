@@ -18,7 +18,7 @@ import {
 } from '@/shared/components/ui/card'
 import { Button } from '@/shared/components/ui/button'
 
-import OverviewItem from './overview-item'
+import OverviewItem from './OverviewItem'
 
 type CompanyInfoCardProps = {
     company: any

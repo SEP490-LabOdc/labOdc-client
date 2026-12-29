@@ -1,8 +1,8 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/shared/components/ui/card'
 import { Link } from '@tanstack/react-router'
 import { Building2, FolderKanban } from 'lucide-react'
-import { useGetCompanyDashboardOverview, useGetProjectDashboardOverview } from '@/hooks/api/dashboard'
-import ApprovalBox from './approval-box'
+import { useGetCompanyDashboardOverview, useGetProjectDashboardOverview } from '@/features/dashboard/api/queries'
+import ApprovalBox from './ApprovalBox'
 
 export default function ApprovalSection() {
     const { data: companyOverview } = useGetCompanyDashboardOverview()
