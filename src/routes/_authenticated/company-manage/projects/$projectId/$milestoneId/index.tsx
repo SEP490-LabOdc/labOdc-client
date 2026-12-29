@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import MilestoneDetailPage from '@/features/projects/milestone-detail'
+import MilestoneDetailPage from '@/features/projects/milestones/components/MilestoneDetailPage'
 
 const milestoneSearchSchema = z.object({
     companyId: z.string().optional(),

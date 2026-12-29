@@ -1,4 +1,4 @@
-import UpdateMilestonePage from '@/features/projects/milestone-detail/update'
+import UpdateMilestonePage from '@/features/projects/milestones/components/update/UpdateMilestonePage'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute(

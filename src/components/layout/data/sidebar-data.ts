@@ -25,7 +25,7 @@ import {
 import { type SidebarData } from '../types'
 import { USER_ROLE, USER_ROLE_LABEL } from '@/features/users'
 import { Building2, FlaskConical, LockKeyhole, User } from 'lucide-react'
-import { PROJECT_STATUS } from '@/features/company-manage/project/data/schema.ts'
+import { COMPANY_PROJECT_STATUS as PROJECT_STATUS } from '@/features/projects'
 
 export const systemAmdminSidebarData: SidebarData = {
   navGroups: [

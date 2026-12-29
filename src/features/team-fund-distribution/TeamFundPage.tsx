@@ -7,11 +7,11 @@ import {
     MilestoneDetailCard,
     EmptyMilestoneState
 } from './components'
-import { useGetMyProjects } from '@/hooks/api/projects'
-import { useGetMilestonesPaid } from '@/hooks/api/milestones/queries'
+import { useGetMyProjects } from '@/features/projects'
+import { useGetMilestonesPaid } from '@/features/projects'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { Spinner } from '@/shared/components/ui/spinner'
-import type { Milestone } from '@/features/labAdmin/data'
+import { type LabAdminMilestone as Milestone } from '@/features/projects'
 import { useGetMilestoneWallet } from '@/hooks/api/wallet'
 
 export const TeamFundPage: React.FC = () => {

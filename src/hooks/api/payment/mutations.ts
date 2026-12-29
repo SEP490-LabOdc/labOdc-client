@@ -1,7 +1,7 @@
 import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { PaymentDepositPayload, PaymentDepositResponse, PayMilestonePayload } from './types'
-import { milestoneKeys } from '../milestones'
+import { milestoneKeys } from '@/features/projects'
 
 /**
  * Hook to create a payment deposit

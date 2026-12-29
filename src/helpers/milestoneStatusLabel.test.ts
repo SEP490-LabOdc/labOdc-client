@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MILESTONE_STATUS_LABEL as BADGE_LABEL } from '@/helpers/milestone'
 import { MILESTONE_STATUS_LABEL as STATUS_LABEL } from '@/helpers/status'
-import { MilestoneStatus } from '@/hooks/api/milestones'
+import { MilestoneStatus } from '@/features/projects'
 
 // APPROVED CHANGE (#178): the money is held, not paid out.
 describe('milestone status labels', () => {

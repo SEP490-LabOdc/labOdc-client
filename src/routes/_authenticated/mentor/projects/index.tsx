@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import MentorProjectPage from '@/features/mentor/projects'
+import MentorProjectPage from '@/features/projects/mentor/components/MentorProjectPage'
 
 const projectSearchSchema = z.object({
   status: z.enum([

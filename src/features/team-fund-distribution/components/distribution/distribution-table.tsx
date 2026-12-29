@@ -5,7 +5,7 @@ import { DistributionTableRow } from './distribution-table-row'
 import { DistributionTableFooterSection } from './distribution-table-footer-section'
 import { InfoBoxes } from './info-boxes'
 import { EmptyState } from './empty-state'
-import type { MilestoneMember } from '@/hooks/api/milestones'
+import type { MilestoneMember } from '@/features/projects'
 
 interface DistributionTableProps {
     members: MilestoneMember[]

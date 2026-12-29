@@ -1,4 +1,4 @@
-import SignIn from "@/features/auth/sign-in";
+import SignIn from "@/features/auth/components/SignInPage";
 import { createFileRoute } from "@tanstack/react-router";
 import z from "zod";
 
