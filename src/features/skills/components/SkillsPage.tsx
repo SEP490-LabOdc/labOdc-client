@@ -34,7 +34,7 @@ export default function Skills() {
         )
     }
 
-    const skills = data ? data.toReversed() : [];
+    const skills = data ? [...data].reverse() : [];
 
     return (
         <>
