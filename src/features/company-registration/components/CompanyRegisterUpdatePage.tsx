@@ -73,7 +73,7 @@ export function CompanyRegisterUpdatePage() {
           </div>
 
           <RegisterCompanyForm
-            initialData={companyDetail.data.data}
+            initialData={companyDetail.data!.data}
             submitButtonText="Lưu cập nhật"
             onSubmit={handleRegisterSubmit}
             isLoading={isPending}

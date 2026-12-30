@@ -154,7 +154,7 @@ export default function CompanyListPage() {
                     <>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
                             {paginatedCompanies.map((company) => (
-                                <CardCompany key={company.id} company={company as Company} />
+                                <CardCompany key={company.id} company={company as unknown as Company} />
                             ))}
                         </div>
 

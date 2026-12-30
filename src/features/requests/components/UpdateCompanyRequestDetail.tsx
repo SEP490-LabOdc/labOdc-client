@@ -14,7 +14,7 @@ const COMPANY_FIELDS = [
     { key: "website", label: "Website" },
     { key: "address", label: "Địa chỉ" },
     { key: "description", label: "Mô tả" },
-];
+] as const;
 
 export function UpdateCompanyRequestDetail({
     requestData,
