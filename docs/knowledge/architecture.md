@@ -62,10 +62,6 @@ These names are provisional.
 
 Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment, disbursement, notifications, banks, file API domains.
 
-### Examples
-| Today | Target |
-| --- | --- |
-
 A test moves and is renamed with its source.
 
 ### Cases that do not fit
