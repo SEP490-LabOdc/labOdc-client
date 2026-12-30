@@ -2,9 +2,11 @@ import apiRequest from '@/shared/api/request.ts'
 import { useMutation } from '@tanstack/react-query'
 import { useAuthStore } from '@/shared/stores/authStore'
 import type { TCompanyRegisterDTO, TRefreshTokenDTO, UserLoginGooglePayload, UserLoginPayload } from './types.ts'
+import type { AuthTokens, RegisteredCompany } from './types.ts'
+import type { ApiResponse } from '@/shared/api/types'
 
 const login = async (payload: UserLoginPayload) => {
-  const { data } = await apiRequest.post('/api/v1/auth/login', payload)
+  const { data } = await apiRequest.post<ApiResponse<AuthTokens>>('/api/v1/auth/login', payload)
   return data
 }
 
@@ -22,7 +24,7 @@ export const useSignIn = () => {
 export const useRefreshToken = () => {
   return useMutation({
     mutationFn: async (payload: TRefreshTokenDTO) => {
-      const { data } = await apiRequest.post('/api/v1/auth/refresh', payload)
+      const { data } = await apiRequest.post<ApiResponse<Pick<AuthTokens, 'accessToken'>>>('/api/v1/auth/refresh', payload)
 
       return data
     },
@@ -34,7 +36,7 @@ export const useSignInWithGoogle = () => {
 
   return useMutation({
     mutationFn: async (payload: UserLoginGooglePayload) => {
-      const { data } = await apiRequest.post('/api/v1/auth/google', payload)
+      const { data } = await apiRequest.post<ApiResponse<AuthTokens>>('/api/v1/auth/google', payload)
       return data
     },
     onSuccess: (data) => {
@@ -46,7 +48,7 @@ export const useSignInWithGoogle = () => {
 export const useCompanyRegister = () => {
   return useMutation({
     mutationFn: async (payload: TCompanyRegisterDTO) => {
-      const { data } = await apiRequest.post('/api/v1/companies/register', payload)
+      const { data } = await apiRequest.post<ApiResponse<RegisteredCompany>>('/api/v1/companies/register', payload)
       return data
     }
   })
@@ -65,7 +67,7 @@ export const useCompanyRegisterUpdate = (token: string) => {
         }
       };
 
-      const { data } = await apiRequest.put(url, body, config);
+      const { data } = await apiRequest.put<ApiResponse<null>>(url, body, config);
 
       return data;
     }
@@ -75,7 +77,7 @@ export const useCompanyRegisterUpdate = (token: string) => {
 export const useVerifyOtp = () => {
   return useMutation({
     mutationFn: async ({ otp, email }: { otp: string, email: string }) => {
-      const { data } = await apiRequest.post('/api/v1/otp/verify', {
+      const { data } = await apiRequest.post<ApiResponse<null>>('/api/v1/otp/verify', {
         otp: otp,
         email: email
       })
@@ -87,7 +89,7 @@ export const useVerifyOtp = () => {
 export const useResendOtp = () => {
   return useMutation({
     mutationFn: async (email: string) => {
-      const { data } = await apiRequest.post('/api/v1/otp/send', {email})
+      const { data } = await apiRequest.post<ApiResponse<null>>('/api/v1/otp/send', {email})
       return data
     },
   })

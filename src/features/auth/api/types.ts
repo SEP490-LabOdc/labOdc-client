@@ -40,3 +40,15 @@ export type TRefreshTokenDTO = {
   userId: string;
   refreshToken: string;
 }
+
+export type AuthTokens = {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export type RegisteredCompany = {
+  id: string;
+  name: string;
+  email: string;
+  status: string;
+}
