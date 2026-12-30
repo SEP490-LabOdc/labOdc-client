@@ -22,7 +22,7 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { myTransactionsColumns as columns } from './my-transactions-columns'
+import { myTransactionsColumns as columns } from './myTransactionsColumns'
 
 export interface Transaction {
     id: string

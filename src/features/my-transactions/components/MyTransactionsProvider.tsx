@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import useDialogState from '@/shared/hooks/useDialogState'
-import { type Transaction } from './my-transactions-table'
+import { type Transaction } from './MyTransactionsTable'
 
 type TransactionDialogType = 'view'
 

@@ -13,7 +13,7 @@ import {
 } from './components'
 import { useUser } from '@/features/users'
 import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } from '@/hooks/api/wallet'
-import { useGetMyTransactions } from '@/hooks/api/transactions'
+import { useGetMyTransactions } from '@/features/my-transactions'
 import { Sort } from '@/shared/api/types'
 import { useSearch, useNavigate } from '@tanstack/react-router'
 import { Main } from '@/components/layout/main'

@@ -1,6 +1,6 @@
 import apiRequest from "@/shared/api/request"
 import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query"
-import { transactionKeys } from "../transactions/query-keys"
+import { transactionKeys } from "@/features/my-transactions"
 import { walletKeys } from "../wallet/query-keys"
 import { withdrawalKeys } from "./query-keys"
 

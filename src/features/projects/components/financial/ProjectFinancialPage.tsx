@@ -4,8 +4,8 @@ import { ArrowLeft, Download, Filter, Calendar } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { ProjectFinancialsTab } from './FinancialsTab'
 import type { FinancialSummary, Transaction } from './FinancialsTab.tsx'
-import { useGetTransactionsByProjectId } from '@/hooks/api/transactions/queries'
-import type { Transaction as ApiTransaction } from '@/hooks/api/transactions/types'
+import { useGetTransactionsByProjectId } from '@/features/my-transactions'
+import type { Transaction as ApiTransaction } from '@/features/my-transactions'
 import { getRoleBasePath } from '@/shared/lib/role.ts'
 
 
