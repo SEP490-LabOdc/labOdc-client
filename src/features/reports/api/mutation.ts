@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import apiRequest from '@/shared/api/request'
 import { reportKeys } from './queryKeys'
 import type { CreateReportForLabAdminPayload } from './types'
+import type { ApiResponse } from '@/shared/api/types'
 
 export function useApproveReport() {
     const queryClient = useQueryClient()
@@ -12,7 +13,7 @@ export function useApproveReport() {
             milestoneId: string
             feedback?: string
         }) => {
-            const { data } = await apiRequest.patch(
+            const { data } = await apiRequest.patch<ApiResponse<null>>(
                 `/api/v1/admin/reports/${payload.reportId}/approve`,
                 {
                     milestoneId: payload.milestoneId,
@@ -36,7 +37,7 @@ export function useRejectReport() {
             milestoneId: string
             feedback: string
         }) => {
-            const { data } = await apiRequest.patch(
+            const { data } = await apiRequest.patch<ApiResponse<null>>(
                 `/api/v1/admin/reports/${payload.reportId}/reject`,
                 {
                     milestoneId: payload.milestoneId,
@@ -61,7 +62,7 @@ export function useReviewReportForLabAdmin() {
             feedback: string
             status: string
         }) => {
-            const { data } = await apiRequest.put(
+            const { data } = await apiRequest.put<ApiResponse<null>>(
                 `/api/v1/reports/${payload.reportId}/lab-admin-review`,
                 {
                     milestoneId: payload.milestoneId,
@@ -82,7 +83,7 @@ export function useCreateReportForLabAdmin() {
 
     return useMutation({
         mutationFn: async (payload: CreateReportForLabAdminPayload) => {
-            const { data } = await apiRequest.post(
+            const { data } = await apiRequest.post<ApiResponse<null>>(
                 `/api/v1/reports/for-lab-admin`,
                 payload
             )
@@ -102,7 +103,7 @@ export function usePublishReportToCompany() {
             reportId: string
             userCompanyId: string
         }) => {
-            const { data } = await apiRequest.put(
+            const { data } = await apiRequest.put<ApiResponse<null>>(
                 `/api/v1/reports/${payload.reportId}/publish-to-company/${payload.userCompanyId}`
             )
             return data

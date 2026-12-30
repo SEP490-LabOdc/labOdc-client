@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import apiRequest from '@/shared/api/request'
 import { reportKeys } from './queryKeys';
 import type { Report } from './types'
+import type { ApiResponse } from '@/shared/api/types'
 
 const REPORTS_PAGE_SIZE = 10
 
@@ -47,7 +48,7 @@ export function useGetReportById(reportId: string) {
     return useQuery({
         queryKey: reportKeys.byId(reportId),
         queryFn: async () => {
-            const { data } = await apiRequest.get(`/api/v1/reports/${reportId}`)
+            const { data } = await apiRequest.get<ApiResponse<Omit<Report, 'companyId' | 'companyName' | 'companyLogo' | 'companyEmail' | 'userCompanyId' | 'userCompanyEmail' | 'userCompanyAvatar'>>>(`/api/v1/reports/${reportId}`)
             return data
         },
         enabled: !!reportId,
