@@ -18,7 +18,7 @@ import { RejectReportModal } from './report/RejectReportModal'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { useGetProjectMilestoneReports } from '@/features/projects/api'
 import { ROLE } from '@/shared/config/constants.ts'
-import { ReportType, type Report } from '@/features/reports'
+import { ReportType } from '@/features/reports'
 import {
   getReportTypeLabel,
   getReportTypeBadge,
@@ -28,6 +28,7 @@ import { Spinner } from '@/shared/components/ui/spinner'
 import { getAvatarFallback } from '@/shared/lib/stringUtils'
 import { formatDateOnly } from '@/shared/lib/datetime'
 import { usePopUp } from '@/shared/hooks/usePopUp'
+import type { MilestoneReport } from '@/features/projects/api/types'
 
 interface Props {
   milestone: {
@@ -60,7 +61,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
 
   const isMentorOrTalent = hasRole(ROLE.MENTOR, ROLE.USER);
 
-  const handleOpenReject = (report: Report) => {
+  const handleOpenReject = (report: MilestoneReport) => {
     handlePopUpOpen('reportReject', report.id)
     handlePopUpClose('reportDetail')
   }
@@ -158,7 +159,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {reports.map((report: Report) => (
+                  {reports.map((report: MilestoneReport) => (
                     <div key={report.id} className="flex items-center justify-between p-4 border rounded-md hover:bg-gray-50 transition-colors bg-white shadow-sm">
                       <div className="flex items-start gap-4">
                         <Avatar className="h-10 w-10 shrink-0 mt-1">

@@ -7,7 +7,7 @@ import { format } from 'date-fns'
 import { Badge } from '@/shared/components/ui/badge'
 import { Loader2 } from 'lucide-react'
 import { ProjectClosureStatus } from '@/features/projects/api/enums'
-import type { ProjectClosureRequest } from '@/features/projects/api/types'
+import type { ClosureRequestView } from '@/features/projects/api/types'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { Button } from '@/shared/components/ui/button'
 import { ReviewClosureRequestModal } from './ReviewClosureRequestModal'
@@ -103,7 +103,7 @@ export const ProjectActivityTab = ({ projectId }: ProjectActivityTabProps) => {
       <CardContent className="space-y-6">
         {requests && requests.data.length > 0 ? (
           <div className="space-y-4">
-            {requests.data.map((request: ProjectClosureRequest) => {
+            {requests.data.map((request: ClosureRequestView) => {
               const isCreatorInfoMissing = !request.createdByName;
               const creatorName = isCreatorInfoMissing ? user?.name : request.createdByName;
               const creatorAvatar = isCreatorInfoMissing ? user?.avatarUrl : request.createdByAvatar;

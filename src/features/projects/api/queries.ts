@@ -3,12 +3,30 @@ import { projectKeys } from './queryKeys.ts'
 import apiRequest from '@/shared/api/request';
 import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { toLocalISOString } from '@/shared/lib/datetime.ts';
+import type { Milestone } from '../milestones/api/types'
+import type {
+  AvailableMentor,
+  ClosureRequestView,
+  CompanyProjects,
+  MilestoneDocument,
+  MilestoneReport,
+  Project,
+  ProjectApplicant,
+  ProjectApplicationStatus,
+  ProjectDetail,
+  ProjectDocument,
+  ProjectMemberDetail,
+  ProjectMentor,
+  ReportRecipient,
+  TalentApplication,
+} from './types'
+import type { ApiResponse, PaginatedResult } from '@/shared/api/types'
 
 export const useGetProjectHiring = (page: number = 1, pageSize: number = 3) =>
   useQuery({
     queryKey: [...projectKeys.getProjectHiring, page, pageSize],
     queryFn: async () => {
-      const { data } = await apiRequest.get('/api/v1/projects/hiring', {
+      const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Project>>>('/api/v1/projects/hiring', {
         params: { page, pageSize }
       });
       return data;
@@ -55,7 +73,7 @@ export function useCreateProject() {
           : payload.endDate
       }
 
-      const res = await apiRequest.post('/api/v1/projects', requestBody)
+      const res = await apiRequest.post<ApiResponse<ProjectDetail>>('/api/v1/projects', requestBody)
       return res.data
     },
   })
@@ -98,7 +116,7 @@ export function useLabAdminApproveProject() {
       projectId: string
       userIds: string[]
     }) => {
-      const res = await apiRequest.post('/api/v1/project-members', payload)
+      const res = await apiRequest.post<ApiResponse<null>>('/api/v1/project-members', payload)
       return res.data
     },
     onSuccess: (_, payload) => {
@@ -113,7 +131,7 @@ export function useGetProjectsParticipants(projectId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectParticipants(projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${projectId}/participants`);
+      const { data } = await apiRequest.get<ApiResponse<ProjectMentor[]>>(`/api/v1/projects/${projectId}/participants`);
       return data;
     }
   })
@@ -123,7 +141,7 @@ export function useGetProjectMilestones(projectId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectMilestones(projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${projectId}/milestones`);
+      const { data } = await apiRequest.get<ApiResponse<Milestone[]>>(`/api/v1/projects/${projectId}/milestones`);
       return data;
     },
     enabled: !!projectId,
@@ -134,7 +152,7 @@ export function useGetProjectApplicants(projectId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectApplicants(projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${projectId}/applicants`);
+      const { data } = await apiRequest.get<ApiResponse<ProjectApplicant[]>>(`/api/v1/projects/${projectId}/applicants`);
       return data;
     }
   })
@@ -154,7 +172,7 @@ export function useGetProjectDocuments(projectId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectDocuments(projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${projectId}/documents`);
+      const { data } = await apiRequest.get<ApiResponse<ProjectDocument[]>>(`/api/v1/projects/${projectId}/documents`);
       return data;
     },
     enabled: !!projectId,
@@ -167,7 +185,7 @@ export function useGetProjectApplicationStatus(projectId: string | undefined) {
   return useQuery({
     queryKey: projectKeys.getProjectApplicationStatus(projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${projectId}/application-status`);
+      const { data } = await apiRequest.get<ApiResponse<ProjectApplicationStatus>>(`/api/v1/projects/${projectId}/application-status`);
       return data;
     },
     enabled: !!projectId && isAuthenticated(),
@@ -180,7 +198,7 @@ export function useGetProjectMembers(projectId: string, milestoneId?: string) {
     queryKey: projectKeys.getProjectMembers(projectId, milestoneId),
     queryFn: async () => {
       const params = milestoneId ? { milestoneId } : {};
-      const { data } = await apiRequest.get(
+      const { data } = await apiRequest.get<ApiResponse<ProjectMemberDetail[]>>(
         `/api/v1/projects/${projectId}/project-members`,
         { params }
       );
@@ -194,7 +212,7 @@ export function useGetProjectMilestoneDocuments(milestoneId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectMilestoneDocuments(milestoneId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/project-milestones/${milestoneId}/documents`);
+      const { data } = await apiRequest.get<ApiResponse<MilestoneDocument[]>>(`/api/v1/project-milestones/${milestoneId}/documents`);
       return data;
     },
     enabled: !!milestoneId,
@@ -205,7 +223,7 @@ export function useGetProjectMilestoneReports(milestoneId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectMilestoneReports(milestoneId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/reports/milestone/${milestoneId}`);
+      const { data } = await apiRequest.get<ApiResponse<PaginatedResult<MilestoneReport>>>(`/api/v1/reports/milestone/${milestoneId}`);
       return data;
     },
     enabled: !!milestoneId,
@@ -220,7 +238,7 @@ export function useUpdateProjectStatus() {
       status: string
       notes?: string
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/status`,
         {
           status: payload.status,
@@ -265,7 +283,7 @@ export function useUpdateProject() {
           : endDate;
       }
 
-      const { data } = await apiRequest.put(
+      const { data } = await apiRequest.put<ApiResponse<ProjectDetail>>(
         `/api/v1/projects/${projectId}`,
         requestBody
       );
@@ -285,7 +303,7 @@ export function useGetMyApplications() {
   return useQuery({
     queryKey: projectKeys.getMyApplications(),
     queryFn: async () => {
-      const { data } = await apiRequest.get('/api/v1/projects/my-applications');
+      const { data } = await apiRequest.get<ApiResponse<PaginatedResult<TalentApplication>>>('/api/v1/projects/my-applications');
       return data;
     }
   })
@@ -295,7 +313,7 @@ export function useGetReportRecipients(projectId: string, milestoneId: string) {
   return useQuery({
     queryKey: projectKeys.getReportRecipients(projectId, milestoneId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/reports/recipients?projectId=${projectId}&milestoneId=${milestoneId}`);
+      const { data } = await apiRequest.get<ApiResponse<ReportRecipient[]>>(`/api/v1/reports/recipients?projectId=${projectId}&milestoneId=${milestoneId}`);
       return data;
     }
   })
@@ -305,7 +323,7 @@ export function useGetProjectsByCompanyId(companyId: string) {
   return useQuery({
     queryKey: projectKeys.getProjectsByCompanyId(companyId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/companies/${companyId}`);
+      const { data } = await apiRequest.get<ApiResponse<CompanyProjects>>(`/api/v1/projects/companies/${companyId}`);
       return data;
     }
   })
@@ -318,7 +336,7 @@ export function useGetProjectClosureRequest(payload: {
   return useQuery({
     queryKey: projectKeys.getProjectClosureRequest(payload.projectId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/${payload.projectId}/closure-requests?role=${payload.role}`);
+      const { data } = await apiRequest.get<ApiResponse<ClosureRequestView[]>>(`/api/v1/projects/${payload.projectId}/closure-requests?role=${payload.role}`);
       return data;
     }
   })
@@ -328,7 +346,7 @@ export function useGetProjectMentorAvailable(projectId: string) {
     return useQuery({
         queryKey: projectKeys.getProjectMentorAvailable(projectId),
         queryFn: async () => {
-          const { data } = await apiRequest.get(`/api/v1/project-members/available-mentors/${projectId}`);
+          const { data } = await apiRequest.get<ApiResponse<AvailableMentor[]>>(`/api/v1/project-members/available-mentors/${projectId}`);
           return data;
         }
     })
