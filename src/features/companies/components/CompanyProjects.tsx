@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { FolderOpen } from 'lucide-react'
 
 interface CompanyProjectsProps {
-    projects?: any[]
+    projects?: { id: string; title: string }[]
 }
 
 export const CompanyProjects: React.FC<CompanyProjectsProps> = ({ projects = [] }) => {

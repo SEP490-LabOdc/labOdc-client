@@ -13,7 +13,7 @@ export default function ViewCompany() {
     const { companyId } = route.useParams()
 
     const companyQuery = useGetCompanyById(companyId)
-    const { data: companyData, isLoading: isCompanyLoading, isError: isCompanyError, error: companyError } = companyQuery
+    const { data: companyData, isPending: isCompanyPending, isError: isCompanyError, error: companyError } = companyQuery
 
     if (isCompanyError) {
         return (
@@ -25,7 +25,7 @@ export default function ViewCompany() {
         )
     }
 
-    if (isCompanyLoading) {
+    if (isCompanyPending) {
         return (
             <div className="flex h-screen flex-col items-center justify-center">
                 <p className="text-muted-foreground">Đang tải thông tin công ty...</p>
@@ -33,19 +33,19 @@ export default function ViewCompany() {
         )
     }
 
-    const company = companyData?.data
+    const company = companyData.data
 
     return (
         <>
             <Main>
                 <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                     {
-                        (company!.status == COMPANY_STATUS.PENDING || company!.status == COMPANY_STATUS.UPDATE_REQUIRED) && (
+                        (company.status == COMPANY_STATUS.PENDING || company.status == COMPANY_STATUS.UPDATE_REQUIRED) && (
                             <ApproveCompany company={company} />
                         )
                     }
                     {
-                        (company!.status == COMPANY_STATUS.ACTIVE || company!.status == COMPANY_STATUS.DISABLED) && (
+                        (company.status == COMPANY_STATUS.ACTIVE || company.status == COMPANY_STATUS.DISABLED) && (
                             <EditCompany company={company} />
                         )
                     }

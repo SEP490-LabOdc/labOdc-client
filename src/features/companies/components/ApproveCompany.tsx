@@ -7,6 +7,7 @@ import { ErrorView } from '@/shared/components/ErrorView'
 import { StatusAlert } from '@/shared/components/StatusAlert'
 import { COMPANY_STATUS } from '@/features/companies/utils/companySchema'
 import type { ChecklistTemplate } from '../api/types'
+import type { CompanyDetail } from '@/features/companies/api/types'
 
 const ApprovingTableSkeleton = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 animate-pulse">
@@ -58,7 +59,7 @@ const ApprovingTableSkeleton = () => (
     </div>
 )
 
-export default function ApproveCompany({ company }: { company: any }) {
+export default function ApproveCompany({ company }: { company: CompanyDetail }) {
     const companyId = company?.id
     const isUpdateRequired = company?.status === 'UPDATE_REQUIRED'
 
@@ -97,14 +98,14 @@ export default function ApproveCompany({ company }: { company: any }) {
 
     if (companyChecklistData?.checklists) {
         const checkedMap = new Map(
-            companyChecklistData.checklists.map((item: any) => [item.id, item.checked])
+            companyChecklistData.checklists.map((item) => [item.id, item.checked])
         )
 
         finalChecklist = {
             ...finalChecklist,
-            groups: finalChecklist?.groups?.map((group: any) => ({
+            groups: finalChecklist?.groups?.map((group) => ({
                 ...group,
-                items: group.items.map((item: any) => ({
+                items: group.items.map((item) => ({
                     ...item,
                     checked: !!checkedMap.get(item.id),
                 })),

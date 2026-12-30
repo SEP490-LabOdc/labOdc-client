@@ -37,7 +37,9 @@ type ChecklistTemplate = {
     groups: ChecklistGroup[]
 }
 
-type CompanyWithVerification = Company & {
+type CompanyWithVerification = Omit<Company, 'banner' | 'createdAt'> & {
+    banner?: string | null;
+    createdAt?: Date | string;
     verification?: Record<string, boolean>;
     getCompanyDocumentResponses?: {
         id: string;
@@ -133,9 +135,9 @@ export default function CompanyApprovingForm({
                 toast.success('Đã phê duyệt yêu cầu thành công!');
                 navigate({ to: getRoleBasePath(user.role) + '/companies/' + initialData.id });
             }
-        } catch (error: any) {
+        } catch (error) {
             console.error('PATCH company failed:', error)
-            toast.error(error?.message ? 'Gửi yêu cầu thất bại, ' + error?.message : 'Gửi yêu cầu thất bại, vui lòng thử lại!')
+            toast.error(error instanceof Error && error.message ? 'Gửi yêu cầu thất bại, ' + error.message : 'Gửi yêu cầu thất bại, vui lòng thử lại!')
         }
         finally {
             setLoadingAction(null);
