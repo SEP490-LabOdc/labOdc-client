@@ -1,4 +1,6 @@
 import { getRouteApi } from '@tanstack/react-router'
+// The table's schema types createdAt as Date; the API sends a string
+import type { Company } from '../utils/companySchema'
 import { Main } from '@/shared/components/Main'
 import { CompaniesProvider } from '@/features/companies/components/CompaniesProvider'
 import { CompaniesTable } from '@/features/companies/components/CompaniesTable'
@@ -78,7 +80,7 @@ export default function Companies() {
                         {isLoading ? (
                             <CompaniesTableSkeleton />
                         ) : (
-                            <CompaniesTable data={companies} search={search} navigate={navigate} />
+                            <CompaniesTable data={companies as unknown as Company[]} search={search} navigate={navigate} />
                         )}
                     </div>
                 </Main>

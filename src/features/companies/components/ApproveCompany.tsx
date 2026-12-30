@@ -6,6 +6,7 @@ import {
 import { ErrorView } from '@/shared/components/ErrorView'
 import { StatusAlert } from '@/shared/components/StatusAlert'
 import { COMPANY_STATUS } from '@/features/companies/utils/companySchema'
+import type { ChecklistTemplate } from '../api/types'
 
 const ApprovingTableSkeleton = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 animate-pulse">
@@ -108,7 +109,7 @@ export default function ApproveCompany({ company }: { company: any }) {
                     checked: !!checkedMap.get(item.id),
                 })),
             })),
-        }
+        } as ChecklistTemplate
     }
 
     return (
@@ -136,7 +137,7 @@ export default function ApproveCompany({ company }: { company: any }) {
             <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                 <CompanyApprovingForm
                     initialData={company}
-                    checkList={finalChecklist}
+                    checkList={finalChecklist!}
                 />
             </div>
         </>

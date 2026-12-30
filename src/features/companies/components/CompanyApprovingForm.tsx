@@ -18,7 +18,7 @@ type ChecklistItem = {
     content: string
     required: boolean
     displayOrder: number
-    checked: boolean
+    checked?: boolean
 }
 
 

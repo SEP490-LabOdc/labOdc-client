@@ -40,12 +40,12 @@ export default function ViewCompany() {
             <Main>
                 <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                     {
-                        (company.status == COMPANY_STATUS.PENDING || company.status == COMPANY_STATUS.UPDATE_REQUIRED) && (
+                        (company!.status == COMPANY_STATUS.PENDING || company!.status == COMPANY_STATUS.UPDATE_REQUIRED) && (
                             <ApproveCompany company={company} />
                         )
                     }
                     {
-                        (company.status == COMPANY_STATUS.ACTIVE || company.status == COMPANY_STATUS.DISABLED) && (
+                        (company!.status == COMPANY_STATUS.ACTIVE || company!.status == COMPANY_STATUS.DISABLED) && (
                             <EditCompany company={company} />
                         )
                     }
