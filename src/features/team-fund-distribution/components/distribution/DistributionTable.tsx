@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
-import { OverAllocationWarning } from './over-allocation-warning'
-import { DistributionTableHeader } from './distribution-table-header'
-import { DistributionTableRow } from './distribution-table-row'
-import { DistributionTableFooterSection } from './distribution-table-footer-section'
-import { InfoBoxes } from './info-boxes'
-import { EmptyState } from './empty-state'
+import { OverAllocationWarning } from './OverAllocationWarning'
+import { DistributionTableHeader } from './DistributionTableHeader'
+import { DistributionTableRow } from './DistributionTableRow'
+import { DistributionTableFooterSection } from './DistributionTableFooterSection'
+import { InfoBoxes } from './InfoBoxes'
+import { EmptyState } from './EmptyState'
 import type { MilestoneMember } from '@/features/projects'
 
 interface DistributionTableProps {

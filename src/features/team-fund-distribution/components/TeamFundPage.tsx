@@ -1,12 +1,10 @@
 import React, { useState } from 'react'
 import { Wallet } from 'lucide-react'
-import {
-    ProjectSelector,
-    SummaryCards,
-    MilestoneList,
-    MilestoneDetailCard,
-    EmptyMilestoneState
-} from './components'
+import { ProjectSelector } from './ProjectSelector'
+import { SummaryCards } from './SummaryCards'
+import { MilestoneList } from './MilestoneList'
+import { MilestoneDetailCard } from './MilestoneDetailCard'
+import { EmptyMilestoneState } from './EmptyMilestoneState'
 import { useGetMyProjects } from '@/features/projects'
 import { useGetMilestonesPaid } from '@/features/projects'
 import { usePermission } from '@/shared/hooks/usePermission'
