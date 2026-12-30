@@ -72,6 +72,7 @@ export const SocketProvider = ({ children }: SocketProviderProps) => {
       }
       setStompClient(null);
     }
+    return undefined;
   }, [accessToken, isAuthenticated]);
 
   return (

@@ -186,6 +186,7 @@ export function AccountForm() {
                                     } catch (err) {
                                         toast.error("Đã xảy ra lỗi, vui lòng thử lại!");
                                     }
+                                    return undefined;
                                 }}
                             >
                                 Xác nhận đổi mật khẩu

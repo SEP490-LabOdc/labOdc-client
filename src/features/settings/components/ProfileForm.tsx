@@ -109,6 +109,7 @@ export function ProfileForm() {
         })
 
         await promise
+        return undefined
     }
 
     if (isLoading) {

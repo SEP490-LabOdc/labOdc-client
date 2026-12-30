@@ -28,5 +28,6 @@ export const useNotificationSubscription = (
         subscription.unsubscribe();
       };
     }
+    return undefined;
   }, [stompClient, destination, onNewNotification]);
 };
