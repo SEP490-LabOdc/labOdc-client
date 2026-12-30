@@ -33,3 +33,11 @@ export interface BankInfoPayload {
     accountHolderName: string
     bin: string
 }
+
+export interface WithdrawResult {
+    id: string
+    walletId: string
+    amount: number
+    status: string
+    createdAt: string
+}
