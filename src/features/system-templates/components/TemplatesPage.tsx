@@ -127,7 +127,7 @@ export const TemplatesPage: React.FC = () => {
         if (!templateResponse) return []
 
         // Handle search API response structure (with nested data.data) - returns array
-        if (selectedCategory && templateResponse.data?.data) {
+        if (selectedCategory && templateResponse.data && 'data' in templateResponse.data && templateResponse.data.data) {
             const templatesList = templateResponse.data.data as Template[]
             // Filter by selectedType if both category and type are selected
             if (selectedType) {
