@@ -1,6 +1,7 @@
 import apiRequest from "@/shared/api/request"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import type { SkillRequest } from "./types"
+import type { Skill, SkillRequest } from "./types"
+import type { ApiResponse, PaginatedResult } from "@/shared/api/types"
 import { skillKeys } from "./queryKeys"
 
 
@@ -16,7 +17,7 @@ export const useCreateSkill = () => {
             description: string
             isDeleted?: boolean
         }) => {
-            const { data } = await apiRequest.post(`/api/v1/skills`, payload)
+            const { data } = await apiRequest.post<ApiResponse<Skill>>(`/api/v1/skills`, payload)
             return data
         },
         onSuccess: () => {
@@ -40,7 +41,7 @@ export const useUpdateSkill = () => {
             description: string,
             isDeleted?: boolean
         }) => {
-            const { data } = await apiRequest.put(`/api/v1/skills/${payload.id}`, payload)
+            const { data } = await apiRequest.put<ApiResponse<Skill>>(`/api/v1/skills/${payload.id}`, payload)
             return data
         },
         onSuccess: (_, variables) => {
@@ -62,7 +63,7 @@ export const useDeleteSkill = () => {
 
     return useMutation({
         mutationFn: async (id: string) => {
-            const { data } = await apiRequest.delete(`/api/v1/skills/${id}`)
+            const { data } = await apiRequest.delete<ApiResponse<Skill>>(`/api/v1/skills/${id}`)
             return data
         },
         onSuccess: () => {
@@ -77,7 +78,7 @@ export const useDeleteSkill = () => {
 export const useSearchSkills = () => {
     return useMutation({
         mutationFn: async (payload: SkillRequest) => {
-            const { data } = await apiRequest.get(`/api/v1/skills/search`, { params: payload })
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Skill>>>(`/api/v1/skills/search`, { params: payload })
             return data
         }
     })

@@ -256,7 +256,7 @@ export default function ProjectsForm({
                                 {field.value && field.value.length > 0 && (
                                     <div className="flex flex-wrap gap-2 mt-3">
                                         {field.value.map((skillId: any) => {
-                                            const skill = skills.find((s: any) => s.id === skillId)
+                                            const skill = skills.find((s: any) => s.id === skillId)!
                                             return (
                                                 <Tooltip key={skill.id}>
                                                     <TooltipTrigger>

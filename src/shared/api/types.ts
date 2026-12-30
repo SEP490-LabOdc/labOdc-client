@@ -48,3 +48,13 @@ export interface ApiResponse<T> {
     errorCode: string
     timestamp: string
 }
+
+/** `data` of a paged search */
+export interface PaginatedResult<T> {
+    data: T[]
+    totalElements: number
+    totalPages: number
+    currentPage: number
+    hasNext: boolean
+    hasPrevious: boolean
+}
