@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query"
 import apiRequest from '@/shared/api/request'
 import type { UpdatePayload } from "@/shared/types/update";
+import type { ApiResponse } from "@/shared/api/types";
 import { toast } from "sonner";
 
 export const useUpdateCompanyInfo = (
@@ -8,7 +9,7 @@ export const useUpdateCompanyInfo = (
 ) => {
   return useMutation({
     mutationFn: (payload: UpdatePayload) =>
-      apiRequest.post("/api/v1/update-requests", payload).then(res => res.data),
+      apiRequest.post<ApiResponse<null>>("/api/v1/update-requests", payload).then(res => res.data),
 
     onSuccess: () => {
       toast.success("Cập nhật thông tin công ty thành công");
