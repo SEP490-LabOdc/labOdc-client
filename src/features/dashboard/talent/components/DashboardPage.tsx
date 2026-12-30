@@ -18,7 +18,7 @@ export default function Dashboard() {
     const { user } = useUser()
 
     const {
-        data: notifications = [],
+        data: notifications,
         isLoading: isNotificationLoading,
     } = useGetUserNotifications(user.id!);
 

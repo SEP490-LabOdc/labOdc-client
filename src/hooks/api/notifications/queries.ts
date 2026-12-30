@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import apiRequest from '@/shared/api/request.ts'
+import type { ApiResponse } from '@/shared/api/types'
 import { notificationsKeys } from './query-keys.ts'
 import { useSocket } from '@/shared/hooks/useSocket.tsx'
 
@@ -19,15 +20,13 @@ type Notification = {
   readStatus: boolean;
 };
 
-type ApiResponse = {
-  data: Notification[];
-};
+type NotificationList = ApiResponse<Notification[]>;
 
 export const useGetUserNotifications = (userId: string) =>
   useQuery({
     queryKey: notificationsKeys.getNotificationsByUserId(userId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/notifications/users/${userId}`)
+      const { data } = await apiRequest.get<NotificationList>(`/api/v1/notifications/users/${userId}`)
       return data
     },
     enabled: !!userId,
@@ -37,7 +36,7 @@ export const useGetUserNotificationsUnread = (userId: string) =>
   useQuery({
     queryKey: notificationsKeys.getUnreadNotificationsByUserId(userId),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/notifications/users/${userId}/unread`)
+      const { data } = await apiRequest.get<NotificationList>(`/api/v1/notifications/users/${userId}/unread`)
       return data
     },
     enabled: !!userId,
@@ -65,7 +64,7 @@ export const useMarkNotificationAsRead = () => {
       // Update both all notifications and unread notifications cache
       queryClient.setQueryData(
         notificationsKeys.getNotificationsByUserId(userId),
-        (oldData: ApiResponse | undefined) => {
+        (oldData: NotificationList | undefined) => {
           if (!oldData?.data) return oldData;
 
           return {
@@ -81,7 +80,7 @@ export const useMarkNotificationAsRead = () => {
 
       queryClient.setQueryData(
         notificationsKeys.getUnreadNotificationsByUserId(userId),
-        (oldData: ApiResponse | undefined) => {
+        (oldData: NotificationList | undefined) => {
           if (!oldData?.data) return oldData;
 
           return {
