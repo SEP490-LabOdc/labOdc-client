@@ -8,7 +8,7 @@ import { mockOtherPages, mockSession } from './systemTemplates'
 vi.mock('@react-oauth/google', () => import('./googleOAuth'))
 
 // Characterisation of the route guards (#185). It lives here because the router
-// plugin reads every file under src/routes.
+// plugin reads every file under src/app/routes.
 
 const HOME: Record<string, string> = {
     SYSTEM_ADMIN: '/admin',

@@ -7,9 +7,9 @@ import { apiResponse, fakeAccessToken, fakeUser } from './fixtures'
 import { renderApp } from './render-app'
 import { API, server } from './server'
 
-// Characterisation of the root route (src/routes/__root.tsx). #179 changed what a
+// Characterisation of the root route (src/app/routes/__root.tsx). #179 changed what a
 // failed user fetch does.
-// It lives here because the router plugin reads every file under src/routes.
+// It lives here because the router plugin reads every file under src/app/routes.
 
 const USER_URL = `${API}/api/v1/users/${fakeUser.id}`
 const PUBLIC_PAGE = { path: '/terms-and-privacy', heading: 'Điều Khoản Sử Dụng' }

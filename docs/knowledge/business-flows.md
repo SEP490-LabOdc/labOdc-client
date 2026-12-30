@@ -7,7 +7,7 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
    - Approval needs every required item checked (:166-168, :324).
    - Only LAB_ADMIN may act; SYSTEM_ADMIN can view but not act (:170).
    - Result: ACTIVE or UPDATE_REQUIRED.
-3. For UPDATE_REQUIRED the company corrects its details at /company-register/update, using a link that carries a token (src/routes/company-register/update/route.tsx). How the link is sent: UNCONFIRMED.
+3. For UPDATE_REQUIRED the company corrects its details at /company-register/update, using a link that carries a token (src/app/routes/company-register/update/route.tsx). How the link is sent: UNCONFIRMED.
 
 ## Project
 1. A company creates it: title 3–50 characters, description 5–4000, budget above 0 and at most 10 billion VND, start at least 5 days ahead, end after start (src/features/projects/company-manage/components/ProjectsForm.tsx:27-59; owner).

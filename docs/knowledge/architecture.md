@@ -5,20 +5,19 @@ Rules for new and existing code: `.claude/rules/structure.md`.
 ## Current
 
 ### Entry
-`index.html` -> `src/app/main.tsx` -> `src/routeTree.gen.ts` (generated, src/app/main.tsx:15) -> `src/routes`.
-The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(group)` and `_pathless` segments are left out. Renaming or moving a route file can change the URL.
+`index.html` -> `src/app/main.tsx` -> `src/routeTree.gen.ts` (generated, src/app/main.tsx:15) -> `src/app/routes`.
+The URL comes from the route file path (TanStack Router, vite.config.ts:45); `(group)` and `_pathless` segments are left out. Renaming or moving a route file can change the URL.
 
 ### Folders
 | Path | Holds |
 | --- | --- |
-| `src/app` | bootstrap (`main.tsx`), layouts, app-only providers and hooks |
-| `src/routes` | route files |
+| `src/app` | bootstrap (`main.tsx`), route files (`routes`), layouts, app-only providers and hooks |
 | `src/features` | screens, split both by role (`admin`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
 | `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
 | `src/helpers` | business helpers that move with their feature |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
-The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:57, vitest.config.ts:12.
+The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:58, vitest.config.ts:12.
 
 ### Known coupling
 Four import cycles:
@@ -34,7 +33,7 @@ Existing files move one feature at a time. So far `skills`, `reports`, `system-t
 
 ```
 src/
-  app/        bootstrap, router (routes eventually in app/routes), providers, app-only store, layouts
+  app/        bootstrap, router (`app/routes`), providers, app-only store, layouts
   features/
     <feature>/
       components/  hooks/  api/  utils/
@@ -67,7 +66,7 @@ A test moves and is renamed with its source.
 ### Cases that do not fit
 - `shared/components/ui` keeps shadcn naming. `components.json` points `shadcn add` at `src/shared`; it names new files in kebab-case, so a generated hook such as `use-mobile` duplicates `shared/hooks/useMobile.ts` and has to be merged by hand.
 - Route files keep TanStack Router naming.
-- Moving routes to `app/routes` needs a router config change in vite.config.ts, in its own PR.
+- The route directory is set in vite.config.ts (`routesDirectory`); the generated `src/routeTree.gen.ts` stays in `src`.
 - The payment API and the milestone feature need each other: `usePayMilestone` invalidates `milestoneKeys` (src/hooks/api/payment/mutations.ts:4) and the milestone screen calls it (src/features/projects/milestones/components/MilestoneSidebar.tsx:15). Split between two features, this risks a cycle through the `index.ts` files. Decide in that migration PR.
 
 ### Business terms
