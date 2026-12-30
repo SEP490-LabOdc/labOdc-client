@@ -5,7 +5,7 @@ import type { MilestoneDetail } from '@/features/projects/milestones/api/types'
 import { useApproveMilestone, useStartMilestone } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { usePermission } from '@/shared/hooks/usePermission'
-import { ProjectStatus } from '@/features/projects/api'
+import { MilestoneStatus } from '@/features/projects/milestones/api/enums'
 import { RejectMilestoneModal } from './RejectMilestoneModal'
 import { ExtensionRequestModal } from './extension-request/ExtensionRequestModal'
 import { useQueryClient } from '@tanstack/react-query'
@@ -81,7 +81,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
         </div>
 
         <div className="flex items-center gap-3">
-          {isCompany && milestone.status === ProjectStatus.PENDING && (
+          {isCompany && milestone.status === MilestoneStatus.PENDING && (
             <>
               <Button
                 variant="outline"
@@ -100,7 +100,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
               </Button>
             </>
           )}
-          {isMentor && milestone.status === ProjectStatus.PENDING_START && (
+          {isMentor && milestone.status === MilestoneStatus.PENDING_START && (
             <>
               <Button
                 variant="outline"
@@ -112,7 +112,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
               </Button>
             </>
           )}
-          {isMentor && milestone.status === ProjectStatus.UPDATE_REQUIRED && (
+          {isMentor && milestone.status === MilestoneStatus.UPDATE_REQUIRED && (
             <>
               <Button variant="outline" onClick={() => navigate({ to: '/mentor/projects/$projectId/$milestoneId/update', params: { projectId: milestone.projectId, milestoneId: milestone.id } })}>
                 <Edit className="h-4 w-4 mr-2" />
@@ -120,7 +120,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
               </Button>
             </>
           )}
-          {isMentor && milestone.status === ProjectStatus.ON_GOING && (
+          {isMentor && milestone.status === MilestoneStatus.ON_GOING && (
             <>
               <Button
                 variant="outline"

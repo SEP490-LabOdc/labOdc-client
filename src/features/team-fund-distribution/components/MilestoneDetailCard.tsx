@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Badge } from '@/shared/components/ui/badge'
 import { Users, DollarSign } from 'lucide-react'
 import { formatVND } from '@/shared/lib/currency'
-import type { Milestone, MilestoneMember } from '@/features/projects'
+import type { MilestoneMember, PaidMilestone } from '@/features/projects'
 import { UserRole } from '@/features/users'
 import { DistributionFooter } from './distribution/DistributionFooter'
 import { DistributionTable } from './distribution/DistributionTable'
@@ -14,7 +14,7 @@ import { toast } from 'sonner'
 import { Spinner } from '@/shared/components/ui/spinner'
 
 interface MilestoneDetailCardProps {
-    milestone: Milestone
+    milestone: PaidMilestone
     milestoneId: string
     userRole: string
     currentUserId: string

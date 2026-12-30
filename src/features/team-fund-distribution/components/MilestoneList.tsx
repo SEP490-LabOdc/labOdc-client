@@ -4,10 +4,10 @@ import { Badge } from '@/shared/components/ui/badge'
 import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import { Layers } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import type { Milestone } from '@/features/projects'
+import type { PaidMilestone } from '@/features/projects'
 
 interface MilestoneListProps {
-    milestones: Milestone[]
+    milestones: PaidMilestone[]
     selectedMilestoneId: string
     selectedProjectId: string
     isLoading: boolean
