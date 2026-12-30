@@ -261,7 +261,7 @@ export default function ProjectForm({
 
                             {initialData.skills.length > 0 ? (
                                 <div className="flex flex-wrap gap-3">
-                                    {initialData.skills.map((skill: any) => {
+                                    {initialData.skills.map((skill) => {
                                         return (
                                             <Tooltip>
                                                 <TooltipTrigger>

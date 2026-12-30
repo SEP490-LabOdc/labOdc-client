@@ -59,7 +59,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
 
   // Map talents to ProjectMember format
   const talents = useMemo(() => {
-    return (milestone.talents || []).map((talent: any) => ({
+    return (milestone.talents || []).map((talent) => ({
       userId: talent.userId || '',
       fullName: talent.name || 'Unknown',
       email: talent.email || '',
@@ -70,7 +70,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
 
   // Map mentors to ProjectMember format
   const mentors = useMemo(() => {
-    return (milestone.mentors || []).map((mentor: any) => ({
+    return (milestone.mentors || []).map((mentor) => ({
       userId: mentor.userId || '',
       fullName: mentor.name || 'Unknown',
       email: mentor.email || '',
@@ -144,7 +144,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         setIsConfirmDepositOpen(false)
         // Optionally refresh data here
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error(error)
     }
   }
@@ -186,8 +186,8 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       toast.success('Giải ngân thành công!')
       setIsConfirmReleaseOpen(false)
       // Optionally refresh data here
-    } catch (error: any) {
-      toast.error(error?.message || 'Có lỗi xảy ra khi giải ngân')
+    } catch (error) {
+      toast.error((error instanceof Error && error.message) || 'Có lỗi xảy ra khi giải ngân')
     }
   }
 
@@ -210,7 +210,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       : talents.map(t => t.userId)
 
     // Return only those NOT in the current milestone AND NOT the current user
-    return sourceList.filter((candidate: any) => {
+    return sourceList.filter((candidate) => {
       const candidateId = candidate.userId
       
       // Filter out the currently logged-in user

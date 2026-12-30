@@ -49,7 +49,7 @@ export function AddMemberModal({
     useGetMentorByProjectId(projectId)
 
   // Convert API ⇒ SystemUser
-  const cleanedMentors: SystemUser[] = mentors.map((m: any) => ({
+  const cleanedMentors: SystemUser[] = mentors.map((m) => ({
     id: m.id,
     name: m.name,
     email: m.email,

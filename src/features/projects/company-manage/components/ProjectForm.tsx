@@ -98,14 +98,16 @@ export default function ProjectForm({ initialData }: { initialData: ProjectFormI
         "Không xác định"
 
     // ========== HANDLE SUBMIT UPDATE ==========
-    const handleSubmitUpdate = async (values: any) => {
+    const handleSubmitUpdate = async (values: ProjectFormData) => {
+        // The form schema requires both dates; this only narrows the type.
+        if (!values.startDate || !values.endDate) return
 
         const payload = {
             projectId: initialData.id,
             title: values.title,
             description: values.description,
             budget: Number(values.budget),
-            skillIds: values.skills.map((s: any) => s.id),
+            skillIds: values.skills.map((s) => s.id),
             startDate: toLocalISOString(values.startDate),
             endDate: toLocalISOString(values.endDate),
         }
