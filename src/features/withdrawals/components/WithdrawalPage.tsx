@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { WithdrawalDialogs } from './WithdrawalDialogs'
 import { WithdrawalProvider } from './WithdrawalProvider'
 import { WithdrawalTable } from './WithdrawalTable'

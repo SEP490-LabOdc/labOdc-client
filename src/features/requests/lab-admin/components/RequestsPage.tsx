@@ -1,5 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { UsersDialogs } from '@/features/users'
 import { UsersProvider } from '@/features/users'
 import { RequestTable } from '@/features/requests/components/RequestTable'

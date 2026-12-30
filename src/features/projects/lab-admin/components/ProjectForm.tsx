@@ -23,7 +23,7 @@ import { useLabAdminApproveProject, useUpdateProjectStatus } from '@/features/pr
 import { AddMemberModal } from './AddMemberModal'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { AutoMoneyInput } from '@/shared/components/auto-money-input'
-import { ReferenceField } from '@/components/admin/ReferenceField'
+import { ReferenceField } from '@/features/projects/components/ReferenceField'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 /* -------------------- SCHEMA -------------------- */

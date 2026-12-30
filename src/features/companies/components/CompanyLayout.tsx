@@ -1,6 +1,6 @@
 import React from 'react'
 import { Outlet } from '@tanstack/react-router'
-import { Footer } from '@/components/layout/footer.tsx'
+import { Footer } from '@/shared/components/Footer.tsx'
 import { CompanyHeader } from './CompanyHeader'
 
 type CompanyLayoutProps = {

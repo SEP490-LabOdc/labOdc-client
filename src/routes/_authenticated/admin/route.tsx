@@ -1,4 +1,4 @@
-import { AuthenticatedLayout } from "@/components/layout/authenticated-layout";
+import { AuthenticatedLayout } from "@/app/layouts/AuthenticatedLayout";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { getRoleBasePath } from '@/shared/lib/role.ts'
 import { ROLE } from '@/shared/config/constants.ts'

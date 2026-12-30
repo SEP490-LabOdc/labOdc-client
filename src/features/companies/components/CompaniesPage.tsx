@@ -1,5 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { CompaniesProvider } from '@/features/companies/components/CompaniesProvider'
 import { CompaniesTable } from '@/features/companies/components/CompaniesTable'
 //import { companies } from './data/companies'

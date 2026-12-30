@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { CommandMenu } from '@/components/command-menu'
+import { CommandMenu } from '@/app/layouts/CommandMenu'
 
 type SearchContextType = {
   open: boolean

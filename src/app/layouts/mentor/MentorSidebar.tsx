@@ -6,10 +6,10 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@/shared/components/ui/sidebar'
-import { NavGroup } from '@/components/layout/nav-group'
-import { NavUser } from '@/components/layout/nav-user'
-import { TeamSwitcher } from '@/components/layout/team-switcher'
-import { mentorSidebarData } from './mentor-sidebar-data.ts'
+import { NavGroup } from '@/app/layouts/NavGroup'
+import { NavUser } from '@/app/layouts/NavUser'
+import { TeamSwitcher } from '@/app/layouts/TeamSwitcher'
+import { mentorSidebarData } from './mentorSidebarData.ts'
 
 export function MentorSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 

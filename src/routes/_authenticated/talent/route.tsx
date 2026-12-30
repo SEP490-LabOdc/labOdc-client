@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { TalentLayout } from '@/features/talent/layout'
+import { TalentLayout } from '@/app/layouts/talent/TalentLayout'
 import { ROLE } from '@/shared/config/constants.ts'
 import { getRoleBasePath } from '@/shared/lib/role.ts'
 

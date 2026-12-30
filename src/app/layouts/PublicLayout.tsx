@@ -1,8 +1,8 @@
 import React from 'react'
-import LandingHeader from './landing-header'
+import LandingHeader from './LandingHeader'
 import { Outlet } from '@tanstack/react-router'
-import { Footer } from './footer'
-import { BreadcrumbNav } from '../breadcrumb-nav'
+import { Footer } from '@/shared/components/Footer'
+import { BreadcrumbNav } from './BreadcrumbNav'
 
 type PublicLayoutProps = {
     children?: React.ReactNode

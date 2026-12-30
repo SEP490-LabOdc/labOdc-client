@@ -7,7 +7,7 @@ import {
   IconMoon,
   IconSun,
 } from '@tabler/icons-react'
-import { useSearch } from '@/context/search-provider'
+import { useSearch } from '@/app/providers/SearchProvider'
 import { useTheme } from '@/shared/context/ThemeProvider'
 import {
   CommandDialog,
@@ -18,10 +18,10 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/shared/components/ui/command'
-import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './layout/data/sidebar-data'
+import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './data/sidebarData'
 import { ScrollArea } from '@/shared/components/ui/scroll-area'
 import { useUser } from '@/features/users'
-import type { SidebarData } from './layout/types'
+import type { SidebarData } from '@/shared/types/navigation'
 
 export function CommandMenu() {
   const navigate = useNavigate()

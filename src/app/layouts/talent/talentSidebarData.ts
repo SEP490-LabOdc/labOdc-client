@@ -4,22 +4,21 @@ import {
   IconCircleCheck,
   IconCircleX,
   IconClipboardList,
-  IconCircleCheckFilled,
   IconList,
   IconWallet,
   IconHistory,
 } from '@tabler/icons-react'
-import type { SidebarData } from '@/components/layout/types.ts'
+import type { SidebarData } from '@/shared/types/navigation.ts'
 import { ProjectStatus } from '@/features/projects'
 
-export const mentorSidebarData: SidebarData = {
+export const talentSidebarData: SidebarData = {
   navGroups: [
     {
-      title: 'Mentor dashboard',
+      title: 'Talent dashboard',
       items: [
         {
           title: 'Dashboard',
-          url: '/mentor',
+          url: '/talent',
           icon: IconLayoutDashboard,
         },
         {
@@ -28,49 +27,49 @@ export const mentorSidebarData: SidebarData = {
           items: [
             {
               title: 'Tất cả',
-              url: '/mentor/projects',
+              url: '/talent/projects',
               icon: IconList,
             },
             {
+              title: 'Đã ứng tuyển',
+              url: `/talent/my-applications`,
+              icon: IconClockHour4,
+            },
+            {
               title: 'Đang lên kế hoạch',
-              url: `/mentor/projects?status=${ProjectStatus.PLANNING}`,
+              url: `/talent/projects?status=${ProjectStatus.PLANNING}`,
               icon: IconClockHour4,
             },
             {
               title: 'Đang tiến hành',
-              url: `/mentor/projects?status=${ProjectStatus.ON_GOING}`,
+              url: `/talent/projects?status=${ProjectStatus.ON_GOING}`,
               icon: IconCircleCheck,
             },
             {
-              title: 'Đã hoàn thành',
-              url: `/mentor/projects?status=${ProjectStatus.COMPLETED}`,
-              icon: IconCircleCheckFilled,
-            },
-            {
               title: 'Đã tạm dừng',
-              url: `/mentor/projects?status=${ProjectStatus.PAUSED}`,
+              url: `/talent/projects?status=${ProjectStatus.PAUSED}`,
               icon: IconCircleX,
             },
             {
               title: 'Đã đóng',
-              url: `/mentor/projects?status=${ProjectStatus.CLOSED}`,
+              url: `/talent/projects?status=${ProjectStatus.CLOSED}`,
               icon: IconCircleX,
             },
           ]
         },
         {
           title: 'Quỹ nhóm',
-          url: '/mentor/team-fund-distribution',
+          url: '/talent/team-fund-distribution',
           icon: IconWallet,
         },
         {
           title: 'Ví',
-          url: '/mentor/wallet',
+          url: '/talent/wallet',
           icon: IconWallet,
         },
         {
           title: "Giao dịch của tôi",
-          url: '/mentor/my-transactions',
+          url: '/talent/my-transactions',
           icon: IconHistory,
         }
       ]

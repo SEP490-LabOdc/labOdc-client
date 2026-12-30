@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { MentorLayout } from '@/features/mentor/layout'
+import { MentorLayout } from '@/app/layouts/mentor/MentorLayout'
 import { ROLE } from '@/shared/config/constants.ts'
 import { getRoleBasePath } from '@/shared/lib/role.ts'
 

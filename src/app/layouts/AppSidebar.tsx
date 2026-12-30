@@ -5,12 +5,12 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@/shared/components/ui/sidebar'
-import { NavGroup } from '@/components/layout/nav-group'
-import { NavUser } from '@/components/layout/nav-user'
-import { TeamSwitcher } from '@/components/layout/team-switcher'
-import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './data/sidebar-data'
+import { NavGroup } from '@/app/layouts/NavGroup'
+import { NavUser } from '@/app/layouts/NavUser'
+import { TeamSwitcher } from '@/app/layouts/TeamSwitcher'
+import { companySidebarData, labAdminSidebarData, supervisorSidebarData, systemAmdminSidebarData, userSidebarData } from './data/sidebarData'
 import { useUser } from '@/features/users'
-import type { SidebarData } from './types'
+import type { SidebarData } from '@/shared/types/navigation'
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useUser();

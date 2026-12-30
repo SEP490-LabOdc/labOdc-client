@@ -1,5 +1,5 @@
 import { ErrorView } from "@/shared/components/ErrorView"
-import { Main } from "@/components/layout/main"
+import { Main } from "@/shared/components/Main"
 import { useGetCompanyById } from "@/features/companies/api/queries"
 import { COMPANY_STATUS } from "@/features/companies/utils/companySchema"
 import ApproveCompany from "./ApproveCompany"

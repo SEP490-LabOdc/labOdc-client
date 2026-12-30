@@ -1,5 +1,5 @@
 import { ErrorView } from "@/shared/components/ErrorView"
-import { Main } from "@/components/layout/main"
+import { Main } from "@/shared/components/Main"
 import { getRouteApi, useNavigate } from "@tanstack/react-router"
 import { useGetRequestDetail } from "@/features/requests/api/queries"
 import { REQUEST_TYPE } from "@/features/requests/utils/requestSchema"

@@ -24,7 +24,7 @@ import { projectKeys, useUpdateStatusHiring, useGetProjectApplicants } from '@/f
 import { useQueryClient } from '@tanstack/react-query'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { useUser } from '@/features/users'
-import { MembersAvatarList } from '@/components/members-avatar-list'
+import { MembersAvatarList } from '@/features/projects/components/MembersAvatarList'
 import type { ProjectMember } from '@/features/projects/api'
 import { UserRole } from '@/features/users'
 

@@ -6,10 +6,10 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@/shared/components/ui/sidebar'
-import { NavGroup } from '@/components/layout/nav-group'
-import { NavUser } from '@/components/layout/nav-user'
-import { TeamSwitcher } from '@/components/layout/team-switcher'
-import { talentSidebarData } from './talent-sidebar-data.ts'
+import { NavGroup } from '@/app/layouts/NavGroup'
+import { NavUser } from '@/app/layouts/NavUser'
+import { TeamSwitcher } from '@/app/layouts/TeamSwitcher'
+import { talentSidebarData } from './talentSidebarData.ts'
 
 export function TalentSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (

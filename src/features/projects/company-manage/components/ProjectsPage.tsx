@@ -2,7 +2,7 @@ import { ErrorView } from "@/shared/components/ErrorView"
 import { useGetMyCompanyProjects } from "@/features/projects/api"
 import { getRouteApi } from "@tanstack/react-router"
 import { ProjectsProvider } from "./ProjectsProvider"
-import { Main } from "@/components/layout/main"
+import { Main } from "@/shared/components/Main"
 import { ProjectsTable } from "./ProjectsTable"
 import { ProjectPrimaryButtons } from "./ProjectPrimaryButtons"
 

@@ -1,6 +1,6 @@
 // Characterisation tests: they record what the code does today, including odd results.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { NavItem } from '@/components/layout/types'
+import type { NavItem } from '@/shared/types/navigation'
 import {
     checkIsActive,
     cn,

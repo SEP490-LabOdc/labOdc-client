@@ -22,7 +22,7 @@ import {
   IconPills,
 } from '@tabler/icons-react'
 // import { AudioWaveform, Command, GalleryVerticalEnd } from 'lucide-react'
-import { type SidebarData } from '../types'
+import { type SidebarData } from '@/shared/types/navigation'
 import { USER_ROLE, USER_ROLE_LABEL } from '@/features/users'
 import { Building2, FlaskConical, LockKeyhole, User } from 'lucide-react'
 import { COMPANY_PROJECT_STATUS as PROJECT_STATUS } from '@/features/projects'

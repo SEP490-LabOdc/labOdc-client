@@ -1,5 +1,5 @@
 import { useSearch, useNavigate, useRouterState } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { MyTransactionsTable } from './MyTransactionsTable'
 import { MyTransactionsProvider } from './MyTransactionsProvider'
 import { TransactionDetailModal } from './TransactionDetailModal'
