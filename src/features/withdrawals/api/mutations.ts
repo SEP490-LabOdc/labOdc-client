@@ -3,6 +3,8 @@ import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-q
 import { transactionKeys } from "@/features/my-transactions"
 import { walletKeys } from "@/features/wallet"
 import { withdrawalKeys } from "./queryKeys"
+import type { WithdrawalRequestItem } from "../utils/withdrawalSchema"
+import type { ApiResponse } from "@/shared/api/types"
 
 export interface ApproveWithdrawalPayload {
     withdrawalId: string
@@ -27,7 +29,7 @@ export const useApproveWithdrawal = () => {
 
     return useMutation({
         mutationFn: async (payload: ApproveWithdrawalPayload) => {
-            const { data } = await apiRequest.patch(
+            const { data } = await apiRequest.patch<ApiResponse<WithdrawalRequestItem>>(
                 `/api/v1/admin/withdrawal-requests/${payload.withdrawalId}/approve`,
                 { adminNote: '' }
             )
@@ -42,7 +44,7 @@ export const useRejectWithdrawal = () => {
 
     return useMutation({
         mutationFn: async (payload: RejectWithdrawalPayload) => {
-            const { data } = await apiRequest.patch(
+            const { data } = await apiRequest.patch<ApiResponse<WithdrawalRequestItem>>(
                 `/api/v1/admin/withdrawal-requests/${payload.withdrawalId}/reject`,
                 { adminNote: payload.adminNote }
             )
