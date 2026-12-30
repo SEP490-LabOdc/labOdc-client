@@ -5,7 +5,7 @@ paths:
   - "src/features/projects/milestones/api/**"
   - "src/shared/api/**"
   - "src/shared/stores/**"
-  - "src/routes/**"
+  - "src/app/routes/**"
 ---
 # API and data
 - A mutation invalidates the queries it changes, one query key per call.

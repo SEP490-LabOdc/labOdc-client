@@ -43,6 +43,7 @@ export default defineConfig(({ mode }) => {
       tsconfigPaths(),
       tanstackRouter({
         target: 'react',
+        routesDirectory: './src/app/routes',
         autoCodeSplitting: true,
       }),
       react(),
