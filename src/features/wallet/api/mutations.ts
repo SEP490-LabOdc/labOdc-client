@@ -4,12 +4,14 @@ import type { WithdrawPayload, BankInfoPayload } from "./types"
 import { walletKeys } from "./queryKeys"
 import { transactionKeys } from "@/features/my-transactions"
 import { isWithdrawOutcomeUnknown } from "./withdrawOutcome"
+import type { WalletData, WithdrawResult } from "./types"
+import type { ApiResponse } from "@/shared/api/types"
 
 export const useWithdraw = () => {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: async (payload: WithdrawPayload) => {
-            const { data } = await apiRequest.post('/api/v1/wallets/withdraw', payload)
+            const { data } = await apiRequest.post<ApiResponse<WithdrawResult>>('/api/v1/wallets/withdraw', payload)
             return data
         },
         onSettled: (_data, error) => {
@@ -24,7 +26,7 @@ export const useCreateBankInfo = () => {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: async (payload: BankInfoPayload) => {
-            const { data } = await apiRequest.post('/api/v1/wallets/bank-info', payload)
+            const { data } = await apiRequest.post<ApiResponse<WalletData>>('/api/v1/wallets/bank-info', payload)
             return data
         },
         onSuccess: () => {
@@ -37,7 +39,7 @@ export const useDeleteBankInfo = () => {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: async (accountNumber: string) => {
-            const { data } = await apiRequest.delete(`/api/v1/wallets/bank-info/${accountNumber}`)
+            const { data } = await apiRequest.delete<ApiResponse<WalletData>>(`/api/v1/wallets/bank-info/${accountNumber}`)
             return data
         },
         onSuccess: () => {
