@@ -38,7 +38,7 @@ export function useGetMyCompanyProjects() {
   return useQuery({
     queryKey: projectKeys.myCompany(),
     queryFn: async () => {
-      const res = await apiRequest.get('/api/v1/projects/my-company-projects');
+      const res = await apiRequest.get<ApiResponse<CompanyProjects>>('/api/v1/projects/my-company-projects');
       return res.data;
     }
   });
@@ -82,7 +82,7 @@ export function useCreateProject() {
 export const getProjectByIdQueryOptions = (projectId: string) => ({
   queryKey: projectKeys.byId(projectId),
   queryFn: async () => {
-    const res = await apiRequest.get(`/api/v1/projects/${projectId}`)
+    const res = await apiRequest.get<ApiResponse<ProjectDetail>>(`/api/v1/projects/${projectId}`)
     return res.data
   },
   enabled: !!projectId,
@@ -92,7 +92,7 @@ export function useGetProjectById(projectId: string) {
   return useQuery({
     queryKey: projectKeys.byId(projectId),
     queryFn: async () => {
-      const res = await apiRequest.get(`/api/v1/projects/${projectId}`)
+      const res = await apiRequest.get<ApiResponse<ProjectDetail>>(`/api/v1/projects/${projectId}`)
       return res.data
     },
     enabled: !!projectId,
@@ -103,7 +103,7 @@ export function useGetProjects() {
   return useQuery({
     queryKey: projectKeys.list(),
     queryFn: async () => {
-      const res = await apiRequest.get('/api/v1/projects')
+      const res = await apiRequest.get<ApiResponse<ProjectDetail[]>>('/api/v1/projects')
       return res.data
     },
   })
@@ -162,7 +162,7 @@ export function useGetMyProjects(status: string) {
   return useQuery({
     queryKey: projectKeys.getMyProjects(status),
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/projects/my-projects?status=${status}`);
+      const { data } = await apiRequest.get<ApiResponse<ProjectDetail[]>>(`/api/v1/projects/my-projects?status=${status}`);
       return data;
     }
   })

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { CompanyProject } from '@/features/projects/api/types'
 
 // ===== Project Status =====
 export const PROJECT_STATUS = {
@@ -59,7 +60,7 @@ export const projectSchema = z.object({
 })
 
 // ===== TypeScript types =====
-export type Project = z.infer<typeof projectSchema>
+export type Project = CompanyProject
 
 // ===== List schema =====
 export const projectListSchema = z.array(projectSchema)

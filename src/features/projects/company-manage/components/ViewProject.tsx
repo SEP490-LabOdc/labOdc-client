@@ -14,7 +14,7 @@ export default function ViewProject() {
 
     const {
         data: projectData,
-        isLoading,
+        isPending,
         isError,
         error,
     } = useGetProjectById(projectId)
@@ -29,7 +29,7 @@ export default function ViewProject() {
         )
     }
 
-    if (isLoading) {
+    if (isPending) {
         return (
             <div className="flex h-screen flex-col items-center justify-center">
                 <p className="text-muted-foreground">Đang tải thông tin dự án...</p>

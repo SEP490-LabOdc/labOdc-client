@@ -38,7 +38,7 @@ const projectSchema = z.object({
     status: z.string(),
     startDate: z.string(),
     endDate: z.string(),
-    budget: z.string(),
+    budget: z.number(),
     skills: z.array(
         z.object({
             id: z.string(),

@@ -1,6 +1,4 @@
-import type { ProjectStatus } from "./projectSchema";
-
-export const callTypes = new Map<ProjectStatus, string>([
+export const callTypes = new Map<string, string>([
     [
         'PENDING',
         'bg-sky-200/40 text-sky-900 dark:text-sky-100 border-sky-300',

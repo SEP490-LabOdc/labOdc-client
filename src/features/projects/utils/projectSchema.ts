@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { ProjectDetail } from '@/features/projects/api/types'
 
 export const projectStatusSchema = z.enum(['PLANNING', 'IN_PROGRESS', 'COMPLETED', 'ON_HOLD'])
 export const projectPrioritySchema = z.enum(['high', 'medium', 'low'])
@@ -34,7 +35,7 @@ export const projectSchema = z.object({
   companyName: z.string(),
 })
 
-export type Project = z.infer<typeof projectSchema>
+export type Project = ProjectDetail
 
 export const PROJECT_STATUS_OPTIONS = [
   { label: 'Đang lên kế hoạch', value: 'PLANNING' },
