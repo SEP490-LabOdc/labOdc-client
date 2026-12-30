@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Report } from '@/features/reports'
 import { ProjectStatus } from './enums'
 
 export interface Skill {
@@ -35,6 +36,12 @@ export interface ProjectMember {
   joinedAt?: string
   leftAt?: string | null
 }
+
+/** A member as `GET /projects/{id}/project-members` returns it. */
+export type ProjectMemberDetail = ProjectMember &
+  Required<
+    Pick<ProjectMember, 'projectMemberId' | 'fullName' | 'email' | 'avatarUrl' | 'roleName'>
+  >
 
 export interface ProjectListItem {
   id: string
@@ -118,16 +125,119 @@ export interface ReportRecipient {
   avatar: string
 }
 
-export interface ProjectClosureRequest {
+export interface CompanyProject {
   id: string
-  projectId: string
-  reason: string
-  summary: string
-  status: string
-  createdAt: string
-  createdBy: string
-  createdByName: string
-  createdByAvatar: string
+  title: string
+  description: string
+  status: ProjectStatus
+  startDate: string
+  endDate: string
+  budget: string
+  skills: Skill[]
 }
 
+export interface CompanyProjects {
+  companyId: string
+  companyName: string
+  projectResponses: CompanyProject[]
+}
+
+export interface ProjectApplicant {
+  id: string
+  userId: string
+  name: string
+  cvUrl: string
+  status: string
+  appliedAt: string
+  /** The backend sends this object in snake_case. */
+  aiScanResult?: {
+    is_cv: boolean
+    reason: string
+    match_score: number
+    summary: string
+    pros: string[]
+    cons: string[]
+  }
+}
+
+export interface ProjectDocument {
+  id: string
+  projectId: string
+  documentName: string
+  documentUrl: string
+  documentType: string
+  uploadedAt: string
+}
+
+export interface ProjectApplicationStatus {
+  projectApplicationId?: string
+  canApply: boolean
+  fileLink?: string
+  fileName?: string
+  status?: string
+  submittedAt?: string
+}
+
+export interface MilestoneDocument {
+  id: string
+  fileName: string
+  fileUrl: string
+  s3Key: string
+  uploadedAt: string
+  entityId: string
+}
+
+export type MilestoneReport = Omit<
+  Report,
+  | 'companyId'
+  | 'companyName'
+  | 'companyLogo'
+  | 'companyEmail'
+  | 'userCompanyId'
+  | 'userCompanyEmail'
+  | 'userCompanyAvatar'
+> & { recipientId: string }
+
+export interface TalentApplication {
+  id: string
+  userId: string
+  projectId: string
+  projectName: string
+  cvUrl: string
+  status: string
+  appliedAt: string
+  updatedAt: string
+}
+
+/** The list returns a different subset of these fields for each role. */
+export interface ClosureRequestView {
+  id: string
+  status: string
+  reason?: string
+  summary: string
+  createdAt: string
+  projectId?: string
+  projectTitle?: string
+  createdBy?: string
+  createdByName?: string
+  createdByAvatar?: string
+  labAdminComment?: string
+  labAdminReviewedAt?: string
+  companyComment?: string
+}
+
+export interface AvailableMentor {
+  id: string
+  name: string
+  email: string
+  avatarUrl: string
+  projectCount: number
+}
+
+export interface SubmittedApplication {
+  id: string
+  cvUrl: string
+  status: string
+  appliedAt: string
+}
 

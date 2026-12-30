@@ -2,6 +2,9 @@ import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { milestoneKeys } from '@/features/projects/milestones/api'
 import { projectKeys } from './queryKeys'
+import type { Milestone } from '../milestones/api/types'
+import type { MilestoneReport, ProjectDocument, SubmittedApplication } from './types'
+import type { ApiResponse } from '@/shared/api/types'
 
 // export function useCreateProject() {
 //   return useMutation({
@@ -22,7 +25,7 @@ export function useUpdateStatusHiring() {
       projectId: string
       isHiring: boolean
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/open-for-applications`,
         { isOpenForApplications: payload.isHiring },
       )
@@ -38,7 +41,7 @@ export function useCreateProjectApplication() {
       projectId: string
       cvUrl: string
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<SubmittedApplication>>(
         `/api/v1/project-applications/apply`,
         payload,
       )
@@ -50,7 +53,7 @@ export function useCreateProjectApplication() {
 export function useApproveProjectApplication() {
   return useMutation({
     mutationFn: async (projectApplicationId: string) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<null>>(
         `/api/v1/project-applications/${projectApplicationId}/approve`
       )
       return data
@@ -61,7 +64,7 @@ export function useApproveProjectApplication() {
 export function useRejectProjectApplication() {
   return useMutation({
     mutationFn: async (payload: { projectApplicationId: string, reviewNotes: string }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<null>>(
         `/api/v1/project-applications/${payload.projectApplicationId}/reject`,
         { reviewNotes: payload.reviewNotes }
       )
@@ -85,7 +88,7 @@ export function useCreateMilestone() {
         url: string
       }>
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<Milestone>>(
         `/api/v1/project-milestones`,
         payload
       )
@@ -101,7 +104,7 @@ export function useAddTalentToMilestone() {
       milestoneId: string
       projectMemberIds: string[]
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<null>>(
         `/api/v1/milestone-members/talent`,
         payload
       )
@@ -118,7 +121,7 @@ export function useAddProjectDocuments() {
       documentUrl: string
       documentType: string
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<ProjectDocument>>(
         `/api/v1/project-documents`,
         payload
       )
@@ -132,7 +135,7 @@ export function useApproveMilestone() {
 
   return useMutation({
     mutationFn: async (milestoneId: string) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/project-milestones/${milestoneId}/approve`
       )
       return data
@@ -154,7 +157,7 @@ export function useRejectMilestone() {
       feedbackContent: string
       attachmentUrls: string[]
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/project-milestones/${payload.milestoneId}/reject`,
         {
           feedbackContent: payload.feedbackContent,
@@ -176,7 +179,7 @@ export function useStartMilestone() {
 
   return useMutation({
     mutationFn: async (milestoneId: string) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<Milestone>>(
         `/api/v1/project-milestones/${milestoneId}/start`
       )
       return data
@@ -201,7 +204,7 @@ export function useCreateReport() {
       milestoneId: string
       recipientId: string
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<MilestoneReport>>(
         `/api/v1/reports`,
         payload
       )
@@ -225,7 +228,7 @@ export function useReviewReport() {
       feedback?: string
       milestoneId: string
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/reports/${payload.reportId}/review`,
         {
           status: payload.status,
@@ -253,7 +256,7 @@ export function useUpdateTalentLeader() {
       talentId: string
       isLeader: boolean
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/talents/${payload.talentId}/leader`,
         { isLeader: payload.isLeader }
       )
@@ -272,7 +275,7 @@ export function useUpdateMentorLeader() {
       mentorId: string
       isLeader: boolean
     }) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/mentors/${payload.mentorId}/leader`,
         { isLeader: payload.isLeader }
       )
@@ -291,7 +294,7 @@ export function useCreateMilestoneDocument() {
         url: string
       }>
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<Milestone>>(
         `/api/v1/project-milestones/${payload.milestoneId}/milestone-attachments`,
         { attachments: payload.attachmentsUrl }
       )
@@ -303,7 +306,7 @@ export function useCreateMilestoneDocument() {
 export function useCompleteProject() {
   return useMutation({
     mutationFn: async (projectId: string) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${projectId}/complete`
       )
       return data
@@ -314,7 +317,7 @@ export function useCompleteProject() {
 export function useCloseProject() {
   return useMutation({
     mutationFn: async (projectId: string) => {
-      const { data } = await apiRequest.patch(
+      const { data } = await apiRequest.patch<ApiResponse<null>>(
         `/api/v1/projects/${projectId}/complete`
       )
       return data
@@ -325,7 +328,7 @@ export function useCloseProject() {
 export function useDeleteProjectDocument() {
   return useMutation({
     mutationFn: async (documentId: string) => {
-      const { data } = await apiRequest.delete(
+      const { data } = await apiRequest.delete<ApiResponse<null>>(
         `/api/v1/project-documents/${documentId}`
       )
       return data
@@ -341,7 +344,7 @@ export function useClosureRequests() {
       reason: string
       summary: string
     }) => {
-      const { data } = await apiRequest.post(
+      const { data } = await apiRequest.post<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/closure-requests`,
         {
           reason: payload.reason,
@@ -367,7 +370,7 @@ export function useLabAdminReviewClosureRequest() {
       approved: boolean
       comment: string
     }) => {
-      const { data } = await apiRequest.put(
+      const { data } = await apiRequest.put<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/closure-requests/${payload.requestId}/lab-admin-review`,
         {
           approved: payload.approved,
@@ -391,7 +394,7 @@ export function useCancelClosureRequest() {
       projectId: string
       requestId: string
     }) => {
-      const { data } = await apiRequest.put(
+      const { data } = await apiRequest.put<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/closure-requests/${payload.requestId}/cancel`
       )
       return data
@@ -414,7 +417,7 @@ export function useCompanyReviewClosureRequest() {
       approved: boolean
       comment: string
     }) => {
-      const { data } = await apiRequest.put(
+      const { data } = await apiRequest.put<ApiResponse<null>>(
         `/api/v1/projects/${payload.projectId}/closure-requests/${payload.requestId}/company-review`,
         {
           approved: payload.approved,

@@ -112,7 +112,7 @@ const ProjectDetailPage = () => {
                 </div>
               ) : (
                 <MilestonesTab
-                  milestones={milestonesData.data}
+                  milestones={milestonesData?.data ?? []}
                   projectId={projectId as string}
                   projectData={projectData.data}
                   onRefresh={() => refetchMilestones()}
