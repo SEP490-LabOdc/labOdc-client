@@ -8,7 +8,7 @@ export default function RecentActivities() {
     const { user } = useUser()
 
     const {
-        data: notifications = [],
+        data: notifications,
         isLoading,
     } = useGetUserNotifications(user.id!)
 
