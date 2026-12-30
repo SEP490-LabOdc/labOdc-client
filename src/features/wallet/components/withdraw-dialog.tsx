@@ -16,6 +16,7 @@ import { formatVND } from '@/shared/lib/currency'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import type { BankListResponse } from '@/hooks/api/banks/types'
 import { isAlreadyShown } from '@/shared/api/queryClient'
+import { isWithdrawOutcomeUnknown } from '@/hooks/api/wallet/withdrawOutcome'
 
 interface BankAccount {
     bankName: string
@@ -88,7 +89,14 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
             setAmount(0)
             onClose()
         } catch (error) {
-            if (!isAlreadyShown(error)) {
+            if (isWithdrawOutcomeUnknown(error)) {
+                // The server may have accepted it: do not leave the same amount ready to send again.
+                toast.warning(
+                    'Chưa rõ yêu cầu rút tiền đã được ghi nhận hay chưa. Vui lòng kiểm tra lịch sử giao dịch trước khi thử lại.',
+                    { duration: 15000 }
+                )
+                handleClose()
+            } else if (!isAlreadyShown(error)) {
                 toast.error('Có lỗi xảy ra khi rút tiền')
             }
         } finally {
@@ -101,10 +109,10 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
         onClose()
     }
 
-    const setQuickAmount = (percent: number) => {
-        const quickAmount = Math.floor(availableBalance * percent)
-        setAmount(quickAmount)
-    }
+    const getQuickAmount = (percent: number) => Math.floor(availableBalance * percent)
+
+    const isQuickAmountDisabled = (percent: number) =>
+        !selectedAccountNumber || getQuickAmount(percent) < minWithdraw
 
     const handleAmountChange = (value: number) => {
         setAmount(value)
@@ -223,8 +231,8 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => setQuickAmount(0.25)}
-                                disabled={!selectedAccountNumber}
+                                onClick={() => setAmount(getQuickAmount(0.25))}
+                                disabled={isQuickAmountDisabled(0.25)}
                                 className="flex-1"
                             >
                                 25%
@@ -233,8 +241,8 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => setQuickAmount(0.5)}
-                                disabled={!selectedAccountNumber}
+                                onClick={() => setAmount(getQuickAmount(0.5))}
+                                disabled={isQuickAmountDisabled(0.5)}
                                 className="flex-1"
                             >
                                 50%
@@ -243,8 +251,8 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => setQuickAmount(0.75)}
-                                disabled={!selectedAccountNumber}
+                                onClick={() => setAmount(getQuickAmount(0.75))}
+                                disabled={isQuickAmountDisabled(0.75)}
                                 className="flex-1"
                             >
                                 75%
@@ -253,8 +261,8 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => setQuickAmount(1)}
-                                disabled={!selectedAccountNumber}
+                                onClick={() => setAmount(getQuickAmount(1))}
+                                disabled={isQuickAmountDisabled(1)}
                                 className="flex-1"
                             >
                                 100%

@@ -104,15 +104,50 @@ describe('signed in, visiting sign-in', () => {
     })
 })
 
-// TALENT is a project role in the glossary; its guard sends it to itself.
+// APPROVED CHANGE (#234)
 describe('an account role with no area of its own', () => {
-    it('ends on the error page under /talent', async () => {
-        mockSession('TALENT')
+    it.each(['TALENT', 'SUPERVISOR'])('shows a %s the unsupported account page', async (role) => {
+        mockSession(role)
 
-        const { router } = renderApp('/sign-in', { token: fakeTokenFor('TALENT') })
+        const { router } = renderApp('/sign-in', { token: fakeTokenFor(role) })
 
-        expect(await screen.findByText(/Ồ! Đã xảy ra lỗi/)).toBeInTheDocument()
-        expect(trimmed(router.state.location.pathname)).toBe('/talent')
+        expect(
+            await screen.findByRole('heading', { name: 'Tài khoản chưa được hỗ trợ' }),
+        ).toBeInTheDocument()
+        expect(trimmed(router.state.location.pathname)).toBe('/unsupported-account')
+    })
+
+    it.each(AREAS)('is sent there from %s', async (area) => {
+        mockSession('SUPERVISOR')
+
+        const { router } = renderApp(`${area}/settings/appearance`, {
+            token: fakeTokenFor('SUPERVISOR'),
+        })
+
+        await waitFor(() =>
+            expect(trimmed(router.state.location.pathname)).toBe('/unsupported-account'),
+        )
+    })
+
+    it('can sign out', async () => {
+        mockSession('SUPERVISOR')
+        const { user, router } = renderApp('/unsupported-account', {
+            token: fakeTokenFor('SUPERVISOR'),
+        })
+
+        await user.click(await screen.findByRole('button', { name: 'Đăng xuất' }))
+
+        expect(await screen.findByRole('textbox', { name: 'Email' })).toBeInTheDocument()
+        expect(trimmed(router.state.location.pathname)).toBe('/sign-in')
+        expect(useAuthStore.getState()).toMatchObject({ user: null, accessToken: '' })
+    })
+
+    it('sends an account that has a home page back to it', async () => {
+        mockSession('USER')
+
+        const { router } = renderApp('/unsupported-account', { token: fakeTokenFor('USER') })
+
+        await waitFor(() => expect(trimmed(router.state.location.pathname)).toBe('/talent'))
     })
 })
 

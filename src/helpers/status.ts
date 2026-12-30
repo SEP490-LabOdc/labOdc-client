@@ -25,7 +25,7 @@ export const MILESTONE_STATUS_LABEL: Record<string, string> = {
     [MilestoneStatus.ON_GOING]: 'Đang thực hiện',
     [MilestoneStatus.PENDING_COMPLETED]: 'Chờ hoàn thành',
     [MilestoneStatus.COMPLETED]: 'Đã hoàn thành',
-    [MilestoneStatus.PAID]: 'Đã thanh toán',
+    [MilestoneStatus.PAID]: 'Đã ký quỹ',
     [MilestoneStatus.DISTRIBUTED]: 'Đã giải ngân',
 }
 

@@ -271,14 +271,15 @@ describe('system config: fee distribution', () => {
         expect(sent).toEqual([])
     })
 
-    it('reads an emptied field as 0', async () => {
+    // APPROVED CHANGE (#228)
+    it('keeps an emptied field empty and blocks saving', async () => {
         mockConfigs()
         const { user } = await openPage()
         await openFee(user)
 
         setRate('System Fee', '')
 
-        expect(rate('System Fee').value).toBe('0')
+        expect(rate('System Fee').value).toBe('')
         expect(screen.getByText('90.00%')).toBeInTheDocument()
         expect(save()).toBeDisabled()
     })
@@ -305,15 +306,27 @@ describe('system config: fee distribution', () => {
         expect(rate('System Fee').value).toBe('0.15')
     })
 
-    it('currently: drops any other property of the config when saving', async () => {
+    // APPROVED CHANGE (#227)
+    it('sends back the other properties of the config when saving', async () => {
         stored = [feeConfig({ ...RATES, note: 'giữ lại' })]
         mockConfigs()
         const { user } = await openPage()
         await openFee(user)
 
+        setRate('System Fee', '0.15')
+        setRate('Talent Share', '0.65')
         await user.click(save())
 
-        await waitFor(() => expect(sent).toEqual([feeUpdate(RATES)]))
+        await waitFor(() =>
+            expect(sent).toEqual([
+                feeUpdate({
+                    systemFeeRate: 0.15,
+                    mentorShareRate: 0.2,
+                    talentShareRate: 0.65,
+                    note: 'giữ lại',
+                }),
+            ]),
+        )
     })
 
     it.each([
@@ -360,7 +373,12 @@ describe('system config: fee distribution', () => {
 
             await waitFor(() =>
                 expect(sent).toEqual([
-                    feeUpdate({ systemFeeRate: 0.15, mentorShareRate: 0.2, talentShareRate: 0.65 }),
+                    feeUpdate({
+                        ...properties,
+                        systemFeeRate: 0.15,
+                        mentorShareRate: 0.2,
+                        talentShareRate: 0.65,
+                    }),
                 ]),
             )
         },
@@ -628,6 +646,16 @@ describe('system config: create', () => {
                 ['systemFeeRate', '0.1'],
                 ['mentorShareRate', '0.2'],
                 ['talentShareRate', 'bay muoi'],
+            ],
+        ],
+        // APPROVED CHANGE (#228)
+        [
+            'rates that do not total 100%',
+            'fee-distribution',
+            [
+                ['systemFeeRate', '0.1'],
+                ['mentorShareRate', '0.2'],
+                ['talentShareRate', '0.6'],
             ],
         ],
         ['spaces around the name', '  fee-distribution  ', [['bat-ky', '1']]],

@@ -1,6 +1,8 @@
 import { ROLE } from '@/shared/config/constants.ts'
 
-// Define helper function inside component
+/** Where a signed-in account goes when its role has no home page. */
+export const UNSUPPORTED_ACCOUNT_PATH = '/unsupported-account'
+
 export const getRoleBasePath = (role: string): string => {
   const rolePathMap: Record<string, string> = {
     [ROLE.SYSTEM_ADMIN]: '/admin',
@@ -9,5 +11,5 @@ export const getRoleBasePath = (role: string): string => {
     [ROLE.COMPANY]: '/company-manage',
     [ROLE.USER]: '/talent'
   }
-  return rolePathMap[role] || '/talent'
+  return Object.hasOwn(rolePathMap, role) ? rolePathMap[role] : UNSUPPORTED_ACCOUNT_PATH
 }

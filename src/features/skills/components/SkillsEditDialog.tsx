@@ -8,6 +8,7 @@ import {
 import { SkillsForm } from './SkillsForm'
 import { useUpdateSkill } from '../api/mutations'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { type SkillForm, type Skill } from '../utils/skillSchema'
 
 interface SkillsEditDialogProps {
@@ -32,7 +33,7 @@ export function SkillsEditDialog({ isOpen, onOpenChange, skill }: SkillsEditDial
             toast.success('Cập nhật kỹ năng thành công!')
             onOpenChange(false)
         } catch (error) {
-            toast.error('Cập nhật kỹ năng thất bại!')
+            if (!isAlreadyShown(error)) toast.error('Cập nhật kỹ năng thất bại!')
         }
     }
 

@@ -76,7 +76,13 @@ const failures = [
         // In English, on a Vietnamese screen.
         message: 'Please check the input and try again.',
     },
-    { name: 'a network error', reply: () => HttpResponse.error(), message: FAILURE },
+]
+
+// APPROVED CHANGE (#247): the server may have accepted these.
+const unknownOutcomes = [
+    { name: 'a network error', reply: () => HttpResponse.error() },
+    { name: 'status 502', reply: () => new HttpResponse(null, { status: 502 }) },
+    { name: 'status 504', reply: () => new HttpResponse(null, { status: 504 }) },
 ]
 
 async function openDialog(user: UserEvent) {
@@ -214,6 +220,39 @@ describe('wallet page: withdrawal', () => {
 
         expect(errorToasts()).toHaveLength(1)
     })
+
+    it.each(unknownOutcomes)(
+        '[#247] on $name, asks to check the transactions, closes the dialog and reloads',
+        async ({ reply }) => {
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            mockWallet(reply)
+            let transactionReads = 0
+            server.use(
+                http.get(`${API}/api/v1/transactions/my-transactions`, () => {
+                    transactionReads += 1
+                    return HttpResponse.json(apiResponse({ data: [] }))
+                }),
+            )
+            const { user } = renderPage(MyWalletPage, '/talent/wallet')
+            await waitFor(() => expect(transactionReads).toBe(1))
+
+            await withdrawQuarter(user)
+
+            expect(
+                await screen.findByText(/Vui lòng kiểm tra lịch sử giao dịch trước khi thử lại/),
+            ).toBeInTheDocument()
+            expect(errorToasts()).toHaveLength(0)
+            expect(screen.queryByText(SUCCESS)).not.toBeInTheDocument()
+            expect(dialog()).not.toBeInTheDocument()
+            await waitFor(() => expect(walletReads).toBe(2))
+            await waitFor(() => expect(transactionReads).toBe(2))
+            expect(sent).toHaveLength(1)
+
+            await openDialog(user)
+            expect(amountInput()).toHaveValue('0 VND')
+            expect(confirmButton()).toBeDisabled()
+        },
+    )
 
     it('a double click on confirm sends one request', async () => {
         let release = () => {}

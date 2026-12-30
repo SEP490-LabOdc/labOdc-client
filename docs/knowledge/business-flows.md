@@ -18,7 +18,7 @@ Paths start at the repository root. A `:123` after a path, or alone, is a line n
 1. The mentor creates it (src/features/projects/components/detail/MilestonesTab.tsx:100). Its budget is a percentage of the project's remaining budget (src/features/projects/milestones/components/CreateMilestoneModal.tsx:87-90).
 2. The company approves or rejects it (src/features/projects/milestones/components/MilestonePageHeader.tsx:84).
 3. The mentor starts it (:103), edits it when an update is required (:115), and may request an extension while it runs (:123).
-4. What marks it completed: UNCONFIRMED (no screen action found).
+4. The mentor's report goes to the lab admin, who rejects it or sends it to the company; sending is the lab admin's approval (src/features/reports/components/ReportDetailModal.tsx; owner). The company's approval of the report makes the milestone COMPLETED (odc-server `ReportServiceImpl.updateMilestoneStatus`).
 
 ## Milestone money
 In src/features/projects/milestones/components/MilestoneSidebar.tsx.
@@ -29,7 +29,7 @@ In src/features/projects/milestones/components/MilestoneSidebar.tsx.
 
 ## Wallet
 - Deposit: at least 2,000 VND, paid on an external checkout page (src/features/wallet/components/deposit-dialog.tsx:37). On return, success means `code=00` and not cancelled (src/features/wallet/index.tsx:75-106).
-- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/withdraw-dialog.tsx:52-53). A system admin approves or rejects it (src/hooks/api/withdrawal/mutations.ts:25-53).
+- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/withdraw-dialog.tsx:53-54). The owner decided to keep 50,000 VND; the backend still accepts less. When the outcome of a request is unknown, the screen reloads the wallet and asks the user to check the transactions (src/hooks/api/wallet/withdrawOutcome.ts). A system admin approves or rejects it (src/hooks/api/withdrawal/mutations.ts:25-53).
 - Payment provider: UNCONFIRMED.
 
 ## Dates

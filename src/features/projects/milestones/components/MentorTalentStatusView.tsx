@@ -18,8 +18,6 @@ export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
                 return 'Đã ký quỹ'
             case MilestoneStatus.DISTRIBUTED:
                 return 'Đã giải ngân'
-            case MilestoneStatus.COMPLETED:
-                return 'Đang chờ duyệt'
             default:
                 return 'Đang chờ ký quỹ'
         }
@@ -31,8 +29,6 @@ export const MentorTalentStatusView: React.FC<MentorTalentStatusViewProps> = ({
                 return 'Đang chờ doanh nghiệp giải ngân.'
             case MilestoneStatus.DISTRIBUTED:
                 return 'Tiền của cột mốc đã được giải ngân.'
-            case MilestoneStatus.COMPLETED:
-                return 'Doanh nghiệp đang xem xét.'
             default:
                 return 'Chờ doanh nghiệp nạp tiền.'
         }

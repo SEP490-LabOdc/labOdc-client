@@ -85,24 +85,26 @@ export function SkillsForm({
                     )}
                 />
 
-                <FormField
-                    control={form.control}
-                    name='isDeleted'
-                    render={({ field }) => (
-                        <FormItem className='flex flex-row items-center space-x-3 space-y-0'>
-                            <FormControl>
-                                <Checkbox
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-                                    disabled={isLoading}
-                                />
-                            </FormControl>
-                            <div className='space-y-1 leading-none'>
-                                <FormLabel>Đánh dấu là không hoạt động</FormLabel>
-                            </div>
-                        </FormItem>
-                    )}
-                />
+                {isEdit && (
+                    <FormField
+                        control={form.control}
+                        name='isDeleted'
+                        render={({ field }) => (
+                            <FormItem className='flex flex-row items-center space-x-3 space-y-0'>
+                                <FormControl>
+                                    <Checkbox
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                        disabled={isLoading}
+                                    />
+                                </FormControl>
+                                <div className='space-y-1 leading-none'>
+                                    <FormLabel>Đánh dấu là không hoạt động</FormLabel>
+                                </div>
+                            </FormItem>
+                        )}
+                    />
+                )}
 
                 <div className='flex justify-end gap-2 pt-4'>
                     <Button

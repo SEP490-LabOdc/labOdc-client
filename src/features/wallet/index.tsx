@@ -145,7 +145,6 @@ export const MyWalletPage: React.FC = () => {
             accountName: bankAccount.accountHolder,
             bin: bankAccount.bin
         })
-        refetchWallet()
     }
 
     const handleOpenBankAccountDialog = (account?: {

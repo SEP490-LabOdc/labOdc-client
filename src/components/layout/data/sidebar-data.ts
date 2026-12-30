@@ -104,6 +104,11 @@ export const systemAmdminSidebarData: SidebarData = {
           url: '/admin/withdrawal',
           icon: IconWallet,
         },
+        {
+          title: 'Quản lý Template',
+          url: '/lab-admin/templates',
+          icon: IconFileText,
+        },
       ]
     },
   ],

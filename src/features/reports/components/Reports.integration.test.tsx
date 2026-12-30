@@ -145,12 +145,18 @@ const detail = () => screen.queryByRole('dialog', { name: 'Chi tiết Báo cáo'
 const rejectDialog = () => screen.queryByRole('dialog', { name: 'Từ chối Báo cáo' })
 const confirmDialog = () => screen.queryByRole('alertdialog', { name: 'Xác nhận từ chối báo cáo' })
 const feedbackInput = () => screen.getByRole('textbox', { name: /Lý do từ chối/ })
-const publishButton = () => screen.getByRole('button', { name: 'Gửi báo cáo đến công ty' })
+const PUBLISH = 'Gửi báo cáo đến công ty'
+const publishButton = () => screen.getByRole('button', { name: PUBLISH })
+const publishConfirm = () => screen.queryByRole('alertdialog', { name: 'Xác nhận gửi báo cáo' })
+
+async function publish(user: UserEvent) {
+    await user.click(publishButton())
+    await user.click(screen.getByRole('button', { name: 'Xác nhận gửi' }))
+}
 const rejectButton = () => screen.getByRole('button', { name: 'Từ chối báo cáo' })
 
-/** The eye button is the only button in a row and has no accessible name. */
 const openDetail = (user: UserEvent, n: number) =>
-    user.click(within(bodyRows()[n - 1]).getByRole('button'))
+    user.click(within(bodyRows()[n - 1]).getByRole('button', { name: 'Xem chi tiết báo cáo' }))
 
 async function openReject(user: UserEvent, n: number) {
     await openDetail(user, n)
@@ -242,7 +248,7 @@ describe('reports screen: list', () => {
     })
 
     it.each([400, 500])(
-        'currently: a list request failing with %i replaces the page and shows the raw English error',
+        'APPROVED CHANGE (#217): a list request failing with %i replaces the page, without the raw English error',
         async (status) => {
             server.use(http.get(LIST_URL, serverError(status)))
             renderApp('/lab-admin/reports')
@@ -250,9 +256,7 @@ describe('reports screen: list', () => {
             expect(
                 await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
             ).toBeInTheDocument()
-            expect(
-                screen.getByText(`Chi tiết lỗi: Request failed with status code ${status}`),
-            ).toBeInTheDocument()
+            expect(screen.queryByText(/Request failed/)).not.toBeInTheDocument()
             expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
             expect(screen.queryByRole('table')).not.toBeInTheDocument()
         },
@@ -419,9 +423,6 @@ describe('reports screen: paging', () => {
         expect(
             await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
         ).toBeInTheDocument()
-        expect(
-            screen.getByText('Chi tiết lỗi: Request failed with status code 500'),
-        ).toBeInTheDocument()
         expect(screen.queryByRole('table')).not.toBeInTheDocument()
         expect(screen.queryByText('Dự án thử 1')).not.toBeInTheDocument()
         expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
@@ -434,7 +435,7 @@ describe('reports screen: paging', () => {
         await user.click(nextPage())
         await expectNames(names(11, 12))
         await openDetail(user, 2)
-        await user.click(publishButton())
+        await publish(user)
 
         expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
         expect(sent).toEqual([publication(12)])
@@ -461,7 +462,7 @@ describe('reports screen: paging', () => {
         const { user, router } = await openSecondPage()
 
         await openDetail(user, 2)
-        await user.click(publishButton())
+        await publish(user)
 
         expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
         expect(sent).toEqual([publication(12)])
@@ -503,24 +504,14 @@ describe('reports screen: routes and roles', () => {
         expect(rows()).toHaveLength(2)
     })
 
-    it('currently: /admin/reports shows the error page, not the reports screen', async () => {
-        const log = silenceConsole()
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    // APPROVED CHANGE (#215)
+    it('has no /admin/reports page', async () => {
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
         mockReports()
         mockSession('SYSTEM_ADMIN')
-        const { router } = renderApp('/admin/reports')
+        renderApp('/admin/reports')
 
-        // The app's error component; the page asks for the lab-admin route's search params.
-        expect(
-            await screen.findByText(/Đã xảy ra lỗi/, {}, { timeout: 5000 }),
-        ).toBeInTheDocument()
-        const logged = [...log.mock.calls, ...warn.mock.calls].flat().map(String).join('\n')
-        expect(logged).toContain('Could not find an active match')
-        expect(
-            screen.queryByRole('heading', { name: 'Quản lý báo cáo' }),
-        ).not.toBeInTheDocument()
-        expect(router.state.location.pathname).toBe('/admin/reports')
-        expect(listReads).toEqual([])
+        expect(await screen.findByText('Not Found')).toBeInTheDocument()
     })
 
     it('sends a mentor away without requesting reports', async () => {
@@ -617,14 +608,18 @@ describe('reports screen: detail', () => {
 })
 
 describe('reports screen: publish to company', () => {
-    it('sends one PUT without a body or a confirmation, closes and reloads the list', async () => {
+    it('APPROVED CHANGE (#214): asks first, then sends one PUT without a body, closes and reloads the list', async () => {
         mockReports()
         const { user } = await openReports()
 
         await openDetail(user, 1)
         await user.click(publishButton())
+        expect(publishConfirm()).toBeInTheDocument()
+        expect(sent).toEqual([])
+        await user.click(screen.getByRole('button', { name: 'Xác nhận gửi' }))
 
         expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
+        expect(publishConfirm()).not.toBeInTheDocument()
         expect(detail()).not.toBeInTheDocument()
         await waitFor(() => expect(statusOf(1)).toBe('Chờ công ty xem xét'))
         expect(listReads).toHaveLength(2)
@@ -632,6 +627,7 @@ describe('reports screen: publish to company', () => {
     })
 
     it('cannot publish a report without a company user', async () => {
+        stored = [report(1), report(2, { companyName: '', userCompanyId: '' })]
         mockReports()
         const { user } = await openReports()
 
@@ -641,8 +637,9 @@ describe('reports screen: publish to company', () => {
         expect(detail()).toHaveTextContent('Tên công ty: -')
     })
 
+    // APPROVED CHANGE (#214)
     it.each(['ADMIN_REJECTED', 'PENDING_COMPANY_REVIEW', 'COMPANY_APPROVED'])(
-        'currently: still offers publish and reject for status %s',
+        'offers neither publish nor reject for status %s',
         async (status) => {
             stored = [report(1, { status })]
             mockReports()
@@ -650,12 +647,27 @@ describe('reports screen: publish to company', () => {
 
             await openDetail(user, 1)
 
-            expect(publishButton()).toBeEnabled()
-            expect(screen.getByRole('button', { name: 'Từ chối' })).toBeEnabled()
+            expect(screen.queryByRole('button', { name: PUBLISH })).not.toBeInTheDocument()
+            expect(screen.queryByRole('button', { name: 'Từ chối' })).not.toBeInTheDocument()
+            expect(screen.getByRole('button', { name: 'Đóng' })).toBeEnabled()
         },
     )
 
-    it('blocks all three actions while sending', async () => {
+    // APPROVED CHANGE (#214)
+    it('sends nothing when the confirmation is cancelled, and keeps the detail', async () => {
+        mockReports()
+        const { user } = await openReports()
+
+        await openDetail(user, 1)
+        await user.click(publishButton())
+        await user.click(within(publishConfirm()!).getByRole('button', { name: 'Hủy' }))
+
+        expect(publishConfirm()).not.toBeInTheDocument()
+        expect(detail()).toBeInTheDocument()
+        expect(sent).toEqual([])
+    })
+
+    it('blocks the confirmation while sending', async () => {
         const { held, release } = hold()
         mockReports(async () => {
             await held
@@ -664,11 +676,12 @@ describe('reports screen: publish to company', () => {
         const { user } = await openReports()
 
         await openDetail(user, 1)
-        await user.click(publishButton())
+        await publish(user)
 
         expect(await screen.findByRole('button', { name: 'Đang xử lý...' })).toBeDisabled()
-        expect(screen.getByRole('button', { name: 'Từ chối' })).toBeDisabled()
-        expect(screen.getByRole('button', { name: 'Đóng' })).toBeDisabled()
+        expect(within(publishConfirm()!).getByRole('button', { name: 'Hủy' })).toBeDisabled()
+        await user.keyboard('{Escape}')
+        expect(publishConfirm()).toBeInTheDocument()
 
         release()
         await waitFor(() => expect(detail()).not.toBeInTheDocument())
@@ -681,11 +694,13 @@ describe('reports screen: publish to company', () => {
         const { user } = await openReports()
 
         await openDetail(user, 1)
-        await user.click(publishButton())
+        await publish(user)
 
         await waitFor(() => expect(log).toHaveBeenCalled())
-        await waitFor(() => expect(publishButton()).toBeEnabled())
-        expect(detail()).toBeInTheDocument()
+        await waitFor(() =>
+            expect(screen.getByRole('button', { name: 'Xác nhận gửi' })).toBeEnabled(),
+        )
+        expect(publishConfirm()).toBeInTheDocument()
         expect(document.querySelector('[data-sonner-toast]')).not.toBeInTheDocument()
         expect(listReads).toHaveLength(1)
         expect(sent).toEqual([publication(1)])
@@ -697,10 +712,10 @@ describe('reports screen: publish to company', () => {
         const { user } = await openReports()
 
         await openDetail(user, 1)
-        await user.click(publishButton())
+        await publish(user)
 
         expect(await screen.findByText('Lỗi máy chủ thử')).toBeInTheDocument()
-        expect(detail()).toBeInTheDocument()
+        expect(publishConfirm()).toBeInTheDocument()
         expect(listReads).toHaveLength(1)
     })
 
@@ -719,7 +734,7 @@ describe('reports screen: publish to company', () => {
         const { user } = await openReports()
 
         await openDetail(user, 1)
-        await user.click(publishButton())
+        await publish(user)
 
         expect(await screen.findByText('Đã gửi báo cáo đến công ty')).toBeInTheDocument()
         expect(refreshed).toEqual([{ userId: fakeUser.id, refreshToken: 'fake-refresh-token' }])
@@ -741,15 +756,18 @@ describe('reports screen: reject', () => {
         expect(sent).toEqual([])
     })
 
-    it('keeps the reject button disabled for an empty or blank reason', async () => {
+    // APPROVED CHANGE (#217)
+    it.each([['empty', ''], ['blank', '   ']])('asks for a reason when it is %s', async (_name, text) => {
         mockReports()
         const { user } = await openReports()
 
         await openReject(user, 1)
-        expect(rejectButton()).toBeDisabled()
-        await user.type(feedbackInput(), '   ')
+        if (text) await user.type(feedbackInput(), text)
+        await user.click(rejectButton())
 
-        expect(rejectButton()).toBeDisabled()
+        expect(await screen.findByText('Vui lòng nhập lý do từ chối')).toBeInTheDocument()
+        expect(confirmDialog()).not.toBeInTheDocument()
+        expect(sent).toEqual([])
     })
 
     it('asks first, then sends the reason as typed, closes and reloads the list', async () => {
@@ -835,7 +853,7 @@ describe('reports screen: reject', () => {
         expect(sent).toEqual([rejection(1, 'Thiếu tài liệu')])
     })
 
-    it('currently: on status 400, shows both the server message and its own', async () => {
+    it('APPROVED CHANGE (#217): on status 400, shows only the server message', async () => {
         mockReports(serverError(400))
         silenceConsole()
         const { user } = await openReports()
@@ -843,7 +861,7 @@ describe('reports screen: reject', () => {
         await openReject(user, 1)
         await submitRejection(user, 'Thiếu tài liệu')
 
-        expect(await screen.findByText('Từ chối báo cáo thất bại')).toBeInTheDocument()
         expect(await screen.findByText('Lỗi máy chủ thử')).toBeInTheDocument()
+        expect(screen.queryByText('Từ chối báo cáo thất bại')).not.toBeInTheDocument()
     })
 })
