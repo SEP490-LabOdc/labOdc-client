@@ -56,15 +56,15 @@ export function ProfileDropdown() {
   const basePath = getRoleBasePath(user.role)
 
   // Check if user role has wallet and transactions access
-  const hasWalletAccess = [ROLE.USER, ROLE.MENTOR, ROLE.COMPANY].includes(user.role)
-  const hasTransactionsAccess = [ROLE.USER, ROLE.MENTOR, ROLE.COMPANY].includes(user.role)
+  const hasWalletAccess = [ROLE.USER, ROLE.MENTOR, ROLE.COMPANY].includes(user.role!)
+  const hasTransactionsAccess = [ROLE.USER, ROLE.MENTOR, ROLE.COMPANY].includes(user.role!)
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="size-10">
-            <AvatarImage src={user.avatarUrl} alt="user" />
+            <AvatarImage src={user.avatarUrl ?? undefined} alt="user" />
             <AvatarFallback>{getAvatarFallback(user.fullName)}</AvatarFallback>
           </Avatar>
         </Button>

@@ -20,7 +20,7 @@ export default function Dashboard() {
     const {
         data: notifications = [],
         isLoading: isNotificationLoading,
-    } = useGetUserNotifications(user?.id);
+    } = useGetUserNotifications(user?.id!);
 
     const { data, isLoading: isLoadingProject } = useGetMyProjects('');
 

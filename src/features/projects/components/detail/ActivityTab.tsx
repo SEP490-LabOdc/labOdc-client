@@ -122,7 +122,7 @@ export const ProjectActivityTab = ({ projectId }: ProjectActivityTabProps) => {
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-10 w-10 border border-border">
-                        <AvatarImage src={creatorAvatar} />
+                        <AvatarImage src={creatorAvatar ?? undefined} />
                         <AvatarFallback>{creatorName?.[0]}</AvatarFallback>
                       </Avatar>
                       <div>
