@@ -20,7 +20,7 @@ import {
     AlertDialogTitle,
 } from '@/shared/components/ui/alert-dialog'
 import { ScrollArea } from '@/shared/components/ui/scroll-area'
-import type { BankListResponse } from '@/hooks/api/banks/types'
+import type { BankListResponse } from '@/features/wallet/api/banks/types'
 
 interface BankAccount {
     bankName: string

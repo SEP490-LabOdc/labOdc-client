@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiResponse, fakeAccessToken, fakeWallet } from '@/test/fixtures'
 import { renderPage } from '@/test/render-app'
 import { API, server } from '@/test/server'
-import { MyWalletPage } from '.'
+import { MyWalletPage } from './MyWalletPage'
 
 const SUCCESS = 'Yêu cầu rút tiền đã được gửi thành công'
 const FAILURE = 'Có lỗi xảy ra khi rút tiền'

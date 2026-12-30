@@ -19,7 +19,7 @@ import {
     SelectValue,
 } from '@/shared/components/ui/select'
 import { Info } from 'lucide-react'
-import type { Bank, BankListResponse } from '@/hooks/api/banks/types'
+import type { Bank, BankListResponse } from '@/features/wallet/api/banks/types'
 
 export const bankAccountSchema = z.object({
     bankName: z.string().min(1, 'Vui lòng chọn ngân hàng'),

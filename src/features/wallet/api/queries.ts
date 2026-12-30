@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import apiRequest from '@/shared/api/request'
-import { walletKeys } from './query-keys'
+import { walletKeys } from './queryKeys'
 import type { WalletResponse } from './types'
 
 /**
