@@ -8,6 +8,8 @@ import { ErrorView } from '@/shared/components/ErrorView'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { Sort } from '@/shared/api/types'
 import type { NavigateFn } from '@/shared/hooks/useTableUrlState'
+// The table narrows type and status; the API types them as strings
+import type { Transaction as TableTransaction } from './MyTransactionsTable'
 
 export default function MyTransactions() {
     const search = useSearch({ strict: false }) as {
@@ -77,7 +79,7 @@ export default function MyTransactions() {
                             <Spinner className="w-10 h-10" />
                         </div>
                     ) : (
-                        <MyTransactionsTable data={transactions} search={search} navigate={navigate} />
+                        <MyTransactionsTable data={transactions as TableTransaction[]} search={search} navigate={navigate} />
                     )}
                 </div>
             </Main>

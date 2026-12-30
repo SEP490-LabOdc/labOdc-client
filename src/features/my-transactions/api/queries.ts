@@ -3,6 +3,7 @@ import apiRequest from "@/shared/api/request"
 import { transactionKeys } from "./queryKeys"
 import type { Sort } from "@/shared/api/types"
 import type { ApiResponse, Page, Transaction } from "./types"
+import type { PaginatedResult } from "@/shared/api/types"
 
 /**
  * Hook to get all transactions
@@ -11,7 +12,7 @@ export const useGetTransactions = () => {
     return useQuery({
         queryKey: transactionKeys.getTransactions,
         queryFn: async () => {
-            const { data } = await apiRequest.get(`/api/v1/transactions`)
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Transaction>>>(`/api/v1/transactions`)
             return data
         }
     })
@@ -24,7 +25,7 @@ export const useGetTransactionById = (transactionId: string) => {
     return useQuery({
         queryKey: transactionKeys.getTransactionById(transactionId),
         queryFn: async () => {
-            const { data } = await apiRequest.get(`/api/v1/transactions/${transactionId}`)
+            const { data } = await apiRequest.get<ApiResponse<Transaction>>(`/api/v1/transactions/${transactionId}`)
             return data
         }
     })
@@ -81,7 +82,7 @@ export const useGetMyTransactions = (params?: GetMyTransactionsParams) => {
 
             const queryString = queryParams.toString()
             const url = `/api/v1/transactions/my-transactions${queryString ? `?${queryString}` : ''}`
-            const { data } = await apiRequest.get(url)
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Transaction>>>(url)
             return data
         },
     })
