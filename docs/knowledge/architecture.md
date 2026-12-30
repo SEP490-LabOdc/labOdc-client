@@ -29,7 +29,7 @@ Four import cycles:
 Features import each other's internals.
 
 ## Target (owner)
-Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration`, `companies` and `projects` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`, `src/features/projects`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
+Existing files move one feature at a time. So far `skills`, `reports`, `system-templates`, `system-config`, `company-checklist-config`, `users`, `requests`, `settings`, `dashboard`, `auth`, `company-registration`, `companies`, `projects`, `wallet`, `withdrawals`, `my-transactions` and `team-fund-distribution` have moved (`src/features/skills`, `src/features/reports`, `src/features/system-templates`, `src/features/system-config`, `src/features/company-checklist-config`, `src/features/users`, `src/features/requests`, `src/features/settings`, `src/features/dashboard`, `src/features/auth`, `src/features/company-registration`, `src/features/companies`, `src/features/projects`, `src/features/wallet`, `src/features/withdrawals`, `src/features/my-transactions`, `src/features/team-fund-distribution`); use them as the examples. In `skills`: `components/SkillsPage.tsx`, `api/queries.ts`, `utils/skillSchema.ts`, and an `index.ts` that exports only `useGetSkills`.
 
 ```
 src/
@@ -61,12 +61,6 @@ These names are provisional.
 `projects` (role subfolders, milestones), `companies`, `company-registration`, `users`, `requests`, `skills`, `reports`, `system-templates`, `withdrawals`, `wallet`, `dashboard`, `settings`, `auth`, `home`, `privacy`, `my-transactions`, `team-fund-distribution`, `system-config`, `company-checklist-config`.
 
 Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment, disbursement, notifications, banks, file API domains.
-
-### Examples
-| Today | Target |
-| --- | --- |
-| `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
-| `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 
 A test moves and is renamed with its source.
 

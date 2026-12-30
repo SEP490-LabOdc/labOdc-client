@@ -29,7 +29,7 @@ In src/features/projects/milestones/components/MilestoneSidebar.tsx.
 
 ## Wallet
 - Deposit: at least 2,000 VND, paid on an external checkout page (src/features/wallet/components/DepositDialog.tsx:37). On return, success means `code=00` and not cancelled (src/features/wallet/components/MyWalletPage.tsx:75-106).
-- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/WithdrawDialog.tsx:53-54). The owner decided to keep 50,000 VND; the backend still accepts less. When the outcome of a request is unknown, the screen reloads the wallet and asks the user to check the transactions (src/features/wallet/api/withdrawOutcome.ts). A system admin approves or rejects it (src/hooks/api/withdrawal/mutations.ts:25-53).
+- Withdrawal: at least 50,000 VND and at most the available balance (src/features/wallet/components/WithdrawDialog.tsx:53-54). The owner decided to keep 50,000 VND; the backend still accepts less. When the outcome of a request is unknown, the screen reloads the wallet and asks the user to check the transactions (src/features/wallet/api/withdrawOutcome.ts). A system admin approves or rejects it (src/features/withdrawals/api/mutations.ts:25-53).
 - Payment provider: UNCONFIRMED.
 
 ## Dates

@@ -1,4 +1,4 @@
-import { WithdrawalStatus } from '@/hooks/api/withdrawal/enums'
+import { WithdrawalStatus } from '@/features/withdrawals/api/enums'
 import { z } from 'zod'
 
 

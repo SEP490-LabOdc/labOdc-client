@@ -2,7 +2,7 @@
 paths:
   - "src/features/wallet/**"
   - "src/features/projects/milestones/**"
-  - "src/features/admin/withdrawal/**"
+  - "src/features/withdrawals/**"
 ---
 # Money
 - Rethrow errors to the caller; only one place shows the message.

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useWithdrawal } from './withdrawal-provider'
+import { useWithdrawal } from './WithdrawalProvider'
 import {
     Dialog,
     DialogContent,
@@ -11,7 +11,7 @@ import {
 import { Button } from '@/shared/components/ui/button'
 import { Label } from '@/shared/components/ui/label'
 import { Textarea } from '@/shared/components/ui/textarea'
-import { useRejectWithdrawal } from '@/hooks/api/withdrawal/mutations'
+import { useRejectWithdrawal } from '@/features/withdrawals/api/mutations'
 import { toast } from 'sonner'
 import { formatVND } from '@/shared/lib/currency'
 

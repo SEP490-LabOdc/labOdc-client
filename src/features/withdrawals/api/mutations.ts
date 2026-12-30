@@ -2,7 +2,7 @@ import apiRequest from "@/shared/api/request"
 import { useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query"
 import { transactionKeys } from "@/features/my-transactions"
 import { walletKeys } from "@/features/wallet"
-import { withdrawalKeys } from "./query-keys"
+import { withdrawalKeys } from "./queryKeys"
 
 export interface ApproveWithdrawalPayload {
     withdrawalId: string
