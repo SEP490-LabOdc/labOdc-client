@@ -22,8 +22,8 @@ import {
     TableRow,
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
-import { type WithdrawalRequestItem } from '../data/schema'
-import { withdrawalColumns as columns } from './withdrawal-columns'
+import { type WithdrawalRequestItem } from '../utils/withdrawalSchema'
+import { withdrawalColumns as columns } from './withdrawalColumns'
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

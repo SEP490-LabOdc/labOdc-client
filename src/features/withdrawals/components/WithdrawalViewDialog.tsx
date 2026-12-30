@@ -1,4 +1,4 @@
-import { useWithdrawal } from './withdrawal-provider'
+import { useWithdrawal } from './WithdrawalProvider'
 import {
     Dialog,
     DialogContent,
@@ -14,7 +14,7 @@ import { formatDate } from '@/shared/lib/datetime'
 import { Badge } from '@/shared/components/ui/badge'
 import { STATUS_COLORS } from '@/helpers/status'
 import { cn } from '@/shared/lib/utils'
-import { WITHDRAWAL_STATUS_LABEL } from '../data/schema'
+import { WITHDRAWAL_STATUS_LABEL } from '../utils/withdrawalSchema'
 
 export function WithdrawalViewDialog() {
     const { open, setOpen, currentRow } = useWithdrawal()

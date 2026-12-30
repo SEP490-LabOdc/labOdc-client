@@ -1,7 +1,7 @@
-import { useWithdrawal } from './withdrawal-provider'
-import { WithdrawalViewDialog } from './withdrawal-view-dialog'
-import { WithdrawalApproveDialog } from './withdrawal-approve-dialog'
-import { WithdrawalRejectDialog } from './withdrawal-reject-dialog'
+import { useWithdrawal } from './WithdrawalProvider'
+import { WithdrawalViewDialog } from './WithdrawalViewDialog'
+import { WithdrawalApproveDialog } from './WithdrawalApproveDialog'
+import { WithdrawalRejectDialog } from './WithdrawalRejectDialog'
 
 export function WithdrawalDialogs() {
     const { currentRow } = useWithdrawal()

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import useDialogState from '@/shared/hooks/useDialogState'
-import { type WithdrawalRequestItem } from '../data/schema'
+import { type WithdrawalRequestItem } from '../utils/withdrawalSchema'
 
 type WithdrawalDialogType = 'approve' | 'reject' | 'view'
 

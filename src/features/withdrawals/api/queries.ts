@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { withdrawalKeys } from "./query-keys"
+import { withdrawalKeys } from "./queryKeys"
 import apiRequest from "@/shared/api/request"
 import type { WithdrawalFilter } from "./types"
 

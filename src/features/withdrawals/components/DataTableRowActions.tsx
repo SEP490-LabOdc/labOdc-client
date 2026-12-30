@@ -10,8 +10,8 @@ import {
     DropdownMenuShortcut,
     DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
-import { type WithdrawalRequestItem } from '../data/schema'
-import { useWithdrawal } from './withdrawal-provider'
+import { type WithdrawalRequestItem } from '../utils/withdrawalSchema'
+import { useWithdrawal } from './WithdrawalProvider'
 
 type DataTableRowActionsProps = {
     row: Row<WithdrawalRequestItem>

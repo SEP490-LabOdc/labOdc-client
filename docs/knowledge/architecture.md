@@ -65,8 +65,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 ### Examples
 | Today | Target |
 | --- | --- |
-| `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
-| `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
 
 A test moves and is renamed with its source.
 
