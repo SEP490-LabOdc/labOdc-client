@@ -145,7 +145,7 @@ export default function SystemConfigPage() {
                                             (() => {
                                                 const Editor = getConfigEditor(selectedConfig.name)
                                                 return Editor ? (
-                                                    <Editor config={selectedConfig as SystemConfig<any>} />
+                                                    <Editor config={selectedConfig} />
                                                 ) : (
                                                     <Alert>
                                                         <AlertCircle className="h-4 w-4" />
