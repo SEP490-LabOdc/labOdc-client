@@ -1,3 +1,5 @@
+import type { ApiResponse } from '@/shared/api/types'
+import type { AvailableMentor, SubmittedCv, UserResponse } from './types'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import apiRequest from '@/shared/api/request';
@@ -23,7 +25,7 @@ export const useUpdateProfile = () => {
             id: string
             payload: UpdateProfilePayload
         }) => {
-            const { data } = await apiRequest.put(`/api/v1/users/${id}/profile`, payload)
+            const { data } = await apiRequest.put<ApiResponse<UserResponse>>(`/api/v1/users/${id}/profile`, payload)
             return data
         },
         onSuccess: (_data, variables) => {
@@ -42,7 +44,7 @@ export const useUpdateProfile = () => {
 }
 
 export const fetchUserById = async (userId: string | null) => {
-    const { data } = await apiRequest.get(`/api/v1/users/${userId}`)
+    const { data } = await apiRequest.get<ApiResponse<UserResponse>>(`/api/v1/users/${userId}`)
     return data
 }
 
@@ -50,7 +52,7 @@ export const useGetUsers = () =>
     useQuery({
         queryKey: userKeys.getUsers,
         queryFn: async () => {
-            const { data } = await apiRequest.get('/api/v1/users')
+            const { data } = await apiRequest.get<ApiResponse<UserResponse[]>>('/api/v1/users')
             return data
         }
     });
@@ -82,7 +84,7 @@ export const useUpdateUserRole = () => {
             id: string
             roleName: string
         }) => {
-            const { data } = await apiRequest.put(`/api/v1/users/${id}/role`, {
+            const { data } = await apiRequest.put<ApiResponse<UserResponse>>(`/api/v1/users/${id}/role`, {
                 roleName,
             })
             return data
@@ -105,7 +107,7 @@ export const useUpdateUserStatus = () => {
             id: string
             status: string
         }) => {
-            const { data } = await apiRequest.put(
+            const { data } = await apiRequest.put<ApiResponse<UserResponse>>(
                 `/api/v1/users/${id}/status`,
                 null,
                 {
@@ -132,7 +134,7 @@ export const useUpdateUserStatus = () => {
 export const useCreateUser = () => {
     return useMutation({
         mutationFn: async (payload: any) => {
-            const { data } = await apiRequest.post("/api/v1/users", payload)
+            const { data } = await apiRequest.post<ApiResponse<UserResponse>>("/api/v1/users", payload)
             return data
         },
         onError: (error: any) => {
@@ -144,7 +146,7 @@ export const useCreateUser = () => {
 
 
 export const fetchMentorsByProjectId = async (projectId: string) => {
-    const response = await apiRequest.get(
+    const response = await apiRequest.get<ApiResponse<AvailableMentor[]>>(
         `/api/v1/project-members/available-mentors/${projectId}`
     );
 
@@ -174,7 +176,7 @@ export interface UpdatePasswordPayload {
 export const useUpdatePassword = () => {
     return useMutation({
         mutationFn: async ({ id, payload }: UpdatePasswordPayload) => {
-            const res = await apiRequest.put(`/api/v1/users/${id}/password`, payload);
+            const res = await apiRequest.put<ApiResponse<null>>(`/api/v1/users/${id}/password`, payload);
             return res.data;
         },
     });
@@ -184,7 +186,7 @@ export function useGetMySubmittedCv() {
   return useQuery({
     queryKey: userKeys.mySubmittedCv,
     queryFn: async () => {
-      const { data } = await apiRequest.get(`/api/v1/project-applications/my-submitted-cvs`);
+      const { data } = await apiRequest.get<ApiResponse<SubmittedCv[]>>(`/api/v1/project-applications/my-submitted-cvs`);
       return data;
     }
   })

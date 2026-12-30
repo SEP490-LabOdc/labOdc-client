@@ -1,4 +1,6 @@
 import { getRouteApi } from '@tanstack/react-router'
+// The table's schema narrows role and status; the API types them as strings
+import type { User } from '../../utils/userSchema'
 import { Main } from '@/shared/components/Main'
 import { UsersDialogs } from '@/features/users/components/UsersDialogs'
 import { UsersProvider } from '@/features/users/components/UsersProvider'
@@ -42,7 +44,7 @@ export default function Users() {
                         </div>
                     </div>
                     <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12'>
-                        <UsersTable data={users} search={search} navigate={navigate} />
+                        <UsersTable data={users as unknown as User[]} search={search} navigate={navigate} />
                     </div>
                 </Main>
 

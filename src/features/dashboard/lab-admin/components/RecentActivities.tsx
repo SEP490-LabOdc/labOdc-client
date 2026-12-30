@@ -10,7 +10,7 @@ export default function RecentActivities() {
     const {
         data: notifications = [],
         isLoading,
-    } = useGetUserNotifications(user?.id)
+    } = useGetUserNotifications(user.id!)
 
     const latestNotifications = [...(notifications?.data ?? [])]
         .sort(

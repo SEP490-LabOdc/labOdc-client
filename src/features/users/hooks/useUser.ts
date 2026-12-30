@@ -1,4 +1,5 @@
 import { userKeys } from "../api/queryKeys"
+import type { UserResponse } from "../api/types"
 import { fetchUserById } from "../api/queries"
 import { useAuthStore } from "@/shared/stores/authStore"
 import { useQuery } from "@tanstack/react-query"
@@ -19,5 +20,7 @@ export const useUser = () => {
   // not go into the query cache, where a form would take it for the profile.
   const tokenUser = useAuthStore.getState().user
 
-  return { user: queryResult?.data ?? { id: tokenUser?.userId, role: tokenUser?.role } };
+  const user: Partial<UserResponse> = queryResult?.data ?? { id: tokenUser?.userId, role: tokenUser?.role }
+
+  return { user };
 }
