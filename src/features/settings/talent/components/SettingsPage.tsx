@@ -1,7 +1,7 @@
 import { Outlet } from '@tanstack/react-router'
 import { Palette, Wrench, UserCog } from 'lucide-react'
 import { Separator } from '@/shared/components/ui/separator'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { SidebarNav } from '@/features/settings/components/SidebarNav'
 
 const sidebarNavItems = [

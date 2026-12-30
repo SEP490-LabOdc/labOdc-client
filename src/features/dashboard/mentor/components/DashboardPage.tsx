@@ -1,4 +1,4 @@
-﻿import { Main } from '@/components/layout/main'
+﻿import { Main } from '@/shared/components/Main'
 import {
     Card,
     CardContent,

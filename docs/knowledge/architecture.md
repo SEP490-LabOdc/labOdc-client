@@ -5,23 +5,24 @@ Rules for new and existing code: `.claude/rules/structure.md`.
 ## Current
 
 ### Entry
-`index.html` -> `src/main.tsx` -> `src/routeTree.gen.ts` (generated, src/main.tsx:15) -> `src/routes`.
+`index.html` -> `src/app/main.tsx` -> `src/routeTree.gen.ts` (generated, src/app/main.tsx:15) -> `src/routes`.
 The URL comes from the route file path (TanStack Router, vite.config.ts:44); `(group)` and `_pathless` segments are left out. Renaming or moving a route file can change the URL.
 
 ### Folders
 | Path | Holds |
 | --- | --- |
+| `src/app` | bootstrap (`main.tsx`), layouts, app-only providers and hooks |
 | `src/routes` | route files |
 | `src/features` | screens, split both by role (`admin`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
 | `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
-| `src/components`, `hooks`, `helpers`, `context` | layout, business helpers and app providers that move with their feature or with `src/app` |
+| `src/helpers` | business helpers that move with their feature |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
 The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:57, vitest.config.ts:12.
 
 ### Known coupling
 Four import cycles:
-- `src/context/search-provider.tsx` <-> `src/components/command-menu.tsx`
+- `src/app/providers/SearchProvider.tsx` <-> `src/app/layouts/CommandMenu.tsx`
 - `src/hooks/api/external/locations`: `queries.ts`, `index.ts` and `../index.ts`
 - `src/features/system-templates/components`: `TemplatesManagementPage.tsx` and `CreateTemplateModal.tsx`
 - `src/features/my-transactions/components`: table, columns and row actions. It closes only through `import { type Transaction }`, which `verbatimModuleSyntax` keeps as an import.
@@ -47,7 +48,6 @@ src/
 - `index.ts` exports only what other features need, not everything in the feature.
 - Route files import the page file directly (`@/features/skills/components/SkillsPage`), not `index.ts`.
 - Zod schemas, with the types inferred from them, go in `utils/` (`utils/skillSchema.ts`).
-- Temporary exception: `src/shared/lib/utils.ts` imports the type `NavItem` from `@/components/layout/types`, which is outside `shared`.
 - Temporary exception: `src/helpers/report.ts` and `src/helpers/status.ts` import from `@/features/reports`, against the import direction, until the helpers move.
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.

@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/components/ui/
 import { Button } from "@/shared/components/ui/button"
 import { toast } from "sonner"
 import { useUpdateProject } from "@/features/projects/api"
-import { MoneyInput } from "@/components/admin/MoneyInput"
+import { MoneyInput } from "@/features/projects/components/MoneyInput"
 import { DatePicker } from "@/shared/components/DatePicker"
 import { CURRENCY_SUFFIX } from "@/shared/config/constants"
 import { toLocalISOString } from "@/shared/lib/datetime"

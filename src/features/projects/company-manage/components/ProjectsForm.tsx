@@ -21,7 +21,7 @@ import { MultiSelectDropdown } from '@/shared/components/MultiSelectDropdown'
 import { useCreateProject } from '@/features/projects/api/queries'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip'
 import { Badge } from '@/shared/components/ui/badge'
-import { MoneyInput } from '@/components/admin/MoneyInput'
+import { MoneyInput } from '@/features/projects/components/MoneyInput'
 import { DatePicker } from '@/shared/components/DatePicker'
 
 const formSchema = z.object({

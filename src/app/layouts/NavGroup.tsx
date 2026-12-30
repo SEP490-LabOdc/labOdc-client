@@ -30,7 +30,7 @@ import {
   type NavCollapsible,
   type NavLink,
   type NavGroup as NavGroupProps,
-} from './types'
+} from '@/shared/types/navigation'
 import { checkIsActive } from '@/shared/lib/utils'
 
 export function NavGroup({ title, items }: NavGroupProps) {

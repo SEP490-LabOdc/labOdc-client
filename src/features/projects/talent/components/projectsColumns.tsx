@@ -4,7 +4,7 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import type { Project } from '@/features/projects/utils/projectSchema.ts'
 import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'
-import { MembersAvatarList } from '@/components/members-avatar-list'
+import { MembersAvatarList } from '@/features/projects/components/MembersAvatarList'
 import type { ProjectMember } from '@/features/projects/api'
 import { ROLE } from '@/shared/config/constants'
 

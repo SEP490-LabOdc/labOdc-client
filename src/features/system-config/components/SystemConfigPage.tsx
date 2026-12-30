@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { useGetSystemConfigs } from '../api/queries'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Separator } from '@/shared/components/ui/separator'

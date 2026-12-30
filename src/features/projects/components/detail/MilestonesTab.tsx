@@ -14,7 +14,7 @@ import { useGetProjectMembers } from '@/features/projects/api/queries'
 import { toast } from 'sonner'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { calculateProgress, getMilestoneStatusBadge } from '@/helpers/milestone'
-import { StatusRenderer } from '@/components/status-renderer'
+import { StatusRenderer } from '@/features/projects/components/StatusRenderer'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 
 interface MilestonesTabProps {

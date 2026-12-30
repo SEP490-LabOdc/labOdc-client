@@ -1,4 +1,4 @@
-import type { LandingHeader } from "../types";
+import type { LandingHeader } from "@/shared/types/navigation";
 
 export const landingHeaderData: LandingHeader[] = [
     {

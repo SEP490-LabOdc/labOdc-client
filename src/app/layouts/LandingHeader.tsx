@@ -1,9 +1,9 @@
 // src/components/layout/landing-header.tsx
 import { Link, useLocation } from '@tanstack/react-router'
-import { landingHeaderData } from './data/landing-header-data'
+import { landingHeaderData } from './data/landingHeaderData'
 import { checkIsActive } from '@/shared/lib/utils'
-import { ProfileDropdown } from '../profile-dropdown'
-import { NotificationDropdown } from '../notification-dropdown'
+import { ProfileDropdown } from './ProfileDropdown'
+import { NotificationDropdown } from './NotificationDropdown'
 import logo from '@/assets/logo-black-text.png'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { useAuthStore } from '@/shared/stores/authStore.ts'

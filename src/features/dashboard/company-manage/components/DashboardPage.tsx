@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetMyCompanyInfo } from '@/features/companies'
 import { useGetMyCompanyProjects } from '@/features/projects'

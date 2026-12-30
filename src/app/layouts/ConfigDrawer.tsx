@@ -13,7 +13,7 @@ import { IconThemeLight } from '@/assets/custom/icon-theme-light'
 import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
 import { cn } from '@/shared/lib/utils'
 import { useDirection } from '@/shared/context/DirectionProvider'
-import { type Collapsible, useLayout } from '@/context/layout-provider'
+import { type Collapsible, useLayout } from '@/app/providers/LayoutProvider'
 import { useTheme } from '@/shared/context/ThemeProvider'
 import { Button } from '@/shared/components/ui/button'
 import {

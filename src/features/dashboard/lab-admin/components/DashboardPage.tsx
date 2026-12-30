@@ -1,4 +1,4 @@
-﻿import { Main } from '@/components/layout/main'
+﻿import { Main } from '@/shared/components/Main'
 import ApprovalSection from './ApprovalSection'
 import SystemOverview from './SystemOverview'
 import MonthlyBarChart from './MonthlyBarChart'

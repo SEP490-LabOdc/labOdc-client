@@ -1,5 +1,5 @@
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { useGetUserById } from '@/features/users/api/queries'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { getRoleBasePath } from '@/shared/lib/role'

@@ -14,7 +14,7 @@ import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } fro
 import { useGetMyTransactions } from '@/features/my-transactions'
 import { Sort } from '@/shared/api/types'
 import { useSearch, useNavigate } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { toast } from 'sonner'
 import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ROLE } from '@/shared/config/constants'

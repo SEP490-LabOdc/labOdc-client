@@ -1,5 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import ProjectForm from './ProjectForm'
 import { useGetProjectById } from '@/features/projects/api'

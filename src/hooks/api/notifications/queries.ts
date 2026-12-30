@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import apiRequest from '@/shared/api/request.ts'
 import { notificationsKeys } from './query-keys.ts'
-import { useSocket } from '@/hooks/use-socket.tsx'
+import { useSocket } from '@/shared/hooks/useSocket.tsx'
 
 type Notification = {
   notificationRecipientId: string;

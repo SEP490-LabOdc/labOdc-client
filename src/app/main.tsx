@@ -6,24 +6,24 @@ import {
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import NProgress from "nprogress";
 //Provider
-import { DirectionProvider } from './shared/context/DirectionProvider'
-import { FontProvider } from './shared/context/FontProvider'
-import { ThemeProvider } from './shared/context/ThemeProvider'
-import { SocketProvider } from './context/socket-context'
+import { DirectionProvider } from '@/shared/context/DirectionProvider'
+import { FontProvider } from '@/shared/context/FontProvider'
+import { ThemeProvider } from '@/shared/context/ThemeProvider'
+import { SocketProvider } from '@/shared/context/SocketProvider'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 // Generated Routes
-import { routeTree } from './routeTree.gen.ts'
-import { NotFoundError } from './features/errors/not-found-error'
+import { routeTree } from '@/routeTree.gen.ts'
+import { NotFoundError } from '@/features/errors/not-found-error'
 //Constant
 import { GOOGLE_CLIENT_ID } from '@/shared/config/constants.ts'
 // Styles
-import './styles/index.css'
+import '@/styles/index.css'
 
 import "nprogress/nprogress.css";
-import { GeneralError } from './features/errors/general-error.tsx';
+import { GeneralError } from '@/features/errors/general-error.tsx';
 import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { queryClient } from '@/shared/api/queryClient.ts'
-import { Spinner } from './shared/components/ui/spinner.tsx';
+import { Spinner } from '@/shared/components/ui/spinner.tsx';
 
 
 // Create a new router instance

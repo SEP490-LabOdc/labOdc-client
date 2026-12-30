@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/features/**"
-  - "src/components/**"
+  - "src/app/**"
 ---
 # UI
 - Never report success without an API call that succeeded.

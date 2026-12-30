@@ -1,5 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router'
-import { Main } from '@/components/layout/main'
+import { Main } from '@/shared/components/Main'
 import { SkillsTable } from './SkillsTable'
 import { SkillsPrimaryButtons } from './SkillsPrimaryButtons'
 import { useGetSkills } from '../api/queries'

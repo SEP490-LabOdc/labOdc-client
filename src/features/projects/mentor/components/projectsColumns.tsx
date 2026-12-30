@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router'
 import type { Project } from '@/features/projects/utils/projectSchema.ts'
 import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus.ts'
 import { LongText } from '@/shared/components/LongText.tsx'
-import { MembersAvatarList } from '@/components/members-avatar-list'
+import { MembersAvatarList } from '@/features/projects/components/MembersAvatarList'
 import type { ProjectMember } from '@/features/projects/api'
 import { UserRole } from '@/features/users'
 

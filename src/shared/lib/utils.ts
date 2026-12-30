@@ -1,4 +1,4 @@
-import type { NavItem } from "@/components/layout/types"
+import type { NavItem } from "@/shared/types/navigation"
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 

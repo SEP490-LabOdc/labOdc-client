@@ -11,7 +11,7 @@ import { usePermission } from '@/shared/hooks/usePermission'
 import { useNavigate } from '@tanstack/react-router'
 import { useAddMentorIntoMilestone, type Milestone } from '@/features/projects/milestones/api'
 import { ConfirmReleaseDialog } from './ConfirmReleaseDialog'
-import { MembersAvatarList } from '@/components/members-avatar-list'
+import { MembersAvatarList } from '@/features/projects/components/MembersAvatarList'
 import { usePayMilestone } from '@/hooks/api/payment'
 import { toast } from 'sonner'
 import {

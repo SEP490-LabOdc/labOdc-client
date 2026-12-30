@@ -20,7 +20,7 @@ import { cn } from '@/shared/lib/utils'
 import { formatDistanceToNow } from 'date-fns'
 import { useQueryClient } from '@tanstack/react-query'
 import { notificationsKeys, useGetUserNotifications, useGetUserNotificationsUnread } from '@/hooks/api/notifications'
-import { useNotificationSubscription } from '@/hooks/use-notifications'
+import { useNotificationSubscription } from '@/app/hooks/useNotifications'
 import { Link } from '@tanstack/react-router'
 import { useMarkNotificationAsRead } from '@/hooks/api/notifications/queries.ts'
 

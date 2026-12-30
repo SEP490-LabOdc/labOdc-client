@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useSocket } from '@/hooks/use-socket.tsx';
+import { useSocket } from '@/shared/hooks/useSocket.tsx';
 
 type NotificationCallback = (notification: any) => void;
 
