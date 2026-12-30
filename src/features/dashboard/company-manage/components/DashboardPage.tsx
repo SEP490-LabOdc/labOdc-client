@@ -39,7 +39,7 @@ export default function CompanyDashboard() {
         )
     }
 
-    const projects = projectsData.data.projectResponses.slice(0, 4)
+    const projects = projectsData?.data.projectResponses.slice(0, 4) ?? []
 
     return (
         <Main>

@@ -68,7 +68,13 @@ const projectSchema = z.object({
 
 export type ProjectFormData = z.infer<typeof projectSchema>
 
-export default function ProjectForm({ initialData }: { initialData: ProjectFormData }) {
+/** The API sends dates as strings; the form turns them into `Date` values. */
+type ProjectFormInitialData = Omit<ProjectFormData, 'startDate' | 'endDate'> & {
+    startDate?: string
+    endDate?: string
+}
+
+export default function ProjectForm({ initialData }: { initialData: ProjectFormInitialData }) {
     const form = useForm<ProjectFormData>({
         resolver: zodResolver(projectSchema),
         defaultValues: {

@@ -9,12 +9,12 @@ export const Route = createFileRoute('/_authenticated/mentor/projects/$projectId
     const { projectId } = params;
 
     try {
-      const project = await queryClient.ensureQueryData(
+      await queryClient.ensureQueryData(
         getProjectByIdQueryOptions(projectId)
       )
 
       return {
-        crumb: project?.title || 'Chi tiết dự án'
+        crumb: 'Chi tiết dự án'
       }
     } catch (error) {
       console.error('Failed to load project:', error)

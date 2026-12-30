@@ -37,7 +37,7 @@ export default function Dashboard() {
         )
     }
 
-    const projects = data.data;
+    const projects = data?.data ?? [];
 
     let latestNotifications = [];
 
