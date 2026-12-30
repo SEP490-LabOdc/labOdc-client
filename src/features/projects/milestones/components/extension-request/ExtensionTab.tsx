@@ -10,6 +10,7 @@ import { formatDateOnly, formatDateLong } from '@/shared/lib/datetime'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ApproveRejectModal } from './ApproveRejectModal'
+import type { ExtensionRequest } from '@/features/projects/milestones/api/types'
 
 interface Props {
     milestone: {
@@ -17,18 +18,6 @@ interface Props {
     };
     projectId: string;
     companyId: string;
-}
-
-interface ExtensionRequest {
-    id: string;
-    milestoneId: string;
-    requestedEndDate: string;
-    currentEndDate: string;
-    requestReason: string;
-    status: MilestoneExtensionRequestStatus;
-    createdAt: string;
-    updatedAt?: string;
-    reviewReason?: string;
 }
 
 const getStatusBadge = (status: MilestoneExtensionRequestStatus) => {
@@ -80,7 +69,7 @@ export const ExtensionTab: React.FC<Props> = ({ milestone, projectId, companyId 
     })
 
     // Extract data from API response
-    const extensionRequests: ExtensionRequest[] = extensionRequestsResponse?.data?.data as ExtensionRequest[]
+    const extensionRequests: ExtensionRequest[] = extensionRequestsResponse?.data?.data ?? []
 
     const handleOpenModal = (requestId: string, action: 'approve' | 'reject') => {
         handlePopUpOpen('approveRejectER', { requestId, action })

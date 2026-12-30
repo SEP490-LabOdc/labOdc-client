@@ -2,6 +2,8 @@ import apiRequest from '@/shared/api/request.ts'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ExtensionRequestPayload, UpdateMilestonePayload } from './types'
 import { milestoneKeys } from './queryKeys'
+import type { Milestone } from './types'
+import type { ApiResponse } from '@/shared/api/types'
 
 /**
  * Update leader status for a milestone member
@@ -13,7 +15,7 @@ export function useUpdateMilestoneMemberLeader() {
             milestoneMemberId: string
             leader: boolean
         }) => {
-            const { data } = await apiRequest.patch(
+            const { data } = await apiRequest.patch<ApiResponse<null>>(
                 `/api/v1/project-milestones/${payload.milestoneId}/milestone-members/${payload.milestoneMemberId}/role`,
                 { isLeader: payload.leader }
             )
@@ -27,7 +29,7 @@ export function useUpdateMilestone() {
 
     return useMutation({
         mutationFn: async (payload: { milestoneId: string, payload: UpdateMilestonePayload }) => {
-            const { data } = await apiRequest.put(
+            const { data } = await apiRequest.put<ApiResponse<Milestone>>(
                 `/api/v1/project-milestones/${payload.milestoneId}`,
                 payload.payload
             )
@@ -45,7 +47,7 @@ export function useCreateExtensionRequest() {
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn: async (payload: ExtensionRequestPayload) => {
-            const { data } = await apiRequest.post(`/api/v1/project-milestones/${payload.milestoneId}/extension-requests`, payload)
+            const { data } = await apiRequest.post<ApiResponse<null>>(`/api/v1/project-milestones/${payload.milestoneId}/extension-requests`, payload)
             return data
         },
         onSuccess: (_, variables) =>
@@ -72,7 +74,7 @@ export function useUpdateExtensionRequest() {
             status: string
             reason: string
         }) => {
-            const { data } = await apiRequest.patch(`/api/v1/project-milestones/${payload.milestoneId}/extension-requests/${payload.id}`, {
+            const { data } = await apiRequest.patch<ApiResponse<null>>(`/api/v1/project-milestones/${payload.milestoneId}/extension-requests/${payload.id}`, {
                 status: payload.status,
                 reason: payload.reason
             })
@@ -100,7 +102,7 @@ export function useAddMentorIntoMilestone() {
             milestoneId: string,
             projectMemberIds: string[]
         }) => {
-            const { data } = await apiRequest.post(`/api/v1/milestone-members/mentor`, {
+            const { data } = await apiRequest.post<ApiResponse<null>>(`/api/v1/milestone-members/mentor`, {
                 milestoneId: payload.milestoneId,
                 projectMemberIds: payload.projectMemberIds
             })

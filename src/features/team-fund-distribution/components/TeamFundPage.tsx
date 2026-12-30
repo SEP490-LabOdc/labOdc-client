@@ -9,7 +9,7 @@ import { useGetMyProjects } from '@/features/projects'
 import { useGetMilestonesPaid } from '@/features/projects'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { Spinner } from '@/shared/components/ui/spinner'
-import { type LabAdminMilestone as Milestone } from '@/features/projects'
+import { type PaidMilestone } from '@/features/projects'
 import { useGetMilestoneWallet } from '@/features/wallet'
 
 export const TeamFundPage: React.FC = () => {
@@ -34,7 +34,7 @@ export const TeamFundPage: React.FC = () => {
     const availableBalance = walletData?.balance ?? 0
     const heldBalance = walletData?.heldBalance ?? 0
 
-    const selectedMilestone = apiMilestones.find((m: Milestone) => m.id === selectedMilestoneId)
+    const selectedMilestone = apiMilestones.find((m: PaidMilestone) => m.id === selectedMilestoneId)
 
     const handleProjectChange = (projectId: string) => {
         setSelectedProjectId(projectId)

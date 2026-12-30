@@ -1,5 +1,5 @@
 import type { ApiResponse } from '@/shared/api/types'
-import type { MilestoneStatus } from './enums'
+import type { MilestoneExtensionRequestStatus, MilestoneStatus } from './enums'
 
 export type MilestoneDetailResponse = ApiResponse<MilestoneDetail>
 
@@ -63,7 +63,7 @@ export interface MilestoneDetail {
   budget: number
   startDate: string
   endDate: string
-  status: string
+  status: MilestoneStatus
   talents: MilestoneUser[]
   mentors: MilestoneUser[]
   attachments: MilestoneAttachment[]
@@ -111,3 +111,23 @@ export interface ExtensionRequestParams {
   size?: number
   sortDir?: string
 }
+
+export interface ExtensionRequest {
+  id: string
+  milestoneId: string
+  milestoneTitle: string
+  projectId: string
+  projectTitle: string
+  requestedEndDate: string
+  currentEndDate: string
+  requestReason: string
+  status: MilestoneExtensionRequestStatus
+  createdAt: string
+  requestedBy: string
+  reviewedAt?: string
+  reviewedBy?: string
+  reviewReason?: string
+}
+
+export type PaidMilestone = Omit<Milestone, 'talents' | 'mentors' | 'attachments'>
+

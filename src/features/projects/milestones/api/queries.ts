@@ -1,14 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
 import { milestoneKeys } from './queryKeys'
 import apiRequest from '@/shared/api/request';
-import type { ExtensionRequestParams, MilestoneFeedback, MilestoneMembersResponse } from './types';
-import type { ApiResponse } from '@/shared/api/types';
+import type {
+    ExtensionRequest,
+    ExtensionRequestParams,
+    Milestone,
+    MilestoneDetail,
+    MilestoneFeedback,
+    MilestoneMembersResponse,
+    PaidMilestone,
+} from './types';
+import type { ApiResponse, PaginatedResult } from '@/shared/api/types';
 
 export function useGetMilestonesByProjectId(projectId: string) {
     return useQuery({
         queryKey: milestoneKeys.list(projectId),
         queryFn: async () => {
-            const res = await apiRequest.get(
+            const res = await apiRequest.get<ApiResponse<Milestone[]>>(
                 `/api/v1/projects/${projectId}/milestones`
             )
             return res.data.data
@@ -21,7 +29,7 @@ export function useGetMilestoneById(milestoneId: string) {
     return useQuery({
         queryKey: milestoneKeys.detail(milestoneId),
         queryFn: async () => {
-            const res = await apiRequest.get(`/api/v1/project-milestones/${milestoneId}`)
+            const res = await apiRequest.get<ApiResponse<MilestoneDetail>>(`/api/v1/project-milestones/${milestoneId}`)
             return res.data
         },
         enabled: !!milestoneId,
@@ -32,7 +40,7 @@ export function useGetMilestonesById(milestoneId: string) {
     return useQuery({
         queryKey: milestoneKeys.detail(milestoneId),
         queryFn: async () => {
-            const res = await apiRequest.get(
+            const res = await apiRequest.get<ApiResponse<MilestoneDetail>>(
                 `/api/v1/project-milestones/${milestoneId}`
             );
             return res.data.data;
@@ -85,7 +93,7 @@ export function useGetMyMilestoneExtensionRequests(milestoneId: string) {
     return useQuery({
         queryKey: milestoneKeys.milestoneExtensionRequests(milestoneId),
         queryFn: async () => {
-            const { data } = await apiRequest.get(
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<ExtensionRequest>>>(
                 `/api/v1/project-milestones/${milestoneId}/extension-requests/my`
             );
             return data;
@@ -98,7 +106,7 @@ export function useGetExtensionRequestsOfCompany(params: ExtensionRequestParams)
     return useQuery({
         queryKey: milestoneKeys.extensionRequests(params),
         queryFn: async () => {
-            const { data } = await apiRequest.get(
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<ExtensionRequest>>>(
                 `/api/v1/project-milestones/${params.milestoneId}/extension-requests?projectId=${params.projectId}&companyId=${params.companyId}&page=${params?.page}&size=${params?.size}&sortDir=${params?.sortDir}`,
             );
             return data;
@@ -111,7 +119,7 @@ export function useGetMilestonesPaid(projectId: string) {
     return useQuery({
         queryKey: milestoneKeys.getMilestonesPaid(projectId),
         queryFn: async () => {
-            const { data } = await apiRequest.get(`/api/v1/project-milestones/${projectId}/paid`);
+            const { data } = await apiRequest.get<ApiResponse<PaidMilestone[]>>(`/api/v1/project-milestones/${projectId}/paid`);
             return data;
         },
         enabled: !!projectId,
