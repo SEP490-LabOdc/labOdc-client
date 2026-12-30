@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { fakeBankAccounts, fakeBankList } from '@/test/fixtures'
 import { typeByKey } from '@/test/render-app'
-import { WithdrawDialog } from './withdraw-dialog'
+import { WithdrawDialog } from './WithdrawDialog'
 
 function renderDialog({
     availableBalance = 1_000_000,

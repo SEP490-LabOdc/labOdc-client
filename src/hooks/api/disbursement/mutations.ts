@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { milestoneKeys } from '@/features/projects'
 import { projectKeys } from '@/features/projects'
 import { transactionKeys } from '@/features/my-transactions'
-import { walletKeys } from '../wallet/query-keys.ts'
+import { walletKeys } from '@/features/wallet'
 import { disbursementKeys } from './query-keys.ts'
 import type {
     CalculateDisbursementPayload,

@@ -14,9 +14,9 @@ import { Wallet, AlertTriangle, CheckCircle, CreditCard } from 'lucide-react'
 import { toast } from 'sonner'
 import { formatVND } from '@/shared/lib/currency'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
-import type { BankListResponse } from '@/hooks/api/banks/types'
+import type { BankListResponse } from '@/features/wallet/api/banks/types'
 import { isAlreadyShown } from '@/shared/api/queryClient'
-import { isWithdrawOutcomeUnknown } from '@/hooks/api/wallet/withdrawOutcome'
+import { isWithdrawOutcomeUnknown } from '@/features/wallet/api/withdrawOutcome'
 
 interface BankAccount {
     bankName: string

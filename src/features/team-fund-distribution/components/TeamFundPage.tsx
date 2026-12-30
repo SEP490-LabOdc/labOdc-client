@@ -10,7 +10,7 @@ import { useGetMilestonesPaid } from '@/features/projects'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { type LabAdminMilestone as Milestone } from '@/features/projects'
-import { useGetMilestoneWallet } from '@/hooks/api/wallet'
+import { useGetMilestoneWallet } from '@/features/wallet'
 
 export const TeamFundPage: React.FC = () => {
     const { user } = usePermission()

@@ -1,18 +1,16 @@
 import React, { useEffect, useMemo } from 'react'
 import { Wallet } from 'lucide-react'
 import { usePermission } from '@/shared/hooks/usePermission'
-import {
-    WalletBalanceCard,
-    WalletTransactionHistory,
-    WithdrawDialog,
-    BankAccountDialog,
-    BankAccountListDialog,
-    DepositDialog,
-    PaymentSuccessDialog,
-    PaymentFailureDialog,
-} from './components'
+import { WalletBalanceCard } from './WalletBalanceCard'
+import { WalletTransactionHistory } from './WalletTransactionHistory'
+import { WithdrawDialog } from './WithdrawDialog'
+import { BankAccountDialog } from './BankAccountDialog'
+import { BankAccountListDialog } from './BankAccountListDialog'
+import { DepositDialog } from './DepositDialog'
+import { PaymentSuccessDialog } from './PaymentSuccessDialog'
+import { PaymentFailureDialog } from './PaymentFailureDialog'
 import { useUser } from '@/features/users'
-import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } from '@/hooks/api/wallet'
+import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } from '@/features/wallet/api'
 import { useGetMyTransactions } from '@/features/my-transactions'
 import { Sort } from '@/shared/api/types'
 import { useSearch, useNavigate } from '@tanstack/react-router'
@@ -20,8 +18,8 @@ import { Main } from '@/components/layout/main'
 import { toast } from 'sonner'
 import { usePopUp } from '@/shared/hooks/usePopUp'
 import { ROLE } from '@/shared/config/constants'
-import { useGetBanks } from '@/hooks/api/banks'
-import type { BankListResponse } from '@/hooks/api/banks/types'
+import { useGetBanks } from '@/features/wallet/api/banks'
+import type { BankListResponse } from '@/features/wallet/api/banks/types'
 
 
 export const MyWalletPage: React.FC = () => {

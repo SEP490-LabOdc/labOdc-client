@@ -1,6 +1,6 @@
 // Fake data only. Nothing here belongs to a real person, account or bank customer.
-import type { BankListResponse } from '@/hooks/api/banks/types'
-import type { BankInfo, WalletData } from '@/hooks/api/wallet/types'
+import type { BankListResponse } from '@/features/wallet'
+import type { BankInfo, WalletData } from '@/features/wallet'
 
 export const fakeUser = {
     id: 'user-test-1',

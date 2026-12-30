@@ -67,8 +67,6 @@ Not mapped yet: `src/features/errors`, `talent/my-applications` and the payment,
 | --- | --- |
 | `src/features/admin/withdrawal/components/withdrawal-table.tsx` | `src/features/withdrawals/components/WithdrawalTable.tsx` |
 | `src/hooks/api/withdrawal/query-keys.ts` | `src/features/withdrawals/api/queryKeys.ts` |
-| `src/features/wallet/components/withdraw-dialog.tsx` | `src/features/wallet/components/WithdrawDialog.tsx` |
-| `src/hooks/api/wallet/queries.ts` | `src/features/wallet/api/queries.ts` |
 
 A test moves and is renamed with its source.
 

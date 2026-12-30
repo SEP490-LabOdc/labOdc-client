@@ -10,8 +10,8 @@ import {
 } from '@/shared/components/ui/dialog'
 import { CreditCard, CheckCircle } from 'lucide-react'
 import { toast } from 'sonner'
-import { BankAccountForm, type BankAccountFormData } from './bank-account-form'
-import type { BankListResponse } from '@/hooks/api/banks/types'
+import { BankAccountForm, type BankAccountFormData } from './BankAccountForm'
+import type { BankListResponse } from '@/features/wallet/api/banks/types'
 
 interface BankAccountDialogProps {
     isOpen: boolean
