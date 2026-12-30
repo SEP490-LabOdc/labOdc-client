@@ -40,7 +40,7 @@ export interface ProjectMember {
 /** A member as `GET /projects/{id}/project-members` returns it. */
 export type ProjectMemberDetail = ProjectMember &
   Required<
-    Pick<ProjectMember, 'projectMemberId' | 'fullName' | 'email' | 'avatarUrl' | 'roleName'>
+    Pick<ProjectMember, 'projectMemberId' | 'userId' | 'fullName' | 'email' | 'avatarUrl' | 'roleName'>
   >
 
 export interface ProjectListItem {

@@ -31,6 +31,7 @@ export interface MilestoneUser {
   avatar: string
   email: string
   phone: string
+  isLeader?: boolean
 }
 
 export interface MilestoneMember {

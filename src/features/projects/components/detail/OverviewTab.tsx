@@ -47,12 +47,12 @@ export const ProjectOverviewTab = ({ projectData }: ProjectOverviewTabProps) => 
 
   // Map talents to ProjectMember format
   const talents: ProjectMember[] = useMemo(() => {
-    return (projectData.talents || []).map((talent: any) => ({
-      projectMemberId: talent.id || talent.userId || '',
-      userId: talent.id || talent.userId || '',
+    return (projectData.talents || []).map((talent) => ({
+      projectMemberId: talent.id || '',
+      userId: talent.id || '',
       fullName: talent.name || 'Unknown',
-      email: talent.email || '',
-      avatarUrl: talent.avatar || talent.avatarUrl || '',
+      email: '',
+      avatarUrl: talent.avatar || '',
       roleName: UserRole.TALENT,
       isActive: true,
       joinedAt: new Date().toISOString(),

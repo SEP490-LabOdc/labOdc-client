@@ -22,6 +22,12 @@ import type {
 } from './types'
 import type { ApiResponse, PaginatedResult } from '@/shared/api/types'
 
+/** A project payload with its dates already formatted as strings. */
+type ProjectRequestBody<T> = Omit<T, 'startDate' | 'endDate'> & {
+  startDate?: string
+  endDate?: string
+}
+
 export const useGetProjectHiring = (page: number = 1, pageSize: number = 3) =>
   useQuery({
     queryKey: [...projectKeys.getProjectHiring, page, pageSize],
@@ -55,7 +61,7 @@ export function useCreateProject() {
       endDate?: Date | string
     }) => {
       // Format dates to ISO string if they are Date objects
-      const requestBody: any = {
+      const requestBody: ProjectRequestBody<typeof payload> = {
         title: payload.title,
         description: payload.description,
         skillIds: payload.skillIds,
@@ -271,7 +277,7 @@ export function useUpdateProject() {
       const { projectId, startDate, endDate, ...body } = payload;
 
       // Format dates to ISO string if they are Date objects
-      const requestBody: any = { ...body };
+      const requestBody: ProjectRequestBody<typeof body> = { ...body };
       if (startDate) {
         requestBody.startDate = startDate instanceof Date
           ? startDate.toISOString()

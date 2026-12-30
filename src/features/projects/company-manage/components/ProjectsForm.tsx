@@ -242,7 +242,7 @@ export default function ProjectsForm({
                                 <FormLabel className="font-medium">Kỹ năng yêu cầu</FormLabel>
 
                                 <MultiSelectDropdown
-                                    items={skills .filter((s: any) => !s.isDeleted).map((s: any) => ({
+                                    items={skills .filter((s) => !s.isDeleted).map((s) => ({
                                         label: s.name,
                                         value: s.id,
                                     }))}
@@ -255,8 +255,8 @@ export default function ProjectsForm({
                                 {/* 🔥 Show skills đã chọn */}
                                 {field.value && field.value.length > 0 && (
                                     <div className="flex flex-wrap gap-2 mt-3">
-                                        {field.value.map((skillId: any) => {
-                                            const skill = skills.find((s: any) => s.id === skillId)!
+                                        {field.value.map((skillId) => {
+                                            const skill = skills.find((s) => s.id === skillId)!
                                             return (
                                                 <Tooltip key={skill.id}>
                                                     <TooltipTrigger>

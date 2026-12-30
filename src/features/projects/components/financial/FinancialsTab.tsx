@@ -36,7 +36,8 @@ export interface Transaction {
   refId: string;
   description: string;
   amount: number;
-  type: TransactionType;
+  /** The backend transaction type, which has more values than `TransactionType`. */
+  type: string;
   date: string;
   status: 'COMPLETED' | 'PENDING' | 'FAILED';
   userRole?: string; // Để demo hiển thị nút bấm
@@ -55,7 +56,7 @@ interface ProjectFinancialsTabProps {
 const formatVND = (amount: number) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
 
-const getTransactionColor = (type: TransactionType) => {
+const getTransactionColor = (type: string) => {
   switch (type) {
     case 'DEPOSIT': return 'bg-blue-100 text-blue-700 border-blue-200';
     case 'MILESTONE_RELEASE': return 'bg-green-100 text-green-700 border-green-200';

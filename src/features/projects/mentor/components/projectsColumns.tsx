@@ -63,8 +63,8 @@ export const projectsColumns: ColumnDef<Project>[] = [
         userId: mentor.id,
         fullName: mentor.name,
         email: '',
-        avatarUrl: (mentor as any).avatar && (mentor as any).avatar.trim() !== ''
-          ? (mentor as any).avatar
+        avatarUrl: mentor.avatar && mentor.avatar.trim() !== ''
+          ? mentor.avatar
           : undefined,
         roleName: UserRole.MENTOR,
         isLeader: mentor.leader,
@@ -87,19 +87,19 @@ export const projectsColumns: ColumnDef<Project>[] = [
     cell: ({ row }) => {
       const project = row.original
       // Check if talents exists in the project data
-      const talents = (project as any).talents || []
+      const talents = project.talents || []
 
       // Map talents to ProjectMember format
-      const talentMembers: ProjectMember[] = talents.map((talent: any) => ({
-        projectMemberId: talent.id || talent.userId,
-        userId: talent.userId || talent.id,
-        fullName: talent.name || talent.fullName,
-        email: talent.email || '',
+      const talentMembers: ProjectMember[] = talents.map((talent) => ({
+        projectMemberId: talent.id,
+        userId: talent.id,
+        fullName: talent.name,
+        email: '',
         avatarUrl: talent.avatar && talent.avatar.trim() !== ''
           ? talent.avatar
           : undefined,
         roleName: UserRole.TALENT,
-        isLeader: talent.leader || talent.isLeader || false,
+        isLeader: talent.leader || false,
       }))
 
       return (

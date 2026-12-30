@@ -25,14 +25,14 @@ const ProjectFinancialPage: React.FC = () => {
   // Map API transactions to UI format
   const transactions: Transaction[] = useMemo(() => {
     if (!apiResponse?.data?.content) return []
-    return apiResponse.data.content.map((tx: ApiTransaction) => ({
+    return apiResponse.data.content.map((tx: ApiTransaction): Transaction => ({
       id: tx.id,
       refId: tx.refId,
       description: tx.description,
       amount: tx.amount,
-      type: tx.type as any, // Cast to match UI TransactionType
+      type: tx.type,
       date: new Date(tx.createdAt).toLocaleDateString('vi-VN'),
-      status: tx.status === 'SUCCESS' ? 'COMPLETED' : 'PENDING' as any,
+      status: tx.status === 'SUCCESS' ? 'COMPLETED' : 'PENDING',
     }))
   }, [apiResponse])
 
