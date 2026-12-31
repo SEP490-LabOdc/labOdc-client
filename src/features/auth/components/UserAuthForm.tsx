@@ -1,8 +1,9 @@
+import { useGoToSignedInPage } from '../hooks/useGoToSignedInPage'
 import React from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { cn } from '@/shared/lib/utils'
 import { getRoleBasePath } from '@/shared/lib/role'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/ui/form'
@@ -28,9 +29,9 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
   redirectTo?: string
 }
 
-export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
+export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormProps) {
   const signIn = useSignIn()
-  const navigate = useNavigate()
+  const goToSignedInPage = useGoToSignedInPage(redirectTo)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,7 +56,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
         // Wait a bit to ensure auth state is updated before navigating
         // This prevents redirect back to sign-in page
         setTimeout(() => {
-          navigate({ to: navigateRoute })
+          goToSignedInPage(navigateRoute)
         }, 100)
       },
       onError: () => {

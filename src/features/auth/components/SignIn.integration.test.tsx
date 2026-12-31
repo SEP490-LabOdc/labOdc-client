@@ -267,8 +267,7 @@ describe('tabs', () => {
 })
 
 describe('the ?redirect= parameter', () => {
-    // The guard sets it, but neither form reads it.
-    it.each(FORMS)('is ignored by the %s', async (_name, path, signIn) => {
+    it.each(FORMS)('[#264] takes the %s back to the requested page', async (_name, path, signIn) => {
         mockSession('USER')
         mockLogin(LOGIN_URL, succeedWith('USER'))
         const join = path.includes('?') ? '&' : '?'
@@ -276,7 +275,7 @@ describe('the ?redirect= parameter', () => {
 
         await signIn(user)
 
-        await waitFor(() => expect(router.state.location.pathname.replace(/\/$/, '')).toBe('/talent'))
+        await waitFor(() => expect(router.state.location.pathname.replace(/\/$/, '')).toBe('/talent/wallet'))
     })
 })
 
