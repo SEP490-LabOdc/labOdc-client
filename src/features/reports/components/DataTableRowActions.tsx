@@ -12,7 +12,7 @@ interface DataTableRowActionsProps {
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
     const report = row.original
-    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['reportDetail', 'rejectReport'] as const)
+    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ reportDetail: undefined; rejectReport: Report }>(['reportDetail', 'rejectReport'])
 
     const handleOpenDetail = () => {
         handlePopUpOpen('reportDetail')
@@ -47,7 +47,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             <RejectReportModal
                 isOpen={popUp.rejectReport.isOpen}
                 onClose={handleCloseReject}
-                report={popUp.rejectReport.data as Report}
+                report={popUp.rejectReport.data as Report} // only read while the modal is open
             />
         </>
     )

@@ -22,7 +22,7 @@ interface MilestonePageHeaderProps {
 export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milestone }) => {
   const { isCompany, isMentor } = usePermission()
   const [rejectModalOpen, setRejectModalOpen] = useState(false)
-  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['extensionRequest'] as const)
+  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ extensionRequest: undefined }>(['extensionRequest'])
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const approveMutation = useApproveMilestone()

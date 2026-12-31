@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, type ComponentProps } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
 import { Button } from '@/shared/components/ui/button'
 import { Avatar, AvatarImage, AvatarFallback } from '@/shared/components/ui/avatar'
@@ -57,7 +57,12 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
 
   // const recipients = recipientsResponse?.data || [];
 
-  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['reportDetail', 'reportReject', 'reportSubmit', 'reportTemplate'] as const)
+  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{
+    reportDetail: { report: MilestoneReport }
+    reportReject: string
+    reportSubmit: { report?: MilestoneReport }
+    reportTemplate: { reportType: ComponentProps<typeof ReportTemplateModal>['reportType'] }
+  }>(['reportDetail', 'reportReject', 'reportSubmit', 'reportTemplate'])
 
   const isMentorOrTalent = hasRole(ROLE.MENTOR, ROLE.USER);
 
@@ -200,10 +205,10 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
       <ReportDetailModal
         isOpen={popUp.reportDetail.isOpen}
         onClose={() => handlePopUpClose('reportDetail')}
-        report={popUp.reportDetail.data?.report}
+        report={popUp.reportDetail.data?.report ?? null}
         isCompany={isCompany}
         onApprove={() => handlePopUpClose('reportDetail')}
-        onRequestChanges={() => handleOpenReject(popUp.reportDetail.data.report)}
+        onRequestChanges={() => popUp.reportDetail.data && handleOpenReject(popUp.reportDetail.data.report)}
         milestoneId={milestone.id}
       />
 
@@ -221,7 +226,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
         onClose={() => handlePopUpClose('reportReject')}
         onConfirm={() => handlePopUpClose('reportReject')}
         // reportId={popUp.reportReject.data?.reportId}
-        reportId={popUp.reportReject.data}
+        reportId={popUp.reportReject.data ?? ''}
         milestoneId={milestone.id}
       />
 

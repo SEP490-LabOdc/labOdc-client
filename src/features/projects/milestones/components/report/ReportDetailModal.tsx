@@ -12,13 +12,14 @@ import { FileText, CheckCircle, XCircle, AlertTriangle, DollarSign, Download, Lo
 import { useReviewReport } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
-import { ReportStatus, type Report } from '@/features/reports'
+import { ReportStatus } from '@/features/reports'
+import type { MilestoneReport } from '@/features/projects/api/types'
 import { formatDateOnly } from '@/shared/lib/datetime'
 
 interface ReportDetailModalProps {
   isOpen: boolean
   onClose: () => void
-  report: Report | null
+  report: MilestoneReport | null
   isCompany: boolean
   onApprove: () => void
   onRequestChanges: () => void

@@ -26,6 +26,7 @@ interface BankAccount {
     bankName: string
     accountNumber: string
     accountHolder: string
+    bin: string
 }
 
 interface BankAccountListDialogProps {

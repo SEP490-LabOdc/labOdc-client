@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import React, { useEffect, useMemo } from 'react'
 import { Wallet } from 'lucide-react'
 import { usePermission } from '@/shared/hooks/usePermission'
@@ -37,14 +38,21 @@ export const MyWalletPage: React.FC = () => {
     }
 
     // Use usePopUp for dialogs
-    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp([
+    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{
+        withdraw: undefined
+        bankAccount: ComponentProps<typeof BankAccountDialog>['currentAccount']
+        bankAccountList: undefined
+        deposit: undefined
+        paymentSuccess: { orderCode?: string; amount?: number }
+        paymentFailure: { orderCode?: string; errorCode?: string; isCancelled: boolean }
+    }>([
         'withdraw',
         'bankAccount',
         'bankAccountList',
         'deposit',
         'paymentSuccess',
         'paymentFailure'
-    ] as const)
+    ])
 
     // Fetch wallet data from API
     const { data: walletResponse, refetch: refetchWallet } = useGetMyWallet()
@@ -149,6 +157,7 @@ export const MyWalletPage: React.FC = () => {
         bankName: string
         accountNumber: string
         accountHolder: string
+        bin: string
     }) => {
         handlePopUpOpen('bankAccount', account)
     }
