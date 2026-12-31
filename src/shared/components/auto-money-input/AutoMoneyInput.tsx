@@ -7,8 +7,6 @@ interface AutoMoneyInputProps
     value?: number | string;
     onChange?: (value: number) => void;
     onValueChange?: (formattedValue: string) => void;
-    min?: number;
-    max?: number;
     allowNegative?: boolean;
     suffix?: string;
     className?: string;
@@ -18,8 +16,6 @@ export function AutoMoneyInput({
     value = "",
     onChange,
     onValueChange,
-    min,
-    max,
     allowNegative = false,
     suffix,
     className,
@@ -112,16 +108,8 @@ export function AutoMoneyInput({
             rawValue = rawValue.replace(/\D/g, "");
         }
 
-        // Parse thành số
-        let numericValue = parseNumber(rawValue);
-
-        // Áp dụng min/max
-        if (typeof min === "number" && numericValue < min) {
-            numericValue = min;
-        }
-        if (typeof max === "number" && numericValue > max) {
-            numericValue = max;
-        }
+        // Parse thành số. Giới hạn do nơi dùng kiểm tra: ép khi đang gõ sẽ đổi số tiền
+        const numericValue = parseNumber(rawValue);
 
         // Format lại
         const formattedValue = formatNumber(numericValue);

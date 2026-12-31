@@ -98,7 +98,6 @@ export const DistributionTableRow: React.FC<DistributionTableRowProps> = ({
                             disabled={isReadOnly}
                             placeholder="0"
                             suffix={CURRENCY_SUFFIX}
-                            min={0}
                             className={cn(
                                 "text-right font-mono",
                                 "focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",

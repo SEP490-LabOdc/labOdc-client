@@ -114,6 +114,10 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
     const isQuickAmountDisabled = (percent: number) =>
         !selectedAccountNumber || getQuickAmount(percent) < minWithdraw
 
+    let amountError = ''
+    if (amountNum > maxWithdraw) amountError = 'Số tiền rút vượt quá số dư khả dụng'
+    else if (amountNum > 0 && amountNum < minWithdraw) amountError = `Số tiền rút tối thiểu là ${formatVND(minWithdraw)}`
+
     const handleAmountChange = (value: number) => {
         setAmount(value)
     }
@@ -219,11 +223,11 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                             placeholder="Nhập số tiền..."
                             value={amount}
                             onChange={handleAmountChange}
-                            min={minWithdraw}
-                            max={maxWithdraw}
                             disabled={!selectedAccountNumber}
                             suffix={CURRENCY_SUFFIX}
                         />
+
+                        {amountError && (<p role="alert" className="text-xs text-red-600">{amountError}</p>)}
 
                         {/* Quick Amount Buttons */}
                         <div className="flex gap-2">
