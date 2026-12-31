@@ -1,4 +1,6 @@
-import { Button } from '@/shared/components/ui/button'
+import { buttonVariants } from '@/shared/components/ui/button'
+import { cn } from '@/shared/lib/utils'
+import { Link } from '@tanstack/react-router'
 import { ArrowRight, ChevronDown, Code, Lightbulb, Monitor, Users, ShieldCheck } from 'lucide-react'
 
 export function HeroSection() {
@@ -30,20 +32,19 @@ export function HeroSection() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4">
-                            <Button
-                                size="lg"
-                                className="text-lg px-8 py-6 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                            <Link
+                                to="/company-register"
+                                className={cn(buttonVariants({ size: 'lg' }), 'text-lg px-8 py-6 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1')}
                             >
                                 Đăng Dự án Ngay
                                 <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="lg"
-                                className="text-lg px-8 py-6 border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground font-semibold transition-all duration-300"
+                            </Link>
+                            <a
+                                href="#quy-trinh"
+                                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'text-lg px-8 py-6 border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground font-semibold transition-all duration-300')}
                             >
                                 Tìm hiểu Quy trình
-                            </Button>
+                            </a>
                         </div>
 
                         {/* Trust Indicators */}
