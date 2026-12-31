@@ -73,6 +73,7 @@ async function distribute(user: UserEvent, amount = '1000000') {
     await user.click(await screen.findByRole('button', { name: /Cột mốc thử/ }))
     await typeByKey(user, await screen.findByRole('textbox'), amount)
     await user.click(confirmButton())
+    await user.click(await screen.findByRole('button', { name: 'Chuyển tiền' }))
 }
 
 beforeEach(() => {
@@ -172,5 +173,27 @@ describe('team fund page: distribution', () => {
         expect(confirmButton()).toBeEnabled()
         expect(screen.getByRole('textbox')).toHaveValue('1.000.000 VND')
         expect(sent).toHaveLength(1)
+    })
+})
+
+describe('team fund page: confirmation', () => {
+    // #341: nothing moves until the leader has reviewed the split.
+    it('lists members, total and remainder, and sends nothing before the confirmation', async () => {
+        mockFund()
+        const { user } = openPage()
+        await user.click(await screen.findByRole('combobox'))
+        await user.click(await screen.findByRole('option', { name: 'Dự án thử' }))
+        await user.click(await screen.findByRole('button', { name: /Cột mốc thử/ }))
+        await typeByKey(user, await screen.findByRole('textbox'), '400000')
+
+        await user.click(confirmButton())
+
+        const dialog = await screen.findByRole('alertdialog')
+        expect(dialog).toHaveTextContent('Thành Viên Thử400.000 VND')
+        expect(dialog).toHaveTextContent('Tổng chuyển400.000 VND')
+        expect(dialog).toHaveTextContent('Còn lại trong quỹ600.000 VND')
+        await user.click(screen.getByRole('button', { name: 'Hủy' }))
+        expect(sent).toHaveLength(0)
+        expect(screen.getByRole('textbox')).toHaveValue('400.000 VND')
     })
 })
