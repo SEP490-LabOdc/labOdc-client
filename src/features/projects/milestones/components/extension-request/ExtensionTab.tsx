@@ -54,7 +54,7 @@ const getStatusBadge = (status: MilestoneExtensionRequestStatus) => {
 
 export const ExtensionTab: React.FC<Props> = ({ milestone, projectId, companyId }) => {
     const { isCompany } = usePermission()
-    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['approveRejectER'] as const)
+    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ approveRejectER: { requestId: string; action: 'approve' | 'reject' } }>(['approveRejectER'])
 
     const {
         data: extensionRequestsResponse,
@@ -84,7 +84,7 @@ export const ExtensionTab: React.FC<Props> = ({ milestone, projectId, companyId 
         handlePopUpClose('approveRejectER')
     }
 
-    const modalData = popUp.approveRejectER.data as { requestId: string; action: 'approve' | 'reject' } | undefined
+    const modalData = popUp.approveRejectER.data
 
     return (
         <Card>

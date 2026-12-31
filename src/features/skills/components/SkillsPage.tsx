@@ -15,11 +15,11 @@ export default function Skills() {
     const search = route.useSearch()
     const navigate = route.useNavigate()
 
-    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp([
+    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ createSkills: undefined; editSkills: Skill; deleteSkills: Skill }>([
         'createSkills',
         'editSkills',
         'deleteSkills',
-    ] as const)
+    ])
 
     const { data, isLoading, isError } = useGetSkills()
 

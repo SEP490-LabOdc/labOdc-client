@@ -26,7 +26,7 @@ interface RejectReportModalProps {
 }
 
 export const RejectReportModal: React.FC<RejectReportModalProps> = ({ isOpen, onClose, report }) => {
-    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['confirmDialog'] as const)
+    const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ confirmDialog: undefined }>(['confirmDialog'])
     const [feedback, setFeedback] = useState('')
 
     const rejectMutation = useReviewReportForLabAdmin()
