@@ -55,7 +55,8 @@ export default function UsersForm({
     const { mutateAsync: createUser } = useCreateUser();
 
     const form = useForm<UserForm>({
-        resolver: zodResolver(formSchema),
+        // The backend requires a password for a new user; editing has no password field.
+        resolver: zodResolver(isEdit ? formSchema : formSchema.extend({ password: z.string().trim().min(1, 'Vui lòng nhập mật khẩu') })),
         mode: 'onChange',
         defaultValues: {
             fullName: initialData?.fullName ?? '',
