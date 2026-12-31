@@ -58,6 +58,7 @@ export function ReportsTable({ data, search, navigate }: DataTableProps) {
         pagination: { defaultPage: 1, defaultPageSize: 10 },
         globalFilter: { enabled: false },
         columnFilters: [
+            { columnId: 'projectName', searchKey: 'projectName', type: 'string' },
             { columnId: 'status', searchKey: 'status', type: 'array' },
             { columnId: 'reportType', searchKey: 'reportType', type: 'array' },
         ],
@@ -108,18 +109,12 @@ export function ReportsTable({ data, search, navigate }: DataTableProps) {
                     {
                         columnId: 'status',
                         title: 'Trạng thái',
-                        options: Object.values(REPORT_STATUS_LABEL).map((status) => ({
-                            value: status,
-                            label: status,
-                        })),
+                        options: Object.entries(REPORT_STATUS_LABEL).map(([value, label]) => ({ value, label })),
                     },
                     {
                         columnId: 'reportType',
                         title: 'Loại báo cáo',
-                        options: Object.values(REPORT_TYPE_LABEL).map((type: string) => ({
-                            value: type,
-                            label: type,
-                        })),
+                        options: Object.entries(REPORT_TYPE_LABEL).map(([value, label]) => ({ value, label })),
                     },
                 ]}
             />

@@ -14,6 +14,7 @@ import { ReportStatus } from '../api/enums'
 import type { Report } from '../api/types'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
 import { downloadFileFromUrl } from '../utils/download'
 
@@ -51,6 +52,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
             onClose()
         } catch (error) {
             console.error(error)
+            if (!isAlreadyShown(error)) toast.error('Gửi báo cáo thất bại. Vui lòng thử lại.')
         }
     }
 

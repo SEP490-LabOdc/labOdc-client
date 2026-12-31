@@ -109,6 +109,8 @@ export const reportsColumns: ColumnDef<Report>[] = [
     },
     {
         accessorKey: 'reportType',
+        // The filter holds the codes picked in the toolbar
+        filterFn: (row, id, value: string[]) => value.includes(row.getValue(id)),
         header: ({ column }) => (
             <DataTableColumnHeader column={column} title="Loại báo cáo" />
         ),
@@ -123,6 +125,8 @@ export const reportsColumns: ColumnDef<Report>[] = [
     },
     {
         accessorKey: 'status',
+        // The filter holds the codes picked in the toolbar
+        filterFn: (row, id, value: string[]) => value.includes(row.getValue(id)),
         header: ({ column }) => (
             <DataTableColumnHeader column={column} title="Trạng thái" />
         ),
