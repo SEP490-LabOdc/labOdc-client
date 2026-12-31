@@ -1,14 +1,15 @@
 import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_authenticated')({
-  beforeLoad: ({ context }) => {
+  beforeLoad: ({ context, location }) => {
     const isAuthenticated = context.authStore.getState().isAuthenticated()
 
     if (!isAuthenticated) {
       throw redirect({
         to: '/sign-in',
         search: {
-          redirect: location.pathname + location.search,
+          // The guarded page: window.location still holds the page being left.
+          redirect: location.href,
         },
       })
     }

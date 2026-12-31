@@ -1,3 +1,4 @@
+import { useGoToSignedInPage } from '../hooks/useGoToSignedInPage'
 import React from 'react'
 import z from 'zod'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/ui/form'
@@ -7,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, Mail, Lock } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { Checkbox } from '@/shared/components/ui/checkbox'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useSignIn } from '@/features/auth/api/mutations'
 import { extractRoleFromAuthResponse } from '@/features/auth/utils/authUtils'
@@ -27,7 +28,7 @@ interface CompanyAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
 
 export function CompanyAuthForm({ className, redirectTo, ...props }: CompanyAuthFormProps) {
   const signIn = useSignIn()
-  const navigate = useNavigate()
+  const goToSignedInPage = useGoToSignedInPage(redirectTo)
 
   const form = useForm<CompanyLoginData>({
     resolver: zodResolver(schema),
@@ -55,7 +56,7 @@ export function CompanyAuthForm({ className, redirectTo, ...props }: CompanyAuth
           // Wait a bit to ensure auth state is updated before navigating
           // This prevents redirect back to sign-in page
           setTimeout(() => {
-            navigate({ to: navigateRoute })
+            goToSignedInPage(navigateRoute)
           }, 100)
         },
         onError: () => {

@@ -73,24 +73,20 @@ describe('role guards', () => {
 describe('signed out', () => {
     it.each(AREAS)('a visit to %s goes to sign-in and remembers the address', async (area) => {
         const path = `${area}/settings/appearance`
-        // As on a first load: the browser address is the page asked for.
-        window.history.pushState({}, '', `${path}?tab=1`)
-
-        const { router } = renderApp(path, { signedIn: false })
+        const { router } = renderApp(`${path}?tab=1`, { signedIn: false })
 
         expect(await screen.findByRole('textbox', { name: 'Email' })).toBeInTheDocument()
         expect(router.state.location.pathname.replace(/\/$/, '')).toBe('/sign-in')
         expect(router.state.location.search).toEqual({ redirect: `${path}?tab=1` })
     })
 
-    // The guard reads window.location, not the address it is guarding.
-    it('remembers the browser address when it differs from the guarded page', async () => {
+    it('[#264] remembers the guarded page, not the browser address', async () => {
         window.history.pushState({}, '', '/dia-chi-cu')
 
         const { router } = renderApp('/admin/users', { signedIn: false })
 
         await screen.findByRole('textbox', { name: 'Email' })
-        expect(router.state.location.search).toEqual({ redirect: '/dia-chi-cu' })
+        expect(router.state.location.search).toEqual({ redirect: '/admin/users' })
     })
 })
 

@@ -1,5 +1,6 @@
+import { useGoToSignedInPage } from '../hooks/useGoToSignedInPage'
 import { type CredentialResponse, GoogleLogin } from '@react-oauth/google'
-import { useNavigate } from '@tanstack/react-router'
+
 import { toast } from 'sonner'
 import { useSignInWithGoogle } from '@/features/auth/api/mutations'
 import { getRoleBasePath } from '@/shared/lib/role'
@@ -18,6 +19,7 @@ interface GoogleLoginButtonProps {
     size?: 'large' | 'medium' | 'small'
     width?: string | number
     auto_select?: boolean
+    redirectTo?: string
     useCustomButton?: boolean // Use custom button instead of GoogleLogin component
 }
 
@@ -33,10 +35,11 @@ export function GoogleLoginButton({
     size = 'large',
     width = '100%',
     auto_select = false,
+    redirectTo,
     useCustomButton = true, // Default to custom button for full width control
 }: GoogleLoginButtonProps) {
     const signInGoogle = useSignInWithGoogle()
-    const navigate = useNavigate()
+    const goToSignedInPage = useGoToSignedInPage(redirectTo)
     const googleLoginRef = useRef<HTMLDivElement>(null)
 
     // Handler for successful authentication with ID token
@@ -74,7 +77,7 @@ export function GoogleLoginButton({
                     // Wait a bit to ensure auth state is updated before navigating
                     // This prevents redirect back to sign-in page
                     setTimeout(() => {
-                        navigate({ to: navigateRoute })
+                        goToSignedInPage(navigateRoute)
                     }, 100)
                 },
                 onError: () => {

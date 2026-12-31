@@ -58,6 +58,7 @@ export default function SignIn() {
                 width="100%"
                 size="large"
                 auto_select={false}
+                redirectTo={redirect}
               />
               <UserAuthForm redirectTo={redirect} />
             </TabsContent>
