@@ -63,8 +63,13 @@ function Button({
       disabled={disabled || loading}
       {...props}
     >
-      {loading && <Loader2 className="animate-spin" />}
-      {loading ? loadingText : children}
+      {/* Slot takes exactly one child, so nothing may sit next to it. */}
+      {asChild ? children : (
+        <>
+          {loading && <Loader2 className="animate-spin" />}
+          {loading ? loadingText : children}
+        </>
+      )}
     </Comp>
   );
 }
