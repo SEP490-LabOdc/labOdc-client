@@ -1,3 +1,5 @@
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
+import { formatVND } from '@/shared/lib/currency'
 import React, { useState } from 'react'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Edit } from 'lucide-react'
@@ -22,6 +24,7 @@ interface MilestonePageHeaderProps {
 export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milestone }) => {
   const { isCompany, isMentor } = usePermission()
   const [rejectModalOpen, setRejectModalOpen] = useState(false)
+  const [approveOpen, setApproveOpen] = useState(false)
   const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ extensionRequest: undefined }>(['extensionRequest'])
   const queryClient = useQueryClient()
   const navigate = useNavigate()
@@ -38,6 +41,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
       console.error(error)
       toast.error('Không thể phê duyệt milestone')
     }
+    setApproveOpen(false)
   }
 
   const handleStart = async () => {
@@ -86,7 +90,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
               <Button
                 variant="outline"
                 className="text-secondary border-secondary hover:bg-secondary/10 dark:hover:bg-secondary/20"
-                onClick={handleApprove}
+                onClick={() => setApproveOpen(true)}
                 disabled={approveMutation.isPending}
               >
                 Phê duyệt
@@ -132,6 +136,17 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={approveOpen}
+        onOpenChange={(open) => { if (!open && !approveMutation.isPending) setApproveOpen(false) }}
+        title="Phê duyệt cột mốc?"
+        desc={`Cột mốc "${milestone.title}" với ngân sách ${formatVND(milestone.budget)}.`}
+        cancelBtnText="Hủy"
+        confirmText="Phê duyệt cột mốc"
+        isLoading={approveMutation.isPending}
+        handleConfirm={handleApprove}
+      />
 
       <RejectMilestoneModal
         open={rejectModalOpen}
