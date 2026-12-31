@@ -36,7 +36,7 @@ export const useUpdateProfile = () => {
                 queryKey: userKeys.getUsers,
             })
         },
-        onError: (error: any) => {
+        onError: (error) => {
             console.error('❌ Update profile failed:', error)
             throw error
         },
@@ -89,7 +89,7 @@ export const useUpdateUserRole = () => {
             })
             return data
         },
-        onError: (error: any) => {
+        onError: (error) => {
             console.error('❌ Update role failed:', error)
             throw error
         },
@@ -124,7 +124,7 @@ export const useUpdateUserStatus = () => {
                 queryKey: userKeys.getUsers,
             })
         },
-        onError: (error: any) => {
+        onError: (error) => {
             console.error("❌ Update user status failed:", error)
             throw error
         },
@@ -133,11 +133,11 @@ export const useUpdateUserStatus = () => {
 
 export const useCreateUser = () => {
     return useMutation({
-        mutationFn: async (payload: any) => {
+        mutationFn: async (payload: unknown) => {
             const { data } = await apiRequest.post<ApiResponse<UserResponse>>("/api/v1/users", payload)
             return data
         },
-        onError: (error: any) => {
+        onError: (error) => {
             console.error("❌ Create user failed:", error)
             throw error
         },
