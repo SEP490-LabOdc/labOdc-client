@@ -1,11 +1,12 @@
 import { Badge } from "@/shared/components/ui/badge.tsx";
 import { type Project } from '@/features/projects/api/types.ts';
-import { Clock, Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
+import { Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Button } from "@/shared/components/ui/button.tsx";
 import { useGetProjectApplicationStatus } from '@/features/projects/api/queries.ts';
 import { format } from 'date-fns';
 import { getCandidateStatusLabel, getCandidateStatusColor } from '@/features/projects/utils/candidateStatus';
 import { usePermission } from '@/shared/hooks/usePermission.ts';
+import { useAuthStore } from '@/shared/stores/authStore.ts';
 import { ROLE } from '@/shared/config/constants.ts';
 
 interface ProjectDetailViewProps {
@@ -17,6 +18,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
   const { data: applicationStatus, isLoading: isAppLoading } = useGetProjectApplicationStatus(project?.projectId);
   const { hasRole } = usePermission();
   const isTalent = hasRole(ROLE.USER);
+  const isGuest = useAuthStore((state) => !state.isAuthenticated());
 
   if (!project) {
     return (
@@ -54,6 +56,16 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
       <div className="border-b border-border pb-4 mb-4">
         <h2 className="text-foreground text-3xl font-bold">{project.projectName}</h2>
         <p className="text-muted-foreground mt-1 mb-3">Chi tiết thông tin dự án</p>
+
+        {/* Guests learn that they can apply; mentors and companies never see either button. */}
+        {isGuest && (
+          <Button
+            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white text-lg py-3 font-bold mt-2"
+            onClick={() => onApply(project)}
+          >
+            Đăng nhập để ứng tuyển
+          </Button>
+        )}
 
         {isTalent && (
           <Button
@@ -172,19 +184,6 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
                 <span className="text-muted-foreground">Số ứng viên hiện tại:</span>
                 <span className="font-medium text-foreground">{project.currentApplicants} ứng viên</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Hạn ứng tuyển:</span>
-                <span className="font-medium text-brand-orange">
-                  {Math.floor(Math.random() * 10) + 3} ngày nữa
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Cơ hội được chọn:</span>
-                <span className="font-medium text-secondary">
-                  {project.currentApplicants === 0 ? 'Rất cao' :
-                    project.currentApplicants < 5 ? 'Cao' : 'Trung bình'}
-                </span>
-              </div>
             </div>
           </div>
 
@@ -194,13 +193,6 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số mentor:</span>
                 <span className="font-medium text-foreground">{project.mentors.length} mentor</span>
-              </div>
-            </div>
-
-            <div className="p-3 bg-muted rounded-md">
-              <div className="flex items-center text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 mr-2 shrink-0" />
-                <span>Phản hồi thường trong vòng 24h</span>
               </div>
             </div>
           </div>

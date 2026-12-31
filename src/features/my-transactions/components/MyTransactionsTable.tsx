@@ -1,3 +1,4 @@
+import { TRANSACTION_STATUS_CONFIG, TRANSACTION_TYPE_LABEL } from '../utils/transactionDisplay'
 import { useEffect, useState } from 'react'
 import {
     type SortingState,
@@ -26,10 +27,11 @@ import { myTransactionsColumns as columns } from './myTransactionsColumns'
 
 export interface Transaction {
     id: string
-    type: 'INCOME' | 'WITHDRAWAL' | 'DEPOSIT' | 'MILESTONE_RELEASE' | 'REFUND' | 'INTERNAL_DISTRIBUTION'
+    type: string
+    direction: string
     amount: number
     description: string
-    status: 'COMPLETED' | 'PENDING' | 'FAILED'
+    status: string
     createdAt: string
     metadata?: {
         milestoneName?: string
@@ -40,20 +42,11 @@ export interface Transaction {
     }
 }
 
-const TRANSACTION_STATUS_OPTIONS = [
-    { value: 'COMPLETED', label: 'Hoàn thành' },
-    { value: 'PENDING', label: 'Đang xử lý' },
-    { value: 'FAILED', label: 'Thất bại' },
-]
+const TRANSACTION_STATUS_OPTIONS = Object.entries(TRANSACTION_STATUS_CONFIG)
+    .map(([value, { label }]) => ({ value, label }))
 
-const TRANSACTION_TYPE_OPTIONS = [
-    { value: 'INCOME', label: 'Thu nhập' },
-    { value: 'WITHDRAWAL', label: 'Rút tiền' },
-    { value: 'DEPOSIT', label: 'Nạp tiền' },
-    { value: 'MILESTONE_RELEASE', label: 'Giải ngân' },
-    { value: 'REFUND', label: 'Hoàn tiền' },
-    { value: 'INTERNAL_DISTRIBUTION', label: 'Phân bổ' },
-]
+const TRANSACTION_TYPE_OPTIONS = Object.entries(TRANSACTION_TYPE_LABEL)
+    .map(([value, label]) => ({ value, label }))
 
 declare module '@tanstack/react-table' {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -309,6 +309,7 @@ export default function TemplatesManagementPage() {
                                                     variant="outline"
                                                     size="sm"
                                                     onClick={() => handleDownload(template)}
+                                                    aria-label={`Tải mẫu ${template.name}`}
                                                 >
                                                     <Download className="h-4 w-4" />
                                                 </Button>
@@ -316,6 +317,7 @@ export default function TemplatesManagementPage() {
                                                     variant="outline"
                                                     size="sm"
                                                     onClick={() => setDeletingTemplate(template)}
+                                                    aria-label={`Xóa mẫu ${template.name}`}
                                                     className="text-red-600 hover:text-red-700 hover:bg-red-50"
                                                 >
                                                     <Trash2 className="h-4 w-4" />

@@ -133,22 +133,22 @@ describe.each(FORMS)('%s: failure', (_name, path, signIn) => {
 
         await signIn(user)
 
-        expect(await screen.findByText(FAILED)).toBeInTheDocument()
-        expect(screen.queryByText('Sai thông tin thử')).not.toBeInTheDocument()
+        expect(await screen.findByText('Sai thông tin thử')).toBeInTheDocument()
+        expect(screen.queryByText(FAILED)).not.toBeInTheDocument()
         expect(router.state.location.pathname).toBe('/sign-in')
         expect(useAuthStore.getState()).toMatchObject({ user: null, accessToken: '' })
         expect(localStorage.getItem('access_token')).toBeNull()
         expect(submitButton()).toBeEnabled()
     })
 
-    it('shows the server message as well on a 400', async () => {
+    it('shows only the server message on a 400', async () => {
         mockLogin(LOGIN_URL, failWith(400))
         const { user } = open(path)
 
         await signIn(user)
 
-        expect(await screen.findByText(FAILED)).toBeInTheDocument()
-        expect(screen.getByText('Sai thông tin thử')).toBeInTheDocument()
+        expect(await screen.findByText('Sai thông tin thử')).toBeInTheDocument()
+        expect(screen.queryByText(FAILED)).not.toBeInTheDocument()
     })
 
     it('disables the button while the request is pending', async () => {
@@ -167,7 +167,7 @@ describe.each(FORMS)('%s: failure', (_name, path, signIn) => {
         } finally {
             release()
         }
-        expect(await screen.findByText(FAILED)).toBeInTheDocument()
+        expect(await screen.findByText('Sai thông tin thử')).toBeInTheDocument()
     })
 })
 

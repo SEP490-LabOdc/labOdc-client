@@ -1,3 +1,5 @@
+import { isAlreadyShown } from '@/shared/api/queryClient'
+import { getServerMessage } from '@/shared/api/errorMessage'
 import { useGoToSignedInPage } from '../hooks/useGoToSignedInPage'
 import React from 'react'
 import { z } from 'zod'
@@ -59,8 +61,9 @@ export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormPr
           goToSignedInPage(navigateRoute)
         }, 100)
       },
-      onError: () => {
-        toast.error('Đăng nhập thất bại!')
+      // The query client already shows some failures: never add a second message.
+      onError: (error) => {
+        if (!isAlreadyShown(error)) toast.error(getServerMessage(error, 'Đăng nhập thất bại!'))
       },
     })
   }

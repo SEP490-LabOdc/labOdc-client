@@ -45,7 +45,6 @@ export function ProjectsTable({ data, search, navigate }: DataTableProps) {
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
         startDate: false,
         endDate: false,
-        budget: false,
     })
     const [sorting, setSorting] = useState<SortingState>([])
 

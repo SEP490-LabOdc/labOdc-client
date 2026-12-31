@@ -296,6 +296,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
                 <Button
                   size="sm"
                   variant="ghost"
+                  aria-label="Thêm mentor"
                   className="h-8 w-8 p-0"
                   onClick={() => openAddMemberModal(milestone.id, UserRole.MENTOR)}
                 >
@@ -328,6 +329,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
                 <Button
                   size="sm"
                   variant="ghost"
+                  aria-label="Thêm sinh viên"
                   className="h-8 w-8 p-0"
                   onClick={() => openAddMemberModal(milestone.id, UserRole.TALENT)}
                 >

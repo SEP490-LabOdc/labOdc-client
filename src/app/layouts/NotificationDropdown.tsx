@@ -188,6 +188,7 @@ export function NotificationDropdown() {
           <Button
             variant='ghost'
             size='icon'
+            aria-label="Thông báo"
             className={cn('rounded-full size-9')}
           >
             <BellIcon className='hover:cursor-pointer size-4' />

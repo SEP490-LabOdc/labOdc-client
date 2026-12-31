@@ -1,17 +1,21 @@
 import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, Download, Filter, Calendar } from 'lucide-react'
+import { ArrowLeft, Filter } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { ProjectFinancialsTab } from './FinancialsTab'
 import type { FinancialSummary, Transaction } from './FinancialsTab.tsx'
 import { useGetTransactionsByProjectId } from '@/features/my-transactions'
 import type { Transaction as ApiTransaction } from '@/features/my-transactions'
 import { getRoleBasePath } from '@/shared/lib/role.ts'
+import { useGetProjectById } from '@/features/projects/api/queries'
+import { usePermission } from '@/shared/hooks/usePermission'
 
 
 const ProjectFinancialPage: React.FC = () => {
   const { projectId } = useParams({ strict: false })
   const navigate = useNavigate()
+  const { user } = usePermission()
+  const { data: project } = useGetProjectById(projectId!)
 
   // Pagination state
   const [page, setPage] = useState(0)
@@ -66,9 +70,6 @@ const ProjectFinancialPage: React.FC = () => {
     }
   }, [transactions])
 
-  // Giả lập role hiện tại (Lấy từ Context/Redux)
-  const currentUserRole = 'TALENT_LEADER'
-
   return (
     <div className="min-h-screen bg-background pb-10">
 
@@ -80,7 +81,7 @@ const ProjectFinancialPage: React.FC = () => {
               variant="ghost"
               size="sm"
               className="hover:bg-muted text-muted-foreground hover:text-foreground"
-              onClick={() => navigate({ to: `${getRoleBasePath(currentUserRole)}/projects/${projectId}` })} // Quay lại trang chi tiết
+              onClick={() => navigate({ to: `${getRoleBasePath(user?.role)}/projects/${projectId}` })} // Quay lại trang chi tiết
             >
               <ArrowLeft className="w-5 h-5 mr-1" />
               Quay lại Dự án
@@ -88,18 +89,12 @@ const ProjectFinancialPage: React.FC = () => {
             <div className="h-6 w-px bg-border mx-2 hidden sm:block"></div>
             <div>
               <h1 className="text-lg font-bold text-foreground">Dashboard Tài chính</h1>
-              <p className="text-xs text-muted-foreground hidden sm:block">Dự án: Xây dựng Hệ thống E-commerce</p>
+              {project?.data && (
+                <p className="text-xs text-muted-foreground hidden sm:block">Dự án: {project.data.title}</p>
+              )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="hidden sm:flex">
-              <Calendar className="w-4 h-4 mr-2" /> Tùy chọn ngày
-            </Button>
-            <Button variant="outline" size="sm">
-              <Download className="w-4 h-4 mr-2" /> Xuất Báo cáo
-            </Button>
-          </div>
         </div>
       </header>
 
@@ -121,7 +116,6 @@ const ProjectFinancialPage: React.FC = () => {
             <ProjectFinancialsTab
               summary={summary}
               transactions={transactions}
-              userRole={currentUserRole}
               totalPages={apiResponse?.data?.totalPages || 1}
               currentPage={page}
               onPageChange={setPage}

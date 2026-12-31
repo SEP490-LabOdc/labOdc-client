@@ -59,7 +59,7 @@ export function DataTablePagination<TData>({
 
             <div className='flex items-center sm:space-x-6 lg:space-x-8'>
                 <div className='flex w-[100px] items-center justify-center text-sm font-medium @max-3xl/content:hidden'>
-                    Trang {currentPage} / {totalPages}
+                    {totalPages > 0 && `Trang ${currentPage} / ${totalPages}`}
                 </div>
                 <div className='flex items-center space-x-2'>
                     <Button
