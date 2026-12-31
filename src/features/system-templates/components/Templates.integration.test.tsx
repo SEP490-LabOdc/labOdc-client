@@ -197,25 +197,23 @@ describe('project templates: list and filters', () => {
         await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
         await shows('Mẫu thử 1')
 
-        // Currently: the select keeps showing the cleared category.
-        expect(categorySelect()).toHaveTextContent('Báo cáo')
+        // The select shows the cleared state (#225).
+        expect(categorySelect()).toHaveTextContent('Tất cả categories')
         expect(typeButton('Báo cáo Tuần')).toBeEnabled()
     })
 
-    it('currently: ignores the same category chosen again after clearing', async () => {
+    it('[#225] filters again when the same category is chosen after clearing', async () => {
         const { user } = await openPage()
         await shows('Mẫu thử 1')
         await chooseCategory(user, 'Báo cáo')
         await shows('Mẫu thử 3', 'Mẫu thử 4')
         await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
         await shows('Mẫu thử 1')
-        const requests = searches.length + latestReads.length
+        expect(screen.getByRole('combobox')).toHaveTextContent('Tất cả categories')
 
         await chooseCategory(user, 'Báo cáo')
 
-        expect(templateNames()).toEqual(['Mẫu thử 1'])
-        expect(typeButton('Báo cáo Tuần')).toBeEnabled()
-        expect(searches.length + latestReads.length).toBe(requests)
+        await shows('Mẫu thử 3', 'Mẫu thử 4')
     })
 
     it('shows placeholders until the template arrives', async () => {
