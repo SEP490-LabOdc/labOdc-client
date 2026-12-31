@@ -18,7 +18,7 @@ import { ProjectCard } from './ProjectCard'
 import { ProjectDetailView } from './ProjectDetailView'
 import { useGetAllProjectsHiring } from '@/features/projects/api/queries'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
 export default function ProjectListPage() {
@@ -26,6 +26,7 @@ export default function ProjectListPage() {
   const [selectedDuration, setSelectedDuration] = useState("all")
   const [selectedDisplayPriority, setSelectedDisplayPriority] = useState("newest")
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const requestedId = useSearch({ strict: false, select: (search) => (search as { project?: string }).project })
   const [showApplyModal, setShowApplyModal] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize] = useState(3)
@@ -75,8 +76,21 @@ export default function ProjectListPage() {
     hasPrevious: page > 1,
   }
 
+  const hasOpenedRequested = React.useRef(false)
+
   // The detail pane follows the list: never a project the filters have hidden.
   React.useEffect(() => {
+    // A project named in the address is opened once, on whichever page holds it.
+    if (!hasOpenedRequested.current) {
+      const index = filteredAndSortedProjects.findIndex((project: Project) => project.projectId === requestedId)
+      const requested = filteredAndSortedProjects[index]
+      if (requested) {
+        hasOpenedRequested.current = true
+        setCurrentPage(Math.floor(index / pageSize) + 1)
+        setSelectedProject(requested)
+        return
+      }
+    }
     if (!visibleProjects.some((project) => project.projectId === selectedProject?.projectId)) {
       setSelectedProject(visibleProjects[0] ?? null)
     }
@@ -95,9 +109,9 @@ export default function ProjectListPage() {
 
   const handleApplyProject = async (project: Project) => {
     if (!isAuthenticated()) {
-      sessionStorage.setItem("pendingApplication", project.projectId.toString())
       toast.info("Vui lòng đăng nhập để ứng tuyển dự án")
-      await navigate({ to: "/sign-in" })
+      // Come back to this project after sign-in.
+      await navigate({ to: "/sign-in", search: { redirect: `/projects?project=${project.projectId}` } })
       return
     }
 

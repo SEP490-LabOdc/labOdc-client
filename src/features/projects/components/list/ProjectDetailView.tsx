@@ -6,6 +6,7 @@ import { useGetProjectApplicationStatus } from '@/features/projects/api/queries.
 import { format } from 'date-fns';
 import { getCandidateStatusLabel, getCandidateStatusColor } from '@/features/projects/utils/candidateStatus';
 import { usePermission } from '@/shared/hooks/usePermission.ts';
+import { useAuthStore } from '@/shared/stores/authStore.ts';
 import { ROLE } from '@/shared/config/constants.ts';
 
 interface ProjectDetailViewProps {
@@ -17,6 +18,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
   const { data: applicationStatus, isLoading: isAppLoading } = useGetProjectApplicationStatus(project?.projectId);
   const { hasRole } = usePermission();
   const isTalent = hasRole(ROLE.USER);
+  const isGuest = useAuthStore((state) => !state.isAuthenticated());
 
   if (!project) {
     return (
@@ -54,6 +56,16 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
       <div className="border-b border-border pb-4 mb-4">
         <h2 className="text-foreground text-3xl font-bold">{project.projectName}</h2>
         <p className="text-muted-foreground mt-1 mb-3">Chi tiết thông tin dự án</p>
+
+        {/* Guests learn that they can apply; mentors and companies never see either button. */}
+        {isGuest && (
+          <Button
+            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white text-lg py-3 font-bold mt-2"
+            onClick={() => onApply(project)}
+          >
+            Đăng nhập để ứng tuyển
+          </Button>
+        )}
 
         {isTalent && (
           <Button
