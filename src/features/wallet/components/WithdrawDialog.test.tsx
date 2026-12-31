@@ -161,4 +161,25 @@ describe('WithdrawDialog', () => {
         expect(amountInput()).toHaveValue('0 VND')
         expect(confirmButton()).toBeDisabled()
     })
+
+    it('[#187] stays open on Escape while the request is being sent', async () => {
+        const onClose = vi.fn()
+        render(
+            <WithdrawDialog
+                isOpen
+                onClose={onClose}
+                availableBalance={1_000_000}
+                bankAccounts={fakeBankAccounts}
+                onConfirm={() => new Promise<void>(() => {})}
+                bankRes={fakeBankList}
+            />,
+        )
+        const user = userEvent.setup()
+
+        await user.click(percentButton('100%'))
+        await user.click(confirmButton())
+        await user.keyboard('{Escape}')
+
+        expect(onClose).not.toHaveBeenCalled()
+    })
 })

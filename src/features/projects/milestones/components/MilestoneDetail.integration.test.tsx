@@ -66,19 +66,19 @@ const record = async (request: Request) => {
 }
 
 type Replies = {
-    calculate?: () => Response
-    execute?: () => Response
-    createExtension?: () => Response
-    updateExtension?: () => Response
-    addMentor?: () => Response
+    calculate?: () => Response | Promise<Response>
+    execute?: () => Response | Promise<Response>
+    createExtension?: () => Response | Promise<Response>
+    updateExtension?: () => Response | Promise<Response>
+    addMentor?: () => Response | Promise<Response>
 }
 
 /** An accepted write changes what the next read returns. */
 function mockMilestone(role: string, replies: Replies = {}) {
     mockSession(role)
-    const write = async (request: Request, reply: () => Response, apply: () => void) => {
+    const write = async (request: Request, reply: () => Response | Promise<Response>, apply: () => void) => {
         await record(request)
-        const response = reply()
+        const response = await reply()
         if (response.ok) apply()
         return response
     }
@@ -240,10 +240,47 @@ describe('milestone page: release', () => {
         ).toBeInTheDocument()
         expect(screen.queryByText(RELEASED)).not.toBeInTheDocument()
         expect(sent.map((request) => request.path)).toEqual(paths)
-        // The confirm button closes the dialog on click, before any reply.
-        expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+        // The dialog stays, so the user sees what failed and can cancel or retry.
+        expect(screen.getByRole('alertdialog')).toBeInTheDocument()
+        await user.click(screen.getByRole('button', { name: 'Hủy' }))
         expect(releaseButton()).toBeEnabled()
         expect(screen.queryByText('Tiền đã chuyển về ví các bên')).not.toBeInTheDocument()
+    })
+})
+
+describe('milestone page: release confirmation', () => {
+    it('cannot be closed or confirmed again while sending', async () => {
+        let finish = () => {}
+        const held = new Promise<void>((resolve) => (finish = resolve))
+        mockMilestone('COMPANY', {
+            execute: async () => {
+                await held
+                return ok()
+            },
+        })
+        const { user } = openPage('COMPANY')
+
+        await confirmRelease(user)
+        await user.keyboard('{Escape}')
+
+        const dialog = screen.getByRole('alertdialog')
+        expect(within(dialog).getByRole('button', { name: 'Đang xử lý...' })).toBeDisabled()
+        expect(within(dialog).getByRole('button', { name: 'Hủy' })).toBeDisabled()
+
+        finish()
+        await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+        expect(sent).toHaveLength(2)
+    })
+
+    it('closes with a warning when it is unknown whether the money moved', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        mockMilestone('COMPANY', { execute: () => HttpResponse.error() })
+        const { user } = openPage('COMPANY')
+
+        await confirmRelease(user)
+
+        expect(await screen.findByText(/Chưa rõ giao dịch đã được thực hiện/)).toBeInTheDocument()
+        expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
     })
 })
 

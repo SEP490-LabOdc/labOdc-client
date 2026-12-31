@@ -1,4 +1,8 @@
 import React, { useState, useMemo } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { isAlreadyShown } from '@/shared/api/queryClient'
+import { isPaymentOutcomeUnknown, walletKeys } from '@/features/wallet'
+import { milestoneKeys } from '../api/queryKeys'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import {
   Users,
@@ -50,6 +54,9 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
   const navigate = useNavigate()
   const [isConfirmDepositOpen, setIsConfirmDepositOpen] = useState(false)
   const [isConfirmReleaseOpen, setIsConfirmReleaseOpen] = useState(false)
+  // Covers both release steps, so nothing can be sent twice between them
+  const [isReleasing, setIsReleasing] = useState(false)
+  const queryClient = useQueryClient()
   const payMilestone = usePayMilestone()
   const calculateDisbursement = useCalculateDisbursement()
   const executeDisbursement = useExecuteDisbursement()
@@ -146,7 +153,23 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       }
     } catch (error) {
       console.error(error)
+      if (isPaymentOutcomeUnknown(error)) {
+        warnUnknownOutcome()
+        setIsConfirmDepositOpen(false)
+      } else if (!isAlreadyShown(error)) {
+        toast.error('Nạp tiền vào ví cột mốc thất bại')
+      }
     }
+  }
+
+  // The server may have moved the money: reload, and do not leave the same action ready to send again.
+  const warnUnknownOutcome = () => {
+    toast.warning(
+      'Chưa rõ giao dịch đã được thực hiện hay chưa. Vui lòng kiểm tra trạng thái cột mốc và lịch sử giao dịch trước khi thử lại.',
+      { duration: 15000 }
+    )
+    void queryClient.invalidateQueries({ queryKey: milestoneKeys.all })
+    void queryClient.invalidateQueries({ queryKey: walletKeys.all })
   }
 
   // Handle giải ngân/phân bổ tiền
@@ -161,6 +184,8 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       return
     }
 
+    let isExecuting = false
+    setIsReleasing(true)
     try {
       // Step 1: Calculate disbursement
       const calculateResult = await calculateDisbursement.mutateAsync({
@@ -179,6 +204,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       }
 
       // Step 2: Execute disbursement
+      isExecuting = true
       await executeDisbursement.mutateAsync({
         disbursementId: disbursementId,
       })
@@ -187,7 +213,14 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
       setIsConfirmReleaseOpen(false)
       // Optionally refresh data here
     } catch (error) {
-      toast.error((error instanceof Error && error.message) || 'Có lỗi xảy ra khi giải ngân')
+      if (isExecuting && isPaymentOutcomeUnknown(error)) {
+        warnUnknownOutcome()
+        setIsConfirmReleaseOpen(false)
+      } else {
+        toast.error((error instanceof Error && error.message) || 'Có lỗi xảy ra khi giải ngân')
+      }
+    } finally {
+      setIsReleasing(false)
     }
   }
 
@@ -402,7 +435,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         systemFee={systemFee}
         mentorShare={mentorShare}
         teamShare={teamShare}
-        isLoading={calculateDisbursement.isPending || executeDisbursement.isPending}
+        isLoading={isReleasing}
       />
 
       <AddMemberModal

@@ -27,6 +27,7 @@ interface ConfirmReleaseDialogProps {
 
 const formatVND = (v: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(v)
 
+/** Stays open while sending and after a failure: the caller closes it once the money has moved. */
 export const ConfirmReleaseDialog: React.FC<ConfirmReleaseDialogProps> = ({
     isOpen,
     onClose,
@@ -41,7 +42,7 @@ export const ConfirmReleaseDialog: React.FC<ConfirmReleaseDialogProps> = ({
     showDistribution = true,
 }) => {
     return (
-        <AlertDialog open={isOpen} onOpenChange={onClose}>
+        <AlertDialog open={isOpen} onOpenChange={(open) => { if (!open && !isLoading) onClose() }}>
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle className="flex items-center gap-2 text-green-700">
@@ -72,7 +73,10 @@ export const ConfirmReleaseDialog: React.FC<ConfirmReleaseDialogProps> = ({
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={isLoading}>Hủy</AlertDialogCancel>
                     <AlertDialogAction
-                        onClick={onConfirm}
+                        onClick={(event) => {
+                            event.preventDefault()
+                            void onConfirm()
+                        }}
                         disabled={isLoading}
                         className="bg-green-600 hover:bg-green-700"
                     >
