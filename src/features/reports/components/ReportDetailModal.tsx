@@ -15,7 +15,7 @@ import type { Report } from '../api/types'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { toast } from 'sonner'
 import { isAlreadyShown } from '@/shared/api/queryClient'
-import { getReportTypeLabel, getStatusBadge } from '@/helpers/report'
+import { getReportTypeLabel, getStatusBadge } from '@/features/reports/utils/report'
 import { downloadFileFromUrl } from '../utils/download'
 
 interface ReportDetailModalProps {

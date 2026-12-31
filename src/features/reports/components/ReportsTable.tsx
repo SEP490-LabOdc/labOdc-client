@@ -23,7 +23,7 @@ import {
 } from '@/shared/components/ui/table'
 import { DataTablePagination, DataTableToolbar } from '@/shared/components/data-table'
 import type { Report } from '../api/types'
-import { REPORT_STATUS_LABEL, REPORT_TYPE_LABEL } from '@/helpers/report'
+import { REPORT_STATUS_LABEL, REPORT_TYPE_LABEL } from '@/features/reports/utils/report'
 import { reportsColumns as columns } from './reportsColumns'
 
 declare module '@tanstack/react-table' {

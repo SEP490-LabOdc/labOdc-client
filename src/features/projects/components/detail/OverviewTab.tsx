@@ -16,7 +16,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import { getRoleBasePath } from '@/shared/lib/role'
-import { getStatusColor, getStatusLabel } from '@/helpers/projectStatus'
+import { getStatusColor, getStatusLabel } from '@/features/projects/utils/projectStatus'
 import { useNavigate } from '@tanstack/react-router'
 import type { ProjectDetail, ProjectMentor } from '@/features/projects/api/types'
 import { toast } from 'sonner'

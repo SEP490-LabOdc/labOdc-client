@@ -6,7 +6,7 @@ import { formatVND } from '@/shared/lib/currency'
 import { formatDate, formatDateOnly } from '@/shared/lib/datetime'
 import { type WithdrawalRequestItem, WITHDRAWAL_STATUS_LABEL } from '../utils/withdrawalSchema'
 import { DataTableRowActions } from './DataTableRowActions'
-import { STATUS_COLORS } from '@/helpers/status'
+import { STATUS_COLORS } from '@/features/withdrawals/utils/status'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avatar'
 
 export const withdrawalColumns: ColumnDef<WithdrawalRequestItem>[] = [

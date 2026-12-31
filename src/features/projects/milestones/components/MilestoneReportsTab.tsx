@@ -23,7 +23,7 @@ import {
   getReportTypeLabel,
   getReportTypeBadge,
   getStatusBadge,
-} from '@/helpers/report'
+} from '@/features/reports'
 import { Spinner } from '@/shared/components/ui/spinner'
 import { getAvatarFallback } from '@/shared/lib/stringUtils'
 import { formatDateOnly } from '@/shared/lib/datetime'
