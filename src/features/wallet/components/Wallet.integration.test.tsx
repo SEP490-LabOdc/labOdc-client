@@ -440,3 +440,26 @@ describe('wallet page: withdrawal with an expired access token', () => {
         expect(errorToasts()).toHaveLength(1)
     })
 })
+
+// #344: a failed load must not look like an empty wallet.
+describe('wallet page: balance', () => {
+    it('shows an error with a retry instead of 0 VND, then the balance', async () => {
+        let fails = true
+        server.use(
+            http.get(`${API}/api/v1/wallets/me`, () =>
+                fails
+                    ? new HttpResponse(null, { status: 500 })
+                    : HttpResponse.json(apiResponse(fakeWallet({ balance: 0 }))),
+            ),
+        )
+        const { user } = renderPage(MyWalletPage, '/talent/wallet')
+
+        expect(await screen.findByText('Không tải được số dư', {}, { timeout: 4000 })).toBeInTheDocument()
+        expect(screen.queryByText('Chưa có tiền')).not.toBeInTheDocument()
+
+        fails = false
+        await user.click(screen.getByRole('button', { name: 'Thử lại' }))
+
+        expect(await screen.findByText('Chưa có tiền')).toBeInTheDocument()
+    })
+})
