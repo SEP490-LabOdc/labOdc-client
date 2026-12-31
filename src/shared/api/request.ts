@@ -109,6 +109,8 @@ apiRequest.interceptors.response.use(
 
       // If already refreshing, queue this request
       if (isRefreshing) {
+        // Retried once, like the first request: a second 401 signs out.
+        originalRequest._retry = true;
         return new Promise<AxiosResponse>((resolve, reject) => {
           failedQueue.push({
             resolve: (token?: string) => {

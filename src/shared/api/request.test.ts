@@ -336,9 +336,7 @@ describe('request client: several requests during one refresh', () => {
         await expectSessionKept()
     })
 
-    // Looks wrong: a queued request is not marked as retried, so its own 401
-    // starts a second refresh before the client gives up.
-    it('currently: refreshes a second time when a queued request is still 401', async () => {
+    it('[#236] retries a queued request once, then signs out without a second refresh', async () => {
         // Request 2 is refused with either token.
         mockData((authorization) =>
             authorization === NEW && !sent.at(-1)?.startsWith('2 ') ? HttpResponse.json({}) : status(401),
@@ -346,8 +344,8 @@ describe('request client: several requests during one refresh', () => {
 
         const results = await sendThreeThenRefresh(() => refreshed())
 
-        expect(refreshes).toHaveLength(2)
-        expect(sent.filter((entry) => entry.startsWith('2 '))).toHaveLength(3)
+        expect(refreshes).toHaveLength(1)
+        expect(sent.filter((entry) => entry.startsWith('2 '))).toHaveLength(2)
         expect(results[1]).toMatchObject({ response: { status: 401 } })
         await expectSignedOut()
     })
