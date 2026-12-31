@@ -1,6 +1,6 @@
 import React from 'react'
 import { Badge } from '@/shared/components/ui/badge'
-import { ReportStatus, ReportType } from '@/features/reports'
+import { ReportStatus, ReportType } from '../api/enums'
 
 // ===== REPORT TYPE LABELS =====
 export const REPORT_TYPE_LABEL: Record<ReportType, string> = {

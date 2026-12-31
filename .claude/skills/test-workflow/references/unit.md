@@ -1,7 +1,7 @@
 # Unit tests
 Tool proposed: Vitest.
 
-**Good targets:** pure logic such as `src/helpers/` (dates, money, status, distribution), `src/lib/sanitize-html.ts`, form validation schemas.
+**Good targets:** pure logic such as `src/shared/lib/` (dates, money, `sanitizeHtml.ts`), feature `utils/` (status, distribution), form validation schemas.
 
 - One behaviour per test; name it "does X when Y".
 - Cover the normal value, each boundary, empty or missing input, and bad input.

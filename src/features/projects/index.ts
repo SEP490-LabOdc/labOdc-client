@@ -20,3 +20,4 @@ export { CandidateDetailModal } from './components/candidates/CandidateDetailMod
 export { useGetMilestonesMembersByRole, useGetMilestonesPaid } from './milestones/api/queries'
 export { milestoneKeys } from './milestones/api/queryKeys'
 export type { Milestone, MilestoneMember, PaidMilestone } from './milestones/api/types'
+export { getCandidateStatusColor, getCandidateStatusLabel } from './utils/candidateStatus'

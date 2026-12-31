@@ -18,7 +18,7 @@ import {
 } from '@/shared/components/ui/dialog'
 import { FileUpload } from '@/shared/components/FileUpload'
 import { toast } from 'sonner'
-import { getReportTypeLabel } from '@/helpers/report'
+import { getReportTypeLabel } from '@/features/reports'
 import { ReportType, useCreateReportForLabAdmin } from '@/features/reports'
 
 interface SubmitReportModalProps {

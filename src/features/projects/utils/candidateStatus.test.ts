@@ -1,6 +1,6 @@
 // Characterisation tests: they record what the code does today, including odd results.
 import { describe, expect, it } from 'vitest'
-import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
+import { getCandidateStatusColor, getCandidateStatusLabel } from '@/features/projects/utils/candidateStatus'
 
 const GRAY_BADGE = 'bg-gray-100 text-gray-800 border-gray-200'
 

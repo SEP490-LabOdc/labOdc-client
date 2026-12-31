@@ -1,4 +1,4 @@
-import { ProjectStatus } from '@/features/projects'
+import { ProjectStatus } from '../api/enums'
 
 // Project status color mapping
 const StatusColorMap: Record<ProjectStatus, string> = {

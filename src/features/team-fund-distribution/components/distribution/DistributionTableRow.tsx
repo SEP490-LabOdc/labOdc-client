@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/components/ui/avat
 import { Badge } from '@/shared/components/ui/badge'
 import { Crown, User } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import { getPercentage, getBarWidth, getPercentageColor } from '@/helpers/distribution'
+import { getPercentage, getBarWidth, getPercentageColor } from '@/features/team-fund-distribution/utils/distribution'
 import { formatVND } from '@/shared/lib/currency'
 import type { MilestoneMember } from '@/features/projects'
 import { AutoMoneyInput } from '@/shared/components/auto-money-input'
