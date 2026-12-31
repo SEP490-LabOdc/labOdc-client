@@ -130,7 +130,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
     }
 
     return (
-        <Dialog open={isOpen} onOpenChange={handleClose}>
+        <Dialog open={isOpen} onOpenChange={() => { if (!isProcessing) handleClose() }}>
             <DialogContent className="max-w-lg">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-xl">

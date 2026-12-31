@@ -292,7 +292,7 @@ describe('wallet page: withdrawal', () => {
         expect(sent).toHaveLength(1)
     })
 
-    it('while sending, Escape still closes the dialog and the request still completes', async () => {
+    it('[#187] while sending, Escape does not close the dialog', async () => {
         let release = () => {}
         const held = new Promise<void>((resolve) => (release = resolve))
         mockWallet(async () => {
@@ -304,7 +304,7 @@ describe('wallet page: withdrawal', () => {
         await screen.findByRole('button', { name: 'Đang xử lý...' })
 
         await user.keyboard('{Escape}')
-        expect(dialog()).not.toBeInTheDocument()
+        expect(dialog()).toBeInTheDocument()
 
         release()
         // APPROVED CHANGE (#174): success is to be announced once.
