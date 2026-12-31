@@ -28,6 +28,7 @@ import { getChangedFields } from '@/helpers/getChangedFields'
 import type { UpdatePayload } from '@/shared/types/update'
 import { toast } from 'sonner'
 import { useUpdateCompanyInfo } from '@/features/requests'
+import type { MyCompanyInfo } from '@/features/companies'
 
 export const updateCompanySchema = z.object({
     name: z
@@ -69,7 +70,7 @@ export type UpdateCompanyFormValues = z.infer<typeof updateCompanySchema>
 type UpdateCompanyModalProps = {
     open: boolean
     onClose: () => void
-    company: any
+    company: MyCompanyInfo | undefined
 }
 
 export default function UpdateCompanyModal({
@@ -108,6 +109,9 @@ export default function UpdateCompanyModal({
     }, [open, company, form])
 
     const onSubmit = (values: UpdateCompanyFormValues) => {
+        // The dashboard renders this modal after the company has loaded.
+        if (!company) return
+
         const changeData = getChangedFields(
             {
                 name: company?.name ?? '',

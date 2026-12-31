@@ -15,7 +15,7 @@ export {
 } from './company-manage/utils/projectSchema'
 export { getProjectByIdQueryOptions, useGetMyApplications, useGetMyCompanyProjects, useGetMyProjects, useGetProjectsByCompanyId } from './api/queries'
 export { projectKeys } from './api/queryKeys'
-export type { ProjectMember } from './api/types'
+export type { CompanyProject, ProjectDetail, ProjectMember } from './api/types'
 export { CandidateDetailModal } from './components/candidates/CandidateDetailModal'
 export { useGetMilestonesMembersByRole, useGetMilestonesPaid } from './milestones/api/queries'
 export { milestoneKeys } from './milestones/api/queryKeys'

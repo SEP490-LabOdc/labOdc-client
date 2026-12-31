@@ -19,9 +19,10 @@ import {
 import { Button } from '@/shared/components/ui/button'
 
 import OverviewItem from './OverviewItem'
+import type { MyCompanyInfo } from '@/features/companies'
 
 type CompanyInfoCardProps = {
-    company: any
+    company: MyCompanyInfo | undefined
     projectCount: number
     onEdit: () => void
 }
