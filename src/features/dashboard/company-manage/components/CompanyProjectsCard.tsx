@@ -3,8 +3,9 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { formatVND } from '@/shared/lib/currency'
 import ProjectStatusBadge from './ProjectStatusBadge'
+import type { CompanyProject } from '@/features/projects'
 
-export default function CompanyProjectsCard({ projects }: { projects: any[] }) {
+export default function CompanyProjectsCard({ projects }: { projects: CompanyProject[] }) {
     return (
         <Card className='gap-3'>
             <CardHeader>
@@ -37,7 +38,7 @@ export default function CompanyProjectsCard({ projects }: { projects: any[] }) {
                             </div>
 
                             <div className="mb-3 flex flex-wrap gap-2">
-                                {project.skills?.slice(0, 4).map((s: any) => (
+                                {project.skills?.slice(0, 4).map((s) => (
                                     <Badge key={s.id} variant="secondary">
                                         {s.name}
                                     </Badge>
