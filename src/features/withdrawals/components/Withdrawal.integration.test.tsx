@@ -78,6 +78,27 @@ beforeEach(() => {
 
 afterEach(() => vi.restoreAllMocks())
 
+describe('withdrawal requests: every pending request is reachable (#177)', () => {
+    it('asks for all pending requests of any date and can go past the first page', async () => {
+        mockSession('SYSTEM_ADMIN')
+        const queries: Record<string, string>[] = []
+        server.use(
+            http.get(LIST_URL, ({ request }) => {
+                queries.push(Object.fromEntries(new URL(request.url).searchParams))
+                return HttpResponse.json(apiResponse({ data: pending, totalPages: 3 }))
+            }),
+        )
+        const { user } = openPage()
+
+        await screen.findByText('Người Rút Thử')
+        expect(queries[0]).toEqual({ status: 'PENDING', page: '1', size: '10' })
+
+        await user.click(screen.getByRole('button', { name: 'Go to next page' }))
+
+        await waitFor(() => expect(queries.at(-1)).toMatchObject({ page: '2', size: '10' }))
+    })
+})
+
 describe.each([
     ['approve', approve, APPROVED, { adminNote: '' }],
     ['reject', reject, REJECTED, { adminNote: 'Lý do thử' }],
@@ -135,26 +156,5 @@ describe('withdrawal requests: failed decision', () => {
         expect(dialog).toBeInTheDocument()
         expect(sent).toHaveLength(1)
         expect(listReads).toBe(1)
-    })
-})
-
-describe('withdrawal requests: every pending request is reachable (#177)', () => {
-    it('asks for all pending requests of any date and can go past the first page', async () => {
-        mockSession('SYSTEM_ADMIN')
-        const queries: Record<string, string>[] = []
-        server.use(
-            http.get(LIST_URL, ({ request }) => {
-                queries.push(Object.fromEntries(new URL(request.url).searchParams))
-                return HttpResponse.json(apiResponse({ data: pending, totalPages: 3 }))
-            }),
-        )
-        const { user } = openPage()
-
-        await screen.findByText('Người Rút Thử')
-        expect(queries[0]).toEqual({ status: 'PENDING', page: '1', size: '10' })
-
-        await user.click(screen.getByRole('button', { name: 'Go to next page' }))
-
-        await waitFor(() => expect(queries.at(-1)).toMatchObject({ page: '2', size: '10' }))
     })
 })
