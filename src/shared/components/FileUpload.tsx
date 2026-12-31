@@ -90,8 +90,9 @@ export function FileUpload({
     setIsDragOver(false);
 
     const files = Array.from(e.dataTransfer.files);
-    if (files.length > 0) {
-      void handleFileSelect(files[0]);
+    const file = files[0];
+    if (file) {
+      void handleFileSelect(file);
     }
   };
 

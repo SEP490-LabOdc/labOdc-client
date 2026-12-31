@@ -55,7 +55,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
 
     useEffect(() => {
         if (bankAccounts?.length && !selectedAccountNumber) {
-            setSelectedAccountNumber(bankAccounts[0].accountNumber)
+            setSelectedAccountNumber(bankAccounts[0]?.accountNumber ?? null)
         }
     }, [bankAccounts])
 

@@ -12,6 +12,7 @@ import {
     mockSession,
     SEARCH_URL,
 } from '@/test/systemTemplates'
+import { nth } from '@/test/nth'
 
 // Characterisation: what the screen does today (#194).
 
@@ -106,7 +107,7 @@ const rows = () =>
 
 /** The row buttons have no accessible name: download first, delete second. */
 const rowButton = (n: number, which: 'download' | 'delete') =>
-    within(bodyRows()[n - 1]).getAllByRole('button')[which === 'download' ? 0 : 1]
+    nth(within(nth(bodyRows(), n - 1)).getAllByRole('button'), which === 'download' ? 0 : 1)
 
 const emptyState = () => screen.queryByRole('heading', { name: 'Chưa có template nào' })
 const toasts = () =>
@@ -114,7 +115,7 @@ const toasts = () =>
 
 /** The selects have no accessible name; on the page they are category, then type. */
 const filterSelect = (which: 'category' | 'type') =>
-    screen.getAllByRole('combobox')[which === 'category' ? 0 : 1]
+    nth(screen.getAllByRole('combobox'), which === 'category' ? 0 : 1)
 
 async function choose(user: UserEvent, trigger: HTMLElement, option: string) {
     await user.click(trigger)
@@ -130,15 +131,15 @@ const fileInput = () => dialog()!.querySelector('input[type="file"]') as HTMLInp
 const docx = () => new File(['noi dung thu'], 'tep-moi.docx')
 
 const openCreate = async (user: UserEvent) => {
-    await user.click(screen.getAllByRole('button', { name: 'Tạo Template Mới' })[0])
+    await user.click(nth(screen.getAllByRole('button', { name: 'Tạo Template Mới' }), 0))
 }
 
 async function fillForm(user: UserEvent, { name = 'Mẫu mới', description = '' } = {}) {
     await openCreate(user)
     if (name) await user.type(nameInput(), name)
-    const [category, type] = form().getAllByRole('combobox')
-    await choose(user, category, 'Dự án')
-    await choose(user, type, 'Báo cáo Tuần')
+    const comboboxes = form().getAllByRole('combobox')
+    await choose(user, nth(comboboxes, 0), 'Dự án')
+    await choose(user, nth(comboboxes, 1), 'Báo cáo Tuần')
     if (description) await user.type(descriptionInput(), description)
     await user.upload(fileInput(), docx())
     await form().findByText(`File Name: ${UPLOADED.fileName}`)
@@ -204,7 +205,7 @@ describe('templates management: list', () => {
         const { user } = await openPage()
 
         expect(await screen.findByRole('heading', { name: 'Chưa có template nào' })).toBeVisible()
-        await user.click(screen.getAllByRole('button', { name: 'Tạo Template Mới' })[1])
+        await user.click(nth(screen.getAllByRole('button', { name: 'Tạo Template Mới' }), 1))
 
         expect(dialog()).toBeInTheDocument()
     })

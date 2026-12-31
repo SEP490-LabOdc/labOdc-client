@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { apiResponse, fakeTokenFor, fakeUser } from '@/test/fixtures'
 import { renderApp } from '@/test/render-app'
 import { API, server } from '@/test/server'
+import { nth } from '@/test/nth'
 
 // Issue #180: the bulk activate, lock and delete actions call no API, yet report success.
 // Approved: hide them until a real API exists. Row selection stays, and so would any bulk
@@ -98,7 +99,7 @@ async function openWithOneRowSelected({ path, role, last, mock }: Table) {
     await screen.findByText(last, {}, { timeout: 5000 })
     const checkboxes = () => within(screen.getByRole('table')).getAllByRole('checkbox')
     // The first checkbox is the header one.
-    await app.user.click(checkboxes()[1])
+    await app.user.click(nth(checkboxes(), 1))
     return { user: app.user as UserEvent, checkboxes }
 }
 
@@ -109,7 +110,7 @@ describe.each(TABLES)('bulk actions on $path', (table) => {
         expect(checkboxes()[1]).toBeChecked()
         expect(checkboxes()[2]).not.toBeChecked()
 
-        await user.click(checkboxes()[0])
+        await user.click(nth(checkboxes(), 0))
 
         expect(checkboxes()[1]).toBeChecked()
         expect(checkboxes()[2]).toBeChecked()

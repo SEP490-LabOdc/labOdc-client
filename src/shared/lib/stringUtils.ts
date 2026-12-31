@@ -129,12 +129,12 @@ export function getAvatarFallback(fullName: string | null | undefined): string {
 
   if (nameParts.length === 1) {
     // Single name: take first two letters
-    return nameParts[0].substring(0, 2).toUpperCase();
+    return (nameParts[0] ?? '').substring(0, 2).toUpperCase();
   }
 
   // Multiple names: take first letter of first and last name
-  const firstInitial = nameParts[0].charAt(0);
-  const lastInitial = nameParts[nameParts.length - 1].charAt(0);
+  const firstInitial = (nameParts[0] ?? '').charAt(0);
+  const lastInitial = (nameParts[nameParts.length - 1] ?? '').charAt(0);
 
   return (firstInitial + lastInitial).toUpperCase();
 }

@@ -21,7 +21,7 @@ interface ReportTemplateModalProps {
     reportType?: 'DAILY_REPORT' | 'WEEKLY_REPORT' | 'MILESTONE_REPORT' | 'DELIVERY_REPORT'
 }
 
-const TEMPLATE_TYPE_MAP: Record<string, string> = {
+const TEMPLATE_TYPE_MAP: Record<NonNullable<ReportTemplateModalProps['reportType']>, string> = {
     'DAILY_REPORT': 'REPORT_DAILY',
     'WEEKLY_REPORT': 'REPORT_WEEKLY',
     'MILESTONE_REPORT': 'REPORT_MILESTONE',

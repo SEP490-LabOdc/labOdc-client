@@ -75,7 +75,7 @@ export function AutoMoneyInput({
         // Tìm vị trí trong giá trị mới tương ứng với số chữ số đã đếm
         let digitCount = 0;
         for (let i = 0; i < newValue.length; i++) {
-            if (/\d/.test(newValue[i])) {
+            if (/\d/.test(newValue.charAt(i))) {
                 digitCount++;
                 if (digitCount === digitsBeforeCursor) {
                     // Trả về vị trí sau chữ số cuối cùng

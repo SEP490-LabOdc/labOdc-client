@@ -7,6 +7,7 @@ import type { Report } from '../api/types'
 import { apiResponse, fakeAccessToken, fakeUser } from '@/test/fixtures'
 import { renderApp } from '@/test/render-app'
 import { API, server } from '@/test/server'
+import { nth } from '@/test/nth'
 
 // Characterisation: what the screen does today, before it moves (#194).
 
@@ -139,7 +140,7 @@ const rows = () =>
             .map((cell) => cell.textContent),
     )
 
-const statusOf = (n: number) => rows()[n - 1].at(-1)
+const statusOf = (n: number) => nth(rows(), n - 1).at(-1)
 
 const detail = () => screen.queryByRole('dialog', { name: 'Chi tiết Báo cáo' })
 const rejectDialog = () => screen.queryByRole('dialog', { name: 'Từ chối Báo cáo' })
@@ -156,7 +157,7 @@ async function publish(user: UserEvent) {
 const rejectButton = () => screen.getByRole('button', { name: 'Từ chối báo cáo' })
 
 const openDetail = (user: UserEvent, n: number) =>
-    user.click(within(bodyRows()[n - 1]).getByRole('button', { name: 'Xem chi tiết báo cáo' }))
+    user.click(within(nth(bodyRows(), n - 1)).getByRole('button', { name: 'Xem chi tiết báo cáo' }))
 
 async function openReject(user: UserEvent, n: number) {
     await openDetail(user, n)
@@ -217,7 +218,7 @@ describe('reports screen: list', () => {
         await openReports()
 
         expect(rows()).toHaveLength(1)
-        expect(rows()[0][0]).toBe('Dự án thử 1')
+        expect(nth(nth(rows(), 0), 0)).toBe('Dự án thử 1')
     })
 
     it('shows a loading line until the list arrives', async () => {
@@ -582,7 +583,7 @@ describe('reports screen: detail', () => {
         await user.click(within(file).getByRole('button'))
 
         await waitFor(() => expect(FileSaver.saveAs).toHaveBeenCalledTimes(1))
-        expect(vi.mocked(FileSaver.saveAs).mock.calls[0][1]).toBe('bao-cao-thu.pdf')
+        expect(nth(nth(vi.mocked(FileSaver.saveAs).mock.calls, 0), 1)).toBe('bao-cao-thu.pdf')
     })
 
     it('falls back to a new-tab link when the download fails', async () => {

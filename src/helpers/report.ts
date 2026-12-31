@@ -71,7 +71,7 @@ export const getReportStatusLabel = (status: ReportStatus | string): string => {
     }
     // Check additional status labels
     if (status in ADDITIONAL_STATUS_LABELS) {
-        return ADDITIONAL_STATUS_LABELS[status]
+        return ADDITIONAL_STATUS_LABELS[status] ?? status
     }
     // Fallback to original status or empty string
     return status || ''

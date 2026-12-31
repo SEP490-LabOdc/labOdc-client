@@ -72,7 +72,7 @@ export default function ProjectListPage() {
 
   React.useEffect(() => {
     if (!selectedProject && filteredAndSortedProjects.length > 0) {
-      setSelectedProject(filteredAndSortedProjects[0])
+      setSelectedProject(filteredAndSortedProjects[0] ?? null)
     }
   }, [filteredAndSortedProjects])
 
