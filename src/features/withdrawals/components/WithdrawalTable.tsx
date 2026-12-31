@@ -7,7 +7,6 @@ import {
     getFacetedRowModel,
     getFacetedUniqueValues,
     getFilteredRowModel,
-    getPaginationRowModel,
     getSortedRowModel,
     useReactTable,
 } from '@tanstack/react-table'
@@ -34,11 +33,12 @@ declare module '@tanstack/react-table' {
 
 type DataTableProps = {
     data: WithdrawalRequestItem[]
+    pageCount: number
     search: Record<string, unknown>
     navigate: NavigateFn
 }
 
-export function WithdrawalTable({ data, search, navigate }: DataTableProps) {
+export function WithdrawalTable({ data, pageCount, search, navigate }: DataTableProps) {
     // Local UI-only states
     const [rowSelection, setRowSelection] = useState({})
 
@@ -80,7 +80,9 @@ export function WithdrawalTable({ data, search, navigate }: DataTableProps) {
         onRowSelectionChange: setRowSelection,
         onSortingChange: setSorting,
         onColumnVisibilityChange: setColumnVisibility,
-        getPaginationRowModel: getPaginationRowModel(),
+        // The server returns one page at a time
+        manualPagination: true,
+        pageCount,
         getCoreRowModel: getCoreRowModel(),
         getFilteredRowModel: getFilteredRowModel(),
         getSortedRowModel: getSortedRowModel(),

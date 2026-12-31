@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/shared/components/Main'
 import { WithdrawalDialogs } from './WithdrawalDialogs'
@@ -14,18 +14,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { WithdrawalFilter } from '@/features/withdrawals/api/types'
 import { formatDateToString } from '@/shared/lib/datetime'
 import { Separator } from '@/shared/components/ui/separator'
+import { Button } from '@/shared/components/ui/button'
 
 const route = getRouteApi('/_authenticated/admin/withdrawal/')
 
 export default function Withdrawal() {
-    const search = route.useSearch()
+    const search: Record<string, unknown> = route.useSearch()
     const navigate = route.useNavigate()
 
     const [statusFilter, setStatusFilter] = useState<string>(WithdrawalStatus.PENDING)
-    const [fromDate, setFromDate] = useState<Date>(new Date())
-    const [toDate, setToDate] = useState<Date>(new Date())
-    const [page, setPage] = useState(0)
-    const [size] = useState(10)
+    // No date filter by default: a request waiting since an earlier day must still show (#177)
+    const [fromDate, setFromDate] = useState<Date>()
+    const [toDate, setToDate] = useState<Date>()
+    // The page is 1-based, as in the URL and the API
+    const page = typeof search.page === 'number' ? search.page : 1
+    const size = typeof search.pageSize === 'number' ? search.pageSize : 10
+
+    const showFirstPage = () =>
+        navigate({ search: (prev) => ({ ...prev, page: undefined }) })
 
     const statusOptions = [
         { value: 'ALL', label: 'Tất cả' },
@@ -35,15 +41,10 @@ export default function Withdrawal() {
         })),
     ]
 
-    useEffect(() => {
-        setPage(0)
-    }, [statusFilter, fromDate, toDate])
-
-
     const filterParams: WithdrawalFilter = {
         status: statusFilter === 'ALL' ? '' : statusFilter,
-        fromDate: formatDateToString(fromDate),
-        toDate: formatDateToString(toDate),
+        fromDate: fromDate && formatDateToString(fromDate),
+        toDate: toDate && formatDateToString(toDate),
         page: page,
         size: size,
     }
@@ -83,7 +84,10 @@ export default function Withdrawal() {
                                 <Label htmlFor='status-filter' className='text-sm font-medium'>Trạng thái</Label>
                                 <Select
                                     value={statusFilter}
-                                    onValueChange={setStatusFilter}
+                                    onValueChange={(value) => {
+                                        setStatusFilter(value)
+                                        void showFirstPage()
+                                    }}
                                 >
                                     <SelectTrigger className='w-full bg-background'>
                                         <SelectValue placeholder='Chọn trạng thái' />
@@ -103,7 +107,10 @@ export default function Withdrawal() {
                                 <div className='[&>button]:w-full'>
                                     <DatePicker
                                         selected={fromDate}
-                                        onSelect={(date) => setFromDate(date || new Date())}
+                                        onSelect={(date) => {
+                                            setFromDate(date)
+                                            void showFirstPage()
+                                        }}
                                         placeholder='Chọn ngày bắt đầu'
                                     />
                                 </div>
@@ -114,12 +121,28 @@ export default function Withdrawal() {
                                 <div className='[&>button]:w-full'>
                                     <DatePicker
                                         selected={toDate}
-                                        onSelect={(date) => setToDate(date || new Date())}
+                                        onSelect={(date) => {
+                                            setToDate(date)
+                                            void showFirstPage()
+                                        }}
                                         placeholder='Chọn ngày kết thúc'
                                         minDate={fromDate}
                                     />
                                 </div>
                             </div>
+                            {(fromDate || toDate) && (
+                                <Button
+                                    variant='ghost'
+                                    className='self-end justify-self-start'
+                                    onClick={() => {
+                                        setFromDate(undefined)
+                                        setToDate(undefined)
+                                        void showFirstPage()
+                                    }}
+                                >
+                                    Bỏ lọc ngày
+                                </Button>
+                            )}
                         </div>
 
                         {/* Table Section */}
@@ -129,7 +152,12 @@ export default function Withdrawal() {
                                     <div className='text-muted-foreground'>Đang tải dữ liệu...</div>
                                 </div>
                             ) : (
-                                <WithdrawalTable data={withdrawalRequests} search={search} navigate={navigate} />
+                                <WithdrawalTable
+                                    data={withdrawalRequests}
+                                    pageCount={data?.data.totalPages ?? 0}
+                                    search={search}
+                                    navigate={navigate}
+                                />
                             )}
                         </div>
                     </div>

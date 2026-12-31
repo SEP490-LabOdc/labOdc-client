@@ -1,7 +1,7 @@
 export interface WithdrawalFilter {
     status: string
-    fromDate: string
-    toDate: string
+    fromDate: string | undefined
+    toDate: string | undefined
     page: number
     size: number
 }
