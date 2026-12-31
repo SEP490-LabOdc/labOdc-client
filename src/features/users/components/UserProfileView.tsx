@@ -7,8 +7,15 @@ import { callTypes } from "../utils/userOptions";
 import { useUpdateUserStatus } from "@/features/users/api/queries";
 import { toast } from "sonner";
 import { Button } from "@/shared/components/ui/button";
+import type { UserResponse } from "@/features/users/api/types";
 
-export default function UserProfileView({ user }: any) {
+/** The screen reads `genderLabel` and `website`; odc-server main does not send them. */
+type ProfileUser = UserResponse & {
+    genderLabel?: string
+    website?: string
+}
+
+export default function UserProfileView({ user }: { user: ProfileUser }) {
 
     const { mutateAsync: updateUserStatus } = useUpdateUserStatus();
 
@@ -50,7 +57,7 @@ export default function UserProfileView({ user }: any) {
                     {/* LEFT SIDE: AVATAR + BASIC INFO */}
                     <div className="flex flex-col items-center space-y-4 border-r pr-6">
                         <Avatar className="h-48 w-48">
-                            <AvatarImage src={user.avatarUrl} />
+                            <AvatarImage src={user.avatarUrl ?? undefined} />
                             <AvatarFallback className="text-8xl">{user.fullName[0]}</AvatarFallback>
                         </Avatar>
 
@@ -147,7 +154,7 @@ export default function UserProfileView({ user }: any) {
     );
 }
 
-function InfoItem({ label, value }: any) {
+function InfoItem({ label, value }: { label: string; value: React.ReactNode }) {
     return (
         <div className="flex items-start justify-between border-b py-2">
             <span className="text-sm font-medium text-muted-foreground">{label}</span>
