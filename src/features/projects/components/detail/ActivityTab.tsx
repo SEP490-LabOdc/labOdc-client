@@ -105,7 +105,7 @@ export const ProjectActivityTab = ({ projectId }: ProjectActivityTabProps) => {
           <div className="space-y-4">
             {requests.data.map((request: ClosureRequestView) => {
               const isCreatorInfoMissing = !request.createdByName;
-              const creatorName = isCreatorInfoMissing ? user?.name : request.createdByName;
+              const creatorName = isCreatorInfoMissing ? user?.fullName : request.createdByName;
               const creatorAvatar = isCreatorInfoMissing ? user?.avatarUrl : request.createdByAvatar;
               const isCurrentUser = isCreatorInfoMissing || (user?.id && request.createdBy === user.id);
               

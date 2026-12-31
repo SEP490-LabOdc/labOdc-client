@@ -9,8 +9,6 @@ export interface UserResponse {
     gender: 'MALE' | 'FEMALE' | 'OTHER' | null
     address: string | null
     status: string
-    // Read by the closure history; odc-server main does not send it
-    name?: string
 }
 
 export interface AvailableMentor {
