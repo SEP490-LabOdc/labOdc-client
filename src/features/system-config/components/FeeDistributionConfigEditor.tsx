@@ -7,6 +7,8 @@ import { Save, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { FeeDistributionConfig, FeeDistributionProperties } from '../api/types'
 import { useUpdateSystemConfig } from '../api/mutations'
+import { getServerMessage } from '@/shared/api/errorMessage'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 
 interface FeeDistributionConfigEditorProps {
     config: FeeDistributionConfig
@@ -86,7 +88,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
             })
             toast.success('Cập nhật cấu hình phân chia phí thành công!')
         } catch (error) {
-            toast.error((error instanceof Error && error.message) || 'Cập nhật cấu hình thất bại')
+            if (!isAlreadyShown(error)) toast.error(getServerMessage(error, 'Cập nhật cấu hình thất bại'))
         }
     }
 

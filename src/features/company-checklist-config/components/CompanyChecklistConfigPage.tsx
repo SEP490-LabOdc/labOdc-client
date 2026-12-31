@@ -20,18 +20,12 @@ import { toast } from 'sonner'
 import { useGetCompanyChecklist } from '../api/queries'
 import { useUpdateCompanyChecklist } from '../api/mutations'
 import type { Checklist, ChecklistGroup, ChecklistItem } from '../api/types'
-import axios from 'axios'
+import { getServerMessage } from '@/shared/api/errorMessage'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 
 const CHECKLIST_ID = '20ec46f7-c336-416c-a0ac-7820040531df'
 
 /** ---------- Utils ---------- */
-function getApiErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError<{ message?: string } | undefined>(error)) {
-    return error.response?.data?.message || error.message || fallback
-  }
-  return (error instanceof Error && error.message) || fallback
-}
-
 function deepClone<T>(obj: T): T {
   // structuredClone is ideal; fallback JSON for older envs
   if (typeof structuredClone === 'function') return structuredClone(obj)
@@ -50,6 +44,19 @@ function normalizeChecklist(c: Checklist): Checklist {
       })),
     })),
   }
+}
+
+/** The first blank or empty entry, or null. Soft-deleted items are not checked. */
+function findBlankEntry(groups: ChecklistGroup[]): string | null {
+  for (const group of groups) {
+    if (!group.title?.trim()) return 'Tên nhóm không được để trống'
+    if (!group.items?.length) return `Nhóm "${group.title}" phải có ít nhất một mục`
+    for (const item of group.items.filter((it) => !it.isDeleted)) {
+      if (!item.content?.trim()) return `Nội dung mục trong nhóm "${group.title}" không được để trống`
+      if (!Number.isFinite(item.displayOrder)) return 'Thứ tự hiển thị không được để trống'
+    }
+  }
+  return null
 }
 
 function newId(prefix: string) {
@@ -172,6 +179,12 @@ export default function CompanyChecklistConfigPage() {
   const saveDraft = async () => {
     if (!draft || !checklist) return
 
+    const problem = findBlankEntry(draft.groups ?? [])
+    if (problem) {
+      toast.error(problem)
+      return
+    }
+
     const groups = (draft.groups ?? []).map((g) => {
       const items = (g.items ?? []).map((it) => ({
         id: it.id || '',
@@ -203,7 +216,7 @@ export default function CompanyChecklistConfigPage() {
       setIsEditing(false)
       toast.success('Cập nhật checklist template thành công')
     } catch (err) {
-      toast.error(getApiErrorMessage(err, 'Lỗi cập nhật checklist'))
+      if (!isAlreadyShown(err)) toast.error(getServerMessage(err, 'Lỗi cập nhật checklist'))
     }
   }
 
@@ -236,12 +249,13 @@ export default function CompanyChecklistConfigPage() {
 
   if (isLoading) return <div className="p-6">Loading...</div>
 
-  if (isError) {
+  // A failed reload keeps what is already on screen; only a first load has nothing to show.
+  if (isError && !checklist) {
     return (
       <div className="p-6">
         <div className="text-red-600 font-medium">Lỗi tải checklist</div>
         <div className="text-sm text-muted-foreground mt-1">
-          {getApiErrorMessage(error, 'Unknown error')}
+          {getServerMessage(error, 'Không thể tải checklist')}
         </div>
 
         <button className="mt-4 underline" onClick={() => refetch()}>
@@ -255,6 +269,15 @@ export default function CompanyChecklistConfigPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
+      {isError && (
+        <div role="alert" className="text-sm text-red-600">
+          Không tải lại được dữ liệu mới nhất.{' '}
+          <button type="button" className="underline" onClick={() => refetch()}>
+            Thử lại
+          </button>
+        </div>
+      )}
+
       {/* Header detail */}
       <div className="space-y-2">
         <div className="flex items-start justify-between gap-3">
@@ -374,7 +397,7 @@ export default function CompanyChecklistConfigPage() {
                   {(group.items ?? [])
                     .filter((it) => showDeleted || !it.isDeleted)
                     .slice()
-                    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                    .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
                     .map((item) => (
                       <div
                         key={item.id}
@@ -446,13 +469,13 @@ export default function CompanyChecklistConfigPage() {
 
                                 <input
                                   type="number"
-                                  value={item.displayOrder}
+                                  value={Number.isNaN(item.displayOrder) ? '' : item.displayOrder}
                                   onChange={(e) =>
                                     updateItemField(
                                       group.id,
                                       item.id,
                                       'displayOrder',
-                                      Number(e.target.value)
+                                      e.target.value === '' ? NaN : Number(e.target.value)
                                     )
                                   }
                                   className="w-20 px-1 py-0.5 rounded border"

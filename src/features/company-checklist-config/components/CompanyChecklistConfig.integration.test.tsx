@@ -315,7 +315,7 @@ describe('checklist config: edit', () => {
         )
     })
 
-    it('adds an open, empty group with a client-made id, and accepts it empty', async () => {
+    it('[#229] adds an open, empty group and refuses to save it empty', async () => {
         mockChecklist()
         const { user } = await openPage()
         await user.click(button('Chỉnh sửa'))
@@ -323,29 +323,44 @@ describe('checklist config: edit', () => {
         await user.click(button('Thêm nhóm'))
 
         expect(screen.getByText('Nhóm kiểm tra (3)')).toBeInTheDocument()
-        expect(button('Thêm mục')).toBeInTheDocument()
+        await user.click(button('Lưu'))
+        expect(
+            await screen.findByText('Nhóm "Nhóm mới" phải có ít nhất một mục'),
+        ).toBeInTheDocument()
+        expect(sent).toEqual([])
+
+        await user.click(button('Thêm mục'))
         await saveAndWait(user)
-        expect(nth(nth(sent, 0).body.groups, 2)).toEqual({
-            id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+        expect(nth(nth(sent, 0).body.groups, 2)).toMatchObject({
             title: 'Nhóm mới',
             displayOrder: 3,
-            items: [],
+            items: [{ content: 'Mục mới' }],
         })
     })
 
-    it('currently: sends blank titles and item texts, and an emptied order as 0', async () => {
+    it.each([
+        ['a blank group name', () => retype('Nhóm một', '  '), 'Tên nhóm không được để trống'],
+        [
+            'a blank item',
+            () => retype('Mục một', ''),
+            'Nội dung mục trong nhóm "Nhóm một" không được để trống',
+        ],
+        [
+            'an empty order',
+            () =>
+                fireEvent.change(itemRow('Mục hai').getByTitle('Thứ tự hiển thị'), {
+                    target: { value: '' },
+                }),
+            'Thứ tự hiển thị không được để trống',
+        ],
+    ])('[#229] refuses to save %s', async (_case, change, message) => {
         const user = await editFirstGroup()
 
-        retype('Nhóm một', '')
-        retype('Mục một', '')
-        fireEvent.change(itemRow('Mục hai').getByTitle('Thứ tự hiển thị'), {
-            target: { value: '' },
-        })
-        await saveAndWait(user)
+        change()
+        await user.click(button('Lưu'))
 
-        expect(nth(nth(sent, 0).body.groups, 1).title).toBe('')
-        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 0).displayOrder).toBe(0)
-        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 1).content).toBe('')
+        expect(await screen.findByText(message)).toBeInTheDocument()
+        expect(sent).toEqual([])
     })
 
     it('reorders the items on screen as their order number changes', async () => {
@@ -446,17 +461,17 @@ describe('checklist config: save failures', () => {
         stillEditing()
     })
 
-    it('on status 500 without a message, shows the raw English error', async () => {
+    it('[#232] on status 500 without a message, shows a Vietnamese message', async () => {
         await renameAndSave(failure(500, {}))
 
-        await waitFor(() => expect(toasts()).toEqual(['Request failed with status code 500']))
+        await waitFor(() => expect(toasts()).toEqual(['Lỗi cập nhật checklist']))
         stillEditing()
     })
 
-    it('currently: on status 400, shows the server message twice', async () => {
+    it('[#232] on status 400, shows the server message once', async () => {
         await renameAndSave(failure(400))
 
-        await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử', 'Lỗi máy chủ thử']))
+        await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử']))
         stillEditing()
     })
 
@@ -476,16 +491,20 @@ describe('checklist config: save failures', () => {
         expect(sent[1]).toEqual(sent[0])
     })
 
-    it('currently: a failed reload after a save replaces the page with the load error', async () => {
+    it('[#231] keeps the saved checklist on screen when the reload fails', async () => {
         mockChecklist()
         const { user } = await openPage()
         await user.click(button('Chỉnh sửa'))
+        retype('Nhóm một', 'Đã lưu')
         server.use(http.get(ENDPOINT, failure(500)))
 
         await user.click(button('Lưu'))
 
-        expect(await screen.findByText('Lỗi tải checklist')).toBeInTheDocument()
-        expect(screen.queryByRole('heading', { name: 'Checklist thử' })).not.toBeInTheDocument()
+        expect(
+            await screen.findByRole('alert', undefined, { timeout: 5000 }),
+        ).toHaveTextContent('Không tải lại được dữ liệu mới nhất')
+        expect(screen.getByRole('heading', { name: 'Checklist thử' })).toBeInTheDocument()
+        expect(screen.getByText('Đã lưu')).toBeInTheDocument()
         expect(sent).toHaveLength(1)
     })
 })
