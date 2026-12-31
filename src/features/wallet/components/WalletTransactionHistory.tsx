@@ -1,18 +1,9 @@
 import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
-import { Badge } from '@/shared/components/ui/badge'
 import { Button } from '@/shared/components/ui/button'
-import {
-    ArrowDownLeft,
-    ArrowUpRight,
-    Clock,
-    CheckCircle,
-    XCircle,
-    History,
-    Eye
-} from 'lucide-react'
+import { Clock, History, Eye } from 'lucide-react'
 import { Spinner } from '@/shared/components/ui/spinner'
-import { TransactionDirection, TransactionStatus } from '@/features/my-transactions'
+import { getDirectionConfig, TransactionStatusBadge } from '@/features/my-transactions'
 import { formatVND } from '@/shared/lib/currency'
 import type { Transaction } from '@/features/my-transactions'
 
@@ -20,60 +11,6 @@ interface WalletTransactionHistoryProps {
     transactions: Transaction[]
     isLoading?: boolean
     onViewAll?: () => void
-}
-
-const getTypeConfig = (direction: string) => {
-    switch (direction) {
-        case TransactionDirection.CREDIT:
-            return {
-                icon: ArrowDownLeft,
-                color: 'text-green-600',
-                bgColor: 'bg-green-100',
-                sign: '+'
-            }
-        case TransactionDirection.DEBIT:
-            return {
-                icon: ArrowUpRight,
-                color: 'text-red-600',
-                bgColor: 'bg-red-100',
-                sign: '-'
-            }
-        default:
-            return {
-                icon: ArrowDownLeft,
-                color: 'text-gray-600',
-                bgColor: 'bg-gray-100',
-                sign: ''
-            }
-    }
-}
-
-const getStatusBadge = (status: Transaction['status']) => {
-    switch (status) {
-        case TransactionStatus.SUCCESS:
-            return (
-                <Badge className="bg-green-100 text-green-800 border-green-200">
-                    <CheckCircle className="h-3 w-3 mr-1" />
-                    Hoàn thành
-                </Badge>
-            )
-        case TransactionStatus.PENDING:
-            return (
-                <Badge className="bg-orange-100 text-orange-800 border-orange-200">
-                    <Clock className="h-3 w-3 mr-1" />
-                    Đang xử lý
-                </Badge>
-            )
-        case TransactionStatus.FAILED:
-            return (
-                <Badge className="bg-red-100 text-red-800 border-red-200">
-                    <XCircle className="h-3 w-3 mr-1" />
-                    Thất bại
-                </Badge>
-            )
-        default:
-            return null
-    }
 }
 
 export const WalletTransactionHistory: React.FC<WalletTransactionHistoryProps> = ({
@@ -115,8 +52,7 @@ export const WalletTransactionHistory: React.FC<WalletTransactionHistoryProps> =
                 ) : transactions.length > 0 ? (
                     <div className="space-y-3">
                         {transactions.map((transaction) => {
-                            console.log(transaction)
-                            const typeConfig = getTypeConfig(transaction.direction)
+                            const typeConfig = getDirectionConfig(transaction.direction)
                             const TypeIcon = typeConfig.icon
 
                             return (
@@ -133,7 +69,7 @@ export const WalletTransactionHistory: React.FC<WalletTransactionHistoryProps> =
                                                 <p className="font-semibold text-gray-900 text-sm">
                                                     {transaction.description}
                                                 </p>
-                                                {getStatusBadge(transaction.status)}
+                                                <TransactionStatusBadge status={transaction.status} />
                                             </div>
                                             <div className="flex items-center gap-2 text-xs text-gray-500">
                                                 <Clock className="h-3 w-3" />
