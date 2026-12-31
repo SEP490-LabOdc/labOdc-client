@@ -50,4 +50,27 @@ describe('project financial page', () => {
         expect(screen.getByText('Tiền vào thử').closest('.grid')).toHaveTextContent(/\+100\.000/)
         expect(new URLSearchParams(search).get('page')).toBe('1')
     })
+
+    // #342: the header is the project's own, and back returns to it.
+    it('names the project and goes back to it, with no dead buttons', async () => {
+        mockOtherPages()
+        mockSession('MENTOR')
+        server.use(
+            http.get(`${API}/api/v1/transactions/project/p1`, () =>
+                HttpResponse.json(apiResponse({ data: [], totalPages: 1 })),
+            ),
+            http.get(`${API}/api/v1/projects/p1`, () =>
+                HttpResponse.json(apiResponse({ id: 'p1', title: 'Dự án thử' })),
+            ),
+        )
+        const { user, router } = renderApp('/mentor/projects/p1/financials', {
+            token: fakeTokenFor('MENTOR'),
+        })
+
+        expect(await screen.findByText('Dự án: Dự án thử', undefined, { timeout: 5000 })).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /Xuất|Tùy chọn ngày|Nạp thêm/ })).not.toBeInTheDocument()
+        await user.click(screen.getByRole('button', { name: 'Quay lại Dự án' }))
+
+        expect(router.state.location.pathname).toBe('/mentor/projects/p1')
+    })
 })
