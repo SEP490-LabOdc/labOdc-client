@@ -13,6 +13,7 @@ import { Label } from '@/shared/components/ui/label'
 import { Textarea } from '@/shared/components/ui/textarea'
 import { useRejectWithdrawal } from '@/features/withdrawals/api/mutations'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { formatVND } from '@/shared/lib/currency'
 
 export function WithdrawalRejectDialog() {
@@ -41,12 +42,13 @@ export function WithdrawalRejectDialog() {
             toast.success('Đã từ chối yêu cầu rút tiền thành công')
             handleClose()
         } catch (error) {
-            toast.error('Có lỗi xảy ra khi từ chối yêu cầu')
+            console.error(error)
+            if (!isAlreadyShown(error)) toast.error('Có lỗi xảy ra khi từ chối yêu cầu')
         }
     }
 
     return (
-        <Dialog open={open === 'reject'} onOpenChange={handleClose}>
+        <Dialog open={open === 'reject'} onOpenChange={() => { if (!rejectMutation.isPending) handleClose() }}>
             <DialogContent className='max-w-2xl'>
                 <DialogHeader>
                     <DialogTitle>Từ chối yêu cầu rút tiền</DialogTitle>
@@ -74,7 +76,7 @@ export function WithdrawalRejectDialog() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button variant='outline' onClick={handleClose}>
+                    <Button variant='outline' onClick={handleClose} disabled={rejectMutation.isPending}>
                         Hủy
                     </Button>
                     <Button

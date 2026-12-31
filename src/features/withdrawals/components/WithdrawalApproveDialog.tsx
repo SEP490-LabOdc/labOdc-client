@@ -11,6 +11,7 @@ import { Button } from '@/shared/components/ui/button'
 import { Label } from '@/shared/components/ui/label'
 import { useApproveWithdrawal } from '@/features/withdrawals/api/mutations'
 import { toast } from 'sonner'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { formatVND } from '@/shared/lib/currency'
 
 export function WithdrawalApproveDialog() {
@@ -31,12 +32,13 @@ export function WithdrawalApproveDialog() {
             toast.success('Đã duyệt yêu cầu rút tiền thành công')
             handleClose()
         } catch (error) {
-            console.error('Error approving withdrawal:', error)
+            console.error(error)
+            if (!isAlreadyShown(error)) toast.error('Có lỗi xảy ra khi duyệt yêu cầu')
         }
     }
 
     return (
-        <Dialog open={open === 'approve'} onOpenChange={handleClose}>
+        <Dialog open={open === 'approve'} onOpenChange={() => { if (!approveMutation.isPending) handleClose() }}>
             <DialogContent className='max-w-2xl'>
                 <DialogHeader>
                     <DialogTitle>Duyệt yêu cầu rút tiền</DialogTitle>
@@ -53,7 +55,7 @@ export function WithdrawalApproveDialog() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button variant='outline' onClick={handleClose}>
+                    <Button variant='outline' onClick={handleClose} disabled={approveMutation.isPending}>
                         Hủy
                     </Button>
                     <Button
