@@ -68,7 +68,7 @@ export const createSkillsColumns = (
         {
             accessorKey: 'isDeleted',
             header: ({ column }) => (
-                <DataTableColumnHeader column={column} title='Đã xóa' />
+                <DataTableColumnHeader column={column} title='Trạng thái' />
             ),
             cell: ({ row }) => {
                 const isDeleted = row.getValue('isDeleted') as boolean | null | undefined

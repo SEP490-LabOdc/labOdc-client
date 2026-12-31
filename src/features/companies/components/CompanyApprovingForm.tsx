@@ -151,7 +151,7 @@ export default function CompanyApprovingForm({
         { label: 'Địa chỉ', value: initialData?.address ?? '' },
         { label: 'Số điện thoại', value: initialData?.phone ?? '' },
         {
-            label: 'Ngày thành lập',
+            label: 'Ngày đăng ký tài khoản',
             value: initialData?.createdAt
                 ? new Date(initialData.createdAt).toLocaleDateString('vi-VN')
                 : '',
