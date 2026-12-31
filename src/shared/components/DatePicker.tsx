@@ -1,4 +1,5 @@
-import { format } from 'date-fns'
+import { useState } from 'react'
+import { addDays, format, isAfter, startOfDay } from 'date-fns'
 import { vi } from 'date-fns/locale'
 import { Calendar as CalendarIcon } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
@@ -26,8 +27,12 @@ export function DatePicker({
   minDate,
   buttonClassName,
 }: DatePickerProps) {
+  const [open, setOpen] = useState(false)
+  // A day earlier than minDate is disabled, so open on the month of the first day that is not.
+  const firstAllowed = minDate && (isAfter(minDate, startOfDay(minDate)) ? addDays(startOfDay(minDate), 1) : minDate)
+
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           variant='outline'
@@ -48,7 +53,11 @@ export function DatePicker({
           mode='single'
           captionLayout='dropdown'
           selected={selected}
-          onSelect={onSelect}
+          onSelect={(date) => {
+            onSelect(date)
+            setOpen(false)
+          }}
+          defaultMonth={selected ?? firstAllowed}
           locale={vi}
           startMonth={new Date(1900, 0)}
           endMonth={new Date(2100, 11)}
