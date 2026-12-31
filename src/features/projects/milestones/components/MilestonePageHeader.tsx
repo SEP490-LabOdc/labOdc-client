@@ -1,3 +1,4 @@
+import { useGetProjectById } from '@/features/projects/api/queries'
 import React, { useState } from 'react'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Edit } from 'lucide-react'
@@ -21,6 +22,7 @@ interface MilestonePageHeaderProps {
 
 export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milestone }) => {
   const { isCompany, isMentor } = usePermission()
+  const { data: project } = useGetProjectById(milestone.projectId)
   const [rejectModalOpen, setRejectModalOpen] = useState(false)
   const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp<{ extensionRequest: undefined }>(['extensionRequest'])
   const queryClient = useQueryClient()
@@ -78,6 +80,10 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
             <ChevronLeft className="h-4 w-4 mr-2" />
             Quay lại
           </Button>
+          <nav aria-label="Đường dẫn" className="text-sm">
+            <span className="text-muted-foreground">{project?.data?.title ?? 'Dự án'} › </span>
+            <h1 className="inline font-semibold text-foreground">{milestone.title}</h1>
+          </nav>
         </div>
 
         <div className="flex items-center gap-3">

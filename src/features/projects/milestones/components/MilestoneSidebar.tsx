@@ -31,6 +31,7 @@ import { ReleasedStatus } from './ReleasedStatus'
 import { MentorTalentStatusView } from './MentorTalentStatusView'
 import { MilestoneStatus } from '@/features/projects/milestones/api/enums'
 import { formatVND } from '@/shared/lib/currency'
+import { useGetMyWallet } from '@/features/wallet'
 import { Button } from '@/shared/components/ui/button'
 import { AddMemberModal } from '@/features/projects/components/members/AddMemberModal'
 import { 
@@ -87,6 +88,9 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
   }, [milestone.mentors])
 
   const amount = milestone.budget || 0
+
+  const { data: wallet } = useGetMyWallet()
+  const walletNote = wallet?.data ? ` Số dư ví hiện tại: ${formatVND(wallet.data.balance)}.` : ''
 
   // Get mentor leader and talent leader IDs
   const mentorLeaderId = useMemo(() => {
@@ -279,7 +283,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg font-semibold">Chi tiết Milestone</CardTitle>
+        <CardTitle className="text-lg font-semibold">{milestone.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <MilestoneInfoSection milestone={milestone} />
@@ -415,7 +419,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         teamShare={teamShare}
         isLoading={payMilestone.isPending}
         title="Xác nhận Nạp tiền vào ví cột mốc"
-        description={`Bạn có chắc chắn muốn nạp ${formatVND(milestone.budget)} vào ví cột mốc?`}
+        description={`Bạn có chắc chắn muốn nạp ${formatVND(milestone.budget)} vào ví cột mốc "${milestone.title}"?${walletNote}`}
         showDistribution={false}
       />
 
@@ -429,6 +433,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         mentorShare={mentorShare}
         teamShare={teamShare}
         isLoading={isReleasing}
+        description={`Bạn có chắc chắn muốn giải ngân ${formatVND(amount)} của cột mốc "${milestone.title}"?`}
       />
 
       <AddMemberModal

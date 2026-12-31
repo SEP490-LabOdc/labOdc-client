@@ -83,6 +83,10 @@ function mockMilestone(role: string, replies: Replies = {}) {
         return response
     }
     server.use(
+        http.get(`${API}/api/v1/projects/project-1`, () =>
+            HttpResponse.json(apiResponse({ id: 'project-1', title: 'Dự án thử' })),
+        ),
+        http.get(`${API}/api/v1/wallets/me`, () => HttpResponse.json(apiResponse({ balance: 0 }))),
         http.get(MILESTONE_URL, () => {
             milestoneReads += 1
             return HttpResponse.json(apiResponse(milestone))
@@ -465,6 +469,10 @@ const BADGES = ['Chưa ký quỹ', 'Đã ký quỹ', 'Đã giải ngân']
 
 function mockStatusMilestone(status: MilestoneStatus) {
     server.use(
+        http.get(`${API}/api/v1/projects/project-test-1`, () =>
+            HttpResponse.json(apiResponse({ id: 'project-test-1', title: 'Dự án thử' })),
+        ),
+        http.get(`${API}/api/v1/wallets/me`, () => HttpResponse.json(apiResponse({ balance: 0 }))),
         http.get(`${API}/api/v1/project-milestones/milestone-test-1`, () =>
             HttpResponse.json(
                 apiResponse({
@@ -515,7 +523,7 @@ describe.each(VIEWERS)('milestone page for a %s', (_name, role, area) => {
     it('PAID: the page does not say the money was received', async () => {
         mockStatusMilestone(MilestoneStatus.PAID)
         openStatusPage(role, area)
-        await screen.findByText('Chi tiết Milestone')
+        await screen.findByRole('heading', { name: 'Cột mốc thử' })
 
         expect(screen.queryAllByText(/Bạn đã nhận|Đã nhận tiền/)).toHaveLength(0)
     })
