@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useSocket } from '@/shared/hooks/useSocket.tsx';
 
-type NotificationCallback = (notification: any) => void;
+type NotificationCallback<T> = (notification: T) => void;
 
-export const useNotificationSubscription = (
+export const useNotificationSubscription = <T,>(
   destination: string,
-  onNewNotification: NotificationCallback
+  onNewNotification: NotificationCallback<T>
 ) => {
   const stompClient = useSocket();
 

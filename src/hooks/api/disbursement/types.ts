@@ -27,7 +27,7 @@ export interface DisbursementCalculation {
         userId: string
         amount: number
     }>
-    [key: string]: any
+    [key: string]: unknown
 }
 
 export type CalculateDisbursementResponse = ApiResponse<DisbursementCalculation>
@@ -81,7 +81,7 @@ export interface ExecuteDisbursementResult {
     success: boolean
     disbursementId: string
     transactionId?: string
-    [key: string]: any
+    [key: string]: unknown
 }
 
 export type ExecuteDisbursementResponse = ApiResponse<ExecuteDisbursementResult>

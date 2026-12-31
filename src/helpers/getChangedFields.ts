@@ -1,9 +1,9 @@
 export function getChangedFields<
-    T extends Record<string, any>
+    T extends Record<string, unknown>
 >(oldData: T, newData: T) {
     const changeData: Record<
         string,
-        { old: any; new: any }
+        { old: unknown; new: unknown }
     > = {}
 
     Object.keys(newData).forEach((key) => {

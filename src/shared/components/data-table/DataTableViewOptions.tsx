@@ -2,6 +2,7 @@ import { DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu'
 import { MixerHorizontalIcon } from '@radix-ui/react-icons'
 import { type Table } from '@tanstack/react-table'
 import { Button } from '@/shared/components/ui/button'
+import type { Header } from '@tanstack/react-table'
 import {
     DropdownMenu,
     DropdownMenuCheckboxItem,
@@ -49,7 +50,8 @@ export function DataTableViewOptions<TData>({
                                 {typeof column.columnDef.header === 'function'
                                     ? column.columnDef.header({
                                         table: table,
-                                        header: undefined as any, // or provide the actual header if available
+                                        // There is no header object outside the table head
+                                        header: undefined as unknown as Header<TData, unknown>,
                                         column: column,
                                     })?.props?.title
                                     : column.columnDef.header}

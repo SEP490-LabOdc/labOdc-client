@@ -105,7 +105,9 @@ export const calculateDaysRemaining = (endDate: string): string => {
 }
 
 // helpers/milestoneUtils.tsx
-export function mapMilestoneMembers(members: any[]): ProjectMember[] {
+export function mapMilestoneMembers(
+    members: { userId?: string; name?: string; email?: string; avatar?: string; leader?: boolean }[]
+): ProjectMember[] {
     return members.map((member) => ({
         userId: member.userId || '',
         fullName: member.name || 'Unknown',

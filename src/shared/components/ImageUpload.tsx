@@ -71,8 +71,8 @@ export function ImageUpload({
             } else {
                 setUploadError("Không thể lấy URL ảnh từ server");
             }
-        } catch (e: any) {
-            setUploadError(e.message || "Tải ảnh thất bại");
+        } catch (e) {
+            setUploadError((e instanceof Error && e.message) || "Tải ảnh thất bại");
         }
     };
 
