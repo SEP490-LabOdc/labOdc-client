@@ -42,7 +42,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                     <p className="text-4xl font-bold mb-4">{formatVND(totalBalance)}</p>
                     <div className="flex items-center gap-2">
                         <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">
-                            {availableBalance > 0 ? 'Có thể rút tiền' : 'Chưa có tiền'}
+                            {totalBalance > 0 ? 'Gồm cả tiền đang chờ' : 'Chưa có tiền'}
                         </Badge>
                     </div>
                 </div>
