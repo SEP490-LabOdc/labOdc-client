@@ -32,7 +32,9 @@ export const useUpdateCompanyChecklist = () => {
       )
       return data
     },
-    onSuccess: (_, variables) => {
+    onSuccess: (response, variables) => {
+      // Shows the saved checklist even if the reload below fails.
+      queryClient.setQueryData(checklistKeys.detail(variables.id), response)
       queryClient.invalidateQueries({ queryKey: checklistKeys.detail(variables.id) })
       queryClient.invalidateQueries({ queryKey: checklistKeys.lists() })
     },

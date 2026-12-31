@@ -198,19 +198,18 @@ describe('system config: list', () => {
     })
 
     it.each([400, 500])(
-        'currently: a list failing with %i shows the raw English error, with no retry',
+        '[#232] a list failing with %i shows the server message and can be retried',
         async (status) => {
             server.use(http.get(URL_LIST, failure(status)))
             renderApp(PATH)
 
             expect(
-                await screen.findByText(`Request failed with status code ${status}`, undefined, {
-                    timeout: 5000,
-                }),
+                await screen.findByText('Lỗi máy chủ thử', undefined, { timeout: 5000 }),
             ).toBeInTheDocument()
-            expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()
-            expect(heading()).not.toBeInTheDocument()
-            expect(screen.queryByRole('button', { name: 'Tạo cấu hình mới' })).toBeNull()
+
+            mockConfigs()
+            fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }))
+            await waitFor(() => expect(heading()).toBeInTheDocument())
         },
     )
 
@@ -505,7 +504,7 @@ describe('system config: fee distribution', () => {
         expect(sent).toHaveLength(1)
     })
 
-    it('currently: on status 500, shows the raw English error and keeps the typed values', async () => {
+    it('[#232] on status 500, shows the server message and keeps the typed values', async () => {
         mockConfigs(failure(500))
         const { user } = await openPage()
         await openFee(user)
@@ -514,25 +513,20 @@ describe('system config: fee distribution', () => {
         setRate('Talent Share', '0.65')
         await user.click(save())
 
-        await waitFor(() => expect(toasts()).toEqual(['Request failed with status code 500']))
+        await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử']))
         expect(rate('System Fee').value).toBe('0.15')
         expect(save()).toBeEnabled()
         expect(lists).toHaveLength(1)
     })
 
-    it('currently: on status 400, shows the server message and the raw English error', async () => {
+    it('[#232] on status 400, shows the server message once', async () => {
         mockConfigs(failure(400))
         const { user } = await openPage()
         await openFee(user)
 
         await user.click(save())
 
-        await waitFor(() =>
-            expect(toasts().sort()).toEqual([
-                'Lỗi máy chủ thử',
-                'Request failed with status code 400',
-            ]),
-        )
+        await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử']))
     })
 
     it('on status 401, refreshes the token and sends the same update again', async () => {
@@ -559,7 +553,7 @@ describe('system config: fee distribution', () => {
         expect(sent).toEqual([feeUpdate(RATES), feeUpdate(RATES)])
     })
 
-    it('currently: a failed reload after a save replaces the whole page with an error', async () => {
+    it('[#231] keeps the page when the reload after a save fails', async () => {
         mockConfigs()
         const { user } = await openPage()
         await openFee(user)
@@ -568,9 +562,11 @@ describe('system config: fee distribution', () => {
         await user.click(save())
 
         expect(
-            await screen.findByText('Request failed with status code 500'),
+            await screen.findByText('Không tải lại được dữ liệu mới nhất', undefined, {
+                timeout: 5000,
+            }),
         ).toBeInTheDocument()
-        expect(screen.queryByRole('table')).not.toBeInTheDocument()
+        expect(screen.getByRole('table')).toBeInTheDocument()
         expect(sent).toHaveLength(1)
     })
 })
@@ -771,9 +767,9 @@ describe('system config: create', () => {
     })
 
     it.each([
-        [500, ['Request failed with status code 500']],
-        [400, ['Lỗi máy chủ thử', 'Request failed with status code 400']],
-    ])('currently: on status %i, keeps the dialog and shows %j', async (status, expected) => {
+        [500, ['Lỗi máy chủ thử']],
+        [400, ['Lỗi máy chủ thử']],
+    ])('[#232] on status %i, keeps the dialog and shows %j', async (status, expected) => {
         mockConfigs(failure(status))
         const { user } = await openPage()
 

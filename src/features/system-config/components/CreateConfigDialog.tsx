@@ -14,6 +14,8 @@ import { Textarea } from '@/shared/components/ui/textarea'
 import { Plus, Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useCreateSystemConfig } from '../api/mutations'
+import { getServerMessage } from '@/shared/api/errorMessage'
+import { isAlreadyShown } from '@/shared/api/queryClient'
 import { cn } from '@/shared/lib/utils'
 
 interface CreateConfigDialogProps {
@@ -168,7 +170,7 @@ export function CreateConfigDialog({
             onSuccess?.()
             onClose()
         } catch (error) {
-            toast.error((error instanceof Error && error.message) || 'Tạo cấu hình thất bại')
+            if (!isAlreadyShown(error)) toast.error(getServerMessage(error, 'Tạo cấu hình thất bại'))
         }
     }
 

@@ -11,6 +11,7 @@ import { SystemConfigsTable } from './SystemConfigsTable'
 import { cn } from '@/shared/lib/utils'
 import type { SystemConfig } from '../api/types'
 import { Button } from '@/shared/components/ui/button'
+import { getServerMessage } from '@/shared/api/errorMessage'
 
 export default function SystemConfigPage() {
     const { data, isLoading, isError, error, refetch } = useGetSystemConfigs(1, 10)
@@ -54,16 +55,20 @@ export default function SystemConfigPage() {
         )
     }
 
-    if (isError) {
+    // A failed reload keeps what is already on screen; only a first load has nothing to show.
+    if (isError && !data) {
         return (
             <Main>
                 <Alert variant="destructive">
                     <AlertCircle className="h-4 w-4" />
                     <AlertTitle>Lỗi</AlertTitle>
                     <AlertDescription>
-                        {error?.message || 'Không thể tải cấu hình hệ thống'}
+                        {getServerMessage(error, 'Không thể tải cấu hình hệ thống')}
                     </AlertDescription>
                 </Alert>
+                <Button className="mt-4" variant="outline" onClick={() => refetch()}>
+                    Thử lại
+                </Button>
             </Main>
         )
     }
@@ -91,6 +96,19 @@ export default function SystemConfigPage() {
                 </div>
 
                 <Separator />
+
+                {isError && (
+                    <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Không tải lại được dữ liệu mới nhất</AlertTitle>
+                        <AlertDescription>
+                            {getServerMessage(error, 'Dữ liệu đang hiển thị có thể đã cũ.')}
+                            <Button variant="outline" size="sm" onClick={() => refetch()}>
+                                Thử lại
+                            </Button>
+                        </AlertDescription>
+                    </Alert>
+                )}
 
                 {configs.length === 0 ? (
                     <Alert>
