@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Search, Filter } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { Button } from "@/shared/components/ui/button.tsx"
 import { Input } from "@/shared/components/ui/input.tsx"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select.tsx"
@@ -16,7 +16,7 @@ import { type Project } from '@/features/projects/api/types.ts'
 import { ApplyProjectModal } from './ApplyProjectModal'
 import { ProjectCard } from './ProjectCard'
 import { ProjectDetailView } from './ProjectDetailView'
-import { useGetProjectHiring } from '@/features/projects/api'
+import { useGetAllProjectsHiring } from '@/features/projects/api/queries'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
@@ -31,21 +31,16 @@ export default function ProjectListPage() {
   const [pageSize] = useState(3)
 
   const navigate = useNavigate()
-  const { data: response, isPending } = useGetProjectHiring(currentPage, pageSize)
+  const { data: allProjects, isPending, isError, refetch } = useGetAllProjectsHiring()
   const { isAuthenticated } = useAuthStore()
 
-  const projects = response?.data?.data ?? []
-  const paginationInfo = response?.data ? {
-    totalPages: response.data.totalPages,
-    currentPage: response.data.currentPage,
-    hasNext: response.data.hasNext,
-    hasPrevious: response.data.hasPrevious,
-    totalElements: response.data.totalElements,
-  } : null
+  const projects = allProjects ?? []
 
   const filteredAndSortedProjects = projects
     .filter((project: Project) => {
-      const matchesSearch = project.projectName.toLowerCase().includes(searchTerm.toLowerCase())
+      const term = searchTerm.trim().toLowerCase()
+      const matchesSearch = [project.projectName, ...project.skills.map((skill) => skill.name)]
+        .some((text) => text.toLowerCase().includes(term))
 
       let matchesDuration = true
       if (selectedDuration !== "all") {
@@ -70,11 +65,29 @@ export default function ProjectListPage() {
       return 0
     })
 
+  const totalPages = Math.max(1, Math.ceil(filteredAndSortedProjects.length / pageSize))
+  const page = Math.min(currentPage, totalPages)
+  const visibleProjects = filteredAndSortedProjects.slice((page - 1) * pageSize, page * pageSize)
+  const paginationInfo = {
+    totalPages,
+    currentPage: page,
+    hasNext: page < totalPages,
+    hasPrevious: page > 1,
+  }
+
+  // The detail pane follows the list: never a project the filters have hidden.
   React.useEffect(() => {
-    if (!selectedProject && filteredAndSortedProjects.length > 0) {
-      setSelectedProject(filteredAndSortedProjects[0] ?? null)
+    if (!visibleProjects.some((project) => project.projectId === selectedProject?.projectId)) {
+      setSelectedProject(visibleProjects[0] ?? null)
     }
-  }, [filteredAndSortedProjects])
+  }, [visibleProjects, selectedProject])
+
+  const clearFilters = () => {
+    setSearchTerm("")
+    setSelectedDuration("all")
+    setSelectedDisplayPriority("newest")
+    setCurrentPage(1)
+  }
 
   const handleSelectProject = (project: Project) => {
     setSelectedProject(project)
@@ -99,8 +112,6 @@ export default function ProjectListPage() {
   }
 
   const renderPageNumbers = () => {
-    if (!paginationInfo) return null
-
     const { currentPage, totalPages } = paginationInfo
     const pages: (number | 'ellipsis')[] = []
 
@@ -164,12 +175,12 @@ export default function ProjectListPage() {
               <Input
                 placeholder="Tìm kiếm dự án theo từ khóa, kỹ năng..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1) }}
                 className="pl-10"
               />
             </div>
             <div className="flex gap-4 items-center">
-              <Select value={selectedDuration} onValueChange={setSelectedDuration}>
+              <Select value={selectedDuration} onValueChange={(value) => { setSelectedDuration(value); setCurrentPage(1) }}>
                 <SelectTrigger className="w-40">
                   <SelectValue placeholder="Thời Gian" />
                 </SelectTrigger>
@@ -180,10 +191,6 @@ export default function ProjectListPage() {
                   <SelectItem value="long">{"Dài Hạn (> 6 tháng)"}</SelectItem>
                 </SelectContent>
               </Select>
-              <Button variant="outline" size="sm">
-                <Filter className="h-4 w-4 mr-2" />
-                Lọc Theo Kỹ Năng
-              </Button>
             </div>
           </div>
         </div>
@@ -191,12 +198,19 @@ export default function ProjectListPage() {
 
       <section className="py-8 bg-muted min-h-[calc(100vh-200px)]">
         <div className="container mx-auto text-lg font-medium text-foreground mb-6">
-          Tìm thấy <span className="font-bold">{paginationInfo?.totalElements || 0}</span> việc làm phù hợp.
+          {isError ? (
+            <div role="alert" className="flex items-center gap-4 text-destructive">
+              Không tải được danh sách dự án.
+              <Button variant="outline" size="sm" onClick={() => refetch()}>Thử lại</Button>
+            </div>
+          ) : (
+            <>Tìm thấy <span className="font-bold">{filteredAndSortedProjects.length}</span> việc làm phù hợp.</>
+          )}
         </div>
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-2 space-y-4">
             <div className="grid grid-cols-1 gap-4">
-              {filteredAndSortedProjects.map((project: Project) => (
+              {visibleProjects.map((project: Project) => (
                 <ProjectCard
                   key={project.projectId}
                   project={project}
@@ -208,16 +222,16 @@ export default function ProjectListPage() {
               ))}
             </div>
 
-            {filteredAndSortedProjects.length === 0 && !isPending && (
+            {filteredAndSortedProjects.length === 0 && !isError && (
               <div className="text-center py-12 bg-card rounded-md shadow-sm border border-border">
                 <div className="text-muted-foreground text-lg mb-4">Không tìm thấy dự án nào.</div>
-                <Button variant="outline" onClick={() => { setSearchTerm(""); setSelectedDisplayPriority("newest"); }}>
+                <Button variant="outline" onClick={clearFilters}>
                   Xóa Bộ Lọc
                 </Button>
               </div>
             )}
 
-            {paginationInfo && paginationInfo.totalPages > 1 && (
+            {paginationInfo.totalPages > 1 && (
               <Pagination className="mt-6">
                 <PaginationContent>
                   <PaginationItem>
