@@ -8,7 +8,7 @@ import {
 } from '@/shared/components/ui/select'
 
 interface ProjectSelectorProps {
-    projects: any[]
+    projects: { id: string; title: string }[]
     selectedProjectId: string
     onProjectChange: (projectId: string) => void
     isLoading: boolean
@@ -36,9 +36,9 @@ export const ProjectSelector: React.FC<ProjectSelectorProps> = ({
                     </SelectTrigger>
                     <SelectContent>
                         {projects.length > 0 ? (
-                            projects.map((project: any) => (
+                            projects.map((project) => (
                                 <SelectItem key={project.id} value={project.id}>
-                                    {project.title || project.name}
+                                    {project.title}
                                 </SelectItem>
                             ))
                         ) : (
