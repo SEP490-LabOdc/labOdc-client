@@ -98,9 +98,13 @@ export const DepositDialog: React.FC<DepositDialogProps> = ({
                             placeholder="Nhập số tiền"
                             value={amount}
                             onChange={handleAmountChange}
-                            min={minDeposit}
                             suffix={CURRENCY_SUFFIX}
                         />
+                        {amountNum > 0 && amountNum < minDeposit && (
+                            <p role="alert" className="text-xs text-red-600">
+                                Số tiền nạp tối thiểu là {formatVND(minDeposit)}
+                            </p>
+                        )}
                         <p className="text-xs text-gray-500">
                             Tối thiểu: {formatVND(minDeposit)}
                         </p>

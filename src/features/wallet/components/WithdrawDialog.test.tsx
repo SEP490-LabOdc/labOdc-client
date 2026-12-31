@@ -27,7 +27,7 @@ const amountInput = () => screen.getByRole('textbox', { name: 'Số tiền muố
 const confirmButton = () => screen.getByRole('button', { name: 'Xác nhận rút tiền' })
 const percentButton = (label: string) => screen.getByRole('button', { name: label })
 
-/** Pastes over the whole field. Clearing first would put the minimum back and append to it. */
+/** Pastes over the whole field. */
 async function paste(user: ReturnType<typeof userEvent.setup>, text: string) {
     await user.tripleClick(amountInput())
     await user.paste(text)
@@ -78,10 +78,8 @@ describe('WithdrawDialog', () => {
     })
 
     it.each([
-        ['49999', '50.000 VND', 50_000],
         ['50000', '50.000 VND', 50_000],
         ['1000000', '1.000.000 VND', 1_000_000],
-        ['1000001', '1.000.000 VND', 1_000_000],
     ])('T-06 pasting %s gives %s, which can be sent', async (pasted, shown, amount) => {
         const { user, onConfirm } = renderDialog()
 
@@ -95,14 +93,27 @@ describe('WithdrawDialog', () => {
         })
     })
 
-    it('T-06 [F-02 #175] currently: typing 200000 asks for the whole balance', async () => {
+    it.each([
+        ['49999', '49.999 VND', 'Số tiền rút tối thiểu là'],
+        ['1000001', '1.000.001 VND', 'Số tiền rút vượt quá số dư khả dụng'],
+    ])('T-06 %s stays as %s and cannot be sent', async (pasted, shown, message) => {
+        const { user } = renderDialog()
+
+        await paste(user, pasted)
+
+        expect(amountInput()).toHaveValue(shown)
+        expect(screen.getByRole('alert')).toHaveTextContent(message)
+        expect(confirmButton()).toBeDisabled()
+    })
+
+    it('T-06 sends the amount typed digit by digit', async () => {
         const { user, onConfirm } = renderDialog()
 
         await typeByKey(user, amountInput(), '200000')
         await user.click(confirmButton())
 
         expect(onConfirm).toHaveBeenCalledExactlyOnceWith({
-            amount: 1_000_000,
+            amount: 200_000,
             bankAccount: fakeBankAccounts[0],
         })
     })
@@ -120,12 +131,12 @@ describe('WithdrawDialog', () => {
         })
     })
 
-    it('T-07 with a balance below the minimum, typing fills the balance and confirm stays disabled', async () => {
+    it('T-07 with a balance below the minimum, a typed amount cannot be sent', async () => {
         const { user } = renderDialog({ availableBalance: 30_000 })
 
         await typeByKey(user, amountInput(), '9')
 
-        expect(amountInput()).toHaveValue('30.000 VND')
+        expect(amountInput()).toHaveValue('9 VND')
         expect(confirmButton()).toBeDisabled()
     })
 
@@ -151,14 +162,12 @@ describe('WithdrawDialog', () => {
         expect(confirmButton()).toBeDisabled()
     })
 
-    it('T-08 with a zero balance, the amount stays 0 and confirm is disabled', async () => {
+    it('T-08 with a zero balance, a typed amount cannot be sent', async () => {
         const { user } = renderDialog({ availableBalance: 0 })
 
         await typeByKey(user, amountInput(), '5')
-        expect(amountInput()).toHaveValue('0 VND')
 
-        await user.click(percentButton('100%'))
-        expect(amountInput()).toHaveValue('0 VND')
+        expect(percentButton('100%')).toBeDisabled()
         expect(confirmButton()).toBeDisabled()
     })
 })
