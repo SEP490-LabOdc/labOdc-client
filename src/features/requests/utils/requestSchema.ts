@@ -63,7 +63,8 @@ export interface UpdateDetailRequest {
     code: string;
     requestType: RequestType;
     targetId: string;
-    changeData: any | null;
+    /** Keyed by the changed field. */
+    changeData: Record<string, { old?: string; new: string } | undefined> | null;
     status: RequestStatus;
     requestedBy: string;
     requestedAt: string;

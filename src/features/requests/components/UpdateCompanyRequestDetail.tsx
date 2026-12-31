@@ -56,11 +56,10 @@ export function UpdateCompanyRequestDetail({
             {/* Rows */}
             <div className="divide-y">
                 {COMPANY_FIELDS.map(({ key, label }) => {
-                    const isChanged = Boolean(changeData[key]);
+                    const change = changeData[key];
+                    const isChanged = Boolean(change);
                     const oldValue = companyData[key] ?? "-";
-                    const newValue = isChanged
-                        ? changeData[key].new
-                        : oldValue;
+                    const newValue = change ? change.new : oldValue;
 
                     return (
                         <div
