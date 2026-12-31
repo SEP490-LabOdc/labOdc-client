@@ -21,3 +21,4 @@ export { useGetMilestonesMembersByRole, useGetMilestonesPaid } from './milestone
 export { milestoneKeys } from './milestones/api/queryKeys'
 export type { Milestone, MilestoneMember, PaidMilestone } from './milestones/api/types'
 export { getCandidateStatusColor, getCandidateStatusLabel } from './utils/candidateStatus'
+export { UpcomingTasksCard } from './components/UpcomingTasksCard'
