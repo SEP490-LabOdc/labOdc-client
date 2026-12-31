@@ -2,19 +2,7 @@ import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card.tsx'
 import { Badge } from '@/shared/components/ui/badge.tsx'
 import { Button } from '@/shared/components/ui/button.tsx'
-import {
-  Plus,
-  ArrowUpRight,
-  Wallet,
-  ShieldCheck,
-  Download
-} from 'lucide-react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/shared/components/ui/dropdown-menu.tsx'
+import { Wallet, ShieldCheck } from 'lucide-react'
 
 // --- Types & Interfaces ---
 export type TransactionType = 'DEPOSIT' | 'MILESTONE_RELEASE' | 'REFUND' | 'INTERNAL_DISTRIBUTION';
@@ -42,13 +30,11 @@ export interface Transaction {
   direction: string;
   date: string;
   status: 'COMPLETED' | 'PENDING' | 'FAILED';
-  userRole?: string; // Để demo hiển thị nút bấm
 }
 
 interface ProjectFinancialsTabProps {
   summary: FinancialSummary;
   transactions: Transaction[];
-  userRole: 'COMPANY' | 'MENTOR' | 'TALENT_LEADER' | 'TALENT_MEMBER' | 'ADMIN';
   totalPages?: number;
   currentPage?: number;
   onPageChange?: (page: number) => void;
@@ -70,7 +56,6 @@ const getTransactionColor = (type: string) => {
 export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
   summary,
   transactions,
-  userRole,
   totalPages = 1,
   currentPage = 0,
   onPageChange
@@ -101,11 +86,6 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
               </div>
               <ShieldCheck className="h-5 w-5 text-blue-400" />
             </div>
-            {userRole === 'COMPANY' && (
-              <Button size="sm" className="w-full mt-3 bg-blue-600 hover:bg-blue-700 text-white">
-                <Plus className="w-4 h-4 mr-1" /> Nạp thêm tiền
-              </Button>
-            )}
           </CardContent>
         </Card>
 
@@ -137,24 +117,20 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
       <Card>
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-lg font-semibold">Lịch sử Giao dịch</CardTitle>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm"><Download className="w-4 h-4 mr-2" /> Xuất báo cáo</Button>
-          </div>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
             <div className="grid grid-cols-12 gap-4 p-3 bg-gray-50 text-sm font-medium text-gray-500 border-b">
-              <div className="col-span-4">Mô tả</div>
+              <div className="col-span-6">Mô tả</div>
               <div className="col-span-2">Mã Ref</div>
               <div className="col-span-2">Loại</div>
               <div className="col-span-2 text-right">Số tiền</div>
-              <div className="col-span-2 text-right">Hành động</div>
             </div>
 
             <div className="divide-y">
               {transactions.map((tx) => (
                 <div key={tx.id} className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-gray-50 transition-colors text-sm">
-                  <div className="col-span-4">
+                  <div className="col-span-6">
                     <div className="font-medium text-gray-900">{tx.description}</div>
                     <div className="text-xs text-gray-500">{tx.date}</div>
                   </div>
@@ -171,21 +147,6 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
 
                   <div className="col-span-2 text-right font-bold text-gray-800">
                     {tx.direction === 'DEBIT' ? '-' : '+'}{formatVND(tx.amount)}
-                  </div>
-
-                  <div className="col-span-2 text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                          <span className="sr-only">Open menu</span>
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Xem chi tiết (Flowchart)</DropdownMenuItem>
-                        <DropdownMenuItem>Tải hóa đơn</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
                   </div>
                 </div>
               ))}
