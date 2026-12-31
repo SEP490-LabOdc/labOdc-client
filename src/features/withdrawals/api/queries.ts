@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { withdrawalKeys } from "./queryKeys"
 import apiRequest from "@/shared/api/request"
 import type { WithdrawalFilter } from "./types"
@@ -11,7 +11,9 @@ export const useGetWithdrawalRequests = (filters: WithdrawalFilter) => {
         queryFn: async () => {
             const { data } = await apiRequest.get<ApiResponse<PaginatedResult<WithdrawalRequestItem>>>(`/api/v1/admin/withdrawal-requests`, { params: filters })
             return data
-        }
+        },
+        // Keeps the table on screen while the next page loads
+        placeholderData: keepPreviousData,
     })
 }
 
