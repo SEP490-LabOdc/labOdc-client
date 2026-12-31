@@ -245,8 +245,8 @@ describe('templates management: filters', () => {
         await waitFor(() => expect(searches).toHaveLength(3))
         expect(searches.at(-1)).toEqual(search())
         expect(filterSelect('type')).toBeEnabled()
-        // Currently: the select keeps showing the cleared choice.
-        expect(filterSelect('category')).toHaveTextContent('Báo cáo')
+        // The select shows the cleared state (#225).
+        expect(filterSelect('category')).toHaveTextContent('Tất cả categories')
         expect(screen.queryByRole('button', { name: 'Xóa bộ lọc' })).not.toBeInTheDocument()
     })
 
@@ -266,8 +266,8 @@ describe('templates management: filters', () => {
         await waitFor(() =>
             expect(searches.at(-1)).toEqual(search([equals('category', 'PROJECT')])),
         )
-        // Currently: the dropped type is still displayed, in the disabled select.
-        expect(filterSelect('type')).toHaveTextContent('Quản lý Công việc')
+        // The dropped type is no longer displayed (#225).
+        expect(filterSelect('type')).toHaveTextContent('Tất cả types')
         expect(filterSelect('type')).toBeDisabled()
     })
 })

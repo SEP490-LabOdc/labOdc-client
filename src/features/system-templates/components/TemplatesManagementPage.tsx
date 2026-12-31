@@ -167,7 +167,7 @@ export default function TemplatesManagementPage() {
                 <div className="flex-1 min-w-[200px] space-y-2">
                     <Label className="text-sm font-medium text-gray-700">Lọc theo Category</Label>
                     <Select
-                        value={selectedCategory || undefined}
+                        value={selectedCategory}
                         onValueChange={(value) => {
                             setSelectedCategory(value)
                             setSelectedType('') // Clear type when category is selected
@@ -188,7 +188,7 @@ export default function TemplatesManagementPage() {
                 <div className="flex-1 min-w-[200px] space-y-2">
                     <Label className="text-sm font-medium text-gray-700">Lọc theo Type</Label>
                     <Select
-                        value={selectedType || undefined}
+                        value={selectedType}
                         onValueChange={(value) => {
                             setSelectedType(value)
                             setSelectedCategory('') // Clear category when type is selected

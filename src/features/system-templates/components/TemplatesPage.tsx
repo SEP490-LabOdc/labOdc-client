@@ -232,7 +232,7 @@ export const TemplatesPage: React.FC = () => {
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-gray-700">Category</label>
                                     <Select
-                                        value={selectedCategory || undefined}
+                                        value={selectedCategory}
                                         onValueChange={(value) => {
                                             setSelectedCategory(value)
                                             setSelectedType('') // Clear type when category is selected
