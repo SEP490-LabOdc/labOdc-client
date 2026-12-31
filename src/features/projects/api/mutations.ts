@@ -395,7 +395,8 @@ export function useCancelClosureRequest() {
       requestId: string
     }) => {
       const { data } = await apiRequest.put<ApiResponse<null>>(
-        `/api/v1/projects/${payload.projectId}/closure-requests/${payload.requestId}/cancel`
+        // The backend maps this one with a second `projects` segment.
+        `/api/v1/projects/projects/${payload.projectId}/closure-requests/${payload.requestId}/cancel`
       )
       return data
     },

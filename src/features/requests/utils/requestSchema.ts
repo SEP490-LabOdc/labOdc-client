@@ -52,6 +52,8 @@ export const requestSchema = z.object({
     note: z.string().nullable().optional(),
 
     requestedAt: z.coerce.date(),
+
+    reviewedAt: z.coerce.date().nullable().optional(),
 })
 
 export const requestListSchema = z.array(requestSchema)

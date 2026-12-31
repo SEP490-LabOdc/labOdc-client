@@ -106,12 +106,12 @@ export const requestColumns: ColumnDef<Request>[] = [
         cell: ({ row }) => <div>{row.getValue('note') ?? '-'}</div>,
     },
     {
-        accessorKey: 'createdAt',
+        accessorKey: 'requestedAt',
         header: ({ column }) => (
             <DataTableColumnHeader column={column} title='Được tạo vào' />
         ),
         cell: ({ row }) => {
-            const value = row.getValue('createdAt') as Date | null
+            const value = row.getValue('requestedAt') as Date | null
 
             return (
                 <div>
@@ -121,12 +121,12 @@ export const requestColumns: ColumnDef<Request>[] = [
         },
     },
     {
-        accessorKey: 'updatedAt',
+        accessorKey: 'reviewedAt',
         header: ({ column }) => (
-            <DataTableColumnHeader column={column} title='Được cập nhật vào' />
+            <DataTableColumnHeader column={column} title='Được xử lý vào' />
         ),
         cell: ({ row }) => {
-            const value = row.getValue('updatedAt') as Date | null
+            const value = row.getValue('reviewedAt') as Date | null
 
             return (
                 <div>
