@@ -20,6 +20,8 @@ import { FileUpload } from '@/shared/components/FileUpload'
 import { toast } from 'sonner'
 import { getReportTypeLabel } from '@/features/reports'
 import { ReportType, useCreateReportForLabAdmin } from '@/features/reports'
+import { useQueryClient } from '@tanstack/react-query'
+import { projectKeys } from '@/features/projects/api/queryKeys'
 
 interface SubmitReportModalProps {
   isOpen: boolean
@@ -43,6 +45,7 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
   const [attachmentUrl, setAttachmentUrl] = useState<string | null>(null)
 
   const { mutateAsync: createReportForLabAdmin, isPending } = useCreateReportForLabAdmin()
+  const queryClient = useQueryClient()
 
   const handleSubmit = async () => {
     if (!content.trim()) {
@@ -63,6 +66,8 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
         content: content.trim(),
         attachmentsUrl: attachmentUrl ? [attachmentUrl] : [],
       })
+      // The milestone's report list has its own key, which the reports feature does not refresh.
+      await queryClient.invalidateQueries({ queryKey: projectKeys.getProjectMilestoneReports(milestoneId) })
 
       toast.success('Nộp báo cáo thành công')
       setContent('')
@@ -157,6 +162,9 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
         </div>
 
         <DialogFooter>
+          {!content.trim() && (
+            <p className="me-auto self-center text-sm text-muted-foreground">Nhập nội dung báo cáo để nộp.</p>
+          )}
           <Button variant="ghost" onClick={onClose} disabled={isPending}>
             Hủy bỏ
           </Button>
