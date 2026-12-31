@@ -20,14 +20,21 @@ import { toast } from 'sonner'
 import { useGetCompanyChecklist } from '../api/queries'
 import { useUpdateCompanyChecklist } from '../api/mutations'
 import type { Checklist, ChecklistGroup, ChecklistItem } from '../api/types'
+import axios from 'axios'
 
 const CHECKLIST_ID = '20ec46f7-c336-416c-a0ac-7820040531df'
 
 /** ---------- Utils ---------- */
+function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError<{ message?: string } | undefined>(error)) {
+    return error.response?.data?.message || error.message || fallback
+  }
+  return (error instanceof Error && error.message) || fallback
+}
+
 function deepClone<T>(obj: T): T {
   // structuredClone is ideal; fallback JSON for older envs
-  const sc = (globalThis as any).structuredClone
-  if (typeof sc === 'function') return sc(obj)
+  if (typeof structuredClone === 'function') return structuredClone(obj)
   return JSON.parse(JSON.stringify(obj))
 }
 
@@ -39,15 +46,15 @@ function normalizeChecklist(c: Checklist): Checklist {
       items: (g.items ?? []).map((it) => ({
         ...it,
         required: !!it.required,
-        isDeleted: !!(it as any).isDeleted, // ensure boolean
+        isDeleted: !!it.isDeleted, // ensure boolean
       })),
     })),
   }
 }
 
 function newId(prefix: string) {
-  const cryptoAny = (globalThis as any).crypto
-  if (cryptoAny?.randomUUID) return cryptoAny.randomUUID()
+  // `randomUUID` is missing outside secure contexts
+  if (globalThis.crypto && 'randomUUID' in globalThis.crypto) return globalThis.crypto.randomUUID()
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`
 }
 
@@ -61,7 +68,7 @@ export default function CompanyChecklistConfigPage() {
   const checklist = data?.data
 
   const updateMutation = useUpdateCompanyChecklist()
-  const saving = (updateMutation as any).isPending ?? false
+  const saving = updateMutation.isPending
 
   useEffect(() => {
     if (!checklist) return
@@ -196,11 +203,7 @@ export default function CompanyChecklistConfigPage() {
       setIsEditing(false)
       toast.success('Cập nhật checklist template thành công')
     } catch (err) {
-      const errorMessage =
-        (err as any)?.response?.data?.message ||
-        (err as any)?.message ||
-        'Lỗi cập nhật checklist'
-      toast.error(errorMessage)
+      toast.error(getApiErrorMessage(err, 'Lỗi cập nhật checklist'))
     }
   }
 
@@ -238,9 +241,7 @@ export default function CompanyChecklistConfigPage() {
       <div className="p-6">
         <div className="text-red-600 font-medium">Lỗi tải checklist</div>
         <div className="text-sm text-muted-foreground mt-1">
-          {(error as any)?.response?.data?.message ||
-            (error as any)?.message ||
-            'Unknown error'}
+          {getApiErrorMessage(error, 'Unknown error')}
         </div>
 
         <button className="mt-4 underline" onClick={() => refetch()}>

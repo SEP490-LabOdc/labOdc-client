@@ -72,7 +72,7 @@ export interface ChecklistSearchPayload {
     key: string
     operator: string
     value: string
-    valueTo?: Record<string, any>
+    valueTo?: Record<string, unknown>
   }>
   sorts?: Array<{
     key: string
