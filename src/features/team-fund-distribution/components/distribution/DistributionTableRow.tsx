@@ -93,7 +93,8 @@ export const DistributionTableRow: React.FC<DistributionTableRowProps> = ({
                 <div className="flex items-center gap-2 max-w-xs">
                     <div className="relative flex-1">
                         <AutoMoneyInput
-                            value={allocation}
+                            // A starting 0 would sit next to the caret and turn 6000000 into 60000000.
+                            value={allocation || ''}
                             onChange={handleInputChange}
                             disabled={isReadOnly}
                             placeholder="0"

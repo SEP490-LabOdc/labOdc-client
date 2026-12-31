@@ -101,6 +101,26 @@ describe('team fund page: distribution', () => {
         ])
     })
 
+    // #339: the box must not start with a 0 that the typed digits are added to.
+    it.each(['click', 'tab'])('takes the typed amount after a %s into the box', async (way) => {
+        mockFund()
+        const { user } = openPage()
+        await user.click(await screen.findByRole('combobox'))
+        await user.click(await screen.findByRole('option', { name: 'Dự án thử' }))
+        await user.click(await screen.findByRole('button', { name: /Cột mốc thử/ }))
+        const input = await screen.findByRole('textbox')
+        expect(input).toHaveValue('')
+
+        if (way === 'click') await user.click(input)
+        else {
+            screen.getByRole('button', { name: /Cột mốc thử/ }).focus()
+            while (document.activeElement !== input) await user.tab()
+        }
+        await user.keyboard('600000')
+
+        expect(input).toHaveValue('600.000 VND')
+    })
+
     it('reads the paid milestones again and stops offering the distributed one', async () => {
         mockFund()
         const { user } = openPage()
