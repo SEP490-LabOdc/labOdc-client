@@ -6,8 +6,8 @@ export type UpdateRequestType =
 export type ChangeData = Record<
     string,
     {
-        old: any
-        new: any
+        old: unknown
+        new: unknown
     }
 >
 
