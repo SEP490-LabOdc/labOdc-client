@@ -823,3 +823,15 @@ describe('system config: guard', () => {
         expect(lists).toEqual([])
     })
 })
+
+describe('system config: keyboard (#363)', () => {
+    it.each(['{Enter}', ' '])('opens a setting with %j', async (key) => {
+        mockConfigs()
+        const { user } = await openPage()
+
+        nth(bodyRows(), 0).focus()
+        await user.keyboard(key)
+
+        expect(await screen.findByRole('button', { name: 'Lưu thay đổi' })).toBeInTheDocument()
+    })
+})
