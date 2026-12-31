@@ -40,6 +40,24 @@ export const useGetProjectHiring = (page: number = 1, pageSize: number = 3) =>
   });
 
 
+/** The API cannot search, so the public list loads every page and filters here (#352). */
+export const useGetAllProjectsHiring = () =>
+  useQuery({
+    queryKey: [...projectKeys.getProjectHiring, 'all'],
+    queryFn: async () => {
+      const all: Project[] = []
+      let hasNext = true
+      for (let page = 1; hasNext; page += 1) {
+        const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Project>>>('/api/v1/projects/hiring', {
+          params: { page, pageSize: 100 }
+        })
+        all.push(...data.data.data)
+        hasNext = data.data.hasNext
+      }
+      return all
+    },
+  })
+
 export function useGetMyCompanyProjects() {
   return useQuery({
     queryKey: projectKeys.myCompany(),
