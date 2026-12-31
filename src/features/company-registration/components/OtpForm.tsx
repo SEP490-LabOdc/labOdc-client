@@ -1,3 +1,5 @@
+import { isAlreadyShown } from '@/shared/api/queryClient'
+import { getServerMessage } from '@/shared/api/errorMessage'
 import z from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -50,7 +52,7 @@ export function OtpForm() {
             await navigate({ to: '/company-register-success'})
         } catch (e) {
             console.error(e);
-            toast.error('Xác thực thất bại. Vui lòng thử lại!')
+            if (!isAlreadyShown(e)) toast.error(getServerMessage(e, 'Xác thực thất bại. Vui lòng thử lại!'))
         }
     };
 
