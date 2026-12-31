@@ -61,7 +61,7 @@ export function OtpForm() {
                     Kiểm tra email của bạn
                 </h1>
                 <p className="text-base text-gray-600">
-                    Chúng tôi đã gửi một mã xác thực gồm 6 chữ số đến <strong className="break-all">{companyEmail}</strong>.
+                    Chúng tôi đã gửi một mã xác thực gồm 6 chữ số đến <strong className="inline-block max-w-full break-words">{companyEmail}</strong>.
                 </p>
                 <p className="mt-2 text-sm text-gray-600">
                     Sai email?{' '}
