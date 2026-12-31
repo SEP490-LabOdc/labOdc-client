@@ -170,8 +170,8 @@ export default function CompanyDetailPage() {
                                 ) : projects.length === 0 ? (
                                     <Card><CardContent className="p-5 text-sm text-muted-foreground">Chưa có dự án công khai.</CardContent></Card>
                                 ) : (
-                                    projects.map((project: any) => (
-                                        <Card key={project.id || project.projectId} className="hover:shadow-md transition-shadow">
+                                    projects.map((project) => (
+                                        <Card key={project.id} className="hover:shadow-md transition-shadow">
                                             <CardContent className="p-6">
                                                 <div className="space-y-4">
                                                     {/* Title */}
@@ -202,7 +202,7 @@ export default function CompanyDetailPage() {
                                                     {/* Skills */}
                                                     {project.skills && project.skills.length > 0 && (
                                                         <div className="flex flex-wrap gap-2">
-                                                            {project.skills.map((skill: any) => (
+                                                            {project.skills.map((skill) => (
                                                                 <Badge
                                                                     key={skill.id}
                                                                     variant="secondary"

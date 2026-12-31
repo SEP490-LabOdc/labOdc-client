@@ -3,8 +3,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui
 import { CompanyOverviewTab } from '@/features/companies/components/CompanyOverviewTab'
 import { CompanyProjects } from '@/features/companies/components/CompanyProjects'
 import { CompanyPageHeader } from '@/features/companies/components/CompanyPageHeader'
+import type { CompanyDetail } from '@/features/companies/api/types'
 
-export default function EditCompany({ company }: { company: any }) {
+export default function EditCompany({ company }: { company: CompanyDetail }) {
 
     return (
         <>
