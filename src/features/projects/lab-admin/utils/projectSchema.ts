@@ -10,7 +10,7 @@ export const PROJECT_STATUS = {
     ON_GOING: 'ON_GOING',
     CLOSED: 'CLOSED',
     PAUSED: 'PAUSED',
-    COMPLETE: 'COMPLETE',
+    COMPLETED: 'COMPLETED',
     PENDING_CLOSURE: 'PENDING_CLOSURE'
 } as const
 
@@ -23,7 +23,7 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
     ON_GOING: 'Đang thực hiện',
     CLOSED: 'Đã đóng',
     PAUSED: 'Tạm dừng',
-    COMPLETE: 'Hoàn thành',
+    COMPLETED: 'Hoàn thành',
     PENDING_CLOSURE: 'Đang chờ đóng'
 }
 
