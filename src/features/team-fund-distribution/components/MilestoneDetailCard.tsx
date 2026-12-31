@@ -12,6 +12,7 @@ import { useGetMilestoneWallet } from '@/features/wallet'
 import { useDisburse } from '@/hooks/api/disbursement/mutations'
 import { toast } from 'sonner'
 import { Spinner } from '@/shared/components/ui/spinner'
+import axios from 'axios'
 
 interface MilestoneDetailCardProps {
     milestone: PaidMilestone
@@ -100,9 +101,12 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
 
             toast.success(`Đã phân bổ thành công ${formatVND(totalAllocated)}`)
             onDistributionSuccess?.()
-        } catch (error: any) {
+        } catch (error) {
             console.error('Distribution error:', error)
-            toast.error(error?.response?.data?.message || 'Có lỗi xảy ra khi phân bổ quỹ')
+            const message =
+                axios.isAxiosError<{ message?: string } | undefined>(error) &&
+                error.response?.data?.message
+            toast.error(message || 'Có lỗi xảy ra khi phân bổ quỹ')
         } finally {
             setIsSubmitting(false)
         }
