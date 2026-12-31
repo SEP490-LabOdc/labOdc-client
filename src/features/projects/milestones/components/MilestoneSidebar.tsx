@@ -129,21 +129,14 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
     }
 
     try {
-      const result = await payMilestone.mutateAsync({
+      await payMilestone.mutateAsync({
         milestoneId: milestone.id,
         projectId: projectId,
         milestoneTitle: milestone.title,
         amount: amount
       })
-
-      if (result.paymentUrl) {
-        // Redirect to payment URL
-        window.location.href = result.paymentUrl
-      } else {
-        toast.success('Nạp tiền vào Escrow thành công!')
-        setIsConfirmDepositOpen(false)
-        // Optionally refresh data here
-      }
+      toast.success('Nạp tiền vào Escrow thành công!')
+      setIsConfirmDepositOpen(false)
     } catch (error) {
       console.error(error)
     }

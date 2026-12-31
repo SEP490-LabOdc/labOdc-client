@@ -1,3 +1,5 @@
+import type { ApiResponse } from '@/shared/api/types'
+
 export interface PaymentDepositPayload {
   amount: number
   returnUrl: string
@@ -11,7 +13,8 @@ export interface PayMilestonePayload {
   amount: number
 }
 
-export interface PaymentDepositResponse {
+/** The PayOS link to send the user to. */
+export interface PaymentLink {
   bin?: string
   accountNumber?: string
   orderCode?: number
@@ -20,7 +23,9 @@ export interface PaymentDepositResponse {
   checkoutUrl?: string
   qrCode?: string
   status?: string
-  paymentUrl?: string // Keep for backward compatibility
-  paymentId?: string
-  [key: string]: any
 }
+
+export type PaymentDepositResponse = ApiResponse<PaymentLink>
+
+/** Paying from the wallet is done on the server, so the reply holds no data. */
+export type PayMilestoneResponse = ApiResponse<null>
