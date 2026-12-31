@@ -3,7 +3,8 @@ import type { ApiResponse } from '@/shared/api/types'
 /**
  * Properties của system config (fee-distribution)
  */
-export interface FeeDistributionProperties {
+/** A type alias, so it is assignable to `Record<string, unknown>`. */
+export type FeeDistributionProperties = {
     systemFeeRate: number
     mentorShareRate: number
     talentShareRate: number
@@ -12,7 +13,7 @@ export interface FeeDistributionProperties {
 /**
  * System Config entity với generic properties
  */
-export interface SystemConfig<T = Record<string, any>> {
+export interface SystemConfig<T = Record<string, unknown>> {
     id: string
     createdAt: string
     updatedAt: string
@@ -46,7 +47,7 @@ export type SystemConfigsResponse = ApiResponse<SystemConfigsPageData>
 /**
  * Payload để update system config với generic properties
  */
-export interface UpdateSystemConfigPayload<T = Record<string, any>> {
+export interface UpdateSystemConfigPayload<T = Record<string, unknown>> {
     id: string
     properties: T
 }
@@ -54,7 +55,7 @@ export interface UpdateSystemConfigPayload<T = Record<string, any>> {
 /**
  * Payload để tạo system config mới
  */
-export interface CreateSystemConfigPayload<T = Record<string, any>> {
+export interface CreateSystemConfigPayload<T = Record<string, unknown>> {
     name: string
     description: string
     properties: T

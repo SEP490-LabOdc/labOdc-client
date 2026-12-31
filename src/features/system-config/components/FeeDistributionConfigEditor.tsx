@@ -85,8 +85,8 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                 properties: { ...config.properties, ...properties },
             })
             toast.success('Cập nhật cấu hình phân chia phí thành công!')
-        } catch (error: any) {
-            toast.error(error?.message || 'Cập nhật cấu hình thất bại')
+        } catch (error) {
+            toast.error((error instanceof Error && error.message) || 'Cập nhật cấu hình thất bại')
         }
     }
 

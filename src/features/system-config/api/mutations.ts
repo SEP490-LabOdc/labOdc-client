@@ -7,7 +7,7 @@ import { systemConfigKeys } from './queryKeys.ts'
 /**
  * Hook để tạo system config mới (generic)
  */
-export function useCreateSystemConfig<T = Record<string, any>>() {
+export function useCreateSystemConfig<T = Record<string, unknown>>() {
     const queryClient = useQueryClient()
 
     return useMutation<SystemConfig, Error, CreateSystemConfigPayload<T>>({
@@ -32,7 +32,7 @@ export function useCreateSystemConfig<T = Record<string, any>>() {
 /**
  * Hook để cập nhật system config (generic)
  */
-export function useUpdateSystemConfig<T = Record<string, any>>() {
+export function useUpdateSystemConfig<T = Record<string, unknown>>() {
     const queryClient = useQueryClient()
 
     return useMutation<SystemConfigsResponse, Error, UpdateSystemConfigPayload<T>>({

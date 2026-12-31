@@ -89,7 +89,7 @@ export function CreateConfigDialog({
         }
 
         // Build properties object from key-value pairs
-        const propertiesObj: Record<string, any> = {}
+        const propertiesObj: Record<string, unknown> = {}
         const duplicateKeys: string[] = []
 
         for (const prop of properties) {
@@ -105,7 +105,7 @@ export function CreateConfigDialog({
                 duplicateKeys.push(key)
             } else {
                 // Try to parse value as number or boolean, otherwise keep as string
-                let parsedValue: any = value
+                let parsedValue: unknown = value
 
                 if (value === '') {
                     // Empty string stays as empty string
@@ -139,7 +139,7 @@ export function CreateConfigDialog({
         // The fee distribution editor needs all three rates to be numbers, totalling 100%.
         if (formData.name.trim() === 'fee-distribution') {
             const rates = FEE_RATE_KEYS.map((key) => propertiesObj[key])
-            if (!rates.every((rate) => Number.isFinite(rate))) {
+            if (!rates.every((rate): rate is number => typeof rate === 'number' && Number.isFinite(rate))) {
                 toast.error(`Cấu hình fee-distribution cần giá trị số cho: ${FEE_RATE_KEYS.join(', ')}`)
                 return
             }
@@ -167,8 +167,8 @@ export function CreateConfigDialog({
 
             onSuccess?.()
             onClose()
-        } catch (error: any) {
-            toast.error(error?.message || 'Tạo cấu hình thất bại')
+        } catch (error) {
+            toast.error((error instanceof Error && error.message) || 'Tạo cấu hình thất bại')
         }
     }
 

@@ -8,10 +8,10 @@ import { FeeDistributionConfigEditor } from './FeeDistributionConfigEditor'
  */
 export const CONFIG_EDITORS: Record<
     string,
-    React.ComponentType<{ config: SystemConfig<any> }>
+    React.ComponentType<{ config: SystemConfig }>
 > = {
     'fee-distribution': FeeDistributionConfigEditor as React.ComponentType<{
-        config: SystemConfig<any>
+        config: SystemConfig
     }>,
 }
 
