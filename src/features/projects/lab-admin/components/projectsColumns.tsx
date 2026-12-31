@@ -51,7 +51,7 @@ export const projectsColumns: ColumnDef<Project>[] = [
             const linkTo = `/lab-admin/projects/${id}`
 
             return (
-                <LongText className="max-w-40 ps-3">
+                <LongText className="max-w-md ps-3">
                     <Link to={linkTo} className="hover:underline">
                         {row.getValue('title')}
                     </Link>
@@ -65,19 +65,6 @@ export const projectsColumns: ColumnDef<Project>[] = [
             ),
         },
         enableHiding: false,
-    },
-
-    // ===== Description =====
-    {
-        accessorKey: 'description',
-        header: ({ column }) => (
-            <DataTableColumnHeader column={column} title="Mô tả" />
-        ),
-        cell: ({ row }) => (
-            <LongText className="max-w-40">{row.getValue('description')}</LongText>
-        ),
-        meta: { className: 'w-40' },
-        enableHiding: true,
     },
 
     // ===== Budget =====
