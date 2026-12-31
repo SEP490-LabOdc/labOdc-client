@@ -13,7 +13,7 @@ export const useUpdateCompanyInfo = (
       apiRequest.post<ApiResponse<null>>("/api/v1/update-requests", payload).then(res => res.data),
 
     onSuccess: () => {
-      toast.success("Cập nhật thông tin công ty thành công");
+      toast.success("Đã gửi yêu cầu, chờ duyệt");
       onSuccessCallback?.();
     },
 

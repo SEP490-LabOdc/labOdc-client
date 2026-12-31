@@ -1,3 +1,4 @@
+import { formatDateOnly } from '@/shared/lib/datetime'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
@@ -33,7 +34,7 @@ export default function CompanyProjectsCard({ projects }: { projects: CompanyPro
                             </div>
 
                             <div className="mb-3 flex gap-4 text-sm text-muted-foreground">
-                                <div>📅 {project.startDate}</div>
+                                <div>📅 {formatDateOnly(project.startDate)}</div>
                                 <div>💰 {formatVND(project.budget)}</div>
                             </div>
 

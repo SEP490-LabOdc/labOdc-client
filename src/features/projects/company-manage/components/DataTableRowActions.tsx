@@ -1,17 +1,15 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row } from '@tanstack/react-table'
-import { Trash2, UserPen } from 'lucide-react'
+import { Eye, UserPen } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu'
 import { PROJECT_STATUS, type Project } from '../utils/projectSchema'
-import { useProjects } from './ProjectsProvider'
 import { useNavigate } from '@tanstack/react-router'
 
 type DataTableRowActionsProps = {
@@ -19,7 +17,6 @@ type DataTableRowActionsProps = {
 }
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
-  const { setOpen, setCurrentRow } = useProjects()
   const navigate = useNavigate()
 
   return (
@@ -35,6 +32,17 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end' className='w-[160px]'>
+          <DropdownMenuItem
+            onClick={() => navigate({
+              to: '/company-manage/projects/$projectId',
+              params: { projectId: row.original.id },
+            })}
+          >
+            Xem chi tiết
+            <DropdownMenuShortcut>
+              <Eye size={16} />
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
           {
             row.original.status === PROJECT_STATUS.PENDING && (
               <>
@@ -51,22 +59,9 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
                     <UserPen size={16} />
                   </DropdownMenuShortcut>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
               </>
             )
           }
-          <DropdownMenuItem
-            onClick={() => {
-              setCurrentRow(row.original)
-              setOpen('delete')
-            }}
-            className='text-red-500!'
-          >
-            Xóa
-            <DropdownMenuShortcut>
-              <Trash2 size={16} />
-            </DropdownMenuShortcut>
-          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>

@@ -120,6 +120,8 @@ const rate = (which: 'System Fee' | 'Mentor Share' | 'Talent Share') =>
     screen.getByLabelText(new RegExp(`${which} Rate`)) as HTMLInputElement
 const setRate = (which: Parameters<typeof rate>[0], value: string) =>
     fireEvent.change(rate(which), { target: { value } })
+const confirmFees = async (user: { click: (element: Element) => Promise<void> }) =>
+    user.click(await screen.findByRole('button', { name: 'Đổi tỷ lệ' }))
 const save = () => screen.getByRole('button', { name: 'Lưu thay đổi' })
 
 async function openFee(user: UserEvent) {
@@ -239,15 +241,15 @@ describe('system config: list', () => {
 })
 
 describe('system config: fee distribution', () => {
-    it('shows the stored rates as fractions with their percentages and total', async () => {
+    it('shows the stored rates as percentages and total', async () => {
         mockConfigs()
         const { user } = await openPage()
 
         await openFee(user)
 
-        expect(rate('System Fee').value).toBe('0.1')
-        expect(rate('Mentor Share').value).toBe('0.2')
-        expect(rate('Talent Share').value).toBe('0.7')
+        expect(rate('System Fee').value).toBe('10')
+        expect(rate('Mentor Share').value).toBe('20')
+        expect(rate('Talent Share').value).toBe('70')
         expect(screen.getByText('10.0% của tổng số tiền')).toBeInTheDocument()
         expect(screen.getByText('100.00%')).toBeInTheDocument()
         expect(screen.getByText('Tỷ lệ hợp lệ (tổng = 100%)')).toBeInTheDocument()
@@ -255,8 +257,8 @@ describe('system config: fee distribution', () => {
     })
 
     it.each([
-        ['0.19', '99.00%'],
-        ['0.21', '101.00%'],
+        ['19', '99.00%'],
+        ['21', '101.00%'],
     ])('blocks saving when the mentor rate is %s (total %s)', async (value, total) => {
         mockConfigs()
         const { user } = await openPage()
@@ -289,9 +291,10 @@ describe('system config: fee distribution', () => {
         const { user } = await openPage()
         await openFee(user)
 
-        setRate('System Fee', '0.15')
-        setRate('Talent Share', '0.65')
+        setRate('System Fee', '15')
+        setRate('Talent Share', '65')
         await user.click(save())
+        await confirmFees(user)
 
         expect(
             await screen.findByText('Cập nhật cấu hình phân chia phí thành công!'),
@@ -303,7 +306,7 @@ describe('system config: fee distribution', () => {
         await waitFor(() => expect(nth(nth(rows(), 0), 2)).toBe('01/04/2026 09:00'))
         // Currently: the open panel keeps the values it was opened with, including the date.
         expect(screen.getByText(/Cập nhật lần cuối:/)).toHaveTextContent('14:30:00 5/3/2026')
-        expect(rate('System Fee').value).toBe('0.15')
+        expect(rate('System Fee').value).toBe('15')
     })
 
     // APPROVED CHANGE (#227)
@@ -313,9 +316,10 @@ describe('system config: fee distribution', () => {
         const { user } = await openPage()
         await openFee(user)
 
-        setRate('System Fee', '0.15')
-        setRate('Talent Share', '0.65')
+        setRate('System Fee', '15')
+        setRate('Talent Share', '65')
         await user.click(save())
+        await confirmFees(user)
 
         await waitFor(() =>
             expect(sent).toEqual([
@@ -330,8 +334,8 @@ describe('system config: fee distribution', () => {
     })
 
     it.each([
-        ['outside 0..1', { systemFeeRate: '1.2', mentorShareRate: '-0.1', talentShareRate: '-0.1' }],
-        ['finer than 0.01', { systemFeeRate: '0.105', mentorShareRate: '0.195' }],
+        ['outside 0..100', { systemFeeRate: '120', mentorShareRate: '-10', talentShareRate: '-10' }],
+        ['finer than 1%', { systemFeeRate: '10.5', mentorShareRate: '19.5' }],
     ])(
         'leaves the button enabled for rates %s that total 100%%, but the browser check sends nothing',
         async (_case, rates) => {
@@ -366,10 +370,11 @@ describe('system config: fee distribution', () => {
             const { user } = await openPage()
             await openFee(user)
 
-            setRate('System Fee', '0.15')
-            setRate('Mentor Share', '0.2')
-            setRate('Talent Share', '0.65')
+            setRate('System Fee', '15')
+            setRate('Mentor Share', '20')
+            setRate('Talent Share', '65')
             await user.click(save())
+        await confirmFees(user)
 
             await waitFor(() =>
                 expect(sent).toEqual([
@@ -406,7 +411,7 @@ describe('system config: fee distribution', () => {
             const { user } = await openPage()
 
             await user.click(nth(bodyRows(), 0))
-            expect(rate('System Fee').value).toBe('0.1')
+            expect(rate('System Fee').value).toBe('10')
             await user.click(nth(bodyRows(), 1))
 
             expect(['', '0']).toContain(rate('System Fee').value)
@@ -456,10 +461,11 @@ describe('system config: fee distribution', () => {
             const { user } = await openPage()
             await openFee(user)
 
-            setRate('System Fee', '0.3')
+            setRate('System Fee', '30')
             setRate('Mentor Share', '0')
-            setRate('Talent Share', '0.7')
+            setRate('Talent Share', '70')
             await user.click(save())
+        await confirmFees(user)
 
             await waitFor(() =>
                 expect(sent).toEqual([
@@ -482,7 +488,7 @@ describe('system config: fee distribution', () => {
             rate('System Fee').value,
             rate('Mentor Share').value,
             rate('Talent Share').value,
-        ]).toEqual(['0.1', '0.2', '0.7'])
+        ]).toEqual(['10', '20', '70'])
     })
 
     it('blocks the button and the fields while saving', async () => {
@@ -495,6 +501,7 @@ describe('system config: fee distribution', () => {
         await openFee(user)
 
         await user.click(save())
+        await confirmFees(user)
 
         expect(await screen.findByRole('button', { name: 'Đang lưu...' })).toBeDisabled()
         expect(rate('System Fee')).toBeDisabled()
@@ -509,12 +516,13 @@ describe('system config: fee distribution', () => {
         const { user } = await openPage()
         await openFee(user)
 
-        setRate('System Fee', '0.15')
-        setRate('Talent Share', '0.65')
+        setRate('System Fee', '15')
+        setRate('Talent Share', '65')
         await user.click(save())
+        await confirmFees(user)
 
         await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử']))
-        expect(rate('System Fee').value).toBe('0.15')
+        expect(rate('System Fee').value).toBe('15')
         expect(save()).toBeEnabled()
         expect(lists).toHaveLength(1)
     })
@@ -525,6 +533,7 @@ describe('system config: fee distribution', () => {
         await openFee(user)
 
         await user.click(save())
+        await confirmFees(user)
 
         await waitFor(() => expect(toasts()).toEqual(['Lỗi máy chủ thử']))
     })
@@ -543,6 +552,7 @@ describe('system config: fee distribution', () => {
         await openFee(user)
 
         await user.click(save())
+        await confirmFees(user)
 
         expect(
             await screen.findByText('Cập nhật cấu hình phân chia phí thành công!'),
@@ -560,6 +570,7 @@ describe('system config: fee distribution', () => {
         server.use(http.get(URL_LIST, failure(500)))
 
         await user.click(save())
+        await confirmFees(user)
 
         expect(
             await screen.findByText('Không tải lại được dữ liệu mới nhất', undefined, {

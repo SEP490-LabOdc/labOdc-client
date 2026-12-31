@@ -149,7 +149,7 @@ export const MilestonesTab = ({
                       </span>
                     </div>
 
-                    <span className="font-medium text-foreground">{progress}%</span>
+                    <span className="font-medium text-foreground">Đã qua {progress}% thời gian</span>
                   </div>
 
                   <Progress value={progress} className="h-1.5" />

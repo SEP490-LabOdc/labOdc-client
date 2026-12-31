@@ -47,6 +47,19 @@ export function WithdrawalApproveDialog() {
                     </DialogDescription>
                 </DialogHeader>
                 <div className='space-y-4 py-4'>
+                    <dl className='grid grid-cols-2 gap-4'>
+                        {[
+                            ['Người nhận', `${currentRow.fullName} (${currentRow.email})`],
+                            ['Ngân hàng', currentRow.bankInfo?.bankName],
+                            ['Số tài khoản', currentRow.bankInfo?.accountNumber],
+                            ['Chủ tài khoản', currentRow.bankInfo?.accountHolder],
+                        ].map(([label, value]) => (
+                            <div key={label}>
+                                <dt className='text-muted-foreground text-sm'>{label}</dt>
+                                <dd className='font-medium break-words'>{value || '-'}</dd>
+                            </div>
+                        ))}
+                    </dl>
                     <div>
                         <Label className='text-muted-foreground'>Số tiền</Label>
                         <p className='text-lg font-semibold text-green-600'>
