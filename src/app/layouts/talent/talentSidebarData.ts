@@ -7,6 +7,7 @@ import {
   IconList,
   IconWallet,
   IconHistory,
+  IconSearch,
 } from '@tabler/icons-react'
 import type { SidebarData } from '@/shared/types/navigation.ts'
 import { ProjectStatus } from '@/features/projects'
@@ -16,6 +17,11 @@ export const talentSidebarData: SidebarData = {
     {
       title: 'Talent dashboard',
       items: [
+        {
+          title: 'Tìm dự án',
+          url: '/projects',
+          icon: IconSearch,
+        },
         {
           title: 'Dashboard',
           url: '/talent',
