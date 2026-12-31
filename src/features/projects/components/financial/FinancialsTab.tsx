@@ -38,6 +38,8 @@ export interface Transaction {
   amount: number;
   /** The backend transaction type, which has more values than `TransactionType`. */
   type: string;
+  /** `DEBIT` takes money out of the wallet, `CREDIT` adds it. */
+  direction: string;
   date: string;
   status: 'COMPLETED' | 'PENDING' | 'FAILED';
   userRole?: string; // Để demo hiển thị nút bấm
@@ -168,7 +170,7 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
                   </div>
 
                   <div className="col-span-2 text-right font-bold text-gray-800">
-                    {['DEPOSIT', 'MILESTONE_RELEASE'].includes(tx.type) ? '-' : '+'}{formatVND(tx.amount)}
+                    {tx.direction === 'DEBIT' ? '-' : '+'}{formatVND(tx.amount)}
                   </div>
 
                   <div className="col-span-2 text-right">
