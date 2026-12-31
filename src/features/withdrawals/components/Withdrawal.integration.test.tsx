@@ -177,3 +177,18 @@ describe.each([
         expect(within(dialog).getByRole('button', { name: 'Hủy' })).toBeDisabled()
     })
 })
+
+// #345: the approver must see who is paid.
+describe('withdrawal requests: approval dialog', () => {
+    it('shows the recipient, bank, account number and amount', async () => {
+        mockWithdrawals()
+        const { user } = openPage()
+
+        await chooseAction(user, 'Duyệt')
+
+        const dialog = await screen.findByRole('dialog')
+        for (const text of ['Người Rút Thử (rut@example.test)', 'TESTA', '0000000001', '250.000 VND']) {
+            expect(within(dialog).getByText(text)).toBeInTheDocument()
+        }
+    })
+})
