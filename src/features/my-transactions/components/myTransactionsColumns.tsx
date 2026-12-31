@@ -1,92 +1,14 @@
+import { getDirectionConfig, getTransactionTypeLabel } from '../utils/transactionDisplay'
+import { TransactionStatusBadge } from './TransactionStatusBadge'
 import { type ColumnDef } from '@tanstack/react-table'
-import { Badge } from '@/shared/components/ui/badge'
 import { DataTableColumnHeader } from '@/shared/components/data-table'
 import { formatVND } from '@/shared/lib/currency'
 import { formatDateTime } from '@/shared/lib/datetime'
 import { LongText } from '@/shared/components/LongText'
 import { type Transaction } from './MyTransactionsTable'
-import {
-    ArrowDownLeft,
-    ArrowUpRight,
-    Clock,
-    CheckCircle,
-    XCircle,
-} from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { DataTableRowActions } from './DataTableRowActions'
-
-const getTypeConfig = (type: Transaction['type']) => {
-    switch (type) {
-        case 'INCOME':
-        case 'MILESTONE_RELEASE':
-        case 'INTERNAL_DISTRIBUTION':
-            return {
-                icon: ArrowDownLeft,
-                color: 'text-green-600',
-                bgColor: 'bg-green-100',
-                label: 'Thu nhập',
-                sign: '+',
-            }
-        case 'WITHDRAWAL':
-            return {
-                icon: ArrowUpRight,
-                color: 'text-red-600',
-                bgColor: 'bg-red-100',
-                label: 'Rút tiền',
-                sign: '-',
-            }
-        case 'DEPOSIT':
-            return {
-                icon: ArrowDownLeft,
-                color: 'text-blue-600',
-                bgColor: 'bg-blue-100',
-                label: 'Nạp tiền',
-                sign: '+',
-            }
-        case 'REFUND':
-            return {
-                icon: ArrowUpRight,
-                color: 'text-orange-600',
-                bgColor: 'bg-orange-100',
-                label: 'Hoàn tiền',
-                sign: '-',
-            }
-        default:
-            return {
-                icon: ArrowDownLeft,
-                color: 'text-gray-600',
-                bgColor: 'bg-gray-100',
-                label: 'Giao dịch',
-                sign: '',
-            }
-    }
-}
-
-const getStatusBadge = (status: Transaction['status']) => {
-    switch (status) {
-        case 'COMPLETED':
-            return (
-                <Badge className="bg-green-100 text-green-800 border-green-200">
-                    <CheckCircle className="h-3 w-3 mr-1" />
-                    Hoàn thành
-                </Badge>
-            )
-        case 'PENDING':
-            return (
-                <Badge className="bg-orange-100 text-orange-800 border-orange-200">
-                    <Clock className="h-3 w-3 mr-1" />
-                    Đang xử lý
-                </Badge>
-            )
-        case 'FAILED':
-            return (
-                <Badge className="bg-red-100 text-red-800 border-red-200">
-                    <XCircle className="h-3 w-3 mr-1" />
-                    Thất bại
-                </Badge>
-            )
-    }
-}
 
 export const myTransactionsColumns: ColumnDef<Transaction>[] = [
     {
@@ -96,7 +18,7 @@ export const myTransactionsColumns: ColumnDef<Transaction>[] = [
         ),
         cell: ({ row }) => {
             const type = row.getValue('type') as Transaction['type']
-            const typeConfig = getTypeConfig(type)
+            const typeConfig = getDirectionConfig(row.original.direction)
             const TypeIcon = typeConfig.icon
 
             return (
@@ -104,7 +26,7 @@ export const myTransactionsColumns: ColumnDef<Transaction>[] = [
                     <div className={`p-2 ${typeConfig.bgColor} rounded-full`}>
                         <TypeIcon className={`h-4 w-4 ${typeConfig.color}`} />
                     </div>
-                    <span className="text-sm font-medium">{typeConfig.label}</span>
+                    <span className="text-sm font-medium">{getTransactionTypeLabel(type)}</span>
                 </div>
             )
         },
@@ -150,7 +72,7 @@ export const myTransactionsColumns: ColumnDef<Transaction>[] = [
         ),
         cell: ({ row }) => {
             const transaction = row.original
-            const typeConfig = getTypeConfig(transaction.type)
+            const typeConfig = getDirectionConfig(transaction.direction)
             const amount = row.getValue('amount') as number
 
             return (
@@ -168,7 +90,7 @@ export const myTransactionsColumns: ColumnDef<Transaction>[] = [
         ),
         cell: ({ row }) => {
             const status = row.getValue('status') as Transaction['status']
-            return getStatusBadge(status)
+            return <TransactionStatusBadge status={status} />
         },
         filterFn: (row, id, value) => value.includes(row.getValue(id)),
         enableHiding: false,

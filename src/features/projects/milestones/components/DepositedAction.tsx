@@ -25,10 +25,8 @@ export const DepositedAction: React.FC<DepositedActionProps> = ({
                 <div className="flex items-start gap-2">
                     <Info className="w-4 h-4 text-yellow-600 shrink-0 mt-0.5" />
                     <div className="text-xs text-yellow-800 space-y-1">
-                        <p className="font-semibold">Xác nhận trước khi giải ngân:</p>
-                        <p className="text-yellow-700">✓ Đã phê duyệt báo cáo</p>
-                        <p className="text-yellow-700">✓ Công việc hoàn thành</p>
-                        <p className="text-yellow-700">✓ Không thể hoàn tác</p>
+                        <p className="font-semibold">Trước khi giải ngân:</p>
+                        <p className="text-yellow-700">Hãy kiểm tra công việc của cột mốc đã hoàn thành. Giải ngân không thể hoàn tác.</p>
                     </div>
                 </div>
             </div>

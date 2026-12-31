@@ -9,6 +9,7 @@ import type { FeeDistributionConfig, FeeDistributionProperties } from '../api/ty
 import { useUpdateSystemConfig } from '../api/mutations'
 import { getServerMessage } from '@/shared/api/errorMessage'
 import { isAlreadyShown } from '@/shared/api/queryClient'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 
 interface FeeDistributionConfigEditorProps {
     config: FeeDistributionConfig
@@ -33,27 +34,52 @@ function readRates(properties: Record<RateField, unknown>): RateForm {
     }
 }
 
+const RATE_LABEL: Record<RateField, string> = {
+    systemFeeRate: 'Phí hệ thống',
+    mentorShareRate: 'Mentor',
+    talentShareRate: 'Talent',
+}
+
+// Rates are stored as fractions and typed as percentages; rounding hides float noise (0.07 * 100).
+const toPercent = (rate: number) => Math.round(rate * 1e8) / 1e6
+const toFraction = (percent: number) => Math.round(percent * 1e6) / 1e8
+
+function readPercents(properties: Record<RateField, unknown>): RateForm {
+    const rates = readRates(properties)
+    const show = (rate: number | '') => (rate === '' ? '' : toPercent(rate))
+    return {
+        systemFeeRate: show(rates.systemFeeRate),
+        mentorShareRate: show(rates.mentorShareRate),
+        talentShareRate: show(rates.talentShareRate),
+    }
+}
+
 /** Returns null until all three rates are entered. */
 function toProperties(form: RateForm): FeeDistributionProperties | null {
     const { systemFeeRate, mentorShareRate, talentShareRate } = form
     if (systemFeeRate === '' || mentorShareRate === '' || talentShareRate === '') return null
-    return { systemFeeRate, mentorShareRate, talentShareRate }
+    return {
+        systemFeeRate: toFraction(systemFeeRate),
+        mentorShareRate: toFraction(mentorShareRate),
+        talentShareRate: toFraction(talentShareRate),
+    }
 }
 
 function formatShare(rate: number | '') {
-    return rate === '' ? 'Chưa nhập tỷ lệ' : `${(rate * 100).toFixed(1)}% của tổng số tiền`
+    return rate === '' ? 'Chưa nhập tỷ lệ' : `${rate.toFixed(1)}% của tổng số tiền`
 }
 
 export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEditorProps) {
     const updateMutation = useUpdateSystemConfig<FeeDistributionProperties>()
 
     const [formData, setFormData] = useState<RateForm>(() =>
-        readRates(config.properties)
+        readPercents(config.properties)
     )
+    const [pending, setPending] = useState<FeeDistributionProperties | null>(null)
 
     // Update form data when config changes
     useEffect(() => {
-        setFormData(readRates(config.properties))
+        setFormData(readPercents(config.properties))
     }, [config])
 
     const handleChange = (field: RateField, value: number | '') => {
@@ -63,7 +89,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
         }))
     }
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
 
         const properties = toProperties(formData)
@@ -80,11 +106,18 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
             return
         }
 
+        setPending(properties)
+    }
+
+    const handleConfirm = async () => {
+        if (!pending) return
+        // Close at once: the form shows the saving state and is locked meanwhile.
+        setPending(null)
         try {
             await updateMutation.mutateAsync({
                 id: config.id,
                 // The backend replaces the whole object, so send back what this form does not edit.
-                properties: { ...config.properties, ...properties },
+                properties: { ...config.properties, ...pending },
             })
             toast.success('Cập nhật cấu hình phân chia phí thành công!')
         } catch (error) {
@@ -93,10 +126,11 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
     }
 
     const isComplete = toProperties(formData) !== null
-    const totalRate =
+    const totalRate = toFraction(
         Number(formData.systemFeeRate) +
         Number(formData.mentorShareRate) +
-        Number(formData.talentShareRate)
+        Number(formData.talentShareRate))
+    const stored = readPercents(config.properties)
     const isValid = isComplete && Math.abs(totalRate - 1) < 0.001
 
     return (
@@ -104,14 +138,14 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
             {/* System Fee Rate */}
             <div className="space-y-2">
                 <Label htmlFor="systemFeeRate">
-                    Tỷ lệ phí hệ thống (System Fee Rate)
+                    Tỷ lệ phí hệ thống (System Fee Rate), %
                 </Label>
                 <Input
                     id="systemFeeRate"
                     type="number"
-                    step="0.01"
+                    step="1"
                     min="0"
-                    max="1"
+                    max="100"
                     value={formData.systemFeeRate}
                     onChange={(e) =>
                         handleChange('systemFeeRate', toRate(e.target.value))
@@ -126,14 +160,14 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
             {/* Mentor Share Rate */}
             <div className="space-y-2">
                 <Label htmlFor="mentorShareRate">
-                    Tỷ lệ chia cho Mentor (Mentor Share Rate)
+                    Tỷ lệ chia cho Mentor (Mentor Share Rate), %
                 </Label>
                 <Input
                     id="mentorShareRate"
                     type="number"
-                    step="0.01"
+                    step="1"
                     min="0"
-                    max="1"
+                    max="100"
                     value={formData.mentorShareRate}
                     onChange={(e) =>
                         handleChange('mentorShareRate', toRate(e.target.value))
@@ -148,14 +182,14 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
             {/* Talent Share Rate */}
             <div className="space-y-2">
                 <Label htmlFor="talentShareRate">
-                    Tỷ lệ chia cho Talent (Talent Share Rate)
+                    Tỷ lệ chia cho Talent (Talent Share Rate), %
                 </Label>
                 <Input
                     id="talentShareRate"
                     type="number"
-                    step="0.01"
+                    step="1"
                     min="0"
-                    max="1"
+                    max="100"
                     value={formData.talentShareRate}
                     onChange={(e) =>
                         handleChange('talentShareRate', toRate(e.target.value))
@@ -217,6 +251,24 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                     )}
                 </Button>
             </div>
+
+            <ConfirmDialog
+                open={pending !== null}
+                onOpenChange={(open) => { if (!open) setPending(null) }}
+                title="Đổi tỷ lệ phân chia phí?"
+                desc="Tỷ lệ mới áp dụng cho toàn hệ thống."
+                cancelBtnText="Hủy"
+                confirmText="Đổi tỷ lệ"
+                handleConfirm={handleConfirm}
+            >
+                <ul className="space-y-1 text-sm">
+                    {pending && (Object.keys(RATE_LABEL) as RateField[]).map((field) => (
+                        <li key={field}>
+                            {RATE_LABEL[field]}: {stored[field] === '' ? 'chưa có' : `${stored[field]}%`} → {toPercent(pending[field])}%
+                        </li>
+                    ))}
+                </ul>
+            </ConfirmDialog>
         </form>
     )
 }

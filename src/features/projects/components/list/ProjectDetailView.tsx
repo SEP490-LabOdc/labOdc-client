@@ -1,6 +1,6 @@
 import { Badge } from "@/shared/components/ui/badge.tsx";
 import { type Project } from '@/features/projects/api/types.ts';
-import { Clock, Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
+import { Users, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Button } from "@/shared/components/ui/button.tsx";
 import { useGetProjectApplicationStatus } from '@/features/projects/api/queries.ts';
 import { format } from 'date-fns';
@@ -172,19 +172,6 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
                 <span className="text-muted-foreground">Số ứng viên hiện tại:</span>
                 <span className="font-medium text-foreground">{project.currentApplicants} ứng viên</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Hạn ứng tuyển:</span>
-                <span className="font-medium text-brand-orange">
-                  {Math.floor(Math.random() * 10) + 3} ngày nữa
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Cơ hội được chọn:</span>
-                <span className="font-medium text-secondary">
-                  {project.currentApplicants === 0 ? 'Rất cao' :
-                    project.currentApplicants < 5 ? 'Cao' : 'Trung bình'}
-                </span>
-              </div>
             </div>
           </div>
 
@@ -194,13 +181,6 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số mentor:</span>
                 <span className="font-medium text-foreground">{project.mentors.length} mentor</span>
-              </div>
-            </div>
-
-            <div className="p-3 bg-muted rounded-md">
-              <div className="flex items-center text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 mr-2 shrink-0" />
-                <span>Phản hồi thường trong vòng 24h</span>
               </div>
             </div>
           </div>

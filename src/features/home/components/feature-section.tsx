@@ -3,7 +3,7 @@ import { ClipboardList, ShieldCheck, GraduationCap, Wallet, UserCheck, Users2 } 
 
 export function FeatureSection() {
     return (
-        <section className="py-20 bg-muted/50">
+        <section id="quy-trinh" className="scroll-mt-16 py-20 bg-muted/50">
             <div className="container mx-auto px-4">
                 <div className="text-center space-y-4 mb-16">
                     <h2 className="text-3xl lg:text-4xl font-bold text-balance text-foreground">

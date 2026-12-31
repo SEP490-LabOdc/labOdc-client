@@ -7,10 +7,13 @@ import { NotificationDropdown } from './NotificationDropdown'
 import logo from '@/assets/logo-black-text.png'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
+import { ROLE } from '@/shared/config/constants'
 
 export default function LandingHeader() {
   const href: string = useLocation({ select: (location) => location.href })
   const isAuthenticated = useAuthStore(state => state.isAuthenticated())
+  // Creating a project is for companies; students have the role USER.
+  const isStudent = useAuthStore(state => state.user?.role === ROLE.USER)
 
   return (
     <header className="border-b backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full">
@@ -36,9 +39,9 @@ export default function LandingHeader() {
         </div>
 
         <div className="flex items-center space-x-4">
-          <Button className="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          {!isStudent && <Button className="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
             <Link to='/company' className='font-bold'>Tạo dự án ngay</Link>
-          </Button>
+          </Button>}
 
           {isAuthenticated ? (
             <>

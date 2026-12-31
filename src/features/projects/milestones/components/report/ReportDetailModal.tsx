@@ -112,7 +112,7 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
               <div className="bg-yellow-50 p-3 rounded text-xs text-yellow-800 border border-yellow-200 flex items-start gap-2">
                 <DollarSign className="w-4 h-4 mt-0.5" />
                 <div>
-                  <strong>Lưu ý tài chính:</strong> Nhấn "Phê duyệt" sẽ tự động giải ngân tiền từ Escrow cho phiên bản này.
+                  <strong>Lưu ý:</strong> Nhấn "Phê duyệt" sẽ đánh dấu cột mốc là hoàn thành, chưa chuyển tiền. Sau đó bạn nạp tiền ký quỹ và bấm "Giải ngân" ở trang cột mốc.
                 </div>
               </div>
               <div className="flex justify-end gap-2 w-full">

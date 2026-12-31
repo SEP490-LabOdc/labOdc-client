@@ -1,4 +1,3 @@
-import { IconBrandFacebook, IconBrandGithub, IconBrandLinkedin, IconBrandTwitter } from '@tabler/icons-react'
 import { Link } from '@tanstack/react-router'
 import logo from '@/assets/logo-white-text.png'
 
@@ -17,12 +16,6 @@ const footerLinks = {
     ],
 }
 
-const socialLinks = [
-    { name: "LinkedIn", href: "https://www.linkedin.com", icon: IconBrandLinkedin },
-    { name: "Twitter", href: "https://www.twitter.com", icon: IconBrandTwitter },
-    { name: "GitHub", href: "https://www.github.com", icon: IconBrandGithub },
-    { name: "Facebook", href: "https://www.facebook.com", icon: IconBrandFacebook },
-]
 export function Footer() {
     return (
         <footer className="bg-primary text-primary-foreground border-t border-primary/20">
@@ -38,23 +31,6 @@ export function Footer() {
                                     Nền tảng Lab-based ODC kết nối doanh nghiệp với tài năng công nghệ thông tin.
                                 </p>
                             </div>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            {socialLinks.map((social) => {
-                                const Icon = social.icon
-                                return (
-                                    <a
-                                        key={social.name}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="w-10 h-10 bg-secondary/20 hover:bg-secondary rounded-md flex items-center justify-center transition-colors group"
-                                        aria-label={social.name}
-                                    >
-                                        <Icon className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground" />
-                                    </a>
-                                )
-                            })}
                         </div>
                     </div>
 

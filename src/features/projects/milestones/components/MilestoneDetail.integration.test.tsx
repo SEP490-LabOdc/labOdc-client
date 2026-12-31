@@ -294,7 +294,6 @@ async function sendExtensionRequest(user: UserEvent) {
     await user.click(within(dialog).getByRole('button', { name: /Chọn ngày kết thúc mới/ }))
     const day = new Date(2026, 2, 20).toLocaleDateString()
     await user.click(document.querySelector(`button[data-day="${day}"]`)!)
-    await user.keyboard('{Escape}')
     await user.type(within(dialog).getByRole('textbox'), 'Lý do thử')
     await user.click(within(dialog).getByRole('button', { name: 'Gửi yêu cầu' }))
 }

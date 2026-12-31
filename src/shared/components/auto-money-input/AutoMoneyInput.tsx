@@ -136,7 +136,8 @@ export function AutoMoneyInput({
     };
 
     const displayValue = getDisplayValue();
-    const finalDisplayValue = suffix ? `${displayValue} ${suffix}` : displayValue;
+    // An empty field shows the placeholder, not a lone suffix.
+    const finalDisplayValue = suffix && displayValue ? `${displayValue} ${suffix}` : displayValue;
 
     return (
         <Input

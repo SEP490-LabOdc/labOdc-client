@@ -19,7 +19,7 @@ export default function SystemOverview() {
             </CardHeader>
 
             <CardContent className="space-y-3 text-sm">
-                <OverviewItem icon={<Wallet size={16} />} label="Tổng số vốn" value={formatVND(wallet?.heldBalance ?? 0)} />
+                <OverviewItem icon={<Wallet size={16} />} label="Số dư đang giữ" value={formatVND(wallet?.heldBalance ?? 0)} />
                 <OverviewItem icon={<Building2 size={16} />} label="Doanh nghiệp đang hoạt động" value={company?.activeCompanies ?? 0} />
                 <OverviewItem icon={<FolderKanban size={16} />} label="Dự án đang triển khai" value={project?.activeProjects ?? 0} />
                 <OverviewItem icon={<Briefcase size={16} />} label="Dự án đang tuyển dụng" value={project?.recruitingProjects ?? 0} />

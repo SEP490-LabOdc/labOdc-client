@@ -15,6 +15,7 @@ import { useGetMyWallet, useDeleteBankInfo, useCreateBankInfo, useWithdraw } fro
 import { useGetMyTransactions } from '@/features/my-transactions'
 import { Sort } from '@/shared/api/types'
 import { useSearch, useNavigate } from '@tanstack/react-router'
+import { Button } from '@/shared/components/ui/button'
 import { Main } from '@/shared/components/Main'
 import { toast } from 'sonner'
 import { usePopUp } from '@/shared/hooks/usePopUp'
@@ -55,7 +56,7 @@ export const MyWalletPage: React.FC = () => {
     ])
 
     // Fetch wallet data from API
-    const { data: walletResponse, refetch: refetchWallet } = useGetMyWallet()
+    const { data: walletResponse, isError: isWalletError, refetch: refetchWallet } = useGetMyWallet()
 
     // Fetch 5 newest transactions
     const { data: transactionsResponse, isLoading: isLoadingTransactions } = useGetMyTransactions({
@@ -285,14 +286,22 @@ export const MyWalletPage: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Left Column - Balance Card */}
                     <div className="lg:col-span-1">
-                        <WalletBalanceCard
-                            availableBalance={availableBalance}
-                            pendingBalance={pendingBalance}
-                            onWithdraw={() => handlePopUpOpen('withdraw')}
-                            onBankAccount={() => handlePopUpOpen('bankAccountList')}
-                            onDeposit={() => handlePopUpOpen('deposit')}
-                            isCompany={isCompany}
-                        />
+                        {/* A 0 in place of an error reads as lost money. A failed reload keeps the last balance. */}
+                        {isWalletError && !walletResponse ? (
+                            <div role="alert" className="space-y-3 rounded-md border border-red-200 bg-red-50 p-4 text-red-800">
+                                <p className="font-semibold">Không tải được số dư</p>
+                                <Button variant="outline" onClick={() => refetchWallet()}>Thử lại</Button>
+                            </div>
+                        ) : (
+                            <WalletBalanceCard
+                                availableBalance={availableBalance}
+                                pendingBalance={pendingBalance}
+                                onWithdraw={() => handlePopUpOpen('withdraw')}
+                                onBankAccount={() => handlePopUpOpen('bankAccountList')}
+                                onDeposit={() => handlePopUpOpen('deposit')}
+                                isCompany={isCompany}
+                            />
+                        )}
                     </div>
 
                     {/* Right Column - Transaction History */}

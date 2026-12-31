@@ -95,3 +95,12 @@ export const useResendOtp = () => {
   })
 }
 
+/** The backend checks the OTP itself and emails a new password. Verifying the OTP first would consume it. */
+export const useResetPassword = () => {
+  return useMutation({
+    mutationFn: async (payload: { email: string; otp: string }) => {
+      const { data } = await apiRequest.post<ApiResponse<null>>('/api/v1/auth/reset-password', payload)
+      return data
+    },
+  })
+}

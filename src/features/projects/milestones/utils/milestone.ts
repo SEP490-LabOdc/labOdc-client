@@ -93,6 +93,10 @@ export const calculateProgress = (startDate: string, endDate: string): number =>
     return Math.round(((now - start) / (end - start)) * 100)
 }
 
+/** A finished milestone is never overdue. */
+export const isMilestoneFinished = (status: string): boolean =>
+    ['COMPLETED', 'PAID', 'DISTRIBUTED'].includes(status)
+
 export const calculateDaysRemaining = (endDate: string): string => {
     const end = new Date(endDate)
     const today = new Date()
