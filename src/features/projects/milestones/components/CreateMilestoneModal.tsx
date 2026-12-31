@@ -178,12 +178,14 @@ export const CreateMilestoneModal: React.FC<CreateMilestoneModalProps> = ({
               name="percentage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phần trăm ngân sách (%)</FormLabel>
+                  <FormLabel>% của ngân sách còn lại ({budgetInfo.remainingBudget.toLocaleString('vi-VN')} VND)</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       placeholder="Nhập phần trăm ngân sách"
                       {...field}
+                      // A starting 0 stays in front of the typed digits ("020").
+                      value={field.value || ''}
                       onChange={(e) => {
                         const value = Number(e.target.value)
                         field.onChange(value)
