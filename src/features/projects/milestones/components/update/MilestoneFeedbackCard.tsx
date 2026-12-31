@@ -64,7 +64,7 @@ export const MilestoneFeedbackCard: React.FC<MilestoneFeedbackCardProps> = ({
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                onClick={() => window.open(file.url, '_blank')}
+                                                onClick={() => window.open(file.url, '_blank', 'noopener')}
                                             >
                                                 <Download className="w-4 h-4" />
                                             </Button>

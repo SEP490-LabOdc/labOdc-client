@@ -165,7 +165,7 @@ export const TemplatesPage: React.FC = () => {
 
     const handleDownload = (template: Template) => {
         if (template.fileUrl) {
-            window.open(template.fileUrl, '_blank')
+            window.open(template.fileUrl, '_blank', 'noopener')
         }
     }
 

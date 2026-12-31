@@ -342,7 +342,7 @@ describe('project templates: download', () => {
 
         await user.click(downloadButton())
 
-        expect(open).toHaveBeenCalledExactlyOnceWith(`${API}/files/mau-1.docx`, '_blank')
+        expect(open).toHaveBeenCalledExactlyOnceWith(`${API}/files/mau-1.docx`, '_blank', 'noopener')
     })
 
     it('disables the button and shows N/A without a file', async () => {

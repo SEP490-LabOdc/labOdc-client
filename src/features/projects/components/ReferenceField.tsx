@@ -61,7 +61,7 @@ export function ReferenceField({ type, id, className, disabled, ...props }: Refe
         }
 
         // Only redirect when everything is correct
-        window.open(url, "_blank")
+        window.open(url, "_blank", "noopener")
     }
 
     return (

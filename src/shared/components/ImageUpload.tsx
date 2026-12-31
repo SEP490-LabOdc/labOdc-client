@@ -164,7 +164,7 @@ export function ImageUpload({
                         <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => window.open(imageToShow, "_blank")}
+                            onClick={() => window.open(imageToShow, "_blank", "noopener")}
                             className="h-8 w-8 p-0 bg-white/70 hover:bg-white"
                         >
                             <Eye className="h-4 w-4" />

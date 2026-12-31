@@ -61,7 +61,7 @@ export const ProjectFilesTab = ({
   }
 
   const handleViewFile = (url: string) => {
-    window.open(url, '_blank')
+    window.open(url, '_blank', 'noopener')
   }
 
   const handleRefresh = () => {

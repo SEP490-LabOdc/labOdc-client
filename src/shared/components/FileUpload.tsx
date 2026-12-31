@@ -136,7 +136,7 @@ export function FileUpload({
   const handleViewFile = () => {
     const fileUrl = value || uploadedFileInfo?.fileUrl;
     if (value) {
-      window.open(fileUrl, '_blank');
+      window.open(fileUrl, '_blank', 'noopener');
     }
   };
 
