@@ -136,10 +136,12 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
                 ) : (
                   <div className="space-y-2">
                     {existingCvList.map((cv: SubmittedCv, index: number) => (
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={selectedExistingCv === cv.fileLink}
                         key={`${cv.fileLink}-${index}`}
                         className={cn(
-                          "border rounded-md p-4 cursor-pointer transition-colors",
+                          "block w-full text-left border rounded-md p-4 cursor-pointer transition-colors",
                           selectedExistingCv === cv.fileLink
                             ? "border-[#2a9d8f] bg-[#e9f5f3]"
                             : "border-gray-200 hover:border-[#2a9d8f]"
@@ -161,7 +163,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
                             <Badge className="bg-[#2a9d8f]">Đã chọn</Badge>
                           )}
                         </div>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 )}

@@ -67,6 +67,7 @@ export function SystemConfigsTable({
                     {table.getRowModel().rows?.length ? (
                         table.getRowModel().rows.map((row) => {
                             const isSelected = selectedConfig?.id === row.original.id
+                            const toggle = () => onSelectConfig(isSelected ? null : row.original)
                             return (
                                 <TableRow
                                     key={row.id}
@@ -75,12 +76,12 @@ export function SystemConfigsTable({
                                         'cursor-pointer hover:bg-muted/50',
                                         isSelected && 'bg-muted'
                                     )}
-                                    onClick={() => {
-                                        if (isSelected) {
-                                            onSelectConfig(null)
-                                        } else {
-                                            onSelectConfig(row.original)
-                                        }
+                                    tabIndex={0}
+                                    onClick={toggle}
+                                    onKeyDown={(event) => {
+                                        if (event.key !== 'Enter' && event.key !== ' ') return
+                                        event.preventDefault()
+                                        toggle()
                                     }}
                                 >
                                     {row.getVisibleCells().map((cell) => (
