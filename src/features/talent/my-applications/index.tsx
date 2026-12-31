@@ -13,7 +13,7 @@ import {
     ExternalLink
 } from 'lucide-react'
 import { useGetMyApplications } from '@/features/projects'
-import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
+import { getCandidateStatusColor, getCandidateStatusLabel } from '@/features/projects'
 import { useNavigate } from '@tanstack/react-router'
 import { getRoleBasePath } from '@/shared/lib/role'
 import { usePermission } from '@/shared/hooks/usePermission'

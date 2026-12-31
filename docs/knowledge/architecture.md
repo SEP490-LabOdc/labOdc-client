@@ -14,7 +14,6 @@ The URL comes from the route file path (TanStack Router, vite.config.ts:45); `(g
 | `src/app` | bootstrap (`main.tsx`), route files (`routes`), layouts, app-only providers and hooks |
 | `src/features` | screens, split both by role (`admin`, `mentor`, `talent`) and by business (`wallet`, `projects`, `users`, ...) |
 | `src/shared` | code already moved to `shared`: `components/ui` (shadcn), `lib`, `components` (data table, dialogs, form inputs), `config`, `consts`, `types`, `hooks` (including `usePermission`), `context` (theme, direction and font providers), `api` (request client, React Query client, shared API types, file upload), `stores` (auth store) |
-| `src/helpers` | business helpers that move with their feature |
 | `src/hooks/api/<domain>` | API hooks, query keys and API types |
 
 The alias `@` (= `src`) is declared in four places: tsconfig.json:14, tsconfig.app.json:24, vite.config.ts:58, vitest.config.ts:12.
@@ -47,7 +46,6 @@ src/
 - `index.ts` exports only what other features need, not everything in the feature.
 - Route files import the page file directly (`@/features/skills/components/SkillsPage`), not `index.ts`.
 - Zod schemas, with the types inferred from them, go in `utils/` (`utils/skillSchema.ts`).
-- Temporary exception: `src/helpers/report.ts` and `src/helpers/status.ts` import from `@/features/reports`, against the import direction, until the helpers move.
 - Code goes in `shared` when at least two features use it and it has no business logic.
 - The auth store lives in `shared`, because the request client and features need it.
 - Create subfolders and `types.ts` only when needed.

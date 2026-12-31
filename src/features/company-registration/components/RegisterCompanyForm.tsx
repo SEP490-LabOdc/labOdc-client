@@ -11,7 +11,7 @@ import {
   LocationSelect,
 } from '@/features/company-registration/components/LocationSelect.tsx'
 import { useGetProvinces, useGetWardsByProvinceCode } from '@/hooks/api/external'
-import { removeProperties } from '@/helpers/objectUtils.ts'
+import { removeProperties } from '@/features/company-registration/utils/objectUtils'
 import {
   combineAddressParts,
   findProvinceCodeByName,

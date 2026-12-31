@@ -13,7 +13,7 @@ import { useAddTalentToMilestone } from '@/features/projects/api/mutations'
 import { useGetProjectMembers } from '@/features/projects/api/queries'
 import { toast } from 'sonner'
 import { usePermission } from '@/shared/hooks/usePermission'
-import { calculateProgress, getMilestoneStatusBadge } from '@/helpers/milestone'
+import { calculateProgress, getMilestoneStatusBadge } from '@/features/projects/milestones/utils/milestone'
 import { StatusRenderer } from '@/features/projects/components/StatusRenderer'
 import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 

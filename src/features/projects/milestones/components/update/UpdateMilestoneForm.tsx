@@ -19,7 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { FileUpload } from '@/shared/components/FileUpload'
-import { getMilestoneStatusBadge } from '@/helpers/milestone'
+import { getMilestoneStatusBadge } from '@/features/projects/milestones/utils/milestone'
 import type { MilestoneAttachment, MilestoneDetail } from '@/features/projects/milestones/api/types'
 import { MilestoneStatus } from '@/features/projects/milestones/api'
 import { useUser } from '@/features/users'

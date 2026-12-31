@@ -12,7 +12,7 @@ import { Label } from '@/shared/components/ui/label'
 import { formatVND } from '@/shared/lib/currency'
 import { formatDate } from '@/shared/lib/datetime'
 import { Badge } from '@/shared/components/ui/badge'
-import { STATUS_COLORS } from '@/helpers/status'
+import { STATUS_COLORS } from '@/features/withdrawals/utils/status'
 import { cn } from '@/shared/lib/utils'
 import { WITHDRAWAL_STATUS_LABEL } from '../utils/withdrawalSchema'
 

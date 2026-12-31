@@ -21,7 +21,7 @@ import {
     AlertTriangle,
 } from 'lucide-react'
 import { type Candidate } from '@/features/projects/utils/candidateSchema'
-import { getCandidateStatusColor, getCandidateStatusLabel } from '@/helpers/candidateStatus'
+import { getCandidateStatusColor, getCandidateStatusLabel } from '@/features/projects/utils/candidateStatus'
 import { formatDateLongWithTime } from '@/shared/lib/datetime'
 
 interface CandidateDetailModalProps {

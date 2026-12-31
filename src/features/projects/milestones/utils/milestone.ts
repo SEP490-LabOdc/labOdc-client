@@ -1,8 +1,8 @@
 import React from 'react'
 import { Badge } from '@/shared/components/ui/badge'
-import { MilestoneStatus } from "@/features/projects"
-import type { Milestone } from "@/features/projects"
-import type { ProjectMember } from "@/features/projects"
+import { MilestoneStatus } from "../api/enums"
+import type { Milestone } from "../api/types"
+import type { ProjectMember } from "../../api/types"
 
 // ===== MILESTONE STATUS LABELS =====
 /**

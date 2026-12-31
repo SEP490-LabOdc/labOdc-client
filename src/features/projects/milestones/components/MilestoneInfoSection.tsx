@@ -1,5 +1,5 @@
 import { Badge } from "@/shared/components/ui/badge"
-import { calculateDaysRemaining, getMilestoneStatusBadge } from "@/helpers/milestone"
+import { calculateDaysRemaining, getMilestoneStatusBadge } from "@/features/projects/milestones/utils/milestone"
 import type { Milestone } from "@/features/projects/milestones/api"
 import { CalendarDays, DollarSign } from "lucide-react"
 import { CURRENCY_SUFFIX } from "@/shared/config/constants"
