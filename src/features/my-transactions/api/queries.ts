@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import apiRequest from "@/shared/api/request"
 import { transactionKeys } from "./queryKeys"
 import type { Sort } from "@/shared/api/types"
-import type { ApiResponse, Page, Transaction } from "./types"
+import type { ApiResponse, Transaction } from "./types"
 import type { PaginatedResult } from "@/shared/api/types"
 
 /**
@@ -53,7 +53,7 @@ export const useGetTransactionsByProjectId = (projectId: string, params?: GetTra
 
             const queryString = queryParams.toString();
             const url = `/api/v1/transactions/project/${projectId}${queryString ? `?${queryString}` : ''}`;
-            const { data } = await apiRequest.get<ApiResponse<Page<Transaction>>>(url);
+            const { data } = await apiRequest.get<ApiResponse<PaginatedResult<Transaction>>>(url);
             return data;
         },
         enabled: !!projectId, // Chỉ fetch khi có projectId

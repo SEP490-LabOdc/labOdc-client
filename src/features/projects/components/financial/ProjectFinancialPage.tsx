@@ -20,19 +20,26 @@ const ProjectFinancialPage: React.FC = () => {
   const [sortDir] = useState<'ASC' | 'DESC'>('DESC') // TODO: Add UI to change sortDir 
 
   // Fetch transactions from API
-  const { data: apiResponse, isLoading, error } = useGetTransactionsByProjectId(projectId!, { page, size, sortBy, sortDir })
+  const { data: apiResponse, isLoading, error } = useGetTransactionsByProjectId(projectId!, {
+    // The backend counts pages from 1.
+    page: page + 1,
+    size,
+    sortBy,
+    sortDir,
+  })
 
   // Map API transactions to UI format
   const transactions: Transaction[] = useMemo(() => {
-    if (!apiResponse?.data?.content) return []
-    return apiResponse.data.content.map((tx: ApiTransaction): Transaction => ({
+    if (!apiResponse?.data?.data) return []
+    return apiResponse.data.data.map((tx: ApiTransaction): Transaction => ({
       id: tx.id,
       refId: tx.refId,
       description: tx.description,
       amount: tx.amount,
       type: tx.type,
+      direction: tx.direction,
       date: new Date(tx.createdAt).toLocaleDateString('vi-VN'),
-      status: tx.status === 'SUCCESS' ? 'COMPLETED' : 'PENDING',
+      status: tx.status === 'SUCCESS' ? 'COMPLETED' : tx.status === 'FAILED' ? 'FAILED' : 'PENDING',
     }))
   }, [apiResponse])
 
