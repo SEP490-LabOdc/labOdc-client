@@ -112,10 +112,10 @@ describe.each([
 
 describe('withdrawal requests: failed decision', () => {
     it.each([
-        ['approve', 500, approve, []],
+        ['approve', 500, approve, ['Có lỗi xảy ra khi duyệt yêu cầu']],
         ['approve', 400, approve, ['Lỗi máy chủ thử']],
         ['reject', 500, reject, ['Có lỗi xảy ra khi từ chối yêu cầu']],
-        ['reject', 400, reject, ['Lỗi máy chủ thử', 'Có lỗi xảy ra khi từ chối yêu cầu']],
+        ['reject', 400, reject, ['Lỗi máy chủ thử']],
     ])('%s answered %i claims no success and keeps the dialog', async (...args) => {
         const [, status, decide, messages] = args
         vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -130,10 +130,29 @@ describe('withdrawal requests: failed decision', () => {
         for (const message of messages) {
             expect(await screen.findByText(message)).toBeInTheDocument()
         }
+        // Exactly one message per failure (#250)
+        expect(document.querySelectorAll('[data-sonner-toast]')).toHaveLength(1)
         expect(screen.queryByText(APPROVED)).not.toBeInTheDocument()
         expect(screen.queryByText(REJECTED)).not.toBeInTheDocument()
         expect(dialog).toBeInTheDocument()
         expect(sent).toHaveLength(1)
         expect(listReads).toBe(1)
+    })
+})
+
+describe.each([
+    ['approve', approve],
+    ['reject', reject],
+])('withdrawal requests: %s while sending', (_decision, decide) => {
+    it('[#251] cannot be closed by Cancel or Escape', async () => {
+        mockWithdrawals()
+        server.use(http.patch(`${LIST_URL}/${REQUEST_ID}/:decision`, () => new Promise(() => {})))
+        const { user } = openPage()
+
+        await decide(user)
+        await user.keyboard('{Escape}')
+
+        const dialog = screen.getByRole('dialog')
+        expect(within(dialog).getByRole('button', { name: 'Hủy' })).toBeDisabled()
     })
 })
