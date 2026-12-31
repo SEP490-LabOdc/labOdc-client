@@ -55,7 +55,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
         // Wait a bit to ensure auth state is updated before navigating
         // This prevents redirect back to sign-in page
         setTimeout(() => {
-          navigate({ to: navigateRoute as any })
+          navigate({ to: navigateRoute })
         }, 100)
       },
       onError: () => {
