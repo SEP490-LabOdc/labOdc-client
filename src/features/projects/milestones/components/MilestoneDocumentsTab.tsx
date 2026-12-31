@@ -52,7 +52,7 @@ export const MilestoneDocumentsTab: React.FC<MilestoneDocumentsTabProps> = ({ mi
   }
 
   const handleViewFile = (url: string) => {
-    window.open(url, '_blank')
+    window.open(url, '_blank', 'noopener')
   }
 
   return (

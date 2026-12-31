@@ -44,7 +44,7 @@ export const candidatesColumns: ColumnDef<Candidate>[] = [
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => window.open(row.getValue('cvUrl'), '_blank')}
+        onClick={() => window.open(row.getValue('cvUrl'), '_blank', 'noopener')}
         className="text-blue-600 hover:text-blue-800"
       >
         <FileText className="h-4 w-4 mr-1" />

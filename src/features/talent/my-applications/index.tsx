@@ -157,7 +157,7 @@ export default function MyApplicationsPage() {
                                                 <Button
                                                     variant="outline"
                                                     size="sm"
-                                                    onClick={() => window.open(application.cvUrl, '_blank')}
+                                                    onClick={() => window.open(application.cvUrl, '_blank', 'noopener')}
                                                 >
                                                     <ExternalLink className="h-4 w-4 mr-2" />
                                                     Xem CV

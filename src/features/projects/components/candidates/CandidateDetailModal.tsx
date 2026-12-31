@@ -149,7 +149,7 @@ export const CandidateDetailModal: React.FC<CandidateDetailModalProps> = ({
                             </label>
                             <Button
                                 variant="outline"
-                                onClick={() => window.open(candidate.cvUrl, '_blank')}
+                                onClick={() => window.open(candidate.cvUrl, '_blank', 'noopener')}
                                 className="shrink-0"
                             >
                                 <FileText className="h-4 w-4 mr-2" />
