@@ -6,6 +6,7 @@ import { apiResponse, fakeAccessToken } from '@/test/fixtures'
 import { renderApp } from '@/test/render-app'
 import { API, server } from '@/test/server'
 import { hold, mockOtherPages, mockSession } from '@/test/systemTemplates'
+import { nth } from '@/test/nth'
 
 // Characterisation: what the screen does today (#195). This checklist feeds company approval.
 
@@ -120,7 +121,7 @@ async function openPage() {
 /** The group headers, in screen order: title followed by the item count. */
 const groupHeaders = () => screen.getAllByRole('button', { name: /mục$/ })
 const toggleGroup = (user: UserEvent, index: number) =>
-    user.click(within(groupHeaders()[index]).getByText(/mục$/))
+    user.click(within(nth(groupHeaders(), index)).getByText(/mục$/))
 
 const textInputs = () =>
     [...document.querySelectorAll<HTMLInputElement>('input:not([type])')].map((i) => i.value)
@@ -257,8 +258,8 @@ describe('checklist config: edit', () => {
         await saveAndWait(user)
 
         const expected = unchanged()
-        expected.groups[1].title = 'Pháp lý'
-        expected.groups[1].items[1].content = 'Giấy phép'
+        nth(expected.groups, 1).title = 'Pháp lý'
+        nth(nth(expected.groups, 1).items, 1).content = 'Giấy phép'
         expect(sent).toEqual([update(expected)])
         expect(screen.getByText('Pháp lý')).toBeInTheDocument()
         expect(screen.getByText('Giấy phép')).toBeInTheDocument()
@@ -279,7 +280,7 @@ describe('checklist config: edit', () => {
         await user.click(control(itemRow('Mục một')))
         await saveAndWait(user)
 
-        expect(sent[0].body.groups[1].items[1]).toEqual(item('i1', 'Mục một', 1))
+        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 1)).toEqual(item('i1', 'Mục một', 1))
     })
 
     it('can delete an item only by marking it, and still sends it', async () => {
@@ -290,10 +291,10 @@ describe('checklist config: edit', () => {
         expect(screen.queryByDisplayValue('Mục hai')).not.toBeInTheDocument()
         expect(groupHeaders()[0]).toHaveTextContent('1/3 mục')
         await saveAndWait(user)
-        expect(sent[0].body.groups[1].items[0]).toEqual(
+        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 0)).toEqual(
             item('i2', 'Mục hai', 2, { isDeleted: true }),
         )
-        expect(sent[0].body.groups[1].items).toHaveLength(3)
+        expect(nth(nth(sent, 0).body.groups, 1).items).toHaveLength(3)
     })
 
     it('currently: has no action to delete a group', async () => {
@@ -309,7 +310,7 @@ describe('checklist config: edit', () => {
         expect(groupHeaders()[0]).toHaveTextContent('3/4 mục')
         await saveAndWait(user)
 
-        expect(sent[0].body.groups[1].items[3]).toEqual(
+        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 3)).toEqual(
             item(expect.stringMatching(/^[0-9a-f-]{36}$/) as unknown as string, 'Mục mới', 4),
         )
     })
@@ -324,7 +325,7 @@ describe('checklist config: edit', () => {
         expect(screen.getByText('Nhóm kiểm tra (3)')).toBeInTheDocument()
         expect(button('Thêm mục')).toBeInTheDocument()
         await saveAndWait(user)
-        expect(sent[0].body.groups[2]).toEqual({
+        expect(nth(nth(sent, 0).body.groups, 2)).toEqual({
             id: expect.stringMatching(/^[0-9a-f-]{36}$/),
             title: 'Nhóm mới',
             displayOrder: 3,
@@ -342,9 +343,9 @@ describe('checklist config: edit', () => {
         })
         await saveAndWait(user)
 
-        expect(sent[0].body.groups[1].title).toBe('')
-        expect(sent[0].body.groups[1].items[0].displayOrder).toBe(0)
-        expect(sent[0].body.groups[1].items[1].content).toBe('')
+        expect(nth(nth(sent, 0).body.groups, 1).title).toBe('')
+        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 0).displayOrder).toBe(0)
+        expect(nth(nth(nth(sent, 0).body.groups, 1).items, 1).content).toBe('')
     })
 
     it('reorders the items on screen as their order number changes', async () => {

@@ -11,5 +11,6 @@ export const getRoleBasePath = (role: string | undefined): string => {
     [ROLE.COMPANY]: '/company-manage',
     [ROLE.USER]: '/talent'
   }
-  return role !== undefined && Object.hasOwn(rolePathMap, role) ? rolePathMap[role] : UNSUPPORTED_ACCOUNT_PATH
+  const path = role !== undefined && Object.hasOwn(rolePathMap, role) ? rolePathMap[role] : undefined
+  return path ?? UNSUPPORTED_ACCOUNT_PATH
 }

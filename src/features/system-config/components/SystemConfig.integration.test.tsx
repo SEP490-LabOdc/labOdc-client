@@ -6,6 +6,7 @@ import { apiResponse, fakeAccessToken } from '@/test/fixtures'
 import { renderApp } from '@/test/render-app'
 import { API, server } from '@/test/server'
 import { hold, mockOtherPages, mockSession } from '@/test/systemTemplates'
+import { nth } from '@/test/nth'
 
 // Characterisation: what the screen does today (#195).
 
@@ -148,8 +149,8 @@ async function fillCreate(user: UserEvent, pairs: [string, string][], name = 'ca
     await user.type(descriptionInput(), 'Mô tả thử')
     for (const [index, [key, value]] of pairs.entries()) {
         if (index > 0) await user.click(form().getByRole('button', { name: 'Thêm property' }))
-        fireEvent.change(keys()[index], { target: { value: key } })
-        fireEvent.change(values()[index], { target: { value } })
+        fireEvent.change(nth(keys(), index), { target: { value: key } })
+        fireEvent.change(nth(values(), index), { target: { value } })
     }
 }
 
@@ -300,7 +301,7 @@ describe('system config: fee distribution', () => {
             feeUpdate({ systemFeeRate: 0.15, mentorShareRate: 0.2, talentShareRate: 0.65 }),
         ])
         await waitFor(() => expect(lists).toHaveLength(2))
-        await waitFor(() => expect(rows()[0][2]).toBe('01/04/2026 09:00'))
+        await waitFor(() => expect(nth(nth(rows(), 0), 2)).toBe('01/04/2026 09:00'))
         // Currently: the open panel keeps the values it was opened with, including the date.
         expect(screen.getByText(/Cập nhật lần cuối:/)).toHaveTextContent('14:30:00 5/3/2026')
         expect(rate('System Fee').value).toBe('0.15')
@@ -405,9 +406,9 @@ describe('system config: fee distribution', () => {
             mockConfigs()
             const { user } = await openPage()
 
-            await user.click(bodyRows()[0])
+            await user.click(nth(bodyRows(), 0))
             expect(rate('System Fee').value).toBe('0.1')
-            await user.click(bodyRows()[1])
+            await user.click(nth(bodyRows(), 1))
 
             expect(['', '0']).toContain(rate('System Fee').value)
             expect(['', '0']).toContain(rate('Mentor Share').value)
@@ -705,7 +706,7 @@ describe('system config: create', () => {
         expect(create()).toBeDisabled()
         await user.type(nameInput(), 'a')
         await user.type(descriptionInput(), '   ')
-        fireEvent.change(keys()[0], { target: { value: 'k' } })
+        fireEvent.change(nth(keys(), 0), { target: { value: 'k' } })
         expect(create()).toBeDisabled()
         await user.type(descriptionInput(), 'b')
         expect(create()).toBeEnabled()
@@ -722,8 +723,8 @@ describe('system config: create', () => {
         expect(removeButtons()[0]).toBeDisabled()
 
         await user.click(form().getByRole('button', { name: 'Thêm property' }))
-        fireEvent.change(keys()[1], { target: { value: 'thu-hai' } })
-        await user.click(removeButtons()[0])
+        fireEvent.change(nth(keys(), 1), { target: { value: 'thu-hai' } })
+        await user.click(nth(removeButtons(), 0))
 
         expect(keys()).toHaveLength(1)
         expect(keys()[0]).toHaveValue('thu-hai')

@@ -57,7 +57,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
 
   // const recipients = recipientsResponse?.data || [];
 
-  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['reportDetail', 'reportReject', 'reportSubmit', 'reportTemplate'])
+  const { popUp, handlePopUpOpen, handlePopUpClose } = usePopUp(['reportDetail', 'reportReject', 'reportSubmit', 'reportTemplate'] as const)
 
   const isMentorOrTalent = hasRole(ROLE.MENTOR, ROLE.USER);
 

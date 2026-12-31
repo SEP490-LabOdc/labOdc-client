@@ -6,6 +6,7 @@ import { apiResponse, fakeTokenFor, fakeUser } from '@/test/fixtures'
 import { renderApp } from '@/test/render-app'
 import { API, server } from '@/test/server'
 import { hold, mockOtherPages, mockSession } from '@/test/systemTemplates'
+import { nth } from '@/test/nth'
 
 // Characterisation of company approval: what the screen does today (#185).
 
@@ -212,7 +213,7 @@ describe('checklist gating (LAB_ADMIN, PENDING)', () => {
     // The screen does not read isDeleted, unlike the checklist configuration screen.
     it('still shows and requires an item marked as deleted', async () => {
         const template = fakeTemplate()
-        template.groups[1].items.push(item('ix', 'Mục đã xóa', true, 2, { isDeleted: true }))
+        nth(template.groups, 1).items.push(item('ix', 'Mục đã xóa', true, 2, { isDeleted: true }))
         templates = [template]
         const { user } = await open()
 
