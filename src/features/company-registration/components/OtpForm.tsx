@@ -7,7 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/shared/components/ui/input-otp';
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { useResendOtp, useVerifyOtp } from '@/features/auth'
-import { useNavigate, useSearch } from '@tanstack/react-router'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
 const otpSchema = z.object({
@@ -61,7 +61,11 @@ export function OtpForm() {
                     Kiểm tra email của bạn
                 </h1>
                 <p className="text-base text-gray-600">
-                    Chúng tôi đã gửi một mã xác thực gồm 6 chữ số đến địa chỉ email của bạn.
+                    Chúng tôi đã gửi một mã xác thực gồm 6 chữ số đến <strong className="break-all">{companyEmail}</strong>.
+                </p>
+                <p className="mt-2 text-sm text-gray-600">
+                    Sai email?{' '}
+                    <Link to="/company-register" className="font-semibold text-[#2a9d8f] hover:underline">Đăng ký lại</Link>
                 </p>
             </div>
 
