@@ -1,5 +1,5 @@
 import { Badge } from "@/shared/components/ui/badge"
-import { calculateDaysRemaining, getMilestoneStatusBadge } from "@/features/projects/milestones/utils/milestone"
+import { calculateDaysRemaining, isMilestoneFinished, getMilestoneStatusBadge } from "@/features/projects/milestones/utils/milestone"
 import type { Milestone } from "@/features/projects/milestones/api"
 import { CalendarDays, DollarSign } from "lucide-react"
 import { CURRENCY_SUFFIX } from "@/shared/config/constants"
@@ -45,9 +45,11 @@ export const MilestoneInfoSection: React.FC<MilestoneInfoSectionProps> = ({ mile
                     <span className="font-medium">
                         {new Date(milestone.endDate).toLocaleDateString('vi-VN')}
                     </span>
-                    <Badge className="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full">
-                        {calculateDaysRemaining(milestone.endDate)}
-                    </Badge>
+                    {!isMilestoneFinished(milestone.status) && (
+                        <Badge className="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded-full">
+                            {calculateDaysRemaining(milestone.endDate)}
+                        </Badge>
+                    )}
                 </div>
             </div>
         </div>
