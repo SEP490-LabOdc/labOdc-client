@@ -18,7 +18,7 @@ import { ProjectCard } from './ProjectCard'
 import { ProjectDetailView } from './ProjectDetailView'
 import { useGetProjectHiring } from '@/features/projects/api'
 import { useAuthStore } from '@/shared/stores/authStore.ts'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
 export default function ProjectListPage() {
@@ -26,6 +26,7 @@ export default function ProjectListPage() {
   const [selectedDuration, setSelectedDuration] = useState("all")
   const [selectedDisplayPriority, setSelectedDisplayPriority] = useState("newest")
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const requestedId = useSearch({ strict: false, select: (search) => (search as { project?: string }).project })
   const [showApplyModal, setShowApplyModal] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize] = useState(3)
@@ -72,7 +73,8 @@ export default function ProjectListPage() {
 
   React.useEffect(() => {
     if (!selectedProject && filteredAndSortedProjects.length > 0) {
-      setSelectedProject(filteredAndSortedProjects[0] ?? null)
+      const requested = filteredAndSortedProjects.find((project: Project) => project.projectId === requestedId)
+      setSelectedProject(requested ?? filteredAndSortedProjects[0] ?? null)
     }
   }, [filteredAndSortedProjects])
 
@@ -82,9 +84,9 @@ export default function ProjectListPage() {
 
   const handleApplyProject = async (project: Project) => {
     if (!isAuthenticated()) {
-      sessionStorage.setItem("pendingApplication", project.projectId.toString())
       toast.info("Vui lòng đăng nhập để ứng tuyển dự án")
-      await navigate({ to: "/sign-in" })
+      // Come back to this project after sign-in.
+      await navigate({ to: "/sign-in", search: { redirect: `/projects?project=${project.projectId}` } })
       return
     }
 
