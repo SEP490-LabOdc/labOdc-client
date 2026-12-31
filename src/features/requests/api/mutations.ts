@@ -3,6 +3,7 @@ import apiRequest from '@/shared/api/request'
 import type { UpdatePayload } from "@/shared/types/update";
 import type { ApiResponse } from "@/shared/api/types";
 import { toast } from "sonner";
+import axios from "axios";
 
 export const useUpdateCompanyInfo = (
   onSuccessCallback?: () => void
@@ -16,9 +17,10 @@ export const useUpdateCompanyInfo = (
       onSuccessCallback?.();
     },
 
-    onError: (error: any) => {
+    onError: (error) => {
       const message =
-        error?.response?.data?.message ||
+        (axios.isAxiosError<{ message?: string } | undefined>(error) &&
+          error.response?.data?.message) ||
         "Cập nhật thông tin công ty thất bại";
       toast.error(message);
     },

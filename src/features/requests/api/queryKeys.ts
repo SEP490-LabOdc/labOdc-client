@@ -3,7 +3,7 @@ export const requestKeys = {
 
   lists: () => [...requestKeys.all, "list"] as const,
 
-  list: (payload: any) =>
+  list: (payload: unknown) =>
     [...requestKeys.lists(), payload] as const,
   byId: (id: string) => [...requestKeys.all, 'by-id', id] as const,
 };
