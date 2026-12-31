@@ -273,30 +273,27 @@ describe('templates management: filters', () => {
 })
 
 describe('templates management: delete', () => {
-    const confirmWith = (answer: boolean) => {
-        const confirm = vi.fn(() => answer)
-        vi.stubGlobal('confirm', confirm)
-        return confirm
-    }
+    const answer = async (user: { click: (element: Element) => Promise<void> }, name: string) =>
+        user.click(await screen.findByRole('button', { name }))
 
     it('asks first and sends nothing when the user says no', async () => {
         mockTemplates()
-        const confirm = confirmWith(false)
         const { user } = await openList()
 
         await user.click(rowButton(1, 'delete'))
 
-        expect(confirm).toHaveBeenCalledWith('Bạn có chắc chắn muốn xóa template này?')
+        expect(screen.getByRole('alertdialog')).toHaveTextContent('Mẫu thử 1')
+        await answer(user, 'Hủy')
         expect(sent).toEqual([])
         expect(rows()).toHaveLength(2)
     })
 
     it('APPROVED CHANGE (#222): the deleted row disappears without a reload', async () => {
         mockTemplates()
-        confirmWith(true)
         const { user } = await openList()
 
         await user.click(rowButton(1, 'delete'))
+        await answer(user, 'Xóa template')
 
         await screen.findByText('Xóa template thành công')
         await waitFor(() => expect(rows().map((row) => row[0])).toEqual(['Mẫu thử 2']))
@@ -305,10 +302,10 @@ describe('templates management: delete', () => {
 
     it('on status 500, shows the failure message and keeps the row', async () => {
         mockTemplates(serverError(500))
-        confirmWith(true)
         const { user } = await openList()
 
         await user.click(rowButton(1, 'delete'))
+        await answer(user, 'Xóa template')
 
         expect(await screen.findByText('Xóa template thất bại')).toBeInTheDocument()
         expect(toasts()).toEqual(['Xóa template thất bại'])
@@ -318,10 +315,10 @@ describe('templates management: delete', () => {
 
     it('currently: on status 400, shows two error messages', async () => {
         mockTemplates(serverError(400))
-        confirmWith(true)
         const { user } = await openList()
 
         await user.click(rowButton(1, 'delete'))
+        await answer(user, 'Xóa template')
 
         await waitFor(() =>
             expect(toasts().sort()).toEqual(['Lỗi máy chủ thử', 'Xóa template thất bại']),
