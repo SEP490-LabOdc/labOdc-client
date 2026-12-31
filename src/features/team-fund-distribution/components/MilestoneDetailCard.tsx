@@ -11,6 +11,7 @@ import { useGetMilestonesMembersByRole } from '@/features/projects'
 import { useGetMilestoneWallet } from '@/features/wallet'
 import { useDisburse } from '@/hooks/api/disbursement/mutations'
 import { toast } from 'sonner'
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import { Spinner } from '@/shared/components/ui/spinner'
 import axios from 'axios'
 
@@ -34,6 +35,7 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
     onDistributionSuccess
 }) => {
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [isConfirming, setIsConfirming] = useState(false)
 
     // Fetch members by role
     const { data: membersResponse, isLoading: isLoadingMembers } = useGetMilestonesMembersByRole(
@@ -109,6 +111,7 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
             toast.error(message || 'Có lỗi xảy ra khi phân bổ quỹ')
         } finally {
             setIsSubmitting(false)
+            setIsConfirming(false)
         }
     }
 
@@ -176,9 +179,39 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
                 <DistributionFooter
                     canSubmit={canSubmit}
                     isSubmitting={isSubmitting}
-                    onSubmit={handleConfirmDistribution}
+                    onSubmit={() => setIsConfirming(true)}
                 />
             </CardFooter>
+
+            <ConfirmDialog
+                open={isConfirming}
+                onOpenChange={(open) => { if (!isSubmitting) setIsConfirming(open) }}
+                title="Xác nhận phân bổ quỹ"
+                desc="Tiền được chuyển vào ví của từng thành viên ngay và không thể hoàn tác."
+                cancelBtnText="Hủy"
+                confirmText="Chuyển tiền"
+                isLoading={isSubmitting}
+                handleConfirm={handleConfirmDistribution}
+            >
+                <ul className="max-h-60 space-y-1 overflow-y-auto text-sm">
+                    {members.filter((member) => (allocations[member.userId] ?? 0) > 0).map((member) => (
+                        <li key={member.userId} className="flex justify-between gap-4">
+                            <span>{member.fullName}</span>
+                            <span className="font-mono">{formatVND(allocations[member.userId] ?? 0)}</span>
+                        </li>
+                    ))}
+                </ul>
+                <dl className="space-y-1 border-t pt-2 text-sm">
+                    <div className="flex justify-between gap-4 font-semibold">
+                        <dt>Tổng chuyển</dt>
+                        <dd className="font-mono">{formatVND(totalAllocated)}</dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                        <dt>Còn lại trong quỹ</dt>
+                        <dd className="font-mono">{formatVND(remaining)}</dd>
+                    </div>
+                </dl>
+            </ConfirmDialog>
         </Card>
     )
 }
