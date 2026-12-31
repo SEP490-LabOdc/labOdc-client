@@ -53,7 +53,7 @@ export default function CompanyApprovingForm({
     checkList,
 }: {
     initialData?: CompanyWithVerification
-    checkList: ChecklistTemplate
+    checkList: ChecklistTemplate | undefined
 }) {
     const patchPendingCompany = usePostPendingCompany();
     const navigate = useNavigate();
@@ -97,7 +97,7 @@ export default function CompanyApprovingForm({
             status: 'ACTIVE' | 'UPDATE_REQUIRED'
         }
     ) => {
-        if (!initialData?.id) {
+        if (!initialData?.id || !checkList?.id) {
             setRequestDialogOpen(false)
             return
         }
@@ -168,6 +168,11 @@ export default function CompanyApprovingForm({
     const requiredItems = checkList?.groups?.flatMap((g) => g.items.filter((i) => i.required)) || []
     const uncheckedItems = requiredItems.filter((item) => !verification[item.id])
     const allChecked = uncheckedItems.length === 0
+
+    // Without a template there is nothing to check the company against (#263)
+    const hasTemplate = Boolean(checkList?.id)
+    // One decision at a time: a second click must not send it again (#262)
+    const isSending = loadingAction !== null
 
     const isUpdateLocked = initialData?.status === COMPANY_STATUS.UPDATE_REQUIRED || user.role != USER_ROLE.LAB_ADMIN;
 
@@ -304,7 +309,7 @@ export default function CompanyApprovingForm({
                                     <Button
                                         type="button"
                                         variant="secondary"
-                                        disabled={allChecked || isUpdateLocked}
+                                        disabled={allChecked || isUpdateLocked || isSending}
                                         onClick={() => setRequestDialogOpen(true)}
                                     >
                                         Yêu cầu cập nhật thông tin
@@ -323,7 +328,7 @@ export default function CompanyApprovingForm({
                     user.role == USER_ROLE.LAB_ADMIN && (
                         <Button
                             type="button"
-                            disabled={!allChecked || isUpdateLocked}
+                            disabled={!hasTemplate || !allChecked || isUpdateLocked || isSending}
                             onClick={() => handleSendRequest({ status: 'ACTIVE' })}
                         >
                             {loadingAction === 'ACTIVE' ? (
@@ -346,6 +351,12 @@ export default function CompanyApprovingForm({
                 </Button>
             </div>
 
+            {!hasTemplate && (
+                <p role="alert" className="text-sm text-red-600 mt-2">
+                    Chưa có mẫu checklist duyệt công ty nên chưa thể phê duyệt. Vui lòng tạo mẫu trong cấu hình checklist.
+                </p>
+            )}
+
             {isUpdateLocked && (
                 <p className="text-sm text-muted-foreground italic mt-2 text-center">
                     Công ty đang trong quá trình cập nhật thông tin — bạn không thể chỉnh sửa hoặc phê duyệt lúc này.
@@ -355,7 +366,7 @@ export default function CompanyApprovingForm({
             {/* --- DIALOG GỬI YÊU CẦU --- */}
             <ConfirmDialog
                 open={requestDialogOpen}
-                onOpenChange={setRequestDialogOpen}
+                onOpenChange={(open) => { if (!isSending) setRequestDialogOpen(open) }}
                 title="Yêu cầu cập nhật thông tin"
                 desc={
                     <div className="space-y-3">
@@ -386,6 +397,7 @@ export default function CompanyApprovingForm({
                     })
                 }
                 disabled={uncheckedItems.length === 0}
+                isLoading={isSending}
             >
                 <div>
                     <label className="text-sm font-medium" htmlFor="request-note">
