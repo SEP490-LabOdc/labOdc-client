@@ -281,23 +281,23 @@ describe('reports screen: list', () => {
         expect(listReads).toEqual(['?page=1&size=10', '?page=2&size=10'])
     })
 
-    it('currently: the search box keeps nothing that is typed and filters nothing', async () => {
+    it('[#212] the search box keeps what is typed and narrows by project name', async () => {
         mockReports()
         const { user } = await openReports()
         const search = screen.getByPlaceholderText('Tìm kiếm báo cáo...')
 
         await user.type(search, 'thử 1')
 
-        expect(search).toHaveValue('')
-        expect(rows()).toHaveLength(2)
+        expect(search).toHaveValue('thử 1')
+        await waitFor(() => expect(rows()).toHaveLength(1))
     })
 
     it.each([
-        ['Trạng thái', 'Chờ Lab Admin kiểm tra', 'status'],
-        ['Loại báo cáo', 'Báo cáo Tuần', 'reportType'],
+        ['Trạng thái', 'Chờ Lab Admin kiểm tra', 'status', 'PENDING_ADMIN_CHECK'],
+        ['Loại báo cáo', 'Báo cáo Tuần', 'reportType', 'WEEKLY_REPORT'],
     ])(
-        'currently: choosing a "%s" filter hides every report, matching ones included',
-        async (filter, option, key) => {
+        '[#212] choosing a "%s" filter keeps the matching reports',
+        async (filter, option, key, code) => {
             mockReports()
             const { user, router } = await openReports()
 
@@ -306,12 +306,12 @@ describe('reports screen: list', () => {
                 .getAllByRole('button', { name: filter })
                 .find((button) => button.getAttribute('aria-haspopup') === 'dialog')!
             await user.click(trigger)
-            await user.click(screen.getByRole('option', { name: option }))
+            await user.click(screen.getByRole('option', { name: new RegExp(option) }))
 
+            expect(router.state.location.search).toEqual({ [key]: [code] })
             expect(
-                await screen.findByRole('cell', { name: 'Không có báo cáo nào.', hidden: true }),
-            ).toBeInTheDocument()
-            expect(router.state.location.search).toEqual({ [key]: [option] })
+                screen.queryByRole('cell', { name: 'Không có báo cáo nào.', hidden: true }),
+            ).not.toBeInTheDocument()
             expect(listReads).toHaveLength(1)
         },
     )
@@ -689,7 +689,7 @@ describe('reports screen: publish to company', () => {
         expect(sent).toHaveLength(1)
     })
 
-    it('currently: on status 500, tells the user nothing and does not reload', async () => {
+    it('[#213] on status 500, says the send failed, keeps the dialog and does not reload', async () => {
         mockReports(serverError(500))
         const log = silenceConsole()
         const { user } = await openReports()
@@ -702,7 +702,7 @@ describe('reports screen: publish to company', () => {
             expect(screen.getByRole('button', { name: 'Xác nhận gửi' })).toBeEnabled(),
         )
         expect(publishConfirm()).toBeInTheDocument()
-        expect(document.querySelector('[data-sonner-toast]')).not.toBeInTheDocument()
+        expect(await screen.findByText('Gửi báo cáo thất bại. Vui lòng thử lại.')).toBeInTheDocument()
         expect(listReads).toHaveLength(1)
         expect(sent).toEqual([publication(1)])
     })
