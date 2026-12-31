@@ -8,6 +8,7 @@ import {
 } from './RegisterCompanyForm.tsx'
 import { useUpdateCompanyRegistration } from '@/features/companies'
 import { TwoColumnAuthLayout, type Feature } from '@/features/auth'
+import axios from 'axios'
 
 const updateFeatures: Feature[] = [
     {
@@ -35,11 +36,13 @@ export function CompanyRegisterUpdatePage() {
       await mutateAsync(data);
       toast.success('Cập nhật thông tin đăng ký thành công!')
       await navigate({ to: '/company-register-success' });
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
 
-      const errorMessage = error?.response?.data?.message ||
-        error?.message ||
+      const errorMessage =
+        (axios.isAxiosError<{ message?: string } | undefined>(error) &&
+          error.response?.data?.message) ||
+        (error instanceof Error && error.message) ||
         "Cập nhật thông tin thất bại. Vui lòng thử lại.";
 
       toast.error(errorMessage);
