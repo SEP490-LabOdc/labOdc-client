@@ -6,13 +6,13 @@ import { Skeleton } from '@/shared/components/ui/skeleton'
 
 interface SummaryCardsProps {
     remainingInHolding: number
-    totalDistributed: number
+    undistributed: number
     isLoading?: boolean
 }
 
 export const SummaryCards: React.FC<SummaryCardsProps> = ({
     remainingInHolding = 0,
-    totalDistributed = 0,
+    undistributed = 0,
     isLoading = false
 }) => {
     if (isLoading) {
@@ -54,16 +54,16 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
                 </CardContent>
             </Card>
 
-            {/* Lifetime Distributed Card */}
+            {/* Undistributed Balance Card */}
             <Card className="border-2 border-green-200 shadow-md rounded-md overflow-hidden">
                 <CardContent className="p-0">
                     <div className="bg-linear-to-r from-green-500 to-green-600 p-3 text-white">
                         <div className="flex items-center gap-1.5 mb-1">
                             <TrendingUp className="h-4 w-4" />
-                            <p className="text-xs font-medium">Đã Chia</p>
+                            <p className="text-xs font-medium">Chưa Chia</p>
                         </div>
                         <p className="text-xl font-bold">
-                            {formatVND(totalDistributed)}
+                            {formatVND(undistributed)}
                         </p>
                     </div>
                 </CardContent>

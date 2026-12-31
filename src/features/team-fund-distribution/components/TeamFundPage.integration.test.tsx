@@ -101,6 +101,20 @@ describe('team fund page: distribution', () => {
         ])
     })
 
+    // #340: the card holds the money still to split, before and after a split.
+    it('calls the balance still to split "Chưa Chia"', async () => {
+        mockFund()
+        const { user } = openPage()
+
+        await distribute(user, '400000')
+        await screen.findByText(DISTRIBUTED)
+        await user.click(milestoneButton()!)
+
+        expect((await screen.findByText('Chưa Chia')).closest('div')?.parentElement)
+            .toHaveTextContent('600.000 VND')
+        expect(screen.queryByText('Đã Chia')).not.toBeInTheDocument()
+    })
+
     it('reads the paid milestones again and stops offering the distributed one', async () => {
         mockFund()
         const { user } = openPage()
