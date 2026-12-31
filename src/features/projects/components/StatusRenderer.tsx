@@ -9,7 +9,7 @@ import React from 'react'
  * <StatusRenderer
  *   status={milestone.status}
  *   renderers={{
- *     COMPLETE: <CompleteComponent />,
+ *     COMPLETED: <CompleteComponent />,
  *     ON_GOING: <OngoingComponent />,
  *     PENDING: <PendingComponent />,
  *   }}
@@ -53,7 +53,7 @@ export function StatusRenderer<T extends string | number>({
  * @example
  * ```tsx
  * const renderers = useStatusRenderers({
- *   COMPLETE: <CompleteComponent />,
+ *   COMPLETED: <CompleteComponent />,
  *   ON_GOING: <OngoingComponent />,
  * })
  * 

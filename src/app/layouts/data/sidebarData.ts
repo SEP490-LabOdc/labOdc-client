@@ -189,7 +189,7 @@ export const labAdminSidebarData: SidebarData = {
             { title: 'Bị từ chối', url: '/lab-admin/projects?status=["' + PROJECT_STATUS.REJECTED + '"]', icon: IconCircleXFilled },
             // --- EXECUTING ---
             { title: 'Đang thực hiện', url: '/lab-admin/projects?status=["' + PROJECT_STATUS.ON_GOING + '"]', icon: IconProgress },
-            { title: 'Hoàn thành', url: '/lab-admin/projects?status=["' + PROJECT_STATUS.COMPLETE + '"]', icon: IconCircleCheckFilled },
+            { title: 'Hoàn thành', url: '/lab-admin/projects?status=["' + PROJECT_STATUS.COMPLETED + '"]', icon: IconCircleCheckFilled },
           ],
         },
         {
@@ -345,7 +345,7 @@ export const companySidebarData: SidebarData = {
             { title: 'Xây dựng kế hoạch', url: '/company-manage/projects?status=["' + PROJECT_STATUS.PLANNING + '"]', icon: IconPencilCog },
             { title: 'Bị từ chối', url: '/company-manage/projects?status=["' + PROJECT_STATUS.REJECTED + '"]', icon: IconCircleXFilled },
             { title: 'Đang thực hiện', url: '/company-manage/projects?status=["' + PROJECT_STATUS.ON_GOING + '"]', icon: IconProgress },
-            { title: 'Hoàn thành', url: '/company-manage/projects?status=["' + PROJECT_STATUS.COMPLETE + '"]', icon: IconCircleCheckFilled },
+            { title: 'Hoàn thành', url: '/company-manage/projects?status=["' + PROJECT_STATUS.COMPLETED + '"]', icon: IconCircleCheckFilled },
           ],
         },
         {

@@ -28,7 +28,7 @@ export const callTypes = new Map<string, string>([
         'bg-slate-200/40 text-slate-900 dark:text-slate-100 border-slate-300',
     ],
     [
-        'COMPLETE',
+        'COMPLETED',
         'bg-teal-200/40 text-teal-900 dark:text-teal-100 border-teal-300',
     ],
     [

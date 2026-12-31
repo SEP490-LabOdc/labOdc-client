@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
-import { useGetMilestonesMembers, useGetMilestonesById, useUpdateMilestoneMemberLeader } from '@/features/projects/milestones/api'
+import { useGetMilestonesMembers, useGetMilestoneById, useUpdateMilestoneMemberLeader } from '@/features/projects/milestones/api'
 import type { MilestoneMember } from '@/features/projects/milestones/api'
 import { Button } from '@/shared/components/ui/button'
 import { ChevronLeft, Users, Loader2 } from 'lucide-react'
@@ -18,7 +18,7 @@ export default function MilestoneMembersPage() {
     const { isLabAdmin, isMentor } = usePermission()
     const queryClient = useQueryClient()
 
-    const { data: milestoneData, isLoading: isLoadingMilestone } = useGetMilestonesById(milestoneId as string)
+    const { data: milestoneData, isLoading: isLoadingMilestone } = useGetMilestoneById(milestoneId as string)
     const { data: membersResponse, isLoading: isLoadingMembers } = useGetMilestonesMembers(milestoneId as string)
 
     const updateMilestoneMemberLeaderMutation = useUpdateMilestoneMemberLeader()
@@ -70,7 +70,7 @@ export default function MilestoneMembersPage() {
         )
     }
 
-    const milestoneTitle = milestoneData?.title || 'Milestone'
+    const milestoneTitle = milestoneData?.data.title || 'Milestone'
 
     return (
         <div className="p-6">
