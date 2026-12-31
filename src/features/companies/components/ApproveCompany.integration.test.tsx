@@ -223,16 +223,12 @@ describe('checklist gating (LAB_ADMIN, PENDING)', () => {
         expect(approveButton()).toBeDisabled()
     })
 
-    it('enables approval when there is no checklist, but the click only fails', async () => {
+    it('[#263] disables approval with a message when there is no checklist', async () => {
         templates = []
-        vi.spyOn(console, 'error').mockImplementation(() => {})
-        const { user } = await open()
-        expect(approveButton()).toBeEnabled()
+        await open()
 
-        await user.click(approveButton())
-
-        expect(await screen.findByText(/^Gửi yêu cầu thất bại, Cannot read/)).toBeInTheDocument()
-        expect(reviews).toEqual([])
+        expect(approveButton()).toBeDisabled()
+        expect(screen.getByRole('alert')).toHaveTextContent('Chưa có mẫu checklist')
     })
 })
 
@@ -274,7 +270,7 @@ describe('approving', () => {
     })
 
     // The button is not disabled while the request is pending.
-    it('sends a second approval on a second click', async () => {
+    it('[#262] sends one approval however often it is clicked', async () => {
         const { held, release } = hold()
         const { user } = await readyToApprove(async () => {
             await held
@@ -285,14 +281,13 @@ describe('approving', () => {
             await user.click(approveButton())
             await waitFor(() => expect(reviews).toHaveLength(1))
             expect(approveButton()).toHaveTextContent('Đang phê duyệt...')
-            expect(approveButton()).toBeEnabled()
-
+            expect(approveButton()).toBeDisabled()
             await user.click(approveButton())
-            await waitFor(() => expect(reviews).toHaveLength(2))
         } finally {
             release()
         }
-        await waitFor(() => expect(screen.getAllByText(APPROVED)).toHaveLength(2))
+        expect(await screen.findByText(APPROVED)).toBeInTheDocument()
+        expect(reviews).toHaveLength(1)
     })
 })
 
@@ -368,7 +363,7 @@ describe('requesting an update', () => {
     })
 
     // The confirm button is not disabled while the request is pending.
-    it('sends a second request on a second click', async () => {
+    it('[#262] sends one update request however often it is clicked', async () => {
         const { held, release } = hold()
         const { user } = await open('LAB_ADMIN', async () => {
             await held
@@ -379,13 +374,13 @@ describe('requesting an update', () => {
         try {
             await user.click(box.getByRole('button', { name: 'Gửi yêu cầu' }))
             await waitFor(() => expect(reviews).toHaveLength(1))
-
-            await user.click(box.getByRole('button', { name: /Đang gửi/ }))
-            await waitFor(() => expect(reviews).toHaveLength(2))
+            expect(box.getByRole('button', { name: /Đang gửi/ })).toBeDisabled()
+            expect(box.getByRole('button', { name: 'Hủy' })).toBeDisabled()
         } finally {
             release()
         }
-        await waitFor(() => expect(screen.getAllByText(REQUESTED)).toHaveLength(2))
+        expect(await screen.findByText(REQUESTED)).toBeInTheDocument()
+        expect(reviews).toHaveLength(1)
     })
 })
 
