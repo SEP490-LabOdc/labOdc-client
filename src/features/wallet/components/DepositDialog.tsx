@@ -62,8 +62,8 @@ export const DepositDialog: React.FC<DepositDialogProps> = ({
             } else {
                 toast.error('Không thể tạo link thanh toán. Vui lòng thử lại.')
             }
-        } catch (error: any) {
-            toast.error(error?.message || 'Có lỗi xảy ra khi tạo link thanh toán')
+        } catch (error) {
+            toast.error((error instanceof Error && error.message) || 'Có lỗi xảy ra khi tạo link thanh toán')
         }
     }
 
