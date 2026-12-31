@@ -2,7 +2,7 @@ export interface SkillFilter {
     key: string
     operator: string
     value: string
-    valueTo: any
+    valueTo: unknown
 }
 
 export interface SkillSort {
