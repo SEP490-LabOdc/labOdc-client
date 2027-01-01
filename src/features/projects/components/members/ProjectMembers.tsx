@@ -23,7 +23,7 @@ export default function ProjectMembersPage() {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto text-[#2a9d8f]" />
+          <Loader2 className="h-8 w-8 animate-spin mx-auto text-brand-green-teal" />
           <p className="text-gray-500 mt-4">Đang tải...</p>
         </div>
       </div>
@@ -51,7 +51,7 @@ export default function ProjectMembersPage() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                <Users className="h-8 w-8 text-[#2a9d8f]" />
+                <Users className="h-8 w-8 text-brand-green-teal" />
                 Thành viên dự án
               </h1>
               <p className="text-gray-500 mt-2">

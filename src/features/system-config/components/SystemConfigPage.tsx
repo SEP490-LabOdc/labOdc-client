@@ -88,7 +88,7 @@ export default function SystemConfigPage() {
                     </div>
                     <Button
                         onClick={() => setIsCreateDialogOpen(true)}
-                        className="bg-[#2a9d8f] hover:bg-[#1e7a6e]"
+                        className="bg-[#1f7167] hover:bg-[#1a6358]"
                     >
                         <Plus className="h-4 w-4 mr-2" />
                         Tạo cấu hình mới

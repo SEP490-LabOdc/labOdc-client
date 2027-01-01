@@ -91,7 +91,7 @@ export function CandidateActionsCell({ candidate }: CandidateActionsCellProps) {
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={handleApprove}
-                className="text-green-600"
+                className="text-green-700"
                 disabled={approveMutation.isPending}
               >
                 <Check className="mr-2 h-4 w-4" />

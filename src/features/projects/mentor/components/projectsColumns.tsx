@@ -118,7 +118,7 @@ export const projectsColumns: ColumnDef<Project>[] = [
     header: 'Ngày kết thúc',
     cell: ({ row }) => {
       const endDate = row.getValue('endDate')
-      if (!endDate) return <span className="text-sm text-gray-400">Chưa xác định</span>
+      if (!endDate) return <span className="text-sm text-gray-500">Chưa xác định</span>
 
       return (
         <div className="text-sm">

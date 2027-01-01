@@ -60,7 +60,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
         {/* Guests learn that they can apply; mentors and companies never see either button. */}
         {isGuest && (
           <Button
-            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white text-lg py-3 font-bold mt-2"
+            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal text-lg py-3 font-bold mt-2"
             onClick={() => onApply(project)}
           >
             Đăng nhập để ứng tuyển
@@ -69,7 +69,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
 
         {isTalent && (
           <Button
-            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white text-lg py-3 font-bold mt-2 shadow-lg hover:shadow-xl transition-all"
+            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal text-lg py-3 font-bold mt-2 shadow-lg hover:shadow-xl transition-all"
             onClick={() => onApply(project)}
             disabled={!canApply || isAppLoading}
           >
@@ -120,7 +120,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
 
         {/* TRẠNG THÁI VÀ SỐ ỨNG VIÊN */}
         <div className="flex items-center gap-4">
-          <Badge className="bg-secondary/20 text-secondary text-sm px-3 py-1 border-secondary/30">
+          <Badge className="bg-secondary/10 text-secondary text-sm px-3 py-1 border-secondary/30">
             Đang Mở
           </Badge>
           <div className="flex items-center text-sm text-muted-foreground">

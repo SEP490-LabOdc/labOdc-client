@@ -98,7 +98,7 @@ export default function PrivacyPage() {
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="bg-muted p-4 rounded-md">
                             <h3 className="font-bold text-foreground mb-2">Cơ chế Thanh toán</h3>
-                            <p className="text-sm text-foreground/80">Áp dụng mô hình "Nghiệm thu trước - Thanh toán sau". Khi Company bấm "Accept Result", trạng thái là <span className="font-mono text-xs bg-brand-orange/20 text-brand-orange px-1 rounded">Waiting for Payment</span>. Company phải thanh toán ngay để hoàn tất.</p>
+                            <p className="text-sm text-foreground/80">Áp dụng mô hình "Nghiệm thu trước - Thanh toán sau". Khi Company bấm "Accept Result", trạng thái là <span className="font-mono text-xs bg-brand-orange/20 text-brand-orange-text px-1 rounded">Waiting for Payment</span>. Company phải thanh toán ngay để hoàn tất.</p>
                         </div>
                         <div className="bg-muted p-4 rounded-md">
                             <h3 className="font-bold text-foreground mb-2">Nạp / Rút tiền</h3>

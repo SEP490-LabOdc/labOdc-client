@@ -107,7 +107,7 @@ export function CreateTemplateModal({
                 <div className="space-y-4 py-4">
                     <div className="space-y-2">
                         <Label>
-                            Tên Template <span className="text-red-500">*</span>
+                            Tên Template <span className="text-red-600">*</span>
                         </Label>
                         <Input
                             value={formData.name}
@@ -120,7 +120,7 @@ export function CreateTemplateModal({
 
                     <div className="space-y-2">
                         <Label>
-                            Category <span className="text-red-500">*</span>
+                            Category <span className="text-red-600">*</span>
                         </Label>
                         <Select
                             value={formData.category || undefined}
@@ -143,7 +143,7 @@ export function CreateTemplateModal({
 
                     <div className="space-y-2">
                         <Label>
-                            Loại Template <span className="text-red-500">*</span>
+                            Loại Template <span className="text-red-600">*</span>
                         </Label>
                         <Select
                             value={formData.type || undefined}
@@ -178,7 +178,7 @@ export function CreateTemplateModal({
 
                     <div className="space-y-2">
                         <Label>
-                            File Template <span className="text-red-500">*</span>
+                            File Template <span className="text-red-600">*</span>
                         </Label>
                         <FileUpload
                             value={formData.fileUrl || null}

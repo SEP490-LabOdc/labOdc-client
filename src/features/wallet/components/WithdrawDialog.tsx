@@ -134,7 +134,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
             <DialogContent className="max-w-lg">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-xl">
-                        <Wallet className="h-6 w-6 text-[#2a9d8f]" />
+                        <Wallet className="h-6 w-6 text-brand-green-teal" />
                         Rút tiền về ngân hàng
                     </DialogTitle>
                     <DialogDescription>
@@ -180,7 +180,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                             {selectedBankAccount && (
                                 <div className="p-4 bg-green-50 border border-green-200 rounded-md">
                                     <div className="flex items-start gap-3">
-                                        <CreditCard className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
+                                        <CreditCard className="h-5 w-5 text-green-700 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                             <p className="text-sm font-semibold text-green-900">
                                                 Tài khoản nhận tiền
@@ -202,7 +202,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                     ) : (
                         <div className="p-4 bg-orange-50 border border-orange-200 rounded-md">
                             <div className="flex items-start gap-3">
-                                <AlertTriangle className="h-5 w-5 text-orange-600 shrink-0" />
+                                <AlertTriangle className="h-5 w-5 text-orange-700 shrink-0" />
                                 <div>
                                     <p className="text-sm font-semibold text-orange-900">
                                         Chưa liên kết tài khoản ngân hàng
@@ -305,7 +305,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                         Hủy
                     </Button>
                     <Button
-                        className="bg-[#2a9d8f] hover:bg-[#21867a]"
+                        className="bg-[#1f7167] hover:bg-[#1a6358]"
                         onClick={handleSubmit}
                         disabled={!selectedBankAccount || amountNum < minWithdraw || amountNum > maxWithdraw || isProcessing}
                     >

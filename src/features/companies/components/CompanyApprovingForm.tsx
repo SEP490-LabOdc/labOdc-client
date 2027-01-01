@@ -294,7 +294,7 @@ export default function CompanyApprovingForm({
                                                     >
                                                         {item.content}
                                                         {item.required && (
-                                                            <span className="text-red-500 ml-1">*</span>
+                                                            <span className="text-red-600 ml-1">*</span>
                                                         )}
                                                     </span>
                                                 </li>
