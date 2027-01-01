@@ -1,3 +1,4 @@
+import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import React, { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Button } from '@/shared/components/ui/button'
@@ -113,17 +114,18 @@ export default function TemplatesManagementPage() {
 
     const deleteMutation = useDeleteSystemTemplate()
 
-    const handleDelete = async (templateId: string) => {
-        if (!confirm('Bạn có chắc chắn muốn xóa template này?')) {
-            return
-        }
+    const [deletingTemplate, setDeletingTemplate] = useState<Template | null>(null)
 
+    const handleDelete = async () => {
+        if (!deletingTemplate) return
         try {
-            await deleteMutation.mutateAsync(templateId)
+            await deleteMutation.mutateAsync(deletingTemplate.id)
             toast.success('Xóa template thành công')
         } catch (error) {
+            console.error(error)
             toast.error('Xóa template thất bại')
         }
+        setDeletingTemplate(null)
     }
 
     const handleDownload = (template: Template) => {
@@ -314,7 +316,7 @@ export default function TemplatesManagementPage() {
                                                 <Button
                                                     variant="outline"
                                                     size="sm"
-                                                    onClick={() => handleDelete(template.id)}
+                                                    onClick={() => setDeletingTemplate(template)}
                                                     aria-label={`Xóa mẫu ${template.name}`}
                                                     className="text-red-600 hover:text-red-700 hover:bg-red-50"
                                                 >
@@ -334,6 +336,17 @@ export default function TemplatesManagementPage() {
             <CreateTemplateModal
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
+            />
+            <ConfirmDialog
+                open={deletingTemplate !== null}
+                onOpenChange={(open) => { if (!open && !deleteMutation.isPending) setDeletingTemplate(null) }}
+                title="Xóa template?"
+                desc={`Template "${deletingTemplate?.name}" sẽ bị xóa.`}
+                cancelBtnText="Hủy"
+                confirmText="Xóa template"
+                destructive
+                isLoading={deleteMutation.isPending}
+                handleConfirm={handleDelete}
             />
         </div>
     )
