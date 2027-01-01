@@ -319,49 +319,55 @@ export default function CompanyApprovingForm({
                         }
 
                     </div>
-                </div>
-            </div>
 
-            {/* --- HÀNH ĐỘNG CUỐI --- */}
-            <div className="pt-3 md:col-span-2 flex gap-3">
-                {
-                    user.role == USER_ROLE.LAB_ADMIN && (
+                    {/* --- HÀNH ĐỘNG CUỐI --- */}
+                    <div className="pt-3 flex gap-3">
+                        {
+                            user.role == USER_ROLE.LAB_ADMIN && (
+                                <Button
+                                    type="button"
+                                    disabled={!hasTemplate || !allChecked || isUpdateLocked || isSending}
+                                    onClick={() => handleSendRequest({ status: 'ACTIVE' })}
+                                >
+                                    {loadingAction === 'ACTIVE' ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Đang phê duyệt...
+                                        </>
+                                    ) : (
+                                        'Phê duyệt'
+                                    )}
+                                </Button>
+                            )
+                        }
                         <Button
                             type="button"
-                            disabled={!hasTemplate || !allChecked || isUpdateLocked || isSending}
-                            onClick={() => handleSendRequest({ status: 'ACTIVE' })}
+                            variant="outline"
+                            onClick={() => navigate({ to: getRoleBasePath(user.role) + '/companies' })}
                         >
-                            {loadingAction === 'ACTIVE' ? (
-                                <>
-                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Đang phê duyệt...
-                                </>
-                            ) : (
-                                'Phê duyệt'
-                            )}
+                            Quay lại
                         </Button>
-                    )
-                }
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => navigate({ to: getRoleBasePath(user.role) + '/companies' })}
-                >
-                    Quay lại
-                </Button>
+                    </div>
+
+                    {user.role == USER_ROLE.LAB_ADMIN && hasTemplate && !isUpdateLocked && !allChecked && (
+                        <p className="text-sm text-muted-foreground mt-2">
+                            Còn thiếu {uncheckedItems.length} mục bắt buộc (*) nên chưa thể phê duyệt.
+                        </p>
+                    )}
+
+                    {!hasTemplate && (
+                        <p role="alert" className="text-sm text-red-600 mt-2">
+                            Chưa có mẫu checklist duyệt công ty nên chưa thể phê duyệt. Vui lòng tạo mẫu trong cấu hình checklist.
+                        </p>
+                    )}
+
+                    {isUpdateLocked && (
+                        <p className="text-sm text-muted-foreground italic mt-2">
+                            Công ty đang trong quá trình cập nhật thông tin — bạn không thể chỉnh sửa hoặc phê duyệt lúc này.
+                        </p>
+                    )}
+                </div>
             </div>
-
-            {!hasTemplate && (
-                <p role="alert" className="text-sm text-red-600 mt-2">
-                    Chưa có mẫu checklist duyệt công ty nên chưa thể phê duyệt. Vui lòng tạo mẫu trong cấu hình checklist.
-                </p>
-            )}
-
-            {isUpdateLocked && (
-                <p className="text-sm text-muted-foreground italic mt-2 text-center">
-                    Công ty đang trong quá trình cập nhật thông tin — bạn không thể chỉnh sửa hoặc phê duyệt lúc này.
-                </p>
-            )}
 
             {/* --- DIALOG GỬI YÊU CẦU --- */}
             <ConfirmDialog
