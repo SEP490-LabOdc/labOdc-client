@@ -134,7 +134,7 @@ export const DepositDialog: React.FC<DepositDialogProps> = ({
                     <Button
                         onClick={handleSubmit}
                         disabled={amountNum < minDeposit || paymentDeposit.isPending}
-                        className="bg-[#264653] hover:bg-[#264653]/90"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                         {paymentDeposit.isPending ? 'Đang xử lý...' : 'Thanh toán'}
                     </Button>

@@ -79,7 +79,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                 <div className="flex flex-col gap-3">
                     {isCompany && onDeposit && (
                         <Button
-                            className="w-full bg-[#264653] hover:bg-[#264653]/90 text-white"
+                            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                             onClick={onDeposit}
                         >
                             <Plus className="h-4 w-4 mr-2" />
@@ -88,7 +88,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                     )}
                     <div className="flex gap-3">
                         <Button
-                            className="flex-1 bg-[#2a9d8f] hover:bg-[#21867a]"
+                            className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
                             disabled={availableBalance <= 0}
                             onClick={onWithdraw}
                         >

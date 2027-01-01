@@ -114,7 +114,7 @@ export default function MyApplicationsPage() {
                             </p>
                             <Button
                                 onClick={() => navigate({ to: '/talent/projects' })}
-                                className="bg-[#264653] hover:bg-[#264653]/90"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                             >
                                 Xem danh sách dự án
                             </Button>
@@ -174,7 +174,7 @@ export default function MyApplicationsPage() {
                                             <Button
                                                 size="sm"
                                                 onClick={() => handleViewProject(application.projectId)}
-                                                className="bg-[#2a9d8f] hover:bg-[#21867a]"
+                                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                                             >
                                                 Xem dự án
                                             </Button>

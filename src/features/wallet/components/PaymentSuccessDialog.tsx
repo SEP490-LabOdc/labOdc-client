@@ -76,7 +76,7 @@ export const PaymentSuccessDialog: React.FC<PaymentSuccessDialogProps> = ({
                 <DialogFooter>
                     <Button
                         onClick={onClose}
-                        className="w-full bg-[#2a9d8f] hover:bg-[#1e7a6e] text-white"
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                     >
                         Đóng
                     </Button>

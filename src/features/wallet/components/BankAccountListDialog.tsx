@@ -95,7 +95,7 @@ export const BankAccountListDialog: React.FC<BankAccountListDialogProps> = ({
                             <Button
                                 size="sm"
                                 onClick={onAdd}
-                                className="bg-[#2a9d8f] hover:bg-[#21867a]"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                             >
                                 <Plus className="h-4 w-4 mr-2" />
                                 Thêm tài khoản

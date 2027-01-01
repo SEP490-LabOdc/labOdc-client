@@ -155,7 +155,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
                                 <div className="pt-4 border-t border-gray-100">
                                     <Button
                                         onClick={handleDownload}
-                                        className="w-full bg-[#264653] hover:bg-[#264653]/90 text-white"
+                                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                                         disabled={!template.fileUrl}
                                     >
                                         <Download className="w-4 h-4 mr-2" />

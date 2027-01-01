@@ -219,7 +219,7 @@ export function CreateTemplateModal({
                         disabled={
                             createMutation.isPending
                         }
-                        className="bg-[#264653] hover:bg-[#1e353d]"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                         {createMutation.isPending ? (
                             <>

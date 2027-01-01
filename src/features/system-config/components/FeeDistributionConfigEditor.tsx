@@ -236,7 +236,7 @@ export function FeeDistributionConfigEditor({ config }: FeeDistributionConfigEdi
                 <Button
                     type="submit"
                     disabled={!isValid || updateMutation.isPending}
-                    className="bg-[#2a9d8f] hover:bg-[#1e7a6e]"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90"
                 >
                     {updateMutation.isPending ? (
                         <>

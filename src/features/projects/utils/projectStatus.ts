@@ -10,8 +10,8 @@ const StatusColorMap: Record<ProjectStatus, string> = {
   [ProjectStatus.REJECTED]: 'bg-red-100 text-red-800 border-red-200',
   // PLANNING: Tím nhạt hoặc Indigo (Giai đoạn ý tưởng/Trừu tượng)
   [ProjectStatus.PLANNING]: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-  // ON_GOING: Xanh dương (Tiêu chuẩn cho trạng thái "In Progress"/Đang hoạt động)
-  [ProjectStatus.ON_GOING]: 'bg-blue-100 text-blue-800 border-blue-200',
+  // ON_GOING: xanh ngọc, giống cột mốc đang thực hiện
+  [ProjectStatus.ON_GOING]: 'bg-emerald-100 text-emerald-800 border-emerald-200',
   // CLOSED: Xám đá (Slate) (Trung tính/Vô hiệu hóa/Lưu trữ)
   [ProjectStatus.CLOSED]: 'bg-slate-100 text-slate-600 border-slate-200',
   // COMPLETED: Xanh lá (Thành công/Hoàn tất)

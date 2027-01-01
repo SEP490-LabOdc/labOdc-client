@@ -10,7 +10,7 @@ describe('getStatusColor and getStatusLabel', () => {
         ['UPDATE_REQUIRED', 'bg-orange-100 text-orange-800 border-orange-200', 'Cần cập nhật'],
         ['REJECTED', 'bg-red-100 text-red-800 border-red-200', 'Từ chối'],
         ['PLANNING', 'bg-indigo-100 text-indigo-800 border-indigo-200', 'Lên kế hoạch'],
-        ['ON_GOING', 'bg-blue-100 text-blue-800 border-blue-200', 'Đang thực hiện'],
+        ['ON_GOING', 'bg-emerald-100 text-emerald-800 border-emerald-200', 'Đang thực hiện'],
         ['CLOSED', 'bg-slate-100 text-slate-600 border-slate-200', 'Đã đóng'],
         ['COMPLETED', 'bg-green-100 text-green-800 border-green-200', 'Hoàn thành'],
         ['PAUSED', 'bg-amber-100 text-amber-800 border-amber-200', 'Tạm dừng'],

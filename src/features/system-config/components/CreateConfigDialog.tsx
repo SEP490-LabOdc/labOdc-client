@@ -313,7 +313,7 @@ export function CreateConfigDialog({
                         <Button
                             type="submit"
                             disabled={!isValid || createMutation.isPending}
-                            className="bg-[#2a9d8f] hover:bg-[#1e7a6e]"
+                            className="bg-primary text-primary-foreground hover:bg-primary/90"
                         >
                             {createMutation.isPending ? (
                                 <>

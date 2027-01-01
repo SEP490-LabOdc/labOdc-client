@@ -149,7 +149,7 @@ export function AccountForm() {
                             <Button
                                 className="
                 w-full h-11 text-white
-                bg-[#264653] hover:bg-[#1f3a43]
+                bg-primary text-primary-foreground hover:bg-primary/90
                 dark:bg-[#1f363c] dark:hover:bg-[#172b30]
             "
                                 type="button"

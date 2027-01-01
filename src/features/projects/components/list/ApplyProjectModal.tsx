@@ -209,7 +209,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
             </Button>
             <Button
               onClick={handleSubmit}
-              className="flex-1 bg-[#2a9d8f] hover:bg-[#264653]"
+              className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
               disabled={!isFormValid || isSubmitting}
             >
               {isSubmitting ? (
