@@ -159,8 +159,8 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
                         </h3>
                         <p className="text-sm text-gray-600 max-w-md">
                             {userRole === UserRole.MENTOR
-                                ? 'Milestone này chưa có mentor nào được thêm vào. Vui lòng thêm mentor trước khi thực hiện phân bổ quỹ.'
-                                : 'Milestone này chưa có talent nào được thêm vào. Vui lòng thêm talent trước khi thực hiện phân bổ quỹ.'}
+                                ? 'Cột mốc này chưa có mentor nào được thêm vào. Vui lòng thêm mentor trước khi thực hiện phân bổ quỹ.'
+                                : 'Cột mốc này chưa có sinh viên nào được thêm vào. Vui lòng thêm sinh viên trước khi thực hiện phân bổ quỹ.'}
                         </p>
                     </div>
                 ) : (

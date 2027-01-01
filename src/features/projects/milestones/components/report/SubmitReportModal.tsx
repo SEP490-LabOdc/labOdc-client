@@ -84,7 +84,7 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Nộp Báo cáo Mới</DialogTitle>
+          <DialogTitle>Nộp báo cáo mới</DialogTitle>
           <DialogDescription>
             Vui lòng điền thông tin chi tiết và tải lên các tài liệu cần thiết để nghiệm thu.
           </DialogDescription>

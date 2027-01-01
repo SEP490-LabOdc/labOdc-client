@@ -37,7 +37,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
   const handleApprove = async () => {
     try {
       await approveMutation.mutateAsync(milestone.id)
-      toast.success('Milestone đã được phê duyệt')
+      toast.success('Cột mốc đã được phê duyệt')
       await queryClient.invalidateQueries({ queryKey: milestoneKeys.detail(milestone.id) })
     } catch (error) {
       console.error(error)
@@ -49,7 +49,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
   const handleStart = async () => {
     try {
       await startMutation.mutateAsync(milestone.id)
-      toast.success('Milestone đã được bắt đầu')
+      toast.success('Cột mốc đã được bắt đầu')
       await queryClient.invalidateQueries({ queryKey: milestoneKeys.detail(milestone.id) })
     } catch (error) {
       console.error(error)
@@ -58,7 +58,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
   }
 
   const handleRejectSuccess = async () => {
-    toast.success('Milestone đã bị từ chối')
+    toast.success('Cột mốc đã bị từ chối')
     await queryClient.invalidateQueries({ queryKey: milestoneKeys.detail(milestone.id) })
   }
 
@@ -126,7 +126,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
             <>
               <Button variant="outline" onClick={() => navigate({ to: '/mentor/projects/$projectId/$milestoneId/update', params: { projectId: milestone.projectId, milestoneId: milestone.id } })}>
                 <Edit className="h-4 w-4 mr-2" />
-                Sửa Milestone
+                Sửa cột mốc
               </Button>
             </>
           )}

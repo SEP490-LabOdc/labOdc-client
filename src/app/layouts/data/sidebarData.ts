@@ -33,7 +33,7 @@ export const systemAmdminSidebarData: SidebarData = {
       title: 'LabOdc System Admin',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/admin',
           icon: IconLayoutDashboard,
         },
@@ -120,7 +120,7 @@ export const labAdminSidebarData: SidebarData = {
       title: 'LabOdc Manager',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/lab-admin',
           icon: IconLayoutDashboard,
         },
@@ -243,7 +243,7 @@ export const supervisorSidebarData: SidebarData = {
       title: 'LabOdc Supervisor',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/admin',
           icon: IconLayoutDashboard,
         },
@@ -310,7 +310,7 @@ export const companySidebarData: SidebarData = {
       title: 'LabOdc Company',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/company-manage',
           icon: IconLayoutDashboard,
         },
@@ -343,7 +343,7 @@ export const userSidebarData: SidebarData = {
       title: 'LabOdc User',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/admin',
           icon: IconLayoutDashboard,
         },

@@ -79,7 +79,7 @@ export function TransactionDetailModal() {
                             <div className="mt-2 rounded-md border p-4 space-y-2">
                                 {currentRow.metadata.milestoneName && (
                                     <div className="text-sm">
-                                        <span className="font-medium">Milestone: </span>
+                                        <span className="font-medium">Cột mốc: </span>
                                         <span>{currentRow.metadata.milestoneName}</span>
                                     </div>
                                 )}

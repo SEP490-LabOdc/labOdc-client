@@ -199,7 +199,7 @@ describe('checklist config: view', () => {
         )
         renderApp(PATH)
 
-        expect(await screen.findByText('Loading...', undefined, { timeout: 5000 })).toBeVisible()
+        expect(await screen.findByText('Đang tải...', undefined, { timeout: 5000 })).toBeVisible()
 
         release()
         expect(await screen.findByRole('heading', { name: 'Checklist thử' })).toBeInTheDocument()

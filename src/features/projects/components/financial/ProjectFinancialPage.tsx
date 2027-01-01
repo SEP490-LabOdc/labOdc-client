@@ -88,7 +88,7 @@ const ProjectFinancialPage: React.FC = () => {
             </Button>
             <div className="h-6 w-px bg-border mx-2 hidden sm:block"></div>
             <div>
-              <h1 className="text-lg font-bold text-foreground">Dashboard Tài chính</h1>
+              <h1 className="text-lg font-bold text-foreground">Tổng quan tài chính</h1>
               {project?.data && (
                 <p className="text-xs text-muted-foreground hidden sm:block">Dự án: {project.data.title}</p>
               )}

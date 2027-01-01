@@ -146,7 +146,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         milestoneTitle: milestone.title,
         amount: amount
       })
-      toast.success('Nạp tiền vào Escrow thành công!')
+      toast.success('Nạp tiền vào ký quỹ thành công!')
       setIsConfirmDepositOpen(false)
     } catch (error) {
       console.error(error)
@@ -266,7 +266,7 @@ export const MilestoneSidebar: React.FC<MilestoneSidebarProps> = ({
         })
       }
       
-      toast.success(`Thêm ${targetRole === UserRole.MENTOR ? 'Mentor' : 'Talent'} vào milestone thành công`)
+      toast.success(`Thêm ${targetRole === UserRole.MENTOR ? 'Mentor' : 'Sinh viên'} vào cột mốc thành công`)
       onRefresh?.()
     } catch (error) {
       console.error(error)

@@ -43,7 +43,7 @@ const CompanyLandingPage: React.FC = () => {
                                             <Users className="w-6 h-6 text-primary" />
                                         </div>
                                         <div>
-                                            <h3 className="font-semibold text-card-foreground">Dashboard LabODC</h3>
+                                            <h3 className="font-semibold text-card-foreground">Tổng quan LabODC</h3>
                                             <p className="text-muted-foreground text-sm">Quản lý dự án minh bạch</p>
                                         </div>
                                     </div>
@@ -118,7 +118,7 @@ const CompanyLandingPage: React.FC = () => {
                                 <CheckCircle className="w-8 h-8 text-secondary" />
                             </div>
                             <h3 className="text-xl font-semibold mb-2 text-foreground">Quản lý dự án minh bạch</h3>
-                            <p className="text-muted-foreground">Milestone rõ ràng, báo cáo định kỳ, mentor hỗ trợ</p>
+                            <p className="text-muted-foreground">Cột mốc rõ ràng, báo cáo định kỳ, mentor hỗ trợ</p>
                         </div>
                         <div className="text-center p-6 rounded-md border border-border hover:shadow-lg hover:border-accent/30 transition-all">
                             <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">

@@ -218,7 +218,7 @@ export const ProjectOverviewTab = ({ projectData }: ProjectOverviewTabProps) => 
             <div className="flex items-start">
               <div className="w-40 shrink-0 flex items-center gap-3 text-sm text-muted-foreground">
                 <User className="h-4 w-4" />
-                <span>Giảng viên</span>
+                <span>Mentor</span>
               </div>
               <div className="flex-1 flex flex-wrap items-center gap-2">
                 {projectData.mentors ? projectData.mentors.map((mentor: ProjectMentor) => (

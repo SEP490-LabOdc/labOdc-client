@@ -192,7 +192,7 @@ export const TemplatesPage: React.FC = () => {
                         <div>
                             <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
                                 <Sparkles className="w-6 h-6 text-secondary" />
-                                Template Hệ thống
+                                Mẫu hệ thống
                             </h1>
                             <p className="text-sm text-muted-foreground mt-1">
                                 Tải xuống và sử dụng các template có sẵn
@@ -253,7 +253,7 @@ export const TemplatesPage: React.FC = () => {
 
                                 {/* Type Filter */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-gray-700">Loại Template</label>
+                                    <label className="text-sm font-medium text-gray-700">Loại mẫu</label>
                                     <div className="space-y-2">
                                         {Object.entries(TEMPLATE_TYPES).map(([key, value]) => (
                                             <Button
@@ -283,7 +283,7 @@ export const TemplatesPage: React.FC = () => {
                                         <div className="text-xs text-muted-foreground mb-1">Đang xem:</div>
                                         <div className="text-sm font-semibold text-secondary">
                                             {selectedCategory
-                                                ? `${TEMPLATE_CATEGORY_LABELS[selectedCategory]} (${filteredTemplates.length} template${filteredTemplates.length > 1 ? 's' : ''})`
+                                                ? `${TEMPLATE_CATEGORY_LABELS[selectedCategory]} (${filteredTemplates.length} mẫu)`
                                                 : TEMPLATE_TYPE_LABELS[selectedType]}
                                         </div>
                                     </div>
@@ -413,7 +413,7 @@ export const TemplatesPage: React.FC = () => {
                                                     size="lg"
                                                 >
                                                     <Download className="w-5 h-5 mr-2" />
-                                                    Tải xuống Template
+                                                    Tải xuống mẫu
                                                 </Button>
                                             </div>
                                         </CardContent>

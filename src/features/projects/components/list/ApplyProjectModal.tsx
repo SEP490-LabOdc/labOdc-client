@@ -82,7 +82,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className={cn("max-w-4xl max-h-[90vh] overflow-y-auto")}>
         <DialogHeader>
-          <DialogTitle className="text-[#264653] text-xl">Ứng Tuyển Dự Án</DialogTitle>
+          <DialogTitle className="text-[#264653] text-xl">Ứng tuyển dự án</DialogTitle>
           <DialogDescription className="text-base">
             <span className="font-medium text-brand-green-teal">{project.projectName}</span>
             <br />
@@ -99,7 +99,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
           </Alert>
 
           <div>
-            <h4 className="font-semibold mb-3 text-[#264653]">Kỹ Năng Yêu Cầu</h4>
+            <h4 className="font-semibold mb-3 text-[#264653]">Kỹ năng yêu cầu</h4>
             <div className="flex flex-wrap gap-2">
               {project.skills.map((skill) => (
                 <Badge key={skill.id} variant="outline" className="bg-[#e9f5f3] text-brand-green-teal border-brand-green-teal">
@@ -110,7 +110,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
           </div>
 
           <div className="space-y-4">
-            <Label className="text-base font-medium">Chọn Phương Thức Upload CV *</Label>
+            <Label className="text-base font-medium">Chọn cách tải CV lên *</Label>
 
             <RadioGroup value={selectedMode} onValueChange={(value) => setSelectedMode(value as 'existing' | 'new')}>
               <div className="flex items-center space-x-2">
@@ -217,7 +217,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
               ) : (
                 <>
                   <Send className="h-4 w-4 mr-2" />
-                  Gửi Đơn Ứng Tuyển
+                  Gửi đơn ứng tuyển
                 </>
               )}
             </Button>

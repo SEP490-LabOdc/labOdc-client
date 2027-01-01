@@ -159,7 +159,7 @@ export const MilestonesTab = ({
                       <div className="flex items-center gap-2">
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Users className="h-3.5 w-3.5" />
-                          <span>Talents</span>
+                          <span>Sinh viên</span>
                         </div>
                         <div className="flex -space-x-2">
                           {talents.length > 0 ? (

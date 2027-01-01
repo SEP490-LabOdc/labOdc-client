@@ -193,7 +193,7 @@ export default function ProjectListPage() {
             <div className="flex gap-4 items-center">
               <Select value={selectedDuration} onValueChange={(value) => { setSelectedDuration(value); setCurrentPage(1) }}>
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="Thời Gian" />
+                  <SelectValue placeholder="Thời gian" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Tất Cả</SelectItem>
@@ -237,7 +237,7 @@ export default function ProjectListPage() {
               <div className="text-center py-12 bg-card rounded-md shadow-sm border border-border">
                 <div className="text-muted-foreground text-lg mb-4">Không tìm thấy dự án nào.</div>
                 <Button variant="outline" onClick={clearFilters}>
-                  Xóa Bộ Lọc
+                  Xóa bộ lọc
                 </Button>
               </div>
             )}

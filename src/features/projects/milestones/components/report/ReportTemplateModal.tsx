@@ -159,7 +159,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
                                         disabled={!template.fileUrl}
                                     >
                                         <Download className="w-4 h-4 mr-2" />
-                                        Tải xuống Template
+                                        Tải xuống mẫu
                                     </Button>
                                 </div>
                             </CardContent>

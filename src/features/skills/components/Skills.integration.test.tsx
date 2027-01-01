@@ -202,7 +202,7 @@ describe('skills screen: list', () => {
         renderApp('/lab-admin/skills')
 
         expect(
-            await screen.findByRole('heading', { name: 'Lỗi Tải Dữ Liệu' }, { timeout: 5000 }),
+            await screen.findByRole('heading', { name: 'Lỗi tải dữ liệu' }, { timeout: 5000 }),
         ).toBeInTheDocument()
         expect(screen.queryByText(/Request failed/)).not.toBeInTheDocument()
         expect(screen.queryByText('Lỗi máy chủ thử')).not.toBeInTheDocument()

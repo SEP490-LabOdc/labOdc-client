@@ -83,7 +83,7 @@ export default function ApproveCompany({ company }: { company: CompanyDetail }) 
             checklistError?.message || 'Không thể tải dữ liệu.'
         return (
             <ErrorView
-                title="Lỗi Tải Dữ Liệu"
+                title="Lỗi tải dữ liệu"
                 description="Không thể kết nối đến server hoặc tải thông tin công ty/checklist."
                 details={message}
             />

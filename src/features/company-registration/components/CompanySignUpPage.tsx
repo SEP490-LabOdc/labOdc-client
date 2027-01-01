@@ -14,7 +14,7 @@ const signUpFeatures: Feature[] = [
     },
     {
         icon: Users2,
-        title: 'Talent chất lượng',
+        title: 'Sinh viên chất lượng',
         description: 'Đã được xác thực',
     },
 ]

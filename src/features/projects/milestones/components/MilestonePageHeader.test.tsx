@@ -29,7 +29,7 @@ describe('milestone approval (#369)', () => {
         expect(screen.getByRole('alertdialog')).toHaveTextContent('"Giai đoạn 1" với ngân sách 5.000 VND')
         expect(approvals).toBe(0)
         await user.click(screen.getByRole('button', { name: 'Phê duyệt cột mốc' }))
-        expect(await screen.findByText('Milestone đã được phê duyệt')).toBeInTheDocument()
+        expect(await screen.findByText('Cột mốc đã được phê duyệt')).toBeInTheDocument()
         expect(approvals).toBe(1)
     })
 })

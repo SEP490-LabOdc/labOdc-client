@@ -68,7 +68,7 @@ export function RejectMilestoneModal({
         attachmentUrls
       })
 
-      toast.success('Milestone đã bị từ chối')
+      toast.success('Cột mốc đã bị từ chối')
       form.reset()
       setAttachmentUrls([])
       onOpenChange(false)
@@ -91,7 +91,7 @@ export function RejectMilestoneModal({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Từ chối Milestone</DialogTitle>
+          <DialogTitle>Từ chối cột mốc</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
@@ -148,7 +148,7 @@ export function RejectMilestoneModal({
                 className="bg-red-600 hover:bg-red-700"
               >
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Từ chối Milestone
+                Từ chối cột mốc
               </Button>
             </DialogFooter>
           </form>

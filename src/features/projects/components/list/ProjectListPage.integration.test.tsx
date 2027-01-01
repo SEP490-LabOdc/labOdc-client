@@ -39,7 +39,7 @@ describe('public project list (#352)', () => {
 
         await user.clear(search)
         await user.type(search, 'không có')
-        await user.click(screen.getByRole('button', { name: 'Xóa Bộ Lọc' }))
+        await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }))
 
         expect(screen.getByText(/Tìm thấy/)).toHaveTextContent('Tìm thấy 2 việc làm')
     })

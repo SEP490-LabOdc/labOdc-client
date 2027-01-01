@@ -86,7 +86,7 @@ afterEach(() => {
 
 async function openPage() {
     const app = renderApp(PATH)
-    await screen.findByRole('heading', { name: 'Quản lý Template Hệ thống' }, { timeout: 5000 })
+    await screen.findByRole('heading', { name: 'Quản lý mẫu hệ thống' }, { timeout: 5000 })
     return app
 }
 
@@ -122,7 +122,7 @@ async function choose(user: UserEvent, trigger: HTMLElement, option: string) {
     await user.click(await screen.findByRole('option', { name: option }))
 }
 
-const dialog = () => screen.queryByRole('dialog', { name: 'Tạo Template Mới' })
+const dialog = () => screen.queryByRole('dialog', { name: 'Tạo mẫu mới' })
 const form = () => within(dialog()!)
 const nameInput = () => form().getByPlaceholderText('Nhập tên template')
 const descriptionInput = () => form().getByPlaceholderText('Nhập mô tả template')
@@ -131,7 +131,7 @@ const fileInput = () => dialog()!.querySelector('input[type="file"]') as HTMLInp
 const docx = () => new File(['noi dung thu'], 'tep-moi.docx')
 
 const openCreate = async (user: UserEvent) => {
-    await user.click(nth(screen.getAllByRole('button', { name: 'Tạo Template Mới' }), 0))
+    await user.click(nth(screen.getAllByRole('button', { name: 'Tạo mẫu mới' }), 0))
 }
 
 async function fillForm(user: UserEvent, { name = 'Mẫu mới', description = '' } = {}) {
@@ -205,7 +205,7 @@ describe('templates management: list', () => {
         const { user } = await openPage()
 
         expect(await screen.findByRole('heading', { name: 'Chưa có template nào' })).toBeVisible()
-        await user.click(nth(screen.getAllByRole('button', { name: 'Tạo Template Mới' }), 1))
+        await user.click(nth(screen.getAllByRole('button', { name: 'Tạo mẫu mới' }), 1))
 
         expect(dialog()).toBeInTheDocument()
     })

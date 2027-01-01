@@ -149,7 +149,7 @@ export const UpdateMilestoneForm: React.FC<UpdateMilestoneFormProps> = ({
         <Card>
             <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                    <CardTitle>Thông tin Milestone</CardTitle>
+                    <CardTitle>Thông tin cột mốc</CardTitle>
                     {getMilestoneStatusBadge(milestone.status)}
                 </div>
             </CardHeader>

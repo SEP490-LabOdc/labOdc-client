@@ -8,7 +8,7 @@ export default function CreateUser() {
             <Main>
                 <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
                     <div>
-                        <h2 className='text-2xl font-bold tracking-tight'>Thêm Người dùng Mới</h2>
+                        <h2 className='text-2xl font-bold tracking-tight'>Thêm người dùng mới</h2>
                         <p className='text-muted-foreground'>
                             Tạo người dùng mới tại đây. Nhấn lưu khi bạn hoàn tất.
                         </p>

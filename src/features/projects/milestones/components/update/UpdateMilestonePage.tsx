@@ -66,7 +66,7 @@ const UpdateMilestonePage: React.FC = () => {
                         <ArrowLeft className="h-4 w-4 mr-2" />
                         Quay lại
                     </Button>
-                    <h1 className="text-2xl font-bold text-gray-900">Cập nhật Milestone</h1>
+                    <h1 className="text-2xl font-bold text-gray-900">Cập nhật cột mốc</h1>
                 </div>
 
                 {/* Feedback Section */}

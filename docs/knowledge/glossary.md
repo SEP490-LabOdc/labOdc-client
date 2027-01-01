@@ -13,9 +13,16 @@ Paths start at the repository root.
 | SUPERVISOR | old name for MENTOR (owner) |
 
 ## Terms
+Screens use the words in the first column, in sentence case.
 | Term | In code | Meaning |
 | --- | --- | --- |
 | Cột mốc | milestone | paid stage of a project |
+| Mentor | `MENTOR`, `mentor` | written "Mentor" on screen, not "Giảng viên" |
+| Sinh viên | `TALENT`, `talent` | written "Sinh viên" on screen, not "Talent" |
+| Ký quỹ | escrow | milestone money the company has deposited |
+| Mẫu | template | report and document template |
+| Tổng quan | dashboard | first page of each role |
+| VND | | currency, written after the amount |
 | Leader | `leader`, `isLeader` | lead mentor or lead student |
 | Giải ngân | disbursement | release of milestone money |
 | Held balance | `heldBalance` | wallet money not yet available |
