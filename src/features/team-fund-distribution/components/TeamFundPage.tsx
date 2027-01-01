@@ -1,5 +1,5 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React, { useState } from 'react'
-import { Wallet } from 'lucide-react'
 import { ProjectSelector } from './ProjectSelector'
 import { SummaryCards } from './SummaryCards'
 import { MilestoneList } from './MilestoneList'
@@ -73,16 +73,8 @@ export const TeamFundPage: React.FC = () => {
 
     return (
         <div className="overflow-hidden">
-            <div className="h-full p-4">
-                <div className="mb-6">
-                    <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                        <Wallet className="h-8 w-8 text-brand-green-teal" />
-                        Quản lý quỹ nhóm
-                    </h1>
-                    <p className="text-gray-600 mt-1">
-                        Phân bổ và quản lý nguồn tiền cho các thành viên trong nhóm
-                    </p>
-                </div>
+            <div className="h-full px-4 pt-4 pb-6">
+                <PageHeader title='Quản lý quỹ nhóm' description='Phân bổ và quản lý nguồn tiền cho các thành viên trong nhóm' />
 
                 <ProjectSelector
                     projects={projects}

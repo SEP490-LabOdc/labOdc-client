@@ -1,9 +1,10 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { useState } from 'react'
 import { Main } from '@/shared/components/Main'
 import { useGetSystemConfigs } from '../api/queries'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Separator } from '@/shared/components/ui/separator'
-import { Settings, AlertCircle, X, Plus } from 'lucide-react'
+import { AlertCircle, X, Plus } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/alert'
 import { getConfigEditor, hasConfigEditor } from './configRegistry'
 import { CreateConfigDialog } from './CreateConfigDialog'
@@ -76,24 +77,19 @@ export default function SystemConfigPage() {
     return (
         <Main>
             <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-                            <Settings className="h-8 w-8" />
-                            Cấu hình hệ thống
-                        </h1>
-                        <p className="text-muted-foreground mt-2">
-                            Quản lý các cấu hình phân chia phí và tỷ lệ trong hệ thống
-                        </p>
-                    </div>
-                    <Button
-                        onClick={() => setIsCreateDialogOpen(true)}
-                        className="bg-[#1f7167] hover:bg-[#1a6358]"
-                    >
-                        <Plus className="h-4 w-4 mr-2" />
-                        Tạo cấu hình mới
-                    </Button>
-                </div>
+                <PageHeader
+                    title='Cấu hình hệ thống'
+                    description='Quản lý các cấu hình phân chia phí và tỷ lệ trong hệ thống'
+                    actions={
+                        <Button
+                            onClick={() => setIsCreateDialogOpen(true)}
+                            className="bg-[#1f7167] hover:bg-[#1a6358]"
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            Tạo cấu hình mới
+                        </Button>
+                    }
+                />
 
                 <Separator />
 

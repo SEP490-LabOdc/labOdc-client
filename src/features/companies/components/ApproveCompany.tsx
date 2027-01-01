@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import CompanyApprovingForm from '@/features/companies/components/CompanyApprovingForm'
 import {
     useGetCheckList,
@@ -115,16 +116,10 @@ export default function ApproveCompany({ company }: { company: CompanyDetail }) 
 
     return (
         <>
-            <div className="mb-2 flex flex-wrap items-center justify-between space-y-2">
-                <div>
-                    <h2 className="text-2xl font-bold tracking-tight">
-                        Phê duyệt thông tin công ty
-                    </h2>
-                    <p className="text-muted-foreground">
-                        Phê duyệt thông tin công ty tại đây. Nhấn nút phê duyệt khi bạn hoàn tất.
-                    </p>
-                </div>
-            </div>
+            <PageHeader
+                title='Phê duyệt thông tin công ty'
+                description='Phê duyệt thông tin công ty tại đây. Nhấn nút phê duyệt khi bạn hoàn tất.'
+            />
 
             {company?.status === COMPANY_STATUS.UPDATE_REQUIRED && (
                 <StatusAlert

@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { ErrorView } from "@/shared/components/ErrorView"
 import { Main } from "@/shared/components/Main"
 import { getRouteApi, useNavigate } from "@tanstack/react-router"
@@ -42,16 +43,10 @@ export default function RequestDetail() {
     return (
         <>
             <Main>
-                <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
-                    <div>
-                        <h2 className='text-2xl font-bold tracking-tight'>Chi tiết yêu cầu</h2>
-                        <p className='text-muted-foreground'>
-                            Xem xét yêu cầu tại đây.
-                        </p>
-                    </div>
-                    <div>
-                    </div>
-                </div>
+                <PageHeader
+                    title='Chi tiết yêu cầu'
+                    description='Xem xét yêu cầu tại đây.'
+                />
                 <div className="mx-5 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                     {
                         requestData?.requestType == REQUEST_TYPE.UPDATE_COMPANY && <UpdateCompanyRequestDetail requestData={requestData} />

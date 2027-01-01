@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/shared/components/Main'
 import { UsersDialogs } from '@/features/users'
@@ -38,16 +39,10 @@ export default function Users() {
         <UsersProvider>
             <>
                 <Main>
-                    <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
-                        <div>
-                            <h2 className='text-2xl font-bold tracking-tight'>Danh sách yêu cầu</h2>
-                            <p className='text-muted-foreground'>
-                                Quản lý các yêu cầu tại đây.
-                            </p>
-                        </div>
-                        <div>
-                        </div>
-                    </div>
+                    <PageHeader
+                        title='Danh sách yêu cầu'
+                        description='Quản lý các yêu cầu tại đây.'
+                    />
                     <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12'>
                         <RequestTable data={requests} search={search} navigate={navigate} />
                     </div>

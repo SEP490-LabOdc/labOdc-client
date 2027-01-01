@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/shared/components/Main'
 import { SkillsTable } from './SkillsTable'
@@ -39,15 +40,11 @@ export default function Skills() {
     return (
         <>
             <Main>
-                <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
-                    <div>
-                        <h2 className='text-2xl font-bold tracking-tight'>Quản lý kỹ năng</h2>
-                        <p className='text-muted-foreground'>
-                            Tạo và quản lý các kỹ năng trong hệ thống.
-                        </p>
-                    </div>
-                    <SkillsPrimaryButtons onOpenCreate={() => handlePopUpOpen('createSkills')} />
-                </div>
+                <PageHeader
+                    title='Quản lý kỹ năng'
+                    description='Tạo và quản lý các kỹ năng trong hệ thống.'
+                    actions={<SkillsPrimaryButtons onOpenCreate={() => handlePopUpOpen('createSkills')} />}
+                />
                 <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12'>
                     {isLoading ? (
                         <div className='flex items-center justify-center py-12'>

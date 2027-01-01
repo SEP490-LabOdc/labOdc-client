@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { Button } from "@/shared/components/ui/button"
 import { ProjectsTable } from './ProjectsTable'
 import { useUser } from '@/features/users'
@@ -46,10 +47,8 @@ export default function TalentProjectPage() {
 
   return (
     <div>
-      <div className="container mx-auto px-8 py-6">
-        <div className="mb-6">
-            <h1 className="text-2xl font-bold text-gray-900 ">Dự án của tôi</h1>
-        </div>
+      <div className="px-4 pt-4 pb-6">
+        <PageHeader title='Dự án của tôi' />
 
         <ProjectsTable
           data={projects?.data || []} 

@@ -1,4 +1,5 @@
-﻿import { Main } from '@/shared/components/Main'
+﻿import { PageHeader } from '@/shared/components/PageHeader'
+import { Main } from '@/shared/components/Main'
 import {
     Card,
     CardContent,
@@ -87,14 +88,7 @@ export default function Dashboard() {
     return (
         <Main>
             {/* ===== HEADER ===== */}
-            <div className="mb-6">
-                <h1 className="text-2xl font-bold tracking-tight">
-                    Dashboard
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                    Tổng quan vận hành và nguồn lực của hệ thống LabODC
-                </p>
-            </div>
+            <PageHeader title='Dashboard' description='Tổng quan vận hành và nguồn lực của hệ thống LabODC' />
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {/* =======================

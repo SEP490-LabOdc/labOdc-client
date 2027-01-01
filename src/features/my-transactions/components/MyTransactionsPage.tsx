@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { useSearch, useNavigate, useRouterState } from '@tanstack/react-router'
 import { Main } from '@/shared/components/Main'
 import { MyTransactionsTable } from './MyTransactionsTable'
@@ -65,14 +66,10 @@ export default function MyTransactions() {
     return (
         <MyTransactionsProvider>
             <Main>
-                <div className="mb-2 flex flex-wrap items-center justify-between space-y-2">
-                    <div>
-                        <h2 className="text-2xl font-bold tracking-tight">Lịch sử Giao dịch</h2>
-                        <p className="text-muted-foreground">
-                            Xem và theo dõi tất cả các giao dịch của bạn.
-                        </p>
-                    </div>
-                </div>
+                <PageHeader
+                    title='Lịch sử Giao dịch'
+                    description='Xem và theo dõi tất cả các giao dịch của bạn.'
+                />
                 <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                     {isLoading ? (
                         <div className="flex items-center justify-center py-12">

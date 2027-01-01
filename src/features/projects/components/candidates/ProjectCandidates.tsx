@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useGetProjectApplicants } from '@/features/projects/api/queries'
@@ -27,27 +28,19 @@ export const CandidateListPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-7xl mx-auto">
+    <div className="px-4 pt-4 pb-6">
+      <div>
         {/* Header */}
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <Button
-              variant="ghost"
-              className="text-gray-600"
-              onClick={() => navigate({ to: getRoleBasePath(user.role) + '/projects/' + projectId })}
-            >
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Quay lại Dự án
-            </Button>
-            <h1 className="text-3xl font-bold tracking-tight">
-              Danh sách Ứng viên
-            </h1>
-            <p className="text-gray-500">
-              Quản lý các ứng viên cho dự án.
-            </p>
-          </div>
-        </div>
+        <PageHeader
+            title='Danh sách Ứng viên'
+            description='Quản lý các ứng viên cho dự án.'
+            back={
+                <Button variant='ghost' size='sm' onClick={() => navigate({ to: getRoleBasePath(user.role) + '/projects/' + projectId })}>
+                    <ChevronLeft className='h-4 w-4 mr-2' />
+                    Quay lại Dự án
+                </Button>
+            }
+        />
 
         {/* Table với filters */}
         <CandidatesTable

@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { Button } from '@/shared/components/ui/button'
@@ -12,7 +13,6 @@ import {
     Filter,
     Search,
     Calendar,
-    Sparkles,
     CheckCircle2,
 } from 'lucide-react'
 import { Input } from '@/shared/components/ui/input'
@@ -173,33 +173,23 @@ export const TemplatesPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-background">
             {/* Header */}
-            <div className="bg-card px-6 lg:px-18 py-4 border-b border-primary/20 sticky top-0 z-10">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
+            <div className="bg-card px-4 py-4 border-b border-primary/20 sticky top-0 z-10">
+                <PageHeader
+                    className="mb-0"
+                    title="Template Hệ thống"
+                    description="Tải xuống và sử dụng các template có sẵn"
+                    back={
                         <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() =>
-                                navigate({
-                                    to: `${getRoleBasePath(user?.role)}/projects/${projectId}`,
-                                })
-                            }
+                            onClick={() => navigate({ to: `${getRoleBasePath(user?.role)}/projects/${projectId}` })}
                             className="hover:bg-muted text-muted-foreground hover:text-foreground"
                         >
                             <ChevronLeft className="h-4 w-4 mr-2" />
                             Quay lại
                         </Button>
-                        <div>
-                            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                                <Sparkles className="w-6 h-6 text-secondary" />
-                                Template Hệ thống
-                            </h1>
-                            <p className="text-sm text-muted-foreground mt-1">
-                                Tải xuống và sử dụng các template có sẵn
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                    }
+                />
             </div>
 
             <div className="max-w-7xl mx-auto px-6 py-6">

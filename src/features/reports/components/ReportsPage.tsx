@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetReportsForLabAdmin } from '../api/queries'
 import { getRouteApi } from '@tanstack/react-router'
@@ -23,14 +24,10 @@ export default function Reports() {
 
     return (
         <Main>
-            <div className="mb-2 flex flex-wrap items-center justify-between space-y-2">
-                <div>
-                    <h2 className="text-2xl font-bold tracking-tight">Quản lý báo cáo</h2>
-                    <p className="text-muted-foreground">
-                        Duyệt và quản lý các báo cáo từ mentor/talent trước khi chuyển giao cho công ty.
-                    </p>
-                </div>
-            </div>
+            <PageHeader
+                title='Quản lý báo cáo'
+                description='Duyệt và quản lý các báo cáo từ mentor/talent trước khi chuyển giao cho công ty.'
+            />
             <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
                 {isLoading ? (
                     <div className="flex items-center justify-center py-12">

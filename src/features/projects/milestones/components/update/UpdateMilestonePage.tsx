@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { useGetMilestoneById, useGetMilestonesFeedbacks } from '@/features/projects/milestones/api/queries'
@@ -55,19 +56,17 @@ const UpdateMilestonePage: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <div className="mx-auto p-10 space-y-6">
+            <div className="px-4 pt-4 pb-6 space-y-6">
                 {/* Header */}
-                <div className="flex items-center gap-4">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={handleBack}
-                    >
-                        <ArrowLeft className="h-4 w-4 mr-2" />
-                        Quay lại
-                    </Button>
-                    <h1 className="text-2xl font-bold text-gray-900">Cập nhật Milestone</h1>
-                </div>
+                <PageHeader
+                    title="Cập nhật Milestone"
+                    back={
+                        <Button variant="ghost" size="sm" onClick={handleBack}>
+                            <ArrowLeft className="h-4 w-4 mr-2" />
+                            Quay lại
+                        </Button>
+                    }
+                />
 
                 {/* Feedback Section */}
                 <MilestoneFeedbackCard

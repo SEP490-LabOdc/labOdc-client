@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { ErrorView } from "@/shared/components/ErrorView"
 import { useGetProjects } from "@/features/projects/api/queries"
 import { getRouteApi } from "@tanstack/react-router"
@@ -61,14 +62,10 @@ export default function Project() {
             <ProjectsProvider>
                 <>
                     <Main>
-                        <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
-                            <div>
-                                <h2 className='text-2xl font-bold tracking-tight'>Danh sách dự án</h2>
-                                <p className='text-muted-foreground'>
-                                    Quản lý dự án của các công ty tại đây.
-                                </p>
-                            </div>
-                        </div>
+                        <PageHeader
+                            title='Danh sách dự án'
+                            description='Quản lý dự án của các công ty tại đây.'
+                        />
                         <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12'>
                             {/* 5. Điều kiện hóa: Nếu đang tải, hiển thị Skeleton, ngược lại hiển thị Bảng */}
                             {isLoading ? (

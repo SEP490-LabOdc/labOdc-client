@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { getRouteApi } from '@tanstack/react-router'
 import { Main } from '@/shared/components/Main'
 import { ErrorView } from '@/shared/components/ErrorView'
@@ -44,16 +45,7 @@ export default function ViewProject() {
             <Main>
                 {
                     (project.status == PROJECT_STATUS.PENDING || project.status == PROJECT_STATUS.UPDATE_REQUIRED) && (
-                        <div className="mb-2 flex flex-wrap items-center justify-between space-y-2">
-                            <div>
-                                <h2 className="text-2xl font-bold tracking-tight">
-                                    Thông tin dự án
-                                </h2>
-                                <p className="text-muted-foreground">
-                                    Xem chi tiết dự án tại đây.
-                                </p>
-                            </div>
-                        </div>
+                        <PageHeader title='Thông tin dự án' description='Xem chi tiết dự án tại đây.' />
                     )
                 }
                 {project?.status === PROJECT_STATUS.UPDATE_REQUIRED && (

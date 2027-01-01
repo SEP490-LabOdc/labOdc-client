@@ -1,8 +1,9 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useGetMilestonesMembers, useGetMilestoneById, useUpdateMilestoneMemberLeader } from '@/features/projects/milestones/api'
 import type { MilestoneMember } from '@/features/projects/milestones/api'
 import { Button } from '@/shared/components/ui/button'
-import { ChevronLeft, Users, Loader2 } from 'lucide-react'
+import { ChevronLeft, Loader2 } from 'lucide-react'
 import { MilestoneMembersTable } from './MilestoneMembersTable'
 import { getRoleBasePath } from '@/shared/lib/role'
 import { useUser } from '@/features/users'
@@ -73,35 +74,22 @@ export default function MilestoneMembersPage() {
     const milestoneTitle = milestoneData?.data.title || 'Milestone'
 
     return (
-        <div className="p-6">
-            <div className="max-w-7xl mx-auto">
+        <div className="px-4 pt-4 pb-6">
+            <div>
                 {/* Header */}
-                <div className="mb-6">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                            const basePath = getRoleBasePath(user?.role || '')
-                            navigate({ to: `${basePath}/projects/${projectId}/${milestoneId}` })
-                        }}
-                        className="mb-4 hover:bg-gray-100"
-                    >
-                        <ChevronLeft className="h-4 w-4 mr-2" />
-                        Quay lại milestone
-                    </Button>
-
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h1 className="text-3xl font-bold flex items-center gap-3">
-                                <Users className="h-8 w-8 text-secondary" />
-                                Thành viên milestone
-                            </h1>
-                            <p className="text-muted-foreground mt-2">
-                                {milestoneTitle} - Quản lý và xem danh sách thành viên tham gia milestone
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <PageHeader
+                    title='Thành viên milestone'
+                    description={`${milestoneTitle} - Quản lý và xem danh sách thành viên tham gia milestone`}
+                    back={
+                        <Button variant='ghost' size='sm' onClick={() => {
+                                            const basePath = getRoleBasePath(user?.role || '')
+                                            navigate({ to: `${basePath}/projects/${projectId}/${milestoneId}` })
+                                        }}>
+                            <ChevronLeft className='h-4 w-4 mr-2' />
+                            Quay lại milestone
+                        </Button>
+                    }
+                />
 
                 {/* Mentors Section */}
                 <MilestoneMembersTable
