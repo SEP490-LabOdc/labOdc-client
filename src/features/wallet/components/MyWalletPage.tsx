@@ -221,7 +221,7 @@ export const MyWalletPage: React.FC = () => {
                     <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full font-semibold">
                         {userProfile?.fullName || 'User'}
                     </span>
-                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-500">•</span>
                     <span className="text-gray-500">
                         Role: {user?.role}
                     </span>
@@ -231,11 +231,11 @@ export const MyWalletPage: React.FC = () => {
                     <div className="p-4 bg-white border rounded-md">
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-green-100 rounded-full">
-                                <Wallet className="h-5 w-5 text-green-600" />
+                                <Wallet className="h-5 w-5 text-green-700" />
                             </div>
                             <div>
                                 <p className="text-xs text-gray-500">Tổng thu nhập</p>
-                                <p className="text-lg font-bold text-green-600">
+                                <p className="text-lg font-bold text-green-700">
                                     {formatVND(0)}
                                 </p>
                             </div>
@@ -259,11 +259,11 @@ export const MyWalletPage: React.FC = () => {
                     <div className="p-4 bg-white border rounded-md">
                         <div className="flex items-center gap-3">
                             <div className="p-2 bg-orange-100 rounded-full">
-                                <Wallet className="h-5 w-5 text-orange-600" />
+                                <Wallet className="h-5 w-5 text-orange-700" />
                             </div>
                             <div>
                                 <p className="text-xs text-gray-500">Đang xử lý</p>
-                                <p className="text-lg font-bold text-orange-600">
+                                <p className="text-lg font-bold text-orange-700">
                                     {formatVND(0)}
                                 </p>
                             </div>

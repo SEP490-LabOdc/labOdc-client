@@ -56,7 +56,7 @@ export const MilestoneFeedbackCard: React.FC<MilestoneFeedbackCardProps> = ({
                                                 <FileText className="w-8 h-8 text-orange-500" />
                                                 <div>
                                                     <p className="text-sm font-medium">{file.name}</p>
-                                                    <p className="text-xs text-gray-400">
+                                                    <p className="text-xs text-gray-500">
                                                         {formatDate(feedback.createdAt)}
                                                     </p>
                                                 </div>

@@ -24,7 +24,7 @@ export default function ProjectMembersPage() {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto text-[#2a9d8f]" />
+          <Loader2 className="h-8 w-8 animate-spin mx-auto text-brand-green-teal" />
           <p className="text-gray-500 mt-4">Đang tải...</p>
         </div>
       </div>

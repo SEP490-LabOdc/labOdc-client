@@ -98,7 +98,7 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
           )}
 
           <div className="space-y-2">
-            <label className="text-sm font-medium">Loại báo cáo <span className="text-red-500">*</span></label>
+            <label className="text-sm font-medium">Loại báo cáo <span className="text-red-600">*</span></label>
             <Select value={reportType} onValueChange={(value) => setReportType(value as ReportType)} disabled={isPending}>
               <SelectTrigger className='w-full'>
                 <SelectValue placeholder="Chọn loại báo cáo" />
@@ -114,7 +114,7 @@ export const SubmitReportModal: React.FC<SubmitReportModalProps> = ({
 
           {/* <div className="space-y-2">
             <label className="text-sm font-medium">
-              Người nhận báo cáo <span className="text-red-500">*</span>
+              Người nhận báo cáo <span className="text-red-600">*</span>
             </label>
             <Select
               value={selectedRecipientId}

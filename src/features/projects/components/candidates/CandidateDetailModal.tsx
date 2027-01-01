@@ -44,7 +44,7 @@ const CircularProgress: React.FC<{ value: number; size?: number }> = ({
     const offset = circumference - (value / 100) * circumference
 
     const getColor = (score: number) => {
-        if (score >= 80) return 'text-green-600 stroke-green-600'
+        if (score >= 80) return 'text-green-700 stroke-green-600'
         if (score >= 60) return 'text-yellow-600 stroke-yellow-600'
         return 'text-red-600 stroke-red-600'
     }
@@ -201,7 +201,7 @@ export const CandidateDetailModal: React.FC<CandidateDetailModalProps> = ({
                                 {aiScanResult.pros && aiScanResult.pros.length > 0 && (
                                     <div>
                                         <h3 className="text-base font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                                            <TrendingUp className="h-5 w-5 text-green-600" />
+                                            <TrendingUp className="h-5 w-5 text-green-700" />
                                             Điểm mạnh
                                         </h3>
                                         <div className="space-y-2">
@@ -210,7 +210,7 @@ export const CandidateDetailModal: React.FC<CandidateDetailModalProps> = ({
                                                     key={index}
                                                     className="flex items-start gap-3 p-3 bg-white rounded-md border border-green-200"
                                                 >
-                                                    <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                                                    <CheckCircle2 className="h-4 w-4 text-green-700 mt-0.5 shrink-0" />
                                                     <p className="text-sm text-gray-700 flex-1">
                                                         {pro}
                                                     </p>
@@ -283,7 +283,7 @@ export const CandidateDetailModal: React.FC<CandidateDetailModalProps> = ({
                                         }`}
                                 >
                                     {aiScanResult.is_cv ? (
-                                        <CheckCircle2 className="h-5 w-5 text-green-600" />
+                                        <CheckCircle2 className="h-5 w-5 text-green-700" />
                                     ) : (
                                         <XCircle className="h-5 w-5 text-red-600" />
                                     )}

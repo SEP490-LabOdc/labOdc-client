@@ -83,7 +83,7 @@ export default function MyApplicationsPage() {
     if (error) {
         return (
             <div className="container mx-auto px-8 py-12 text-center">
-                <div className="text-red-500">Lỗi khi tải danh sách đơn ứng tuyển</div>
+                <div className="text-red-600">Lỗi khi tải danh sách đơn ứng tuyển</div>
             </div>
         )
     }
@@ -98,7 +98,7 @@ export default function MyApplicationsPage() {
                 {applications.length === 0 ? (
                     <Card>
                         <CardContent className="py-12 text-center">
-                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-500" />
                             <h3 className="text-lg font-semibold text-gray-900 mb-2">
                                 Chưa có đơn ứng tuyển nào
                             </h3>
@@ -167,7 +167,7 @@ export default function MyApplicationsPage() {
                                             <Button
                                                 size="sm"
                                                 onClick={() => handleViewProject(application.projectId)}
-                                                className="bg-[#2a9d8f] hover:bg-[#21867a]"
+                                                className="bg-[#1f7167] hover:bg-[#1a6358]"
                                             >
                                                 Xem dự án
                                             </Button>

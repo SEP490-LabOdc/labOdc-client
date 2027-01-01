@@ -94,7 +94,7 @@ export default function Dashboard() {
                                             </Badge>
 
                                             {!item.readStatus && (
-                                                <span className="text-xs font-semibold text-red-500">
+                                                <span className="text-xs font-semibold text-red-600">
                                                     ●
                                                 </span>
                                             )}

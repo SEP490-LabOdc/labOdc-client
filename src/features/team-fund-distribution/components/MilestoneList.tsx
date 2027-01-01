@@ -25,7 +25,7 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
         <Card className="flex-1 shadow-md rounded-md border-2 overflow-hidden flex flex-col">
             <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                    <Layers className="h-5 w-5 text-[#2a9d8f]" />
+                    <Layers className="h-5 w-5 text-brand-green-teal" />
                     Milestones ({milestones.length})
                 </CardTitle>
             </CardHeader>
@@ -50,7 +50,7 @@ export const MilestoneList: React.FC<MilestoneListProps> = ({
                                         onClick={() => onMilestoneSelect(milestone.id)}
                                         className={cn(
                                             "w-full text-left p-4 rounded-md border-2 transition-all",
-                                            "hover:shadow-md hover:border-[#2a9d8f]/50",
+                                            "hover:shadow-md hover:border-brand-green-teal/50",
                                             isSelected
                                                 ? "border-indigo-500 bg-indigo-50 shadow-md"
                                                 : "border-gray-200 bg-white hover:bg-gray-50"

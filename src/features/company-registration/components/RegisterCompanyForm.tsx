@@ -454,7 +454,7 @@ export function RegisterCompanyForm({
 
           <Button
             type="submit"
-            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold py-3 transition-colors duration-200 shadow-lg"
+            className="w-full bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal font-semibold py-3 transition-colors duration-200 shadow-lg"
             disabled={isLoading}
             size="lg"
           >

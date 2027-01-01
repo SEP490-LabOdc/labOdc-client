@@ -46,10 +46,10 @@ const TEMPLATE_TYPE_LABELS: Record<string, string> = {
 }
 
 const TEMPLATE_TYPE_COLORS: Record<string, string> = {
-    [TEMPLATE_TYPES.REPORT_WEEKLY]: 'bg-teal-50 text-[#2a9d8f] border-teal-200',
+    [TEMPLATE_TYPES.REPORT_WEEKLY]: 'bg-teal-50 text-brand-green-teal border-teal-200',
     [TEMPLATE_TYPES.REPORT_MILESTONE]: 'bg-slate-50 text-[#264653] border-slate-200',
-    [TEMPLATE_TYPES.REPORT_DELIVERY]: 'bg-emerald-50 text-[#2a9d8f] border-emerald-200',
-    [TEMPLATE_TYPES.TASK_MANAGEMENT]: 'bg-orange-50 text-[#f4a261] border-orange-200',
+    [TEMPLATE_TYPES.REPORT_DELIVERY]: 'bg-emerald-50 text-brand-green-teal border-emerald-200',
+    [TEMPLATE_TYPES.TASK_MANAGEMENT]: 'bg-orange-50 text-brand-orange-text border-orange-200',
     [TEMPLATE_TYPES.PROJECT_PLANNING]: 'bg-slate-50 text-[#264653] border-slate-200',
 }
 
@@ -208,7 +208,7 @@ export const TemplatesPage: React.FC = () => {
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-gray-700">Tìm kiếm</label>
                                     <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-4 h-4" />
                                         <Input
                                             placeholder="Tìm kiếm template..."
                                             value={searchQuery}
@@ -333,7 +333,7 @@ export const TemplatesPage: React.FC = () => {
                         ) : filteredTemplates.length === 0 ? (
                             <Card className="border-gray-200">
                                 <CardContent className="py-12 text-center">
-                                    <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                                    <FileText className="w-12 h-12 text-gray-500 mx-auto mb-4" />
                                     <h3 className="text-lg font-semibold text-gray-900 mb-2">
                                         Không tìm thấy template
                                     </h3>
@@ -382,14 +382,14 @@ export const TemplatesPage: React.FC = () => {
                                                 <div>
                                                     <div className="text-xs text-gray-500 mb-1">Tên file</div>
                                                     <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                                                        <FileText className="w-4 h-4 text-gray-400" />
+                                                        <FileText className="w-4 h-4 text-gray-500" />
                                                         {template.fileName || 'N/A'}
                                                     </div>
                                                 </div>
                                                 <div>
                                                     <div className="text-xs text-gray-500 mb-1">Cập nhật lần cuối</div>
                                                     <div className="text-sm font-medium text-gray-900 flex items-center gap-2">
-                                                        <Calendar className="w-4 h-4 text-gray-400" />
+                                                        <Calendar className="w-4 h-4 text-gray-500" />
                                                         {formatDateLong(template.updatedAt)}
                                                     </div>
                                                 </div>
