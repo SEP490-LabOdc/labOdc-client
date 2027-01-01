@@ -84,7 +84,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
         <DialogHeader>
           <DialogTitle className="text-[#264653] text-xl">Ứng tuyển dự án</DialogTitle>
           <DialogDescription className="text-base">
-            <span className="font-medium text-[#2a9d8f]">{project.projectName}</span>
+            <span className="font-medium text-brand-green-teal">{project.projectName}</span>
             <br />
             Thời gian: {new Date(project.startDate).toLocaleDateString('vi-VN')} - {new Date(project.endDate).toLocaleDateString('vi-VN')}
           </DialogDescription>
@@ -102,7 +102,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
             <h4 className="font-semibold mb-3 text-[#264653]">Kỹ năng yêu cầu</h4>
             <div className="flex flex-wrap gap-2">
               {project.skills.map((skill) => (
-                <Badge key={skill.id} variant="outline" className="bg-[#e9f5f3] text-[#2a9d8f] border-[#2a9d8f]">
+                <Badge key={skill.id} variant="outline" className="bg-[#e9f5f3] text-brand-green-teal border-brand-green-teal">
                   {skill.name}
                 </Badge>
               ))}
@@ -143,13 +143,13 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
                         className={cn(
                           "block w-full text-left border rounded-md p-4 cursor-pointer transition-colors",
                           selectedExistingCv === cv.fileLink
-                            ? "border-[#2a9d8f] bg-[#e9f5f3]"
-                            : "border-gray-200 hover:border-[#2a9d8f]"
+                            ? "border-brand-green-teal bg-[#e9f5f3]"
+                            : "border-gray-200 hover:border-brand-green-teal"
                         )}
                         onClick={() => setSelectedExistingCv(cv.fileLink)}
                       >
                         <div className="flex items-center gap-3">
-                          <FileText className="h-5 w-5 text-[#2a9d8f]" />
+                          <FileText className="h-5 w-5 text-brand-green-teal" />
                           <div className="flex-1">
                             <p className="font-medium">{cv.fileName || cv.projectName}</p>
                             <p className="text-sm text-gray-500">
@@ -160,7 +160,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
                             </p>
                           </div>
                           {selectedExistingCv === cv.fileLink && (
-                            <Badge className="bg-[#2a9d8f]">Đã chọn</Badge>
+                            <Badge className="bg-[#1f7167]">Đã chọn</Badge>
                           )}
                         </div>
                       </button>
@@ -209,7 +209,7 @@ export function ApplyProjectModal({ project, isOpen, onClose }: ApplyProjectModa
             </Button>
             <Button
               onClick={handleSubmit}
-              className="flex-1 bg-[#2a9d8f] hover:bg-[#264653]"
+              className="flex-1 bg-[#1f7167] hover:bg-[#264653]"
               disabled={!isFormValid || isSubmitting}
             >
               {isSubmitting ? (

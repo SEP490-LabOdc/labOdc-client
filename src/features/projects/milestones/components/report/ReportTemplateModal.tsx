@@ -78,7 +78,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
             <DialogContent className="max-w-2xl max-h-[90vh]">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-xl">
-                        <FileText className="w-5 h-5 text-[#2a9d8f]" />
+                        <FileText className="w-5 h-5 text-brand-green-teal" />
                         Mẫu Báo cáo
                     </DialogTitle>
                     <DialogDescription>
@@ -102,7 +102,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
                     ) : !template ? (
                         <Card className="border-gray-200">
                             <CardContent className="py-12 text-center">
-                                <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                                <FileText className="w-12 h-12 text-gray-500 mx-auto mb-4" />
                                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
                                     Không có mẫu template
                                 </h3>
@@ -112,7 +112,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
                             </CardContent>
                         </Card>
                     ) : (
-                        <Card className="border-[#2a9d8f]/20 shadow-sm">
+                        <Card className="border-brand-green-teal/20 shadow-sm">
                             <CardHeader>
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="flex-1">
@@ -124,7 +124,7 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
                                         </div>
                                         <Badge
                                             variant="outline"
-                                            className="bg-[#2a9d8f]/10 text-[#2a9d8f] border-[#2a9d8f]/20"
+                                            className="bg-brand-green-teal/10 text-brand-green-teal border-brand-green-teal/20"
                                         >
                                             {TEMPLATE_TYPE_LABELS[template.type] || template.type}
                                         </Badge>
@@ -138,13 +138,13 @@ export const ReportTemplateModal: React.FC<ReportTemplateModalProps> = ({
 
                                 <div className="space-y-3 pt-4 border-t border-gray-100">
                                     <div className="flex items-center gap-2 text-sm text-gray-600">
-                                        <FileText className="w-4 h-4 text-gray-400" />
+                                        <FileText className="w-4 h-4 text-gray-500" />
                                         <span className="font-medium">Tên file:</span>
                                         <span className="text-gray-900">{template.fileName || 'N/A'}</span>
                                     </div>
 
                                     <div className="flex items-center gap-2 text-sm text-gray-600">
-                                        <Calendar className="w-4 h-4 text-gray-400" />
+                                        <Calendar className="w-4 h-4 text-gray-500" />
                                         <span className="font-medium">Cập nhật:</span>
                                         <span className="text-gray-900">
                                             {template.updatedAt ? formatDateLong(template.updatedAt) : 'N/A'}

@@ -20,7 +20,7 @@ export default function VerifyOtpPage() {
             </div>
 
             {/* Cột phải - Phần trang trí (Giữ nguyên) */}
-            <div className="hidden lg:flex w-2/5 bg-gradient-to-br from-[#264653] to-[#2a9d8f] items-center justify-center p-12 fixed right-0 top-0 h-screen">
+            <div className="hidden lg:flex w-2/5 bg-gradient-to-br from-[#264653] to-[#1f7167] items-center justify-center p-12 fixed right-0 top-0 h-screen">
                 <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}

@@ -241,7 +241,7 @@ export const UpdateMilestoneForm: React.FC<UpdateMilestoneFormProps> = ({
                                                 <FileText className="w-5 h-5 text-blue-500" />
                                                 <div>
                                                     <p className="text-sm font-medium">{attachment.name}</p>
-                                                    <p className="text-xs text-gray-400">{attachment.fileName}</p>
+                                                    <p className="text-xs text-gray-500">{attachment.fileName}</p>
                                                 </div>
                                             </div>
                                             <Button

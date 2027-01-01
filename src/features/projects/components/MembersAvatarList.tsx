@@ -42,7 +42,7 @@ export const MembersAvatarList: React.FC<MembersAvatarListProps> = ({
 }) => {
   if (members.length === 0) {
     return (
-      <div className={`flex items-center gap-2 text-gray-400 ${textSizeClasses[size]} ${className}`}>
+      <div className={`flex items-center gap-2 text-gray-500 ${textSizeClasses[size]} ${className}`}>
         <Users className={sizeClasses[size]} />
         <span>{emptyMessage}</span>
       </div>
@@ -79,7 +79,7 @@ export const MembersAvatarList: React.FC<MembersAvatarListProps> = ({
               </div>
               <div className="text-xs text-gray-500">{member.email}</div>
               {member.roleName && (
-                <div className="text-xs text-gray-400">
+                <div className="text-xs text-gray-500">
                   {member.roleName === ROLE.MENTOR ? 'Mentor' : 'Sinh viên'}
                 </div>
               )}

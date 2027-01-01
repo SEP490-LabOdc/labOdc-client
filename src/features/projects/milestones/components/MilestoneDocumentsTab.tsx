@@ -63,7 +63,7 @@ export const MilestoneDocumentsTab: React.FC<MilestoneDocumentsTabProps> = ({ mi
           {isMentor && (
             <Button
               size="sm"
-              className="bg-[#2a9d8f] hover:bg-[#2a9d8f]/90"
+              className="bg-[#1f7167] hover:bg-[#1f7167]/90"
               onClick={() => setIsCreateModalOpen(true)}
             >
               <Plus className="h-4 w-4 mr-2" />
@@ -78,13 +78,13 @@ export const MilestoneDocumentsTab: React.FC<MilestoneDocumentsTabProps> = ({ mi
               <span className="ml-2">Đang tải tài liệu...</span>
             </div>
           ) : error ? (
-            <div className="text-center py-12 text-red-500">
+            <div className="text-center py-12 text-red-600">
               <FileText className="h-12 w-12 mx-auto mb-4 text-red-400" />
               <p className="text-sm">Lỗi khi tải tài liệu</p>
             </div>
           ) : documents.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
-              <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+              <FileText className="h-12 w-12 mx-auto mb-4 text-gray-500" />
               <p className="text-sm">Chưa có tài liệu nào</p>
             </div>
           ) : (

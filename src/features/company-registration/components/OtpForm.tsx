@@ -67,7 +67,7 @@ export function OtpForm() {
                 </p>
                 <p className="mt-2 text-sm text-gray-600">
                     Sai email?{' '}
-                    <Link to="/company-register" className="font-semibold text-[#2a9d8f] hover:underline">Đăng ký lại</Link>
+                    <Link to="/company-register" className="font-semibold text-brand-green-teal hover:underline">Đăng ký lại</Link>
                 </p>
             </div>
 
@@ -102,7 +102,7 @@ export function OtpForm() {
                     <div className="flex flex-col items-center">
                         <Button
                             type="submit"
-                            className="w-[20.5rem] bg-[#f4a261] hover:bg-[#e76f51] text-white font-semibold py-3 transition-colors duration-200 shadow-lg flex items-center justify-center"
+                            className="w-[20.5rem] bg-[#f4a261] hover:bg-[#f4a261]/90 text-brand-dark-teal font-semibold py-3 transition-colors duration-200 shadow-lg flex items-center justify-center"
                             disabled={verifyOtp.isPending}
                             size="lg"
                         >
@@ -125,7 +125,7 @@ export function OtpForm() {
                                 type="button"
                                 onClick={handleResendOtp}
                                 disabled={resendOtp.isPending}
-                                className="font-semibold text-[#2a9d8f] hover:underline disabled:text-gray-400 disabled:cursor-not-allowed disabled:no-underline"
+                                className="font-semibold text-brand-green-teal hover:underline disabled:text-gray-500 disabled:cursor-not-allowed disabled:no-underline"
                             >
                                 Gửi lại mã
                             </button>

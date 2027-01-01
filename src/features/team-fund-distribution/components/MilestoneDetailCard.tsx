@@ -132,7 +132,7 @@ export const MilestoneDetailCard: React.FC<MilestoneDetailCardProps> = ({
                 <div className="flex items-center justify-between">
                     <div className="flex-1">
                         <CardTitle className="text-lg flex items-center gap-2">
-                            <Users className="h-5 w-5 text-[#2a9d8f]" />
+                            <Users className="h-5 w-5 text-brand-green-teal" />
                             {milestone.title}
                         </CardTitle>
                         <CardDescription className="mt-1">

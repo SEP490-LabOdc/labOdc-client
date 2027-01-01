@@ -198,19 +198,19 @@ export function FileUpload({
             'relative border-2 border-dashed rounded-md p-6 text-center transition-colors',
             !isUploading && 'cursor-pointer',
             isDragOver && !isUploading
-              ? 'border-[#2a9d8f] bg-[#2a9d8f]/5'
-              : 'border-gray-300 hover:border-[#2a9d8f]',
+              ? 'border-brand-green-teal bg-brand-green-teal/5'
+              : 'border-gray-300 hover:border-brand-green-teal',
             (disabled || isUploading) && 'opacity-50 cursor-not-allowed',
             uploadError && 'border-red-300 bg-red-50'
           )}
         >
           <div className="flex flex-col items-center gap-3">
             {isUploading ? (
-              <Loader2 className="h-8 w-8 text-[#2a9d8f] animate-spin" />
+              <Loader2 className="h-8 w-8 text-brand-green-teal animate-spin" />
             ) : (
               <Upload className={cn(
                 'h-8 w-8',
-                uploadError ? 'text-red-400' : 'text-gray-400'
+                uploadError ? 'text-red-400' : 'text-gray-500'
               )} />
             )}
             <div>
@@ -222,7 +222,7 @@ export function FileUpload({
                   <p className="text-xs text-gray-500 mt-1">
                     Hoặc kéo thả file vào đây
                   </p>
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     Định dạng: {accept} • Tối đa {maxSize}MB
                   </p>
                 </>
@@ -235,9 +235,9 @@ export function FileUpload({
           <div className="flex items-center gap-3">
             <div className="shrink-0">
               {showLoading ? (
-                <Loader2 className="h-8 w-8 text-[#2a9d8f] animate-spin" />
+                <Loader2 className="h-8 w-8 text-brand-green-teal animate-spin" />
               ) : (
-                <FileIcon className="h-8 w-8 text-[#2a9d8f]" />
+                <FileIcon className="h-8 w-8 text-brand-green-teal" />
               )}
             </div>
 
@@ -277,7 +277,7 @@ export function FileUpload({
                   size="sm"
                   onClick={handleReplace}
                   disabled={disabled}
-                  className="shrink-0 h-8 w-8 p-0 hover:bg-orange-50 hover:text-orange-600"
+                  className="shrink-0 h-8 w-8 p-0 hover:bg-orange-50 hover:text-orange-700"
                   title="Thay đổi file"
                 >
                   <RotateCcw className="h-4 w-4" />

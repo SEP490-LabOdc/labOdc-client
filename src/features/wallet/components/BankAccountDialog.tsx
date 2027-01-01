@@ -68,7 +68,7 @@ export const BankAccountDialog: React.FC<BankAccountDialogProps> = ({
             <DialogContent className="max-w-lg">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-xl">
-                        <CreditCard className="h-6 w-6 text-[#2a9d8f]" />
+                        <CreditCard className="h-6 w-6 text-brand-green-teal" />
                         {currentAccount ? 'Cập nhật Tài khoản Ngân hàng' : 'Liên kết Tài khoản Ngân hàng'}
                     </DialogTitle>
                     <DialogDescription>
@@ -97,7 +97,7 @@ export const BankAccountDialog: React.FC<BankAccountDialogProps> = ({
                         <DialogFooter>
                             <Button
                                 type="submit"
-                                className="bg-[#2a9d8f] hover:bg-[#21867a]"
+                                className="bg-[#1f7167] hover:bg-[#1a6358]"
                                 disabled={isProcessing || form.formState.isSubmitting}
                             >
                                 {isProcessing || form.formState.isSubmitting ? (

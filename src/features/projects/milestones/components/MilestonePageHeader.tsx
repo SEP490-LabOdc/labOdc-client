@@ -134,7 +134,7 @@ export const MilestonePageHeader: React.FC<MilestonePageHeaderProps> = ({ milest
             <>
               <Button
                 variant="outline"
-                className="text-accent border-accent hover:bg-accent/10 dark:hover:bg-accent/20"
+                className="text-amber-700 border-amber-600 hover:bg-accent/10 dark:text-accent dark:border-accent dark:hover:bg-accent/20"
                 onClick={() => handlePopUpOpen('extensionRequest')}>
                 Gia hạn cột mốc
               </Button>

@@ -115,14 +115,14 @@ export function TwoColumnAuthLayout({
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1.5, delay: 0.2 }}
-                            className="text-center text-primary-foreground space-y-6"
+                            className="text-center text-white space-y-6"
                         >
-                            <div className="w-64 h-64 mx-auto bg-primary-foreground/10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <div className="w-64 h-64 mx-auto bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
                                 <Icon className={cn('w-24 h-24 text-accent', iconClassName)} />
                             </div>
                             <div className="space-y-4">
                                 <h2 className="text-3xl font-bold">{title}</h2>
-                                <p className="text-lg text-primary-foreground/90 max-w-md mx-auto">
+                                <p className="text-lg text-white/90 max-w-md mx-auto">
                                     {description}
                                 </p>
                                 <div className="grid grid-cols-2 gap-4 mt-8 text-sm">
@@ -131,11 +131,11 @@ export function TwoColumnAuthLayout({
                                         return (
                                             <div
                                                 key={index}
-                                                className="bg-primary-foreground/10 rounded-md p-4 backdrop-blur-sm"
+                                                className="bg-white/10 rounded-md p-4 backdrop-blur-sm"
                                             >
                                                 <FeatureIcon className="h-6 w-6 mb-2 text-accent" />
                                                 <div className="font-semibold">{feature.title}</div>
-                                                <div className="text-primary-foreground/80">
+                                                <div className="text-white/80">
                                                     {feature.description}
                                                 </div>
                                             </div>

@@ -25,7 +25,7 @@ export function SuccessRegisterForm() {
                 className="mb-8"
             >
                 <div className="w-24 h-24 mx-auto bg-green-100 rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-12 h-12 text-green-600" />
+                    <CheckCircle className="w-12 h-12 text-green-700" />
                 </div>
             </motion.div>
 
@@ -39,7 +39,7 @@ export function SuccessRegisterForm() {
                 <h1 className="text-3xl lg:text-4xl font-bold text-[#264653] mb-4">
                     Đăng ký thành công! 🎉
                 </h1>
-                <h2 className="text-xl lg:text-2xl font-semibold text-[#2a9d8f] mb-4">
+                <h2 className="text-xl lg:text-2xl font-semibold text-brand-green-teal mb-4">
                     Thông tin doanh nghiệp đã được gửi
                 </h2>
                 <p className="text-gray-600 text-lg leading-relaxed">
@@ -82,15 +82,15 @@ export function SuccessRegisterForm() {
                 </h3>
                 <ul className="text-left text-gray-700 space-y-2">
                     <li className="flex items-center">
-                        <div className="w-2 h-2 bg-[#2a9d8f] rounded-full mr-3"></div>
+                        <div className="w-2 h-2 bg-[#1f7167] rounded-full mr-3"></div>
                         Kiểm tra email để nhận thông tin đăng nhập
                     </li>
                     <li className="flex items-center">
-                        <div className="w-2 h-2 bg-[#2a9d8f] rounded-full mr-3"></div>
+                        <div className="w-2 h-2 bg-[#1f7167] rounded-full mr-3"></div>
                         Đăng nhập vào tài khoản doanh nghiệp
                     </li>
                     <li className="flex items-center">
-                        <div className="w-2 h-2 bg-[#2a9d8f] rounded-full mr-3"></div>
+                        <div className="w-2 h-2 bg-[#1f7167] rounded-full mr-3"></div>
                         Bắt đầu sử dụng các tính năng của LabOdc
                     </li>
                 </ul>
@@ -105,7 +105,7 @@ export function SuccessRegisterForm() {
                 <Button
                     onClick={handleBackToHome}
                     size="lg"
-                    className="w-full lg:w-auto px-8 py-4 text-lg font-semibold bg-[#2a9d8f] hover:bg-[#264653] text-white transition-all duration-300 shadow-lg hover:shadow-xl"
+                    className="w-full lg:w-auto px-8 py-4 text-lg font-semibold bg-[#1f7167] hover:bg-[#264653] text-white transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                     <ArrowLeft className="w-5 h-5 mr-2" />
                     Về trang chủ
@@ -121,7 +121,7 @@ export function SuccessRegisterForm() {
             >
                 <p>
                     Cần hỗ trợ? Liên hệ với chúng tôi tại{' '}
-                    <a href="mailto:support@labodc.com" className="text-[#2a9d8f] hover:underline">
+                    <a href="mailto:support@labodc.com" className="text-brand-green-teal hover:underline">
                         support@labodc.com
                     </a>
                 </p>

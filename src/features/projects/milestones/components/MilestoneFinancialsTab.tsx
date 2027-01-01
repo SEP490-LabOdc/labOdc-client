@@ -81,7 +81,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
   if (isLoadingPreview) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-[#2a9d8f]" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-green-teal" />
         <span className="ml-2 text-gray-600">Đang tải thông tin phân bổ...</span>
       </div>
     )
@@ -95,7 +95,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
           <div className="flex items-start justify-between">
             <div>
               <CardTitle className="text-2xl flex items-center gap-3">
-                <DollarSign className="h-7 w-7 text-[#2a9d8f]" />
+                <DollarSign className="h-7 w-7 text-brand-green-teal" />
                 Chi tiết phân bổ cột mốc
               </CardTitle>
               <CardDescription className="mt-2">
@@ -111,12 +111,12 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
         <CardContent>
           <div className="space-y-4">
             {/* Giá trị Milestone */}
-            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#2a9d8f]/10 to-[#264653]/10 rounded-md border-2 border-[#2a9d8f]/20">
+            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#1f7167]/10 to-[#264653]/10 rounded-md border-2 border-brand-green-teal/20">
               <div>
                 <p className="text-sm text-gray-600 font-medium">Tổng giá trị cột mốc</p>
-                <p className="text-3xl font-bold text-[#2a9d8f] mt-1">{formatVND(amount)}</p>
+                <p className="text-3xl font-bold text-brand-green-teal mt-1">{formatVND(amount)}</p>
               </div>
-              <Wallet className="h-12 w-12 text-[#2a9d8f]/30" />
+              <Wallet className="h-12 w-12 text-brand-green-teal/30" />
             </div>
           </div>
         </CardContent>
@@ -126,7 +126,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-[#2a9d8f]" />
+            <TrendingUp className="h-5 w-5 text-brand-green-teal" />
             Biểu đồ Phân bổ (10/20/70)
           </CardTitle>
           <CardDescription>
@@ -244,7 +244,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
                 </div>
               )}
               {status === MilestoneStatus.DISTRIBUTED && (
-                <div className="mt-3 flex items-center gap-1 text-xs text-green-600 bg-green-100 px-2 py-1 rounded">
+                <div className="mt-3 flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2 py-1 rounded">
                   <CheckCircle className="w-3 h-3" />
                   Đã chuyển về ví
                 </div>
@@ -259,11 +259,11 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
               <div className="absolute top-0 left-0 w-full h-1 bg-green-500"></div>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 bg-green-100 rounded-full">
-                  <Users className="w-4 h-4 text-green-600" />
+                  <Users className="w-4 h-4 text-green-700" />
                 </div>
                 <div className="flex-1">
                   <p className="font-bold text-green-900">Nhóm sinh viên</p>
-                  <p className="text-xs text-green-600">{((teamShare / amount) * 100).toFixed(1)}% tổng giá trị</p>
+                  <p className="text-xs text-green-700">{((teamShare / amount) * 100).toFixed(1)}% tổng giá trị</p>
                 </div>
               </div>
               <div className="text-2xl font-bold text-green-700 mb-1">{formatVND(teamShare)}</div>
@@ -281,7 +281,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
                         <p className="text-xs font-medium text-green-900 truncate">{talentLeader.fullName}</p>
                         {talentLeader.leader && <Crown className="h-3 w-3 text-yellow-500" />}
                       </div>
-                      <p className="text-xs text-green-600 truncate">{talentLeader.email}</p>
+                      <p className="text-xs text-green-700 truncate">{talentLeader.email}</p>
                     </div>
                   </div>
                   <p className="text-xs text-green-700 font-semibold mt-1">
@@ -290,12 +290,12 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
                 </div>
               )}
               {!talentLeader && (
-                <div className="text-xs text-green-600">
+                <div className="text-xs text-green-700">
                   Thực hiện và phát triển
                 </div>
               )}
               {status === MilestoneStatus.DISTRIBUTED && (
-                <div className="mt-3 flex items-center gap-1 text-xs text-green-600 bg-green-100 px-2 py-1 rounded">
+                <div className="mt-3 flex items-center gap-1 text-xs text-green-700 bg-green-100 px-2 py-1 rounded">
                   <CheckCircle className="w-3 h-3" />
                   Đã chuyển về ví Leader
                 </div>

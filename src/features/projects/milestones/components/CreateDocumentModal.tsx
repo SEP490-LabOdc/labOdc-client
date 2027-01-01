@@ -80,7 +80,7 @@ export const CreateDocumentModal: React.FC<CreateDocumentModalProps> = ({
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
-                        <FileText className="h-5 w-5 text-[#2a9d8f]" />
+                        <FileText className="h-5 w-5 text-brand-green-teal" />
                         Tạo Tài liệu Mới
                     </DialogTitle>
                     <DialogDescription>
@@ -91,7 +91,7 @@ export const CreateDocumentModal: React.FC<CreateDocumentModalProps> = ({
                 <div className="py-4 space-y-4">
                     <div className="space-y-2">
                         <label className="text-sm font-medium">
-                            Tài liệu <span className="text-red-500">*</span>
+                            Tài liệu <span className="text-red-600">*</span>
                         </label>
                         <FileUpload
                             value={fileUrl}
@@ -110,7 +110,7 @@ export const CreateDocumentModal: React.FC<CreateDocumentModalProps> = ({
                         Hủy bỏ
                     </Button>
                     <Button
-                        className="bg-[#2a9d8f] hover:bg-[#2a9d8f]/90"
+                        className="bg-[#1f7167] hover:bg-[#1f7167]/90"
                         onClick={handleSubmit}
                         disabled={!fileUrl || isPending}
                     >
