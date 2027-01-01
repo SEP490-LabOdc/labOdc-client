@@ -63,7 +63,7 @@ export const MilestoneDocumentsTab: React.FC<MilestoneDocumentsTabProps> = ({ mi
           {isMentor && (
             <Button
               size="sm"
-              className="bg-[#1f7167] hover:bg-[#1f7167]/90"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={() => setIsCreateModalOpen(true)}
             >
               <Plus className="h-4 w-4 mr-2" />

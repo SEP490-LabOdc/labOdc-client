@@ -97,7 +97,7 @@ export const BankAccountDialog: React.FC<BankAccountDialogProps> = ({
                         <DialogFooter>
                             <Button
                                 type="submit"
-                                className="bg-[#1f7167] hover:bg-[#1a6358]"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                                 disabled={isProcessing || form.formState.isSubmitting}
                             >
                                 {isProcessing || form.formState.isSubmitting ? (

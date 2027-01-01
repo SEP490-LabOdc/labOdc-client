@@ -27,7 +27,7 @@ export const DistributionFooter: React.FC<DistributionFooterProps> = ({
                     className={cn(
                         "w-full sm:w-auto min-w-[180px] font-semibold shadow-md",
                         canSubmit
-                            ? "bg-[#1f7167] hover:bg-[#1a6358]"
+                            ? "bg-primary text-primary-foreground hover:bg-primary/90"
                             : "bg-gray-300 cursor-not-allowed"
                     )}
                 >

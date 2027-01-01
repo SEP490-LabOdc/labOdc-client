@@ -156,7 +156,7 @@ export default function TemplatesManagementPage() {
                     </div>
                     <Button
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="bg-[#264653] hover:bg-[#1e353d]"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90"
                     >
                         <Plus className="h-4 w-4 mr-2" />
                         Tạo Template Mới
@@ -252,7 +252,7 @@ export default function TemplatesManagementPage() {
                             </p>
                             <Button
                                 onClick={() => setIsCreateModalOpen(true)}
-                                className="bg-[#264653] hover:bg-[#1e353d]"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90"
                             >
                                 <Plus className="h-4 w-4 mr-2" />
                                 Tạo Template Mới

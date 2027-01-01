@@ -305,7 +305,7 @@ export const WithdrawDialog: React.FC<WithdrawDialogProps> = ({
                         Hủy
                     </Button>
                     <Button
-                        className="bg-[#1f7167] hover:bg-[#1a6358]"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90"
                         onClick={handleSubmit}
                         disabled={!selectedBankAccount || amountNum < minWithdraw || amountNum > maxWithdraw || isProcessing}
                     >

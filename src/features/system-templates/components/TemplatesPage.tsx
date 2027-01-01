@@ -408,7 +408,7 @@ export const TemplatesPage: React.FC = () => {
                                             <div className="pt-4 border-t border-gray-100">
                                                 <Button
                                                     onClick={() => handleDownload(template)}
-                                                    className="w-full bg-[#264653] hover:bg-[#1e353d] text-white text-base py-6 transition-colors"
+                                                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-base py-6 transition-colors"
                                                     disabled={!template.fileUrl}
                                                     size="lg"
                                                 >

@@ -91,7 +91,7 @@ export const PaymentFailureDialog: React.FC<PaymentFailureDialogProps> = ({
                     {onRetry && (
                         <Button
                             onClick={onRetry}
-                            className="flex-1 bg-[#1f7167] hover:bg-[#1a6358] text-white"
+                            className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
                         >
                             <RefreshCw className="h-4 w-4 mr-2" />
                             Thử lại

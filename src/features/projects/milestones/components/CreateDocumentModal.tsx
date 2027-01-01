@@ -110,7 +110,7 @@ export const CreateDocumentModal: React.FC<CreateDocumentModalProps> = ({
                         Hủy bỏ
                     </Button>
                     <Button
-                        className="bg-[#1f7167] hover:bg-[#1f7167]/90"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90"
                         onClick={handleSubmit}
                         disabled={!fileUrl || isPending}
                     >

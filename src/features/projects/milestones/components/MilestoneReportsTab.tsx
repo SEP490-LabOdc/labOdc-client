@@ -92,7 +92,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
                 <FileText className="w-4 h-4 mr-2" />
                 Mẫu báo cáo
               </Button>
-              <Button onClick={() => handlePopUpOpen('reportSubmit')} className="bg-[#264653] hover:bg-[#264653]/90">
+              <Button onClick={() => handlePopUpOpen('reportSubmit')} className="bg-primary text-primary-foreground hover:bg-primary/90">
                 <Plus className="w-4 h-4 mr-2" />
                 Tạo Báo cáo
               </Button>
