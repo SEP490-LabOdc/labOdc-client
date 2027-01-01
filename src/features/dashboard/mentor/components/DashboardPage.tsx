@@ -10,7 +10,7 @@ import { Badge } from '@/shared/components/ui/badge'
 import { Link } from '@tanstack/react-router'
 import { useUser } from '@/features/users'
 import { useGetUserNotifications } from '@/hooks/api/notifications'
-import { useGetMyProjects } from '@/features/projects'
+import { UpcomingTasksCard, useGetMyProjects } from '@/features/projects'
 import ProjectsCard from './ProjectsCard'
 import { getRoleBasePath } from '@/shared/lib/role'
 
@@ -63,6 +63,7 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="space-y-6 lg:col-span-6">
+                    <UpcomingTasksCard />
                     <Card>
                         <CardHeader>
                             <CardTitle>Hoạt động gần đây</CardTitle>
