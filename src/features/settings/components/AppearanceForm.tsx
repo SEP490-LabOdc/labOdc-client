@@ -103,7 +103,7 @@ export function AppearanceForm() {
                                             <RadioGroupItem value='light' className='sr-only' />
                                         </FormControl>
                                         <div className='border-muted hover:border-accent items-center rounded-md border-2 p-1'>
-                                            <div className='space-y-2 rounded-md bg-[#ecedef] p-2'>
+                                            <div className='space-y-2 rounded-md bg-[#ecedef] p-2' data-theme-preview>
                                                 <div className='space-y-2 rounded-md bg-white p-2 shadow-xs'>
                                                     <div className='h-2 w-[80px] rounded-md bg-[#ecedef]' />
                                                     <div className='h-2 w-[100px] rounded-md bg-[#ecedef]' />
@@ -129,7 +129,7 @@ export function AppearanceForm() {
                                             <RadioGroupItem value='dark' className='sr-only' />
                                         </FormControl>
                                         <div className='border-muted bg-popover hover:bg-accent hover:text-accent-foreground items-center rounded-md border-2 p-1'>
-                                            <div className='space-y-2 rounded-md bg-slate-950 p-2'>
+                                            <div className='space-y-2 rounded-md bg-slate-950 p-2' data-theme-preview>
                                                 <div className='space-y-2 rounded-md bg-slate-800 p-2 shadow-xs'>
                                                     <div className='h-2 w-[80px] rounded-md bg-slate-400' />
                                                     <div className='h-2 w-[100px] rounded-md bg-slate-400' />
