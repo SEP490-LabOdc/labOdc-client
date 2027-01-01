@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React, { useState, useMemo } from 'react'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Filter } from 'lucide-react'
@@ -73,10 +74,13 @@ const ProjectFinancialPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-background pb-10">
 
-      {/* 1. Header riêng biệt cho trang Tài chính */}
-      <header className="bg-card px-6 lg:px-18 py-4 border-b border-primary/20 sticky top-0 z-10">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-4">
+      {/* 1. Header */}
+      <header className="bg-card px-4 py-4 border-b border-primary/20 sticky top-0 z-10">
+        <PageHeader
+          className="mb-0"
+          title="Dashboard Tài chính"
+          description={project?.data && `Dự án: ${project.data.title}`}
+          back={
             <Button
               variant="ghost"
               size="sm"
@@ -86,16 +90,8 @@ const ProjectFinancialPage: React.FC = () => {
               <ArrowLeft className="w-5 h-5 mr-1" />
               Quay lại Dự án
             </Button>
-            <div className="h-6 w-px bg-border mx-2 hidden sm:block"></div>
-            <div>
-              <h1 className="text-lg font-bold text-foreground">Dashboard Tài chính</h1>
-              {project?.data && (
-                <p className="text-xs text-muted-foreground hidden sm:block">Dự án: {project.data.title}</p>
-              )}
-            </div>
-          </div>
-
-        </div>
+          }
+        />
       </header>
 
       {/* 2. Nội dung chính */}

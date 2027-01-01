@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
@@ -89,17 +90,9 @@ export default function MyApplicationsPage() {
 
     return (
         <>
-            <div className="container mx-auto px-8 py-2">
+            <div className="px-4 pt-4 pb-6">
                 {/* Header */}
-                <div className="mb-6">
-                    <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                        <FileText className="h-8 w-8 text-[#2a9d8f]" />
-                        Đơn ứng tuyển của tôi
-                    </h1>
-                    <p className="text-gray-600 mt-1">
-                        Xem và quản lý các đơn ứng tuyển bạn đã gửi
-                    </p>
-                </div>
+                <PageHeader title='Đơn ứng tuyển của tôi' description='Xem và quản lý các đơn ứng tuyển bạn đã gửi' />
 
                 {/* Applications List */}
                 {applications.length === 0 ? (

@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+﻿import { PageHeader } from '@/shared/components/PageHeader'
+import { useState } from 'react'
 import { Main } from '@/shared/components/Main'
 import { ErrorView } from '@/shared/components/ErrorView'
 import { useGetMyCompanyInfo } from '@/features/companies'
@@ -44,12 +45,7 @@ export default function CompanyDashboard() {
     return (
         <Main>
             {/* Header */}
-            <div className="mb-6">
-                <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-                <p className="text-muted-foreground text-sm">
-                    Tổng quan dự án và thông tin doanh nghiệp
-                </p>
-            </div>
+            <PageHeader title='Dashboard' description='Tổng quan dự án và thông tin doanh nghiệp' />
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
                 <div className="lg:col-span-7">

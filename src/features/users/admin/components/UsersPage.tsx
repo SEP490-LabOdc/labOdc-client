@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { getRouteApi } from '@tanstack/react-router'
 // The table's schema narrows role and status; the API types them as strings
 import type { User } from '../../utils/userSchema'
@@ -37,17 +38,11 @@ export default function Users() {
         <UsersProvider>
             <>
                 <Main>
-                    <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
-                        <div>
-                            <h2 className='text-2xl font-bold tracking-tight'>Danh sách người dùng</h2>
-                            <p className='text-muted-foreground'>
-                                Quản lý người dùng và phân quyền tại đây.
-                            </p>
-                        </div>
-                        <div className='flex gap-2'>
-                            <UsersPrimaryButtons />
-                        </div>
-                    </div>
+                    <PageHeader
+                        title='Danh sách người dùng'
+                        description='Quản lý người dùng và phân quyền tại đây.'
+                        actions={<UsersPrimaryButtons />}
+                    />
                     <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12'>
                         <UsersTable data={users as unknown as User[]} search={search} navigate={navigate} />
                     </div>

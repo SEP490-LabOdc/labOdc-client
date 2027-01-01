@@ -1,3 +1,4 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog'
 import React, { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
@@ -26,9 +27,7 @@ import {
     Download,
     Trash2,
     Calendar,
-    Sparkles,
-    Loader2,
-} from 'lucide-react'
+    Loader2} from 'lucide-react'
 import { useGetAllSystemTemplates } from '../api/queries'
 import { useDeleteSystemTemplate } from '../api/mutations'
 import { toast } from 'sonner'
@@ -141,19 +140,12 @@ export default function TemplatesManagementPage() {
 
 
     return (
-        <div className="container mx-auto px-8 py-6">
+        <div className="px-4 pt-4 pb-6">
             {/* Header */}
-            <div className="mb-6">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                            <Sparkles className="h-8 w-8 text-[#2a9d8f]" />
-                            Quản lý Template Hệ thống
-                        </h1>
-                        <p className="text-gray-600 mt-1">
-                            Quản lý và tạo các template cho hệ thống
-                        </p>
-                    </div>
+            <PageHeader
+                title='Quản lý Template Hệ thống'
+                description='Quản lý và tạo các template cho hệ thống'
+                actions={
                     <Button
                         onClick={() => setIsCreateModalOpen(true)}
                         className="bg-[#264653] hover:bg-[#1e353d]"
@@ -161,8 +153,8 @@ export default function TemplatesManagementPage() {
                         <Plus className="h-4 w-4 mr-2" />
                         Tạo Template Mới
                     </Button>
-                </div>
-            </div>
+                }
+            />
 
             {/* Filters */}
             <div className="mb-6 flex items-end gap-4 flex-wrap">

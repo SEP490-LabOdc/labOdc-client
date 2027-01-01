@@ -46,10 +46,10 @@ export default function MentorProjectPage() {
 
   return (
     <div>
-      <div className="container mx-auto px-8 py-6">
+      <div className="px-4 pt-4 pb-6">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 mt-2">Dự án của tôi</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Dự án của tôi</h1>
           </div>
 
           <div className="flex items-center gap-3">

@@ -1,6 +1,6 @@
+import { PageHeader } from '@/shared/components/PageHeader'
 import type { ComponentProps } from 'react'
 import React, { useEffect, useMemo } from 'react'
-import { Wallet } from 'lucide-react'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { WalletBalanceCard } from './WalletBalanceCard'
 import { WalletTransactionHistory } from './WalletTransactionHistory'
@@ -211,21 +211,9 @@ export const MyWalletPage: React.FC = () => {
 
     return (
         <Main>
-            <div className="max-w-7xl mx-auto space-y-6">
+            <div className="space-y-6">
                 {/* Header */}
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                        <div>
-                            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                                <Wallet className="h-8 w-8 text-[#2a9d8f]" />
-                                Ví của tôi
-                            </h1>
-                            <p className="text-gray-500 mt-1">
-                                Quản lý số dư và rút tiền về ngân hàng
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <PageHeader title='Ví của tôi' description='Quản lý số dư và rút tiền về ngân hàng' />
 
                 {/* User Info Badge */}
                 <div className="flex items-center gap-2 text-sm text-gray-600">
