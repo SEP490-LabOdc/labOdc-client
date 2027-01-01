@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog'
-import { FileText, CheckCircle, XCircle, AlertTriangle, DollarSign, Download, Loader2 } from 'lucide-react'
+import { FileText, CheckCircle, XCircle, AlertTriangle, DollarSign, Loader2 } from 'lucide-react'
 import { useReviewReport } from '@/features/projects/api/mutations'
 import { toast } from 'sonner'
 import { getReportTypeLabel, getStatusBadge } from '@/features/reports'
@@ -24,6 +24,16 @@ interface ReportDetailModalProps {
   onApprove: () => void
   onRequestChanges: () => void
   milestoneId: string
+}
+
+/** The last part of the link, which is the uploaded file's name. */
+const getFileName = (url: string) => {
+  const last = url.split('?')[0]?.split('/').pop() || url
+  try {
+    return decodeURIComponent(last)
+  } catch {
+    return last
+  }
 }
 
 export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
@@ -87,10 +97,11 @@ export const ReportDetailModal: React.FC<ReportDetailModalProps> = ({
                   <div className="flex items-center gap-3">
                     <FileText className="w-8 h-8 text-blue-500" />
                     <div>
-                      <p className="text-sm font-medium">{attachmentUrl}</p>
+                      <a href={attachmentUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium hover:underline">
+                        {getFileName(attachmentUrl)}
+                      </a>
                     </div>
                   </div>
-                  <Button variant="ghost" size="sm"><Download className="w-4 h-4" /></Button>
                 </div>
               ))}
             </div>
