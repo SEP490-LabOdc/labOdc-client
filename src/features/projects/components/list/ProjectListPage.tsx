@@ -172,12 +172,9 @@ export default function ProjectListPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="bg-primary text-primary-foreground py-20">
+      <section className="bg-primary text-primary-foreground py-8">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6 text-balance">Tìm Dự Án Phù Hợp Với Bạn</h1>
-          <p className="text-xl mb-8 text-primary-foreground/80 max-w-2xl mx-auto text-pretty">
-            Khám phá các dự án thú vị, ứng tuyển với kỹ năng của bạn và phát triển sự nghiệp cùng các công ty hàng đầu.
-          </p>
+          <h1 className="text-3xl font-bold text-balance">Tìm Dự Án Phù Hợp Với Bạn</h1>
         </div>
       </section>
 
