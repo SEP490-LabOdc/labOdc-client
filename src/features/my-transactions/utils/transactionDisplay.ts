@@ -17,7 +17,7 @@ export const getTransactionTypeLabel = (type: string): string =>
 /** The direction, not the type, says whether money came in or went out. */
 export const getDirectionConfig = (direction: string) => {
     if (direction === TransactionDirection.CREDIT) {
-        return { icon: ArrowDownLeft, color: 'text-green-600', bgColor: 'bg-green-100', sign: '+' }
+        return { icon: ArrowDownLeft, color: 'text-green-700', bgColor: 'bg-green-100', sign: '+' }
     }
     if (direction === TransactionDirection.DEBIT) {
         return { icon: ArrowUpRight, color: 'text-red-600', bgColor: 'bg-red-100', sign: '-' }

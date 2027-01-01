@@ -185,7 +185,7 @@ const CompanyLandingPage: React.FC = () => {
                     </div>
                     <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                         <div className="flex-1 text-center">
-                            <div className="w-16 h-16 bg-brand-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-lg">
+                            <div className="w-16 h-16 bg-brand-orange text-brand-dark-teal rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-lg">
                                 1
                             </div>
                             <h3 className="font-semibold mb-2 text-foreground">Đăng ký & xác thực</h3>
@@ -301,7 +301,7 @@ const CompanyLandingPage: React.FC = () => {
                             </p>
                             <div className="flex items-center gap-8">
                                 <div className="text-center">
-                                    <div className="text-3xl font-bold text-brand-orange">500+</div>
+                                    <div className="text-3xl font-bold text-brand-orange-text">500+</div>
                                     <div className="text-muted-foreground">Sinh viên</div>
                                 </div>
                                 <div className="text-center">
@@ -309,7 +309,7 @@ const CompanyLandingPage: React.FC = () => {
                                     <div className="text-muted-foreground">Dự án</div>
                                 </div>
                                 <div className="text-center">
-                                    <div className="text-3xl font-bold text-accent">50+</div>
+                                    <div className="text-3xl font-bold text-amber-700 dark:text-accent">50+</div>
                                     <div className="text-muted-foreground">Doanh nghiệp</div>
                                 </div>
                             </div>

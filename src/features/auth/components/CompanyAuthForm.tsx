@@ -155,7 +155,7 @@ export function CompanyAuthForm({ className, redirectTo, ...props }: CompanyAuth
         <div className="space-y-4 pt-4">
           <Button
             type="submit"
-            className="w-full bg-[#f4a261] hover:bg-[#e76f51] text-white font-semibold py-3 transition-colors duration-200 shadow-lg"
+            className="w-full bg-[#f4a261] hover:bg-[#f4a261]/90 text-brand-dark-teal font-semibold py-3 transition-colors duration-200 shadow-lg"
             disabled={signIn.isPending}
             size="lg"
           >
@@ -164,7 +164,7 @@ export function CompanyAuthForm({ className, redirectTo, ...props }: CompanyAuth
           </Button>
           <p className="text-center text-sm">
             Chưa có tài khoản?{' '}
-            <Link to="/company-register" className="text-[#2a9d8f] font-semibold hover:underline">
+            <Link to="/company-register" className="text-brand-green-teal font-semibold hover:underline">
               Đăng ký ngay
             </Link>
           </p>

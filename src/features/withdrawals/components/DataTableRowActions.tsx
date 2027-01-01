@@ -52,7 +52,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
                                 setCurrentRow(row.original)
                                 setOpen('approve')
                             }}
-                            className='text-green-600'
+                            className='text-green-700'
                         >
                             Duyệt
                             <DropdownMenuShortcut>
@@ -64,7 +64,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
                                 setCurrentRow(row.original)
                                 setOpen('reject')
                             }}
-                            className='text-red-500'
+                            className='text-red-600'
                         >
                             Từ chối
                             <DropdownMenuShortcut>

@@ -129,14 +129,14 @@ export function ImageUpload({
                     {isUploading ? (
                         <Loader2 className="h-8 w-8 animate-spin text-blue-500 mx-auto" />
                     ) : (
-                        <ImageIcon className="h-10 w-10 text-gray-400 mx-auto" />
+                        <ImageIcon className="h-10 w-10 text-gray-500 mx-auto" />
                     )}
 
                     <p className="text-sm mt-3">
                         {isUploading ? "Đang tải lên..." : placeholder}
                     </p>
-                    <p className="text-xs text-gray-400 mt-1">Kéo & thả ảnh vào đây</p>
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-500 mt-1">Kéo & thả ảnh vào đây</p>
+                    <p className="text-xs text-gray-500 mt-1">
                         Hỗ trợ: JPG, JPEG, PNG, WEBP • Tối đa {maxSize}MB
                     </p>
                 </div>

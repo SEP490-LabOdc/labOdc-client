@@ -85,7 +85,7 @@ export const ApproveRejectModal: React.FC<ApproveRejectModalProps> = ({
                     <DialogTitle className="flex items-center gap-2">
                         {isApprove ? (
                             <>
-                                <CheckCircle className="h-5 w-5 text-green-600" />
+                                <CheckCircle className="h-5 w-5 text-green-700" />
                                 <span className="text-green-700">Phê duyệt yêu cầu gia hạn</span>
                             </>
                         ) : (

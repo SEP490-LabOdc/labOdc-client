@@ -41,7 +41,7 @@ export const withdrawalColumns: ColumnDef<WithdrawalRequestItem>[] = [
         cell: ({ row }) => {
             const amount = row.getValue('amount') as number
             return (
-                <div className='font-semibold text-green-600'>
+                <div className='font-semibold text-green-700'>
                     {formatVND(amount)}
                 </div>
             )

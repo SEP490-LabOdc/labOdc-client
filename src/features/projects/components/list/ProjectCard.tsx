@@ -27,7 +27,7 @@ export function ProjectCard({ project, onSelect, isSelected }: ProjectCardProps)
     >
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start mb-2">
-          <Badge className="bg-secondary/20 text-secondary text-sm border-secondary/30">
+          <Badge className="bg-secondary/10 text-secondary text-sm border-secondary/30">
             Đang Mở
           </Badge>
           <div className="flex items-center text-sm text-muted-foreground">

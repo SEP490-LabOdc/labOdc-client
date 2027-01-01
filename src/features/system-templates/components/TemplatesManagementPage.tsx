@@ -52,10 +52,10 @@ export const TEMPLATE_TYPE_LABELS: Record<string, string> = {
 }
 
 const TEMPLATE_TYPE_COLORS: Record<string, string> = {
-    [TEMPLATE_TYPES.REPORT_WEEKLY]: 'bg-teal-50 text-[#2a9d8f] border-teal-200',
+    [TEMPLATE_TYPES.REPORT_WEEKLY]: 'bg-teal-50 text-brand-green-teal border-teal-200',
     [TEMPLATE_TYPES.REPORT_MILESTONE]: 'bg-slate-50 text-[#264653] border-slate-200',
-    [TEMPLATE_TYPES.REPORT_DELIVERY]: 'bg-emerald-50 text-[#2a9d8f] border-emerald-200',
-    [TEMPLATE_TYPES.TASK_MANAGEMENT]: 'bg-orange-50 text-[#f4a261] border-orange-200',
+    [TEMPLATE_TYPES.REPORT_DELIVERY]: 'bg-emerald-50 text-brand-green-teal border-emerald-200',
+    [TEMPLATE_TYPES.TASK_MANAGEMENT]: 'bg-orange-50 text-brand-orange-text border-orange-200',
     [TEMPLATE_TYPES.PROJECT_PLANNING]: 'bg-slate-50 text-[#264653] border-slate-200',
 }
 
@@ -147,7 +147,7 @@ export default function TemplatesManagementPage() {
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                            <Sparkles className="h-8 w-8 text-[#2a9d8f]" />
+                            <Sparkles className="h-8 w-8 text-brand-green-teal" />
                             Quản lý Template Hệ thống
                         </h1>
                         <p className="text-gray-600 mt-1">
@@ -233,7 +233,7 @@ export default function TemplatesManagementPage() {
                 <CardContent>
                     {isLoading ? (
                         <div className="flex items-center justify-center py-12">
-                            <Loader2 className="h-6 w-6 animate-spin text-[#2a9d8f]" />
+                            <Loader2 className="h-6 w-6 animate-spin text-brand-green-teal" />
                         </div>
                     ) : isError ? (
                         <Alert className="border-red-200 bg-red-50">
@@ -243,7 +243,7 @@ export default function TemplatesManagementPage() {
                         </Alert>
                     ) : templates.length === 0 ? (
                         <div className="text-center py-12">
-                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-500" />
                             <h3 className="text-lg font-semibold text-gray-900 mb-2">
                                 Chưa có template nào
                             </h3>
@@ -288,7 +288,7 @@ export default function TemplatesManagementPage() {
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-2">
-                                                <FileText className="h-4 w-4 text-gray-400" />
+                                                <FileText className="h-4 w-4 text-gray-500" />
                                                 <span className="text-sm text-gray-600">
                                                     {template.fileName}
                                                 </span>

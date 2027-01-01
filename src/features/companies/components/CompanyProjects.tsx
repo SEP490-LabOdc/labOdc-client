@@ -18,7 +18,7 @@ export const CompanyProjects: React.FC<CompanyProjectsProps> = ({ projects = [] 
             <CardContent className="p-6">
                 {!hasProjects ? (
                     <div className="flex flex-col items-center justify-center text-center py-10 text-gray-500">
-                        <FolderOpen className="h-12 w-12 mb-3 text-gray-400" />
+                        <FolderOpen className="h-12 w-12 mb-3 text-gray-500" />
                         <p className="text-sm font-medium">Công ty chưa có dự án nào</p>
                     </div>
                 ) : (
