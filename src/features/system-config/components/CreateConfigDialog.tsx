@@ -191,7 +191,7 @@ export function CreateConfigDialog({
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
-                        <Plus className="h-5 w-5 text-[#2a9d8f]" />
+                        <Plus className="h-5 w-5 text-brand-green-teal" />
                         Tạo cấu hình mới
                     </DialogTitle>
                     <DialogDescription>
@@ -203,7 +203,7 @@ export function CreateConfigDialog({
                     {/* Name */}
                     <div className="space-y-2">
                         <Label htmlFor="name">
-                            Tên cấu hình <span className="text-red-500">*</span>
+                            Tên cấu hình <span className="text-red-600">*</span>
                         </Label>
                         <Input
                             id="name"
@@ -218,7 +218,7 @@ export function CreateConfigDialog({
                     {/* Description */}
                     <div className="space-y-2">
                         <Label htmlFor="description">
-                            Mô tả <span className="text-red-500">*</span>
+                            Mô tả <span className="text-red-600">*</span>
                         </Label>
                         <Textarea
                             id="description"
@@ -235,7 +235,7 @@ export function CreateConfigDialog({
                     <div className="space-y-2">
                         <div className="flex items-center justify-between">
                             <Label>
-                                Properties <span className="text-red-500">*</span>
+                                Properties <span className="text-red-600">*</span>
                             </Label>
                             <Button
                                 type="button"

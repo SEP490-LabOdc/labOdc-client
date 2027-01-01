@@ -295,7 +295,7 @@ export default function CompanyChecklistConfigPage() {
               title={showDeleted ? 'Đang hiển thị mục đã xoá' : 'Đang ẩn mục đã xoá'}
             >
               {showDeleted ? (
-                <CheckCircle className="h-4 w-4 text-green-600" />
+                <CheckCircle className="h-4 w-4 text-green-700" />
               ) : (
                 <Circle className="h-4 w-4 text-muted-foreground" />
               )}
@@ -417,7 +417,7 @@ export default function CompanyChecklistConfigPage() {
                           title={isEditing ? 'Toggle bắt buộc' : undefined}
                         >
                           {item.required ? (
-                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <CheckCircle className="h-4 w-4 text-green-700" />
                           ) : (
                             <Circle className="h-4 w-4 text-muted-foreground" />
                           )}

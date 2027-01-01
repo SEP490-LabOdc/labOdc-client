@@ -39,7 +39,7 @@ export default function TalentProjectPage() {
   if (error) {
     return (
       <div className="container mx-auto px-8 py-12 text-center">
-        <div className="text-red-500">Lỗi khi tải dữ liệu dự án</div>
+        <div className="text-red-600">Lỗi khi tải dữ liệu dự án</div>
       </div>
     )
   }

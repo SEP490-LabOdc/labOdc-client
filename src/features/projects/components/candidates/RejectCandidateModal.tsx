@@ -52,7 +52,7 @@ export function RejectCandidateModal({
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="reject-note">
-              Lý do từ chối <span className="text-red-500">*</span>
+              Lý do từ chối <span className="text-red-600">*</span>
             </Label>
             <Textarea
               id="reject-note"

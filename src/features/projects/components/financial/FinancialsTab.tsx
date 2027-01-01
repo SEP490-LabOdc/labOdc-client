@@ -94,21 +94,21 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
           <CardContent className="p-4">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-xs font-semibold text-green-600 uppercase tracking-wider">Đã Giải ngân</p>
+                <p className="text-xs font-semibold text-green-700 uppercase tracking-wider">Đã Giải ngân</p>
                 <div className="mt-2 text-2xl font-bold text-green-900">{formatVND(summary.totalReleased)}</div>
               </div>
               <Wallet className="h-5 w-5 text-green-400" />
             </div>
-            <p className="text-xs text-green-600 mt-1">Đã chia sẻ cho các bên</p>
+            <p className="text-xs text-green-700 mt-1">Đã chia sẻ cho các bên</p>
           </CardContent>
         </Card>
 
         {/* Card 4: Còn lại */}
         <Card className="border-l-4 border-l-orange-300 shadow-sm">
           <CardContent className="p-4">
-            <p className="text-xs font-semibold text-orange-600 uppercase tracking-wider">Ngân sách còn lại</p>
+            <p className="text-xs font-semibold text-orange-700 uppercase tracking-wider">Ngân sách còn lại</p>
             <div className="mt-2 text-2xl font-bold text-orange-900">{formatVND(summary.remainingBudget)}</div>
-            <p className="text-xs text-gray-400 mt-1">Chưa nạp hoặc chưa xử lý</p>
+            <p className="text-xs text-gray-500 mt-1">Chưa nạp hoặc chưa xử lý</p>
           </CardContent>
         </Card>
       </div>

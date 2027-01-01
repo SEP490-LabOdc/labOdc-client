@@ -82,7 +82,7 @@ export default function MyApplicationsPage() {
     if (error) {
         return (
             <div className="container mx-auto px-8 py-12 text-center">
-                <div className="text-red-500">Lỗi khi tải danh sách đơn ứng tuyển</div>
+                <div className="text-red-600">Lỗi khi tải danh sách đơn ứng tuyển</div>
             </div>
         )
     }
@@ -93,7 +93,7 @@ export default function MyApplicationsPage() {
                 {/* Header */}
                 <div className="mb-6">
                     <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                        <FileText className="h-8 w-8 text-[#2a9d8f]" />
+                        <FileText className="h-8 w-8 text-brand-green-teal" />
                         Đơn ứng tuyển của tôi
                     </h1>
                     <p className="text-gray-600 mt-1">
@@ -105,7 +105,7 @@ export default function MyApplicationsPage() {
                 {applications.length === 0 ? (
                     <Card>
                         <CardContent className="py-12 text-center">
-                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                            <FileText className="h-12 w-12 mx-auto mb-4 text-gray-500" />
                             <h3 className="text-lg font-semibold text-gray-900 mb-2">
                                 Chưa có đơn ứng tuyển nào
                             </h3>

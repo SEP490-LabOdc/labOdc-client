@@ -87,7 +87,7 @@ export const MilestoneReportsTab: React.FC<Props> = ({ milestone }) => {
                 onClick={() => {
                   handlePopUpOpen('reportTemplate', { reportType: selectedReportType !== 'ALL' ? (selectedReportType as ReportType) : ReportType.MILESTONE_REPORT })
                 }}
-                className="border-[#2a9d8f]/30 text-[#2a9d8f] hover:bg-[#2a9d8f]/10"
+                className="border-brand-green-teal/30 text-brand-green-teal hover:bg-brand-green-teal/10"
               >
                 <FileText className="w-4 h-4 mr-2" />
                 Mẫu báo cáo

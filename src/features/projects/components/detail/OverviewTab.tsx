@@ -156,7 +156,7 @@ export const ProjectOverviewTab = ({ projectData }: ProjectOverviewTabProps) => 
                   </>
                 )}
                 <Label
-                  className={`text-sm font-bold ${isHiring ? 'text-green-600 dark:text-green-500' : 'text-destructive'}`}
+                  className={`text-sm font-bold ${isHiring ? 'text-green-700 dark:text-green-500' : 'text-destructive'}`}
                 >
                   {isHiring ? 'Dự án đang tuyển' : 'Dự án đã đóng tuyển'}
                 </Label>

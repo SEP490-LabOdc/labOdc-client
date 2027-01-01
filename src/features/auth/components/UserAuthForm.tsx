@@ -118,7 +118,7 @@ export function UserAuthForm({ className, redirectTo, ...props }: UserAuthFormPr
           )}
         />
         <Button
-          className="mt-2 bg-brand-orange hover:bg-brand-orange/90 active:bg-brand-orange/80 text-white shadow-md hover:shadow-lg transition-all duration-200"
+          className="mt-2 bg-brand-orange hover:bg-brand-orange/90 active:bg-brand-orange/80 text-brand-dark-teal shadow-md hover:shadow-lg transition-all duration-200"
           disabled={signIn.isPending}
           size="lg"
         >

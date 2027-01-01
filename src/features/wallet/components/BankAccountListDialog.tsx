@@ -82,7 +82,7 @@ export const BankAccountListDialog: React.FC<BankAccountListDialogProps> = ({
                 <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2 text-xl">
-                            <CreditCard className="h-6 w-6 text-[#2a9d8f]" />
+                            <CreditCard className="h-6 w-6 text-brand-green-teal" />
                             Quản lý Tài khoản Ngân hàng
                         </DialogTitle>
                         <DialogDescription>

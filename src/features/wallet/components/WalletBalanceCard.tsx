@@ -25,16 +25,16 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
     const totalBalance = availableBalance + pendingBalance
 
     return (
-        <Card className="border-2 border-[#2a9d8f]">
+        <Card className="border-2 border-brand-green-teal">
             <CardHeader>
                 <CardTitle className="text-xl flex items-center gap-2">
-                    <Wallet className="h-6 w-6 text-[#2a9d8f]" />
+                    <Wallet className="h-6 w-6 text-brand-green-teal" />
                     Tổng quan Ví
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 flex flex-col gap-2">
                 {/* Tổng số dư */}
-                <div className="p-6 bg-linear-to-r from-[#2a9d8f] to-[#264653] rounded-md text-white">
+                <div className="p-6 bg-linear-to-r from-[#1f7167] to-[#264653] rounded-md text-white">
                     <div className="flex items-center justify-between mb-2">
                         <p className="text-sm font-medium opacity-90">Tổng số dư</p>
                         <TrendingUp className="h-5 w-5 opacity-75" />
@@ -51,28 +51,28 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                 <div className="p-4 bg-green-50 border-2 border-green-200 rounded-md">
                     <div className="flex items-center gap-2 mb-2">
                         <div className="p-2 bg-green-100 rounded-full">
-                            <DollarSign className="h-4 w-4 text-green-600" />
+                            <DollarSign className="h-4 w-4 text-green-700" />
                         </div>
                         <p className="text-sm font-semibold text-green-800">Khả dụng</p>
                     </div>
                     <p className="text-2xl font-bold text-green-700">
                         {formatVND(availableBalance)}
                     </p>
-                    <p className="text-xs text-green-600 mt-1">Có thể rút ngay</p>
+                    <p className="text-xs text-green-700 mt-1">Có thể rút ngay</p>
                 </div>
 
                 {/* Số dư chờ */}
                 <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-md">
                     <div className="flex items-center gap-2 mb-2">
                         <div className="p-2 bg-orange-100 rounded-full">
-                            <Clock className="h-4 w-4 text-orange-600" />
+                            <Clock className="h-4 w-4 text-orange-700" />
                         </div>
                         <p className="text-sm font-semibold text-orange-800">Đang chờ</p>
                     </div>
                     <p className="text-2xl font-bold text-orange-700">
                         {formatVND(pendingBalance)}
                     </p>
-                    <p className="text-xs text-orange-600 mt-1">Đang xử lý</p>
+                    <p className="text-xs text-orange-700 mt-1">Đang xử lý</p>
                 </div>
 
                 {/* Action Buttons */}
@@ -97,7 +97,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                         </Button>
                         <Button
                             variant="outline"
-                            className="flex-1 border-[#2a9d8f] text-[#2a9d8f] hover:bg-[#2a9d8f]/10"
+                            className="flex-1 border-brand-green-teal text-brand-green-teal hover:bg-brand-green-teal/10"
                             onClick={onBankAccount}
                         >
                             <CreditCard className="h-4 w-4 mr-2" />

@@ -34,12 +34,12 @@ export const PaymentFailureDialog: React.FC<PaymentFailureDialogProps> = ({
                     <div className="flex flex-col items-center gap-4 py-4">
                         <div className="h-20 w-20 rounded-full bg-red-100 flex items-center justify-center">
                             {isCancelled ? (
-                                <AlertCircle className="h-12 w-12 text-orange-600" />
+                                <AlertCircle className="h-12 w-12 text-orange-700" />
                             ) : (
                                 <XCircle className="h-12 w-12 text-red-600" />
                             )}
                         </div>
-                        <DialogTitle className={`text-2xl font-bold text-center ${isCancelled ? 'text-orange-600' : 'text-red-600'}`}>
+                        <DialogTitle className={`text-2xl font-bold text-center ${isCancelled ? 'text-orange-700' : 'text-red-600'}`}>
                             {isCancelled ? 'Giao dịch đã bị hủy' : 'Thanh toán thất bại'}
                         </DialogTitle>
                         <DialogDescription className="text-center text-base">
