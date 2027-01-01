@@ -31,7 +31,7 @@ export function FeatureSection() {
                         {
                             icon: Wallet,
                             title: "Thanh toán An toàn",
-                            description: "Áp dụng cơ chế 'Nghiệm thu trước - Trả tiền sau' theo từng Milestone. Doanh nghiệp chỉ trả tiền khi hài lòng.",
+                            description: "Áp dụng cơ chế 'Nghiệm thu trước - Trả tiền sau' theo từng cột mốc. Doanh nghiệp chỉ trả tiền khi hài lòng.",
                             iconBg: "bg-secondary",
                         },
                         {

@@ -53,7 +53,7 @@ export default function MyTransactions() {
     if (isError) {
         return (
             <ErrorView
-                title="Lỗi Tải Dữ Liệu"
+                title="Lỗi tải dữ liệu"
                 description="Không thể kết nối đến server hoặc tải danh sách giao dịch."
                 details={error?.message}
             />

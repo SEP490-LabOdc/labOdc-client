@@ -80,7 +80,7 @@ export const MembersAvatarList: React.FC<MembersAvatarListProps> = ({
               <div className="text-xs text-gray-500">{member.email}</div>
               {member.roleName && (
                 <div className="text-xs text-gray-400">
-                  {member.roleName === ROLE.MENTOR ? 'Mentor' : 'Talent'}
+                  {member.roleName === ROLE.MENTOR ? 'Mentor' : 'Sinh viên'}
                 </div>
               )}
             </div>

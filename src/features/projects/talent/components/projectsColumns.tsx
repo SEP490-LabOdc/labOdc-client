@@ -50,7 +50,7 @@ export const projectsColumns: ColumnDef<Project>[] = [
   },
   {
     accessorKey: 'mentors',
-    header: 'Giảng Viên',
+    header: 'Mentor',
     cell: ({ row }) => {
       const mentors = row.getValue('mentors') as Project['mentors']
 

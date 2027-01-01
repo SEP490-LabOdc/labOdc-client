@@ -16,13 +16,13 @@ export default function Users() {
         sorts: [],
     });
 
-    if (isLoading) return <div>Loading...</div>;
+    if (isLoading) return <div>Đang tải...</div>;
 
     // 3. Xử lý trạng thái Error
     if (isError) {
         return (
             <div className="flex h-screen flex-col items-center justify-center p-8">
-                <h2 className="text-2xl font-bold text-red-600">Lỗi Tải Dữ Liệu</h2>
+                <h2 className="text-2xl font-bold text-red-600">Lỗi tải dữ liệu</h2>
                 <p className="text-muted-foreground mt-2">Không thể kết nối đến server hoặc tải danh sách công ty.</p>
                 <p className="text-sm italic mt-1">Chi tiết lỗi: {error.message}</p>
             </div>

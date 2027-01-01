@@ -63,7 +63,7 @@ afterEach(() => {
 
 async function openPage(base = 'talent') {
     const app = renderApp(`/${base}/projects/project-1/templates`)
-    await screen.findByRole('heading', { name: 'Template Hệ thống' }, { timeout: 5000 })
+    await screen.findByRole('heading', { name: 'Mẫu hệ thống' }, { timeout: 5000 })
     return app
 }
 
@@ -73,7 +73,7 @@ const shows = (...names: string[]) => waitFor(() => expect(templateNames()).toEq
 const searchBox = () => screen.getByPlaceholderText('Tìm kiếm template...')
 const categorySelect = () => screen.getByRole('combobox')
 const typeButton = (name: string) => screen.getByRole('button', { name })
-const downloadButton = () => screen.getByRole('button', { name: 'Tải xuống Template' })
+const downloadButton = () => screen.getByRole('button', { name: 'Tải xuống mẫu' })
 const errorText = () =>
     screen.queryByText('Không thể tải danh sách template. Vui lòng thử lại sau.')
 
@@ -170,7 +170,7 @@ describe('project templates: list and filters', () => {
         await shows('Mẫu thử 3', 'Mẫu thử 4')
 
         expect(searches.at(-1)).toEqual(search([equals('category', 'REPORT')]))
-        expect(screen.getByText('Báo cáo (2 templates)')).toBeInTheDocument()
+        expect(screen.getByText('Báo cáo (2 mẫu)')).toBeInTheDocument()
         expect(typeButton('Báo cáo Tuần')).toBeDisabled()
         // Currently: the "latest" request is also sent, with an empty type.
         expect(latestReads).toEqual([latestPath('REPORT_WEEKLY'), latestPath('')])
@@ -300,7 +300,7 @@ describe.each([
             await user.type(searchBox(), 'zzz')
 
             expect(
-                screen.getByRole('heading', { name: 'Template Hệ thống' }),
+                screen.getByRole('heading', { name: 'Mẫu hệ thống' }),
             ).toBeInTheDocument()
             expect(screen.getByText('Không tìm thấy template')).toBeInTheDocument()
         },

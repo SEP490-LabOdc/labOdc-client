@@ -96,7 +96,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
             <div>
               <CardTitle className="text-2xl flex items-center gap-3">
                 <DollarSign className="h-7 w-7 text-[#2a9d8f]" />
-                Chi tiết Phân bổ Milestone
+                Chi tiết phân bổ cột mốc
               </CardTitle>
               <CardDescription className="mt-2">
                 Thông tin minh bạch về phân bổ ngân sách và giải ngân
@@ -113,7 +113,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
             {/* Giá trị Milestone */}
             <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#2a9d8f]/10 to-[#264653]/10 rounded-md border-2 border-[#2a9d8f]/20">
               <div>
-                <p className="text-sm text-gray-600 font-medium">Tổng giá trị Milestone</p>
+                <p className="text-sm text-gray-600 font-medium">Tổng giá trị cột mốc</p>
                 <p className="text-3xl font-bold text-[#2a9d8f] mt-1">{formatVND(amount)}</p>
               </div>
               <Wallet className="h-12 w-12 text-[#2a9d8f]/30" />
@@ -142,7 +142,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
               <ul className="text-xs space-y-1 text-blue-700">
                 <li>• Phí hệ thống (10%) được giữ lại để vận hành nền tảng</li>
                 <li>• Mentor (20%) được chuyển về ví nhóm và <strong>Trưởng nhóm</strong> chịu trách nhiệm phân chia</li>
-                <li>• Team Talents (70%) được chuyển về ví nhóm và <strong>Trưởng nhóm</strong> chịu trách nhiệm phân chia</li>
+                <li>• Nhóm sinh viên (70%) được chuyển về ví nhóm và <strong>Trưởng nhóm</strong> chịu trách nhiệm phân chia</li>
                 <li>• Tất cả giao dịch được ghi nhận và có thể tra cứu</li>
               </ul>
             </div>
@@ -176,7 +176,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
             <div className="flex items-center justify-between text-xs text-gray-500">
               <span>Hệ thống</span>
               <span>Mentor</span>
-              <span>Team Talents</span>
+              <span>Nhóm sinh viên</span>
             </div>
           </div>
 
@@ -262,7 +262,7 @@ export const MilestoneFinancialsTab: React.FC<MilestoneFinancialsTabProps> = ({
                   <Users className="w-4 h-4 text-green-600" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-bold text-green-900">Nhóm Talents</p>
+                  <p className="font-bold text-green-900">Nhóm sinh viên</p>
                   <p className="text-xs text-green-600">{((teamShare / amount) * 100).toFixed(1)}% tổng giá trị</p>
                 </div>
               </div>

@@ -18,7 +18,7 @@ export const mentorSidebarData: SidebarData = {
       title: 'Mentor dashboard',
       items: [
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/mentor',
           icon: IconLayoutDashboard,
         },

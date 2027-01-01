@@ -9,7 +9,7 @@ import { API, server } from './server'
 
 const PAGES = [
     ['SYSTEM_ADMIN', '/admin/users', 'Danh sách người dùng'],
-    ['SYSTEM_ADMIN', '/admin/users/create', 'Thêm Người dùng Mới'],
+    ['SYSTEM_ADMIN', '/admin/users/create', 'Thêm người dùng mới'],
     ['LAB_ADMIN', '/lab-admin/users', 'Danh sách người dùng'],
 ] as const
 

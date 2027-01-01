@@ -247,7 +247,7 @@ export default function CompanyChecklistConfigPage() {
     return groups
   }, [viewModel])
 
-  if (isLoading) return <div className="p-6">Loading...</div>
+  if (isLoading) return <div className="p-6">Đang tải...</div>
 
   // A failed reload keeps what is already on screen; only a first load has nothing to show.
   if (isError && !checklist) {

@@ -135,7 +135,7 @@ export const CreateMilestoneModal: React.FC<CreateMilestoneModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Tạo Milestone Mới</DialogTitle>
+          <DialogTitle>Tạo cột mốc mới</DialogTitle>
           <DialogDescription>
             Điền thông tin để tạo milestone mới cho dự án
           </DialogDescription>

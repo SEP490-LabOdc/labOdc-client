@@ -81,7 +81,7 @@ export function AddMemberModal({
     onClose()
   }
 
-  const roleLabel = targetRole === UserRole.MENTOR ? 'Mentor' : 'Talent'
+  const roleLabel = targetRole === UserRole.MENTOR ? 'Mentor' : 'Sinh viên'
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

@@ -52,7 +52,7 @@ export default function Companies() {
     if (isError) {
         return (
             <ErrorView
-                title="Lỗi Tải Dữ Liệu"
+                title="Lỗi tải dữ liệu"
                 description="Không thể kết nối đến server hoặc tải danh sách công ty."
                 details={error.message}
             />

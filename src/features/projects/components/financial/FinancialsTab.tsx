@@ -81,7 +81,7 @@ export const ProjectFinancialsTab: React.FC<ProjectFinancialsTabProps> = ({
           <CardContent className="p-4">
             <div className="flex justify-between items-start">
               <div>
-                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Đang giữ trong Escrow</p>
+                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Đang giữ trong ký quỹ</p>
                 <div className="mt-2 text-2xl font-bold text-blue-900">{formatVND(summary.escrowBalance)}</div>
               </div>
               <ShieldCheck className="h-5 w-5 text-blue-400" />

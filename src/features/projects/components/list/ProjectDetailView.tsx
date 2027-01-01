@@ -73,7 +73,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
             onClick={() => onApply(project)}
             disabled={!canApply || isAppLoading}
           >
-            {isAppLoading ? 'Đang kiểm tra...' : (!canApply ? 'Đã ứng tuyển' : 'Ứng Tuyển Dự Án Này')}
+            {isAppLoading ? 'Đang kiểm tra...' : (!canApply ? 'Đã ứng tuyển' : 'Ứng tuyển dự án Này')}
           </Button>
         )}
 
@@ -131,13 +131,13 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
 
         {/* MÔ TẢ DỰ ÁN */}
         <div className="space-y-4">
-          <h4 className="font-semibold text-foreground text-xl">Mô Tả Dự Án</h4>
+          <h4 className="font-semibold text-foreground text-xl">Mô tả dự án</h4>
           <p className="text-foreground/80 leading-relaxed">{project.description}</p>
         </div>
 
         {/* KỸ NĂNG YÊU CẦU */}
         <div className="space-y-4">
-          <h4 className="font-semibold text-foreground text-xl">Kỹ Năng Yêu Cầu</h4>
+          <h4 className="font-semibold text-foreground text-xl">Kỹ năng yêu cầu</h4>
           <div className="flex flex-wrap gap-2">
             {project.skills.map((skill) => (
               <Badge key={skill.id} className="bg-secondary text-secondary-foreground px-3 py-1 text-sm">
@@ -160,7 +160,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
         {/* GRID 3 CỘT (META DATA) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-border">
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground text-lg">Thời Gian Dự Án</h4>
+            <h4 className="font-semibold text-foreground text-lg">Thời gian dự án</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Ngày bắt đầu:</span>
@@ -178,7 +178,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground text-lg">Trạng Thái Ứng Tuyển</h4>
+            <h4 className="font-semibold text-foreground text-lg">Trạng thái ứng tuyển</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số ứng viên hiện tại:</span>
@@ -188,7 +188,7 @@ export function ProjectDetailView({ project, onApply }: ProjectDetailViewProps) 
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground text-lg">Thông Tin Khác</h4>
+            <h4 className="font-semibold text-foreground text-lg">Thông tin khác</h4>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Số mentor:</span>

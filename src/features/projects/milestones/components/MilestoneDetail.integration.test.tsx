@@ -415,7 +415,7 @@ describe('milestone page: extension approval (company)', () => {
     })
 })
 
-const MENTOR_ADDED = 'Thêm Mentor vào milestone thành công'
+const MENTOR_ADDED = 'Thêm Mentor vào cột mốc thành công'
 
 async function addMentor(user: UserEvent) {
     const heading = await screen.findByText('Mentors (1)')
@@ -510,7 +510,7 @@ async function openFinancials(status: MilestoneStatus, role: string, area: strin
     const { user } = openStatusPage(role, area)
     await user.click(await screen.findByRole('tab', { name: 'Phân bổ' }))
     const panel = await screen.findByRole('tabpanel', { name: 'Phân bổ' })
-    await within(panel).findByText('Chi tiết Phân bổ Milestone')
+    await within(panel).findByText('Chi tiết phân bổ cột mốc')
     return within(panel)
 }
 

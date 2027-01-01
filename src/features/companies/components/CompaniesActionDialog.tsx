@@ -96,7 +96,7 @@ export function CompaniesActionDialog({
         >
             <DialogContent className='sm:max-w-xl'> {/* Tăng kích thước dialog một chút */}
                 <DialogHeader className='text-start'>
-                    <DialogTitle>{isEdit ? 'Chỉnh sửa Công ty' : 'Thêm Công ty Mới'}</DialogTitle>
+                    <DialogTitle>{isEdit ? 'Chỉnh sửa công ty' : 'Thêm công ty mới'}</DialogTitle>
                     <DialogDescription>
                         {isEdit ? 'Cập nhật thông tin công ty tại đây. ' : 'Thêm công ty mới vào hệ thống tại đây. '}
                         Nhấn lưu khi bạn hoàn tất.

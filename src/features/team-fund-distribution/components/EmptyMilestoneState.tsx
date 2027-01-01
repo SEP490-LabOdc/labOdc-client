@@ -11,7 +11,7 @@ export const EmptyMilestoneState: React.FC = () => {
                         <Layers className="h-8 w-8 text-gray-400" />
                     </div>
                     <p className="text-lg font-semibold text-gray-700">
-                        Chọn Milestone để bắt đầu
+                        Chọn cột mốc để bắt đầu
                     </p>
                     <p className="text-sm text-gray-500">
                         Vui lòng chọn một milestone từ danh sách bên trái

@@ -15,7 +15,7 @@ import { ProjectStatus } from '@/features/projects'
 export const talentSidebarData: SidebarData = {
   navGroups: [
     {
-      title: 'Talent dashboard',
+      title: 'Sinh viên',
       items: [
         {
           title: 'Tìm dự án',
@@ -23,7 +23,7 @@ export const talentSidebarData: SidebarData = {
           icon: IconSearch,
         },
         {
-          title: 'Dashboard',
+          title: 'Tổng quan',
           url: '/talent',
           icon: IconLayoutDashboard,
         },

@@ -116,7 +116,7 @@ export function HeroSection() {
                                     {/* Milestone Progress Visual */}
                                     <div className="space-y-3">
                                         <div className="flex justify-between text-sm font-medium">
-                                            <span>Milestone 2: Frontend Dev</span>
+                                            <span>Cột mốc 2: Giao diện</span>
                                             <span className="text-brand-orange">75%</span>
                                         </div>
                                         <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">

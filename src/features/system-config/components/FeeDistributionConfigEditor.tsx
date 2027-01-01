@@ -37,7 +37,7 @@ function readRates(properties: Record<RateField, unknown>): RateForm {
 const RATE_LABEL: Record<RateField, string> = {
     systemFeeRate: 'Phí hệ thống',
     mentorShareRate: 'Mentor',
-    talentShareRate: 'Talent',
+    talentShareRate: 'Sinh viên',
 }
 
 // Rates are stored as fractions and typed as percentages; rounding hides float noise (0.07 * 100).

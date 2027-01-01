@@ -148,7 +148,7 @@ export default function TemplatesManagementPage() {
                     <div>
                         <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
                             <Sparkles className="h-8 w-8 text-[#2a9d8f]" />
-                            Quản lý Template Hệ thống
+                            Quản lý mẫu hệ thống
                         </h1>
                         <p className="text-gray-600 mt-1">
                             Quản lý và tạo các template cho hệ thống
@@ -159,7 +159,7 @@ export default function TemplatesManagementPage() {
                         className="bg-[#264653] hover:bg-[#1e353d]"
                     >
                         <Plus className="h-4 w-4 mr-2" />
-                        Tạo Template Mới
+                        Tạo mẫu mới
                     </Button>
                 </div>
             </div>
@@ -228,7 +228,7 @@ export default function TemplatesManagementPage() {
             {/* Templates Table */}
             <Card>
                 <CardHeader>
-                    <CardTitle>Danh sách Templates</CardTitle>
+                    <CardTitle>Danh sách mẫu</CardTitle>
                 </CardHeader>
                 <CardContent>
                     {isLoading ? (
@@ -255,14 +255,14 @@ export default function TemplatesManagementPage() {
                                 className="bg-[#264653] hover:bg-[#1e353d]"
                             >
                                 <Plus className="h-4 w-4 mr-2" />
-                                Tạo Template Mới
+                                Tạo mẫu mới
                             </Button>
                         </div>
                     ) : (
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Tên Template</TableHead>
+                                    <TableHead>Tên mẫu</TableHead>
                                     <TableHead>Loại</TableHead>
                                     <TableHead>File</TableHead>
                                     <TableHead>Mô tả</TableHead>
@@ -341,7 +341,7 @@ export default function TemplatesManagementPage() {
                 open={deletingTemplate !== null}
                 onOpenChange={(open) => { if (!open && !deleteMutation.isPending) setDeletingTemplate(null) }}
                 title="Xóa template?"
-                desc={`Template "${deletingTemplate?.name}" sẽ bị xóa.`}
+                desc={`Mẫu "${deletingTemplate?.name}" sẽ bị xóa.`}
                 cancelBtnText="Hủy"
                 confirmText="Xóa template"
                 destructive

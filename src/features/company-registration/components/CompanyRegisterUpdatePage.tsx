@@ -18,7 +18,7 @@ const updateFeatures: Feature[] = [
     },
     {
         icon: Users2,
-        title: 'Talent chất lượng',
+        title: 'Sinh viên chất lượng',
         description: 'Đã được xác thực',
     },
 ];
@@ -50,7 +50,7 @@ export function CompanyRegisterUpdatePage() {
   };
 
   if (companyDetail.isLoading) {
-    return <div>Loading...</div>;
+    return <div>Đang tải...</div>;
   }
 
   if(!token) {

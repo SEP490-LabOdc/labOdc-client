@@ -111,7 +111,7 @@ export const WalletBalanceCard: React.FC<WalletBalanceCardProps> = ({
                     <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
                         <p className="text-xs text-blue-800">
                             <strong>Lưu ý:</strong> Số dư khả dụng của bạn hiện đang là 0.
-                            Bạn cần nhận tiền từ Milestone hoặc Leader trước khi có thể rút.
+                            Bạn cần nhận tiền từ cột mốc hoặc Leader trước khi có thể rút.
                         </p>
                     </div>
                 )}

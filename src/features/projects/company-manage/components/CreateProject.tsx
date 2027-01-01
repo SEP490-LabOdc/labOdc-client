@@ -8,7 +8,7 @@ export default function CreateProject() {
             <Main>
                 <div className='mb-2 flex flex-wrap items-center justify-between space-y-2'>
                     <div>
-                        <h2 className='text-2xl font-bold tracking-tight'>Thêm dự án Mới</h2>
+                        <h2 className='text-2xl font-bold tracking-tight'>Thêm dự án mới</h2>
                         <p className='text-muted-foreground'>
                             Tạo dự án mới tại đây. Nhấn lưu khi bạn hoàn tất.
                         </p>

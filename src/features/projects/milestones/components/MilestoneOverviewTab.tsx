@@ -13,7 +13,7 @@ export const MilestoneOverviewTab: React.FC<MilestoneOverviewTabProps> = ({ mile
       <CardHeader>
         <CardTitle className="text-lg font-semibold flex items-center gap-2">
           <FileText className="h-5 w-5" />
-          Mô tả Milestone
+          Mô tả cột mốc
         </CardTitle>
       </CardHeader>
       <CardContent>

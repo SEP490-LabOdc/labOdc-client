@@ -70,7 +70,7 @@ export default function MilestoneMembersPage() {
         )
     }
 
-    const milestoneTitle = milestoneData?.data.title || 'Milestone'
+    const milestoneTitle = milestoneData?.data.title || 'Cột mốc'
 
     return (
         <div className="p-6">

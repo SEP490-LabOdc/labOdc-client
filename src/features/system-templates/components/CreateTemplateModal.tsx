@@ -98,7 +98,7 @@ export function CreateTemplateModal({
         <Dialog open={isOpen} onOpenChange={handleClose}>
             <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                    <DialogTitle>Tạo Template Mới</DialogTitle>
+                    <DialogTitle>Tạo mẫu mới</DialogTitle>
                     <DialogDescription>
                         Tạo template mới cho hệ thống. Chỉ quản trị hệ thống và quản lý lab có quyền tạo template.
                     </DialogDescription>

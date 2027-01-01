@@ -7,7 +7,7 @@ interface ErrorStateProps {
 }
 
 export const ErrorView: React.FC<ErrorStateProps> = ({
-    title = "Lỗi Tải Dữ Liệu",
+    title = "Lỗi tải dữ liệu",
     description = "Không thể kết nối đến server hoặc tải dữ liệu.",
     details,
 }) => {

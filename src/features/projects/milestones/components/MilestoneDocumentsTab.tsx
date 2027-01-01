@@ -59,7 +59,7 @@ export const MilestoneDocumentsTab: React.FC<MilestoneDocumentsTabProps> = ({ mi
     <>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-lg font-semibold">Tài liệu Milestone</CardTitle>
+          <CardTitle className="text-lg font-semibold">Tài liệu cột mốc</CardTitle>
           {isMentor && (
             <Button
               size="sm"

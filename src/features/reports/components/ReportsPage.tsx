@@ -15,7 +15,7 @@ export default function Reports() {
     if (isError) {
         return (
             <ErrorView
-                title="Lỗi Tải Dữ Liệu"
+                title="Lỗi tải dữ liệu"
                 description="Không thể kết nối đến server hoặc tải danh sách báo cáo."
             />
         )

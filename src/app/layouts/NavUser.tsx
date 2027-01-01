@@ -81,7 +81,7 @@ export function NavUser() {
             >
               <Avatar className='h-8 w-8 rounded-md'>
                 <AvatarImage src={user.avatarUrl ?? undefined} alt={user.fullName} />
-                <AvatarFallback className='rounded-md'>Avarta</AvatarFallback>
+                <AvatarFallback className='rounded-md'>Ảnh</AvatarFallback>
               </Avatar>
               <div className='grid flex-1 text-left text-sm leading-tight'>
                 <span className='truncate font-semibold'>{user.fullName}</span>
