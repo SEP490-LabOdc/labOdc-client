@@ -1,3 +1,4 @@
+import { CURRENCY_SUFFIX } from '@/shared/config/constants'
 import { useState, useMemo } from 'react'
 import { Card, CardContent } from '@/shared/components/ui/card'
 import { Badge } from '@/shared/components/ui/badge'
@@ -10,7 +11,6 @@ import {
   Users,
   User,
   Tag,
-  CheckSquare,
   Briefcase,
   Circle,
   ArrowRight,
@@ -100,19 +100,26 @@ export const ProjectOverviewTab = ({ projectData }: ProjectOverviewTabProps) => 
             </div>
           </div>
 
-          <div className="space-y-5 pt-4 border-t border-primary/20">
-            <div className="flex items-start">
-              <div className="w-40 shrink-0 flex items-center gap-3 text-sm text-muted-foreground">
-                <CheckSquare className="h-4 w-4" />
-                <span>Trạng thái</span>
-              </div>
-              <div className="flex-1">
+          <dl className="grid gap-4 rounded-lg border bg-muted/40 p-4 sm:grid-cols-3">
+            <div>
+              <dt className="text-sm text-muted-foreground">Trạng thái</dt>
+              <dd className="mt-1">
                 <Badge className={`${getStatusColor(projectData.status)} px-3 py-1 rounded text-xs font-medium`}>
                   {getStatusLabel(projectData.status)}
                 </Badge>
-              </div>
+              </dd>
             </div>
+            <div>
+              <dt className="text-sm text-muted-foreground">Ngày kết thúc</dt>
+              <dd className="mt-1 font-semibold">{new Date(projectData.endDate).toLocaleDateString('vi-VN')}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-muted-foreground">Tổng chi phí dự án</dt>
+              <dd className="mt-1 font-semibold">{projectData.budget.toLocaleString('vi-VN')} {CURRENCY_SUFFIX}</dd>
+            </div>
+          </dl>
 
+          <div className="space-y-5 pt-4 border-t border-primary/20">
             <div className="flex items-start">
               <div className="w-40 shrink-0 flex items-center gap-3 text-sm text-muted-foreground">
                 <Briefcase className="h-4 w-4" />
