@@ -96,7 +96,7 @@ export const RejectReportModal: React.FC<RejectReportModalProps> = ({ isOpen, on
 
                         <div className="space-y-2">
                             <Label htmlFor="reject-feedback">
-                                Lý do từ chối <span className="text-red-500">*</span>
+                                Lý do từ chối <span className="text-red-600">*</span>
                             </Label>
                             <Textarea
                                 id="reject-feedback"

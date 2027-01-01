@@ -8,7 +8,7 @@ export const EmptyMilestoneState: React.FC = () => {
             <CardContent className="py-16">
                 <div className="text-center space-y-3">
                     <div className="inline-flex p-4 bg-gray-100 rounded-full">
-                        <Layers className="h-8 w-8 text-gray-400" />
+                        <Layers className="h-8 w-8 text-gray-500" />
                     </div>
                     <p className="text-lg font-semibold text-gray-700">
                         Chọn Milestone để bắt đầu

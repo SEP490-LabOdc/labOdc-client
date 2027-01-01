@@ -23,7 +23,7 @@ export function LocationSelect({data, value, onValueChange, placeholder, disable
       onValueChange={onValueChange}
       disabled={disabled}
     >
-      <SelectTrigger className="w-full pl-10 border-gray-300 focus:border-[#2a9d8f] focus:ring-[#2a9d8f]">
+      <SelectTrigger className="w-full pl-10 border-gray-300 focus:border-brand-green-teal focus:ring-[#2a9d8f]">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

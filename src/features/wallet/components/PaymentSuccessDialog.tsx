@@ -31,9 +31,9 @@ export const PaymentSuccessDialog: React.FC<PaymentSuccessDialogProps> = ({
                 <DialogHeader>
                     <div className="flex flex-col items-center gap-4 py-4">
                         <div className="h-20 w-20 rounded-full bg-green-100 flex items-center justify-center">
-                            <CheckCircle2 className="h-12 w-12 text-green-600" />
+                            <CheckCircle2 className="h-12 w-12 text-green-700" />
                         </div>
-                        <DialogTitle className="text-2xl font-bold text-green-600 text-center">
+                        <DialogTitle className="text-2xl font-bold text-green-700 text-center">
                             Thanh toán thành công!
                         </DialogTitle>
                         <DialogDescription className="text-center text-base">
@@ -47,10 +47,10 @@ export const PaymentSuccessDialog: React.FC<PaymentSuccessDialogProps> = ({
                         <div className="p-4 bg-green-50 border border-green-200 rounded-md">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <Wallet className="h-5 w-5 text-green-600" />
+                                    <Wallet className="h-5 w-5 text-green-700" />
                                     <span className="text-sm font-medium text-gray-700">Số tiền đã nạp:</span>
                                 </div>
-                                <span className="text-lg font-bold text-green-600">
+                                <span className="text-lg font-bold text-green-700">
                                     {formatVND(amount)}
                                 </span>
                             </div>
@@ -76,7 +76,7 @@ export const PaymentSuccessDialog: React.FC<PaymentSuccessDialogProps> = ({
                 <DialogFooter>
                     <Button
                         onClick={onClose}
-                        className="w-full bg-[#2a9d8f] hover:bg-[#1e7a6e] text-white"
+                        className="w-full bg-[#1f7167] hover:bg-[#1a6358] text-white"
                     >
                         Đóng
                     </Button>

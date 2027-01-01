@@ -48,7 +48,7 @@ export function WithdrawalViewDialog() {
                         </div>
                         <div>
                             <Label className='text-muted-foreground'>Số tiền</Label>
-                            <p className='text-lg font-semibold text-green-600'>
+                            <p className='text-lg font-semibold text-green-700'>
                                 {formatVND(currentRow.amount)}
                             </p>
                         </div>

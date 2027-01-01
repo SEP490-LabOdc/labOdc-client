@@ -24,7 +24,7 @@ export const WalletTransactionHistory: React.FC<WalletTransactionHistoryProps> =
                 <div className="flex items-center justify-between">
                     <div>
                         <CardTitle className="text-xl flex items-center gap-2">
-                            <History className="h-6 w-6 text-[#2a9d8f]" />
+                            <History className="h-6 w-6 text-brand-green-teal" />
                             Lịch sử Giao dịch
                         </CardTitle>
                         <CardDescription>

@@ -34,7 +34,7 @@ export function HeroSection() {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Link
                                 to="/company-register"
-                                className={cn(buttonVariants({ size: 'lg' }), 'text-lg px-8 py-6 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1')}
+                                className={cn(buttonVariants({ size: 'lg' }), 'text-lg px-8 py-6 bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1')}
                             >
                                 Đăng Dự án Ngay
                                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -117,7 +117,7 @@ export function HeroSection() {
                                     <div className="space-y-3">
                                         <div className="flex justify-between text-sm font-medium">
                                             <span>Milestone 2: Frontend Dev</span>
-                                            <span className="text-brand-orange">75%</span>
+                                            <span className="text-brand-orange-text">75%</span>
                                         </div>
                                         <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
                                             <div className="h-full bg-brand-orange w-3/4 rounded-full"></div>

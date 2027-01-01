@@ -29,7 +29,7 @@ export default function LandingHeader() {
             {landingHeaderData.map((item) => (
               <Link
                 to={item.url}
-                className={`${checkIsActive(href, item) ? "text-brand-orange font-bold" : "text-primary hover:text-secondary"} transition-colors font-semibold`}
+                className={`${checkIsActive(href, item) ? "text-brand-orange-text font-bold" : "text-primary hover:text-secondary"} transition-colors font-semibold`}
                 key={item.title}
               >
                 {item.title}
@@ -39,7 +39,7 @@ export default function LandingHeader() {
         </div>
 
         <div className="flex items-center space-x-4">
-          {!isStudent && <Button className="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          {!isStudent && <Button className="bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal font-bold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
             <Link to='/company' className='font-bold'>Tạo dự án ngay</Link>
           </Button>}
 

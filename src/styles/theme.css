@@ -34,9 +34,10 @@
      ============================================================================ */
   
   --color-brand-dark-teal: #264653;
-  --color-brand-green-teal: #2a9d8f;
+  --color-brand-green-teal: #1f7167; /* 5.8:1 against white */
   --color-brand-warm-yellow: #e9c46a;
-  --color-brand-orange: #f4a261;
+  --color-brand-orange: #f4a261; /* fills only: put dark teal text on it */
+  --color-brand-orange-text: #b45309;
   --color-brand-light-cream: #f1faee;
 
   /* Template Type Colors - Semantic mapping to brand palette */
@@ -71,7 +72,7 @@
 
   /* Muted/Subtle Colors */
   --muted: oklch(0.97 0 0); /* Very light gray for backgrounds */
-  --muted-foreground: oklch(0.556 0 0); /* Medium gray for secondary text */
+  --muted-foreground: oklch(0.52 0 0); /* Medium gray for secondary text */
 
   /* Accent Colors - Warm Yellow */
   --accent: var(--color-brand-warm-yellow);
@@ -134,6 +135,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
+
+  /* Dark backgrounds need the lighter brand shades as text */
+  --color-brand-green-teal: #2a9d8f;
+  --color-brand-orange-text: var(--color-brand-orange);
 
   /* Primary Action Colors - Lighter brand color for better visibility */
   --primary: var(--color-brand-green-teal); /* Switched to lighter teal */
@@ -432,6 +437,7 @@
   --color-brand-green-teal: var(--color-brand-green-teal);
   --color-brand-warm-yellow: var(--color-brand-warm-yellow);
   --color-brand-orange: var(--color-brand-orange);
+  --color-brand-orange-text: var(--color-brand-orange-text);
   --color-brand-light-cream: var(--color-brand-light-cream);
 
   /* Template Color Utilities */

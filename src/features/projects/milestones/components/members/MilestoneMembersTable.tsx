@@ -111,8 +111,8 @@ export const MilestoneMembersTable: React.FC<MilestoneMembersTableProps> = ({
                                                 size="sm"
                                                 variant={member.leader ? "default" : "outline"}
                                                 className={member.leader
-                                                    ? 'bg-brand-orange hover:bg-brand-orange/90 text-white'
-                                                    : 'border-brand-orange text-brand-orange hover:bg-brand-orange/10'
+                                                    ? 'bg-brand-orange hover:bg-brand-orange/90 text-brand-dark-teal'
+                                                    : 'border-brand-orange text-brand-orange-text hover:bg-brand-orange/10'
                                                 }
                                                 disabled={isActionLoading}
                                                 onClick={() => onToggleLeader?.(member.milestoneMemberId, member.leader)}

@@ -126,11 +126,11 @@ export function GoogleLoginButton({
                         'shadow-md hover:shadow-lg transition-all duration-200',
                         'focus-visible:ring-2 focus-visible:ring-offset-2',
                         theme === 'filled_blue' &&
-                        'bg-brand-orange hover:bg-brand-orange/90 active:bg-brand-orange/80 text-white border-0',
+                        'bg-brand-orange hover:bg-brand-orange/90 active:bg-brand-orange/80 text-brand-dark-teal border-0',
                         theme === 'filled_black' &&
                         'bg-primary hover:bg-primary/90 active:bg-primary/80 text-primary-foreground border-0',
                         theme === 'outline' &&
-                        'bg-background border-2 border-brand-orange hover:border-brand-orange/80 hover:bg-brand-orange/5 active:bg-brand-orange/10 text-brand-orange',
+                        'bg-background border-2 border-brand-orange hover:border-brand-orange/80 hover:bg-brand-orange/5 active:bg-brand-orange/10 text-brand-orange-text',
                         size === 'large' && 'h-12 text-base px-6 py-3 rounded-lg',
                         size === 'medium' && 'h-10 text-sm px-5 py-2 rounded-md',
                         size === 'small' && 'h-9 text-xs px-4 py-2 rounded-md',
