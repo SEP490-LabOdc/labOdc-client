@@ -13,6 +13,24 @@ type FontContextType = {
   resetFont: () => void
 }
 
+// Inter is linked in index.html; the others load only when picked in the settings.
+const FONT_STYLESHEET: Partial<Record<Font, string>> = {
+  manrope: 'Manrope:wght@400;500;600;700',
+  poppins: 'Poppins:wght@300;400;500;600;700',
+  roboto: 'Roboto:wght@300;400;500;700',
+  jetbrains: 'JetBrains+Mono:wght@300;400;500;600;700',
+}
+
+function loadFont(font: Font) {
+  const family = FONT_STYLESHEET[font]
+  if (!family || document.querySelector(`link[data-font="${font}"]`)) return
+  const link = document.createElement('link')
+  link.rel = 'stylesheet'
+  link.href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`
+  link.dataset.font = font
+  document.head.appendChild(link)
+}
+
 const FontContext = createContext<FontContextType | null>(null)
 
 export function FontProvider({ children }: { children: React.ReactNode }) {
@@ -33,6 +51,7 @@ export function FontProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty("--default-font-family", `var(--font-${font})`);
     }
 
+    loadFont(font)
     applyFont(font)
   }, [font])
 
